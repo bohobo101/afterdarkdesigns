@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import home from '../../content/site/home.json';
+const load = (g) => Object.values(g).map((m) => ({ ...m.frontmatter, body: m.compiledContent() })).sort((a, b) => a.order - b.order);
+const ux = load(import.meta.glob('../../content/ux/*.md', { eager: true }));
+const writing = load(import.meta.glob('../../content/writing/*.md', { eager: true }));
+const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{home.name} · After Dark Designs</title>
+  <meta name="description" content={home.tagline} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a href="#top" class="mark">After Dark</a>
+    <nav aria-label="Main">
+      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="38" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="currentColor" mask="url(#m)"/></svg>
+      <p class="eyebrow">After Dark Designs</p>
+      <h1>{home.name}</h1>
+      <p class="lede">{home.tagline}</p>
+      <blockquote class="epigraph"><p>“{home.epigraph}”</p><cite>{home.epigraphSource}</cite></blockquote>
+    </section>
+
+    <section id="ux" class="block">
+      <h2><span>I.</span> UX architecture</h2>
+      <div class="grid">
+        {ux.map((p) => (
+          <article class="card">
+            <p class="meta">{p.client} · {p.years}</p>
+            <h3>{p.title}</h3>
+            <p class="role">{p.role}</p>
+            <div set:html={p.body} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="writing" class="block">
+      <h2><span>II.</span> Writing</h2>
+      <div class="list">
+        {writing.map((w) => (
+          <article class="entry">
+            <p class="meta">{w.kind}</p>
+            <h3>{w.title}</h3>
+            <div set:html={w.body} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="art" class="block">
+      <h2><span>III.</span> Art</h2>
+      <div class="gallery">
+        {art.map((a) => (
+          <figure>
+            {a.image ? <img src={a.image} alt={a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
+            <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="app" class="block feature">
+      <h2><span>IV.</span> {home.appTitle}</h2>
+      <p>{home.appText}</p>
+      <a class="btn" href={home.appUrl}>Open the app</a>
+    </section>
+
+    <section id="about" class="block narrow">
+      <h2><span>V.</span> {home.aboutTitle}</h2>
+      <p>{home.about}</p>
+    </section>
+
+    <section id="contact" class="block narrow">
+      <h2><span>VI.</span> Contact</h2>
+      <p>For commissions, consultancy or a word about the novel.</p>
+      <p class="links"><a href={`mailto:${home.email}`}>{home.email}</a><a href={home.linkedin}>LinkedIn</a></p>
+    </section>
+  </main>
+  <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+</body>
+</html>
