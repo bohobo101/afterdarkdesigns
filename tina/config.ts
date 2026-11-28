@@ -44,6 +44,8 @@ export default defineConfig({
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'string', name: 'kind', label: 'Type (novel, poetry...)' },
           { type: 'number', name: 'order', label: 'Order on page' },
+          { type: 'image', name: 'image', label: 'Cover image' },
+          { type: 'string', name: 'imageAlt', label: 'Cover description (for screen readers)' },
           { type: 'rich-text', name: 'body', label: 'Description', isBody: true },
         ],
       },

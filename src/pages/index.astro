@@ -15,7 +15,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
   <meta name="description" content={home.tagline} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,11 +32,11 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
       <p class="eyebrow">After Dark Designs</p>
       <h1>{home.name}</h1>
       <p class="lede">{home.tagline}</p>
-      <blockquote class="epigraph"><p>“{home.epigraph}”</p><cite>{home.epigraphSource}</cite></blockquote>
+      <blockquote class="epigraph"><p>‘{home.epigraph}’</p><cite>{home.epigraphSource}</cite></blockquote>
     </section>
 
     <section id="ux" class="block">
-      <h2><span>I.</span> UX architecture</h2>
+      <h2><span aria-hidden="true">I.</span> UX architecture</h2>
       <div class="grid">
         {ux.map((p) => (
           <article class="card">
@@ -50,10 +50,11 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
     </section>
 
     <section id="writing" class="block">
-      <h2><span>II.</span> Writing</h2>
+      <h2><span aria-hidden="true">II.</span> Writing</h2>
       <div class="list">
         {writing.map((w) => (
           <article class="entry">
+            {w.image && <img class="cover" src={w.image} alt={w.imageAlt || w.title} loading="lazy" width="240" />}
             <p class="meta">{w.kind}</p>
             <h3>{w.title}</h3>
             <div set:html={w.body} />
@@ -63,7 +64,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
     </section>
 
     <section id="art" class="block">
-      <h2><span>III.</span> Art</h2>
+      <h2><span aria-hidden="true">III.</span> Art</h2>
       <div class="gallery">
         {art.map((a) => (
           <figure>
@@ -75,18 +76,18 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
     </section>
 
     <section id="app" class="block feature">
-      <h2><span>IV.</span> {home.appTitle}</h2>
+      <h2><span aria-hidden="true">IV.</span> {home.appTitle}</h2>
       <p>{home.appText}</p>
-      <a class="btn" href={home.appUrl}>Open the app</a>
+      <a class="btn" href={home.appUrl}>Open the Learn Mauritian Creole app</a>
     </section>
 
     <section id="about" class="block narrow">
-      <h2><span>V.</span> {home.aboutTitle}</h2>
+      <h2><span aria-hidden="true">V.</span> {home.aboutTitle}</h2>
       <p>{home.about}</p>
     </section>
 
     <section id="contact" class="block narrow">
-      <h2><span>VI.</span> Contact</h2>
+      <h2><span aria-hidden="true">VI.</span> Contact</h2>
       <p>For commissions, consultancy or a word about the novel.</p>
       <p class="links"><a href={`mailto:${home.email}`}>{home.email}</a><a href={home.linkedin}>LinkedIn</a></p>
     </section>
