@@ -3,8 +3,6 @@ title: Poetry
 kind: Anthology
 order: 3
 ---
-#### Published in literary journals and anthologies
-
 - The Elevation Review
 - Clepsydra Literary and Art Magazine, January 2023
 - Progenitor Art and Literary Journal, March 2022
