@@ -15,14 +15,14 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
   <meta name="description" content={home.tagline} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <a href="#top" class="mark">After Dark</a>
     <nav aria-label="Main">
-      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -37,12 +37,14 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
 
     <section id="ux" class="block">
       <h2><span aria-hidden="true">I.</span> UX architecture</h2>
+      {home.uxIntro && <p class="intro">{home.uxIntro}</p>}
+      {home.uxResearch && <p class="intro">{home.uxResearch}</p>}
       <div class="grid">
         {ux.map((p) => (
           <article class="card">
-            <p class="meta">{p.client} · {p.years}</p>
+            <p class="meta">{p.role}</p>
+            <p class="role">{p.client} · {p.years}</p>
             <h3>{p.title}</h3>
-            <p class="role">{p.role}</p>
             <div set:html={p.body} />
           </article>
         ))}
@@ -55,7 +57,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
         {writing.map((w) => (
           <article class="entry">
             {w.image && <img class="cover" src={w.image} alt={w.imageAlt || w.title} loading="lazy" width="240" />}
-            <p class="meta">{w.kind}</p>
+            {w.kind && <p class="meta">{w.kind}</p>}
             <h3>{w.title}</h3>
             <div set:html={w.body} />
           </article>
@@ -68,27 +70,42 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
       <div class="gallery">
         {art.map((a) => (
           <figure>
-            {a.image ? <img src={a.image} alt={a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
+            {a.image ? <img src={a.image} alt={a.alt || a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
             <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption>
           </figure>
         ))}
       </div>
     </section>
 
+    <section id="comedy" class="block narrow">
+      <h2><span aria-hidden="true">IV.</span> Comedy</h2>
+      <p>I write and perform stand-up comedy internationally, and I've written for a sold-out drag roast show in Switzerland, to a live audience of hundreds.</p>
+      <ul>
+        <li>Stand-up at Murder Mondays, Switzerland</li>
+        <li>Stand-up on stage</li>
+        <li>Stand-up at The West End Playhouse</li>
+        <li>Reading at Wordarium, England</li>
+        <li>Stand-up in Basel, Switzerland</li>
+        <li>Stand-up in Switzerland</li>
+        <li>Performance at an art gallery launch party</li>
+      </ul>
+    </section>
+
     <section id="app" class="block feature">
-      <h2><span aria-hidden="true">IV.</span> {home.appTitle}</h2>
-      <p>{home.appText}</p>
+      <h2><span aria-hidden="true">V.</span> {home.appTitle}</h2>
+      {home.appText.split("\n\n").map((t) => <p>{t}</p>)}
       <a class="btn" href={home.appUrl}>Open the Learn Mauritian Creole app</a>
     </section>
 
     <section id="about" class="block narrow">
-      <h2><span aria-hidden="true">V.</span> {home.aboutTitle}</h2>
+      <h2><span aria-hidden="true">VI.</span> {home.aboutTitle}</h2>
       <p>{home.about}</p>
     </section>
 
     <section id="contact" class="block narrow">
-      <h2><span aria-hidden="true">VI.</span> Contact</h2>
+      <h2><span aria-hidden="true">VII.</span> Contact</h2>
       <p>For commissions, consultancy or a word about the novel.</p>
+      <p>Say hello. This could be the start of something messy and beautiful.</p>
       <p class="links"><a href={`mailto:${home.email}`}>{home.email}</a><a href={home.linkedin}>LinkedIn</a></p>
     </section>
   </main>

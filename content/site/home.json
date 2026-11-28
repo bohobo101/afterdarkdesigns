@@ -1,13 +1,15 @@
 {
-  "name": "Rebecca River Forbes",
+  "name": "R. R. Forbes",
   "tagline": "UX architect, fiction writer, stand-up comedian and deep-sea horror.",
   "epigraph": "The human mind is a story processor, not a logic processor.",
   "epigraphSource": "Professor Jonathan Haidt",
+  "uxIntro": "I design services where getting it wrong hurts people: clinical trials, medical devices and money. I start with research, map the journeys end to end, then blueprint the service and rebuild it properly, rather than moving old problems onto shiny new software. Inclusive by design isn't a nice-to-have. It's the job.",
+  "uxResearch": "I design and run the research, iterate on it, and make sure the findings survive all the way from design to build.",
   "aboutTitle": "About",
   "about": "I'm a British-Mauritian UX architect, writer and stand-up comedian based in Lancaster. For over sixteen years I've designed complex, regulated services where getting it wrong causes real harm: clinical trials, medical devices, mortgages and debt advice. I've lived and worked all over the world, from South Africa to Japan to Denmark, and I'm now back home with an adequate supply of proper tea and custard.",
   "email": "hello@afterdarkdesigns.co.uk",
   "linkedin": "https://www.linkedin.com/in/rebeccaforbes/",
   "appTitle": "Learn Mauritian Creole",
-  "appText": "An app I designed and built to help people learn Kreol Morisien, the language of my family. [PLACEHOLDER: add a line on who it's for and what makes it different.]",
+  "appText": "I'm half-Mauritian, so Mauritian Creole was my first language. But I'm also half standard British potato, so I'm terrible at speaking it.\n\nWhile I was in Mauritius in 2026, I looked for resources to brush up on my Creole, and there weren't any! It's a tiny leedle island, about the size of the Lake District, and most people speak multiple languages (English, French, Hindi, as WELL as Creole). But still: no resources for learning Mauritian Creole on the whole of the internet? Ayo!\n\nSo while I was there, I made my own course in Claude. Now I've turned it into a web app that works in your browser and will soon be available in your local neighbourhood Google Play Store.",
   "appUrl": "https://mauritian-creole.web.app"
 }

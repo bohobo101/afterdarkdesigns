@@ -1,8 +1,8 @@
 ---
-title: Remortgages, in plain language
+title: Remortgage quotes
 client: Lloyds Banking Group
-role: Principal UX Consultant
+role: Principal UX Consultant, Mortgages
 years: 2018 to 2019
 order: 4
 ---
-Cut the time and effort to get a remortgage quote across Lloyds, Halifax and Bank of Scotland, mostly by fixing the language.
+Made remortgage quotes quicker and easier across Lloyds, Halifax and Bank of Scotland. I sat in on first-time-buyer appointments, then rebuilt the journey with customers and the product team.
