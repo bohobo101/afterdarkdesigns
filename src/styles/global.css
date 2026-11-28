@@ -1,4 +1,4 @@
-:root{--ink:#0c0b0e;--ink2:#15131a;--bone:#e9e3d6;--ash:#bdb6aa;--blood:#e6a09a;--gold:#d0b377;--line:#2a2630;--edge:#7d7688;
+:root{--ink:#0c0b0e;--ink2:#15131a;--bone:#e9e3d6;--ash:#bdb6aa;--blood:#e6a09a;--gold:#d0b377;--line:#2a2630;--edge:#7d7688;--teal:#4fd8cb;--pink:#f58bd3;--amber:#ffa862;
 --display:'Cormorant Garamond',Garamond,serif;--body:'Atkinson Hyperlegible',Verdana,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem;background:var(--ink);-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#1d1824 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:1.25rem/1.8 var(--body);letter-spacing:.03em;word-spacing:.12em}
@@ -44,3 +44,11 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 
 .entry ul,.card ul,.narrow ul{padding-left:1.3rem}.entry li,.card li,.narrow li{margin:0 0 .9em}.entry li:last-child,.card li:last-child{margin-bottom:0}
 .meta:empty{display:none}
+
+/* accent colours, all at least 8.3:1 on the dark backgrounds; headings stay bold so colour is never the only cue */
+.card:nth-child(3n+1),.entry:nth-child(3n+1){--accent:var(--teal)}
+.card:nth-child(3n+2),.entry:nth-child(3n+2){--accent:var(--pink)}
+.card:nth-child(3n),.entry:nth-child(3n){--accent:var(--amber)}
+.card h3,.entry h3{color:var(--accent)}
+.entry{border-left-color:var(--accent)}
+#ux h2 span{color:var(--teal)}#writing h2 span{color:var(--pink)}#art h2 span{color:var(--amber)}#comedy h2 span{color:var(--teal)}#app h2 span{color:var(--pink)}#about h2 span{color:var(--amber)}#contact h2 span{color:var(--teal)}
