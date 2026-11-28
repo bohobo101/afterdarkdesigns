@@ -2,7 +2,7 @@
 title: Professional Writing
 order: 6
 ---
-I've often been the Principal UX, service and content architect.
+I've always been the Principal UX, service and content architect.
 
 - Head of Digital Content Production, Royal Bank of Scotland
 - Head of Digital Content, The Co-operative Bank
