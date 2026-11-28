@@ -9,7 +9,7 @@ em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
 .nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1rem,5vw,4rem);background:var(--ink);border-bottom:1px solid var(--line)}
 .mark{font:400 1.5rem var(--display);display:inline-flex;align-items:center;min-height:44px;color:var(--bone);text-decoration:none;letter-spacing:.04em}
 .nav nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap}.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;color:var(--ash);font-size:1rem;letter-spacing:.03em;}
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:4rem clamp(1.25rem,5vw,4rem)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem clamp(1.25rem,5vw,4rem)}
 .moon{width:72px;color:var(--bone);opacity:.85;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(233,227,214,.25))}
 .eyebrow{letter-spacing:.04em;font-size:1rem;color:var(--gold);margin:0}
 h1{font:400 clamp(3rem,9vw,6rem)/1.1 var(--display);margin:.6rem 0 1.2rem}
