@@ -8,6 +8,6 @@
   "email": "hello@afterdarkdesigns.co.uk",
   "linkedin": "https://www.linkedin.com/in/rebeccaforbes/",
   "appTitle": "Learn Mauritian Creole",
-  "appText": "An app I designed and built to help people learn Kreol Morisien, the language of my family.",
+  "appText": "I'm half-Mauritian, so Mauritian Creole was my first language. But I'm also half standard British potato, so I'm terrible at speaking it.\n\nWhile I was in Mauritius in 2026, I looked for resources to brush up on my Creole, and there weren't any! It's a tiny leedle island, about the size of the Lake District, and most people speak multiple languages (English, French, Hindi, as WELL as Creole). But still: no resources for learning Mauritian Creole on the whole of the internet? Ayo!\n\nSo while I was there, I made my own course in Claude. Now I've turned it into a web app that works in your browser and will soon be available in your local neighbourhood Google Play Store.",
   "appUrl": "https://mauritian-creole.web.app"
 }
