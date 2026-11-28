@@ -22,7 +22,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
   <header class="nav">
     <a href="#top" class="mark">After Dark</a>
     <nav aria-label="Main">
-      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -68,26 +68,34 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
       <div class="gallery">
         {art.map((a) => (
           <figure>
-            {a.image ? <img src={a.image} alt={a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
+            {a.image ? <img src={a.image} alt={a.alt || a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
             <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption>
           </figure>
         ))}
       </div>
     </section>
 
+    <section id="comedy" class="block narrow">
+      <h2><span aria-hidden="true">IV.</span> Comedy</h2>
+      <figure>
+        <img src="/comedy/murder-mondays.jpg" alt="Rebecca River Forbes on stage at Murder Mondays, speaking into a microphone in front of a red brick-wall banner." loading="lazy" width="906" height="1000" />
+        <figcaption><strong>Stand-up at Murder Mondays</strong></figcaption>
+      </figure>
+    </section>
+
     <section id="app" class="block feature">
-      <h2><span aria-hidden="true">IV.</span> {home.appTitle}</h2>
+      <h2><span aria-hidden="true">V.</span> {home.appTitle}</h2>
       <p>{home.appText}</p>
       <a class="btn" href={home.appUrl}>Open the Learn Mauritian Creole app</a>
     </section>
 
     <section id="about" class="block narrow">
-      <h2><span aria-hidden="true">V.</span> {home.aboutTitle}</h2>
+      <h2><span aria-hidden="true">VI.</span> {home.aboutTitle}</h2>
       <p>{home.about}</p>
     </section>
 
     <section id="contact" class="block narrow">
-      <h2><span aria-hidden="true">VI.</span> Contact</h2>
+      <h2><span aria-hidden="true">VII.</span> Contact</h2>
       <p>For commissions, consultancy or a word about the novel.</p>
       <p class="links"><a href={`mailto:${home.email}`}>{home.email}</a><a href={home.linkedin}>LinkedIn</a></p>
     </section>
