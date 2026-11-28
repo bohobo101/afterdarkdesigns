@@ -2,7 +2,7 @@
 title: Professional Writing
 order: 6
 ---
-I've always been the Principal UX, service and content architect.
+As a Senior Service Designer, I start with research, build the product content and processes iteratively, then shape the journeys into a fully designed service.
 
 - Head of Digital Content Production, Royal Bank of Scotland
 - Head of Digital Content, The Co-operative Bank

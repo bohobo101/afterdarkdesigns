@@ -5,4 +5,4 @@ role: Head of Digital for Platforms
 years: 2023
 order: 3
 ---
-Led the platform UX team for products generating a third of company profit. Set up a research-led practice, co-designing systems with money and portfolio managers, and brought in inclusive design and accessibility testing.
+Led platform UX for products earning a third of the company's profit. Built a research-led practice, co-designing with money and portfolio managers, and built inclusive design and accessibility testing into the work.
