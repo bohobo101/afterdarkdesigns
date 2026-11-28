@@ -7,7 +7,8 @@
     "dev": "tinacms dev -c \"astro dev\"",
     "build": "tinacms build && astro build",
     "build:site": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:branch": "bash scripts/preview-branch.sh"
   },
   "keywords": [],
   "author": "",
