@@ -5,4 +5,4 @@ role: Principal UX Expert and Service Designer
 years: 2019 to 2022
 order: 2
 ---
-Content and UX for connected autoinjectors, a prescription video game for amblyopia built with McGill and Ubisoft, and a blueprint of the clinical trial estate across 70 countries.
+Blueprinted the clinical trial software estate across roughly 500 concurrent studies, 20,000 sites and 70 countries. Led service and UX for connected autoinjectors, and UX on Amblyosight, a prescription game for amblyopia built with McGill University and Ubisoft. Managed the project to re-engineer regionalisation and translation for all Software as a Medical Device products, creating faster, more accurate translations, better oversight and reduced costs.

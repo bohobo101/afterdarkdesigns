@@ -37,12 +37,14 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
 
     <section id="ux" class="block">
       <h2><span aria-hidden="true">I.</span> UX architecture</h2>
+      {home.uxIntro && <p class="intro">{home.uxIntro}</p>}
+      {home.uxResearch && <p class="intro">{home.uxResearch}</p>}
       <div class="grid">
         {ux.map((p) => (
           <article class="card">
-            <p class="meta">{p.client} · {p.years}</p>
+            <p class="meta">{p.role}</p>
+            <p class="role">{p.client} · {p.years}</p>
             <h3>{p.title}</h3>
-            <p class="role">{p.role}</p>
             <div set:html={p.body} />
           </article>
         ))}
@@ -55,7 +57,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
         {writing.map((w) => (
           <article class="entry">
             {w.image && <img class="cover" src={w.image} alt={w.imageAlt || w.title} loading="lazy" width="240" />}
-            <p class="meta">{w.kind}</p>
+            {w.kind && <p class="meta">{w.kind}</p>}
             <h3>{w.title}</h3>
             <div set:html={w.body} />
           </article>

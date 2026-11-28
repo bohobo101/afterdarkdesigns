@@ -18,6 +18,8 @@ export default defineConfig({
           { type: 'string', name: 'tagline', label: 'Tagline', ui: { component: 'textarea' } },
           { type: 'string', name: 'epigraph', label: 'Quotation' },
           { type: 'string', name: 'epigraphSource', label: 'Quotation source' },
+          { type: 'string', name: 'uxIntro', label: 'UX introduction', ui: { component: 'textarea' } },
+          { type: 'string', name: 'uxResearch', label: 'UX research line', ui: { component: 'textarea' } },
           { type: 'string', name: 'aboutTitle', label: 'About heading' },
           { type: 'string', name: 'about', label: 'About text', ui: { component: 'textarea' } },
           { type: 'string', name: 'email', label: 'Contact email' },
