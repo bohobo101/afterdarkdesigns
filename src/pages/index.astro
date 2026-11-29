@@ -1,10 +1,33 @@
 ---
 import '../styles/global.css';
 import home from '../../content/site/home.json';
+import { Picture, getImage } from 'astro:assets';
+const artImages = import.meta.glob('../assets/art/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
+const coverImages = import.meta.glob('../assets/covers/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
+const pick = (set, path) => path && Object.entries(set).find(([k]) => k.endsWith('/' + path.split('/').pop()))?.[1];
 const load = (g) => Object.values(g).map((m) => ({ ...m.frontmatter, body: m.compiledContent() })).sort((a, b) => a.order - b.order);
 const ux = load(import.meta.glob('../../content/ux/*.md', { eager: true }));
 const writing = load(import.meta.glob('../../content/writing/*.md', { eager: true }));
-const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
+const art = await Promise.all(
+  load(import.meta.glob('../../content/art/*.md', { eager: true })).map(async (a) => {
+    const img = pick(artImages, a.image);
+    const full = img ? await getImage({ src: img, width: Math.min(img.width, 1400), format: 'webp', quality: 80 }) : null;
+    return { ...a, img, full: full?.src };
+  })
+);
+const site = 'https://afterdarkdesigns.co.uk';
+const description = 'Lancaster UX architect and service designer for clinical, medical device and financial services. Fiction writer, poet, painter and stand-up comedian.';
+const shareImage = `${site}/og-image.jpg`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: home.name,
+  url: site + '/',
+  jobTitle: ['UX architect', 'Service designer', 'Fiction writer', 'Poet', 'Painter', 'Stand-up comedian'],
+  homeLocation: { '@type': 'Place', name: 'Lancaster' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lancaster', addressCountry: 'GB' },
+  sameAs: [home.linkedin],
+};
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -12,7 +35,24 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{home.name} · After Dark Designs</title>
-  <meta name="description" content={home.tagline} />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={site + '/'} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="After Dark Designs" />
+  <meta property="og:title" content={`${home.name} · After Dark Designs`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={site + '/'} />
+  <meta property="og:image" content={shareImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${home.name} · After Dark Designs`} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={shareImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,300..600&display=swap" rel="stylesheet" />
@@ -56,7 +96,7 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
       <div class="list">
         {writing.map((w) => (
           <article class="entry">
-            {w.image && <img class="cover" src={w.image} alt={w.imageAlt || w.title} loading="lazy" width="240" />}
+            {w.image && pick(coverImages, w.image) && <Picture class="cover" src={pick(coverImages, w.image)} widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} fallbackFormat="png" alt={w.imageAlt || w.title} loading="lazy" />}
             {w.kind && <p class="meta">{w.kind}</p>}
             <h3>{w.title}</h3>
             <div set:html={w.body} />
@@ -70,16 +110,28 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
       <div class="gallery">
         {art.map((a) => (
           <figure>
-            {a.image ? <img src={a.image} alt={a.alt || a.title} loading="lazy" /> : <div class="frame" aria-hidden="true">✦</div>}
+            {a.img ? (
+              <button type="button" class="zoom" data-full={a.full} data-title={a.title} data-medium={a.medium}>
+                <Picture src={a.img} widths={[320, 480, 640]} sizes="(min-width: 60rem) 22rem, (min-width: 32rem) 45vw, 90vw" formats={['avif', 'webp']} alt={a.alt || a.title} loading="lazy" />
+                <span class="sr-only">Enlarge image</span>
+              </button>
+            ) : <div class="frame" aria-hidden="true">✦</div>}
             <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption>
           </figure>
         ))}
       </div>
+      <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox-inner">
+          <img id="lightbox-img" alt="" />
+          <p id="lightbox-title" class="lightbox-caption"></p>
+          <button type="button" class="close" id="lightbox-close">Close</button>
+        </div>
+      </dialog>
     </section>
 
     <section id="comedy" class="block narrow">
       <h2><span aria-hidden="true">IV.</span> Comedy</h2>
-      <p>I write and perform stand-up comedy internationally, and I've written for a sold-out drag roast show in Switzerland, to a live audience of hundreds, and I wrote and performed a wedding comedy roast of the bride and groom.</p>
+      <p>I write and perform stand-up comedy internationally, and I’ve written for a sold-out drag roast show in Switzerland, to a live audience of hundreds, and I wrote and performed a wedding comedy roast of the bride and groom.</p>
     </section>
 
     <section id="app" class="block feature">
@@ -101,5 +153,28 @@ const art = load(import.meta.glob('../../content/art/*.md', { eager: true }));
     </section>
   </main>
   <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+  <script is:inline>
+    (function () {
+      var dlg = document.getElementById('lightbox');
+      if (!dlg || !dlg.showModal) return;
+      var img = document.getElementById('lightbox-img');
+      var cap = document.getElementById('lightbox-title');
+      var opener = null;
+      document.querySelectorAll('.zoom').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          opener = btn;
+          var small = btn.querySelector('img');
+          img.src = btn.dataset.full;
+          img.alt = small ? small.alt : '';
+          cap.textContent = btn.dataset.title + (btn.dataset.medium ? ', ' + btn.dataset.medium : '');
+          dlg.showModal();
+          document.getElementById('lightbox-close').focus();
+        });
+      });
+      document.getElementById('lightbox-close').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
+    })();
+  </script>
 </body>
 </html>
