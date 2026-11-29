@@ -15,7 +15,11 @@
   "license": "ISC",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "@tinacms/cli": "^4.0.5",
+    "astro": "^7.4.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tinacms": "^3.15.2"
   },
   "type": "module"
 }

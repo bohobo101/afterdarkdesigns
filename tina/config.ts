@@ -7,7 +7,8 @@ export default defineConfig({
   clientId: process.env.TINA_CLIENT_ID || '',
   token: process.env.TINA_TOKEN || '',
   build: { outputFolder: 'admin', publicFolder: 'public' },
-  media: { tina: { mediaRoot: 'images', publicFolder: 'public' } },
+  // Images live in src/assets (art/ and covers/), so Astro can optimise them.
+  media: { tina: { mediaRoot: '', publicFolder: 'src/assets' } },
   schema: {
     collections: [
       {
@@ -57,6 +58,7 @@ export default defineConfig({
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'string', name: 'medium', label: 'Medium and year' },
           { type: 'image', name: 'image', label: 'Image' },
+          { type: 'string', name: 'alt', label: 'Image description (for screen readers)', ui: { component: 'textarea' } },
           { type: 'number', name: 'order', label: 'Order on page' },
         ],
       },
