@@ -1,11 +1,11 @@
 ---
 title: Short fiction
-kind: Published in literary magazines
+kind: Published in magazines and anthologies
 order: 2
 ---
-- Wicked Shadow Press, 'Christmas of the Dead: Secret Santa Anthology 2026'
-- Red Raven Books, 'Christmas Special Edition 2026'
-- GossamerWight Literary Magazine, quarterly digital anthology 'Deep Roots', October 2026
+- Wicked Shadow Press, ‘Christmas of the Dead: Secret Santa Anthology 2026’
+- Red Raven Books, ‘Christmas Special Edition 2026’
+- GossamerWight Literary Magazine, quarterly digital anthology ‘Deep Roots’, October 2026
 - River River Journal, 2021
 - Inlandia, 2020
 
