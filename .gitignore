@@ -2,3 +2,4 @@ node_modules
 dist
 public/admin
 .env
+tina/__generated__
