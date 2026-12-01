@@ -64,7 +64,7 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 /* portfolio page and password gate */
 .pf-top{border-top:0;padding-bottom:3rem}.pf-h1{font:500 clamp(3rem,7vw,4.5rem)/1.15 var(--display);margin:0 0 1.5rem}
 .pf-quote{margin:1.5rem 0 0;color:var(--accent);font-size:1.4rem}
-.pf-img{display:block;width:100%;height:auto;margin:0 0 1.5rem;border:1px solid var(--edge)}
+.pf-img{display:block;width:100%;height:auto;margin:0 0 1.5rem;border:0}
 .pf-outcome{color:var(--accent)}
 .gate{max-width:36rem;margin:0 auto;padding:6rem clamp(1.25rem,5vw,3rem)}
 .gate h1{font:500 clamp(2.4rem,5vw,3.2rem)/1.2 var(--display);margin:0 0 1.5rem}
