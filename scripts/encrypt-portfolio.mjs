@@ -47,6 +47,7 @@ const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k
 const b64 = (u) => Buffer.from(u).toString('base64');
 const payload = JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct), n: ITER });
 
+const email = JSON.parse(readFileSync('content/site/home.json', 'utf8')).email;
 const gate = `<div class="gate" id="gate">
   <h1>Portfolio</h1>
   <p>This page is private. Please enter the password to view it.</p>
@@ -56,6 +57,7 @@ const gate = `<div class="gate" id="gate">
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
     <button type="submit">View portfolio</button>
   </form>
+  <p>Don’t have the password? <a href="mailto:${email}?subject=Portfolio%20password%20request">Request it by email</a>.</p>
 </div>
 <script id="payload" type="application/json">${payload}</script>
 <script>
