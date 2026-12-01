@@ -1,6 +1,6 @@
 {
   "eyebrow": "UX architecture · Portfolio",
-  "intro": "I’m a Senior Service Designer with over a two decades of experience redesigning complex, regulated services where getting it wrong causes real harm: clinical trials, medical devices and financial services.",
+  "intro": "I’m a Senior Service Designer with over two decades of experience redesigning complex, regulated services where getting it wrong causes real harm: clinical trials, medical devices and financial services.",
   "quote": "Inclusive by design isn’t a nice-to-have. It’s the job.",
   "workTitle": "Selected work",
   "workNote": "Client names and artefacts are anonymised. Full extracts available on request.",
@@ -46,7 +46,7 @@
       "title": "Computer game therapy for stereoptic vision",
       "summary": "I led the UX on a Software as a Medical Device prescription game for amblyopia, built in partnership with McGill University and Ubisoft.",
       "role": "My role: Running the feasibility study, investigating the proof of concept technology, leading the design thinking workshops with users involved. Creating the proof of concept for the first clinical trial.",
-      "outcome": "Outcome: A proof of concept study ready for clinical trials",
+      "outcome": "Outcome: A proof of concept study ready for clinical trials.",
       "image": "game-therapy.png",
       "imageAlt": "Instructions page for the game, with a brightness check step and a step to confirm which glasses you have."
     },
