@@ -53,9 +53,11 @@ const gate = `<div class="gate" id="gate">
   <p>This page is private. Please enter the password to view it.</p>
   <form id="gate-form">
     <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" required />
+    <input id="pw" type="password" autocomplete="current-password" aria-describedby="gate-msg" required />
+    <label class="show-pw" for="show-pw"><input id="show-pw" type="checkbox" /> Show password</label>
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
-    <button type="submit">View portfolio</button>
+    <p id="gate-status" class="gate-status" role="status"></p>
+    <button type="submit" id="gate-btn">View portfolio</button>
   </form>
   <p>Don’t have the password? <a href="mailto:${email}?subject=Portfolio%20password%20request">Request it by email</a>.</p>
 </div>
@@ -65,17 +67,19 @@ const gate = `<div class="gate" id="gate">
   var P=JSON.parse(document.getElementById('payload').textContent);
   var f=document.getElementById('gate-form'),msg=document.getElementById('gate-msg');
   var d=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  var pw=document.getElementById('pw'),btn=document.getElementById('gate-btn'),st=document.getElementById('gate-status');
+  document.getElementById('show-pw').addEventListener('change',function(e){pw.type=e.target.checked?'text':'password';});
   f.addEventListener('submit',async function(e){
-    e.preventDefault();msg.hidden=true;
+    e.preventDefault();msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
     try{
       var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.trim()),'PBKDF2',false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
       var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(P.i)},key,d(P.c));
-      var main=document.getElementById('main');
+      st.textContent='';var main=document.getElementById('main');
       main.innerHTML=new TextDecoder().decode(pt);
       var h=main.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
     }catch(err){
-      msg.textContent='That password is not right. Please try again.';msg.hidden=false;document.getElementById('pw').focus();
+      st.textContent='';btn.disabled=false;pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
     }
   });
 })();

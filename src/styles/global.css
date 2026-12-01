@@ -72,4 +72,6 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .gate input{display:block;width:100%;min-height:48px;padding:.6rem .9rem;margin:0 0 1rem;background:var(--ink2);color:var(--bone);border:1px solid var(--edge);font:inherit}
 .gate button{min-height:48px;padding:.8rem 2rem;background:none;color:var(--accent);border:1px solid var(--accent);font:400 1rem var(--body);cursor:pointer}.gate button:hover{background:var(--accent);color:var(--ink)}
 .gate :focus-visible,.gate input:focus{outline:3px solid var(--accent);outline-offset:3px}
+.gate .show-pw{display:flex;align-items:center;gap:.7rem;min-height:44px;margin:0 0 1rem;cursor:pointer}.gate .show-pw input{display:inline-block;width:1.5rem;height:1.5rem;min-height:0;margin:0;padding:0;accent-color:var(--accent)}
+.gate-status{min-height:1.5em;margin:0 0 .5rem}.gate button:disabled{opacity:1;border-style:dashed;cursor:wait}
 .gate-error{color:var(--bone);border-left:3px solid var(--accent);padding-left:.8rem}
