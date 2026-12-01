@@ -1,7 +1,7 @@
 ---
 title: Trading platforms
 client: Saxo Bank
-role: Head of Digital for Platforms
+role: Head of UX for digital trading platforms
 years: '2023'
 order: 2
 ---
