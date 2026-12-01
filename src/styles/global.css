@@ -1,7 +1,7 @@
 :root{--nav-h:5rem;--ink:#0a1226;--ink2:#111b35;--bone:#e9e3d6;--ash:#bdb6aa;--accent:#d0b377;--line:#243055;--edge:#7f8aa6;
---display:'Cormorant Garamond',Garamond,Georgia,serif;--body:'Roboto Flex',Verdana,Arial,sans-serif}
+--display:'Cormorant Garamond',Garamond,Georgia,serif;--body:'Montserrat',Verdana,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + .5rem);background:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:300 1.3rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
+body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:300 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
 .card p,.entry p,.narrow p,.feature p{max-width:65ch;margin-bottom:1.2em}
 a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--bone);text-decoration-thickness:2px}
 em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
