@@ -9,11 +9,11 @@ const dist = 'dist';
 const file = join(dist, 'portfolio.html');
 if (existsSync('.env')) {
   for (const line of readFileSync('.env', 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);
     if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
   }
 }
-const password = process.env.PORTFOLIO_PASSWORD;
+const password = (process.env.PORTFOLIO_PASSWORD || '').trim();
 if (!password || password.length < 12) {
   console.error('\nPORTFOLIO_PASSWORD is missing or shorter than 12 characters. Add it to .env, then build again.\n');
   process.exit(1);
@@ -68,7 +68,7 @@ const gate = `<div class="gate" id="gate">
   f.addEventListener('submit',async function(e){
     e.preventDefault();msg.hidden=true;
     try{
-      var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+      var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.trim()),'PBKDF2',false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
       var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(P.i)},key,d(P.c));
       var main=document.getElementById('main');
@@ -88,4 +88,4 @@ writeFileSync(file, html);
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk(dist).filter((p) => /\.(html|css|js|xml)$/.test(p)).map((p) => readFileSync(p, 'utf8')).join('\n');
 for (const f of used) if (!pages.includes(f.slice(dist.length))) rmSync(f);
-console.log('Portfolio page encrypted. Images inlined: ' + used.size);
+console.log('Portfolio page encrypted. Images inlined: ' + used.size + '. Password length used: ' + password.length + ' characters.');
