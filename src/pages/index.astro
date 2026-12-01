@@ -62,7 +62,7 @@ const person = {
   <header class="nav">
     <a href="#top" class="mark">After Dark Designs</a>
     <nav aria-label="Main">
-      <a href="#ux">UX</a><a href="/portfolio">Portfolio</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -79,6 +79,7 @@ const person = {
       <h2><span aria-hidden="true">I.</span> UX architecture</h2>
       {home.uxIntro && <p class="intro">{home.uxIntro}</p>}
       {home.uxResearch && <p class="intro">{home.uxResearch}</p>}
+      <p class="intro"><a href="/portfolio">Portfolio (password required)</a></p>
       <div class="grid">
         {ux.map((p) => (
           <article class="card">
