@@ -59,3 +59,16 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .lightbox-caption{margin:0;font-size:1rem}
 .close{min-height:44px;min-width:44px;padding:.5rem 1.5rem;border:1px solid var(--accent);background:none;color:var(--accent);font:400 1rem var(--body);letter-spacing:.03em;cursor:pointer}.close:hover{background:var(--accent);color:var(--ink)}
 @media (max-width:40rem){:root{--nav-h:3.75rem}.mark{font-size:1.15rem}.nav{gap:.6rem}.nav nav{gap:.2rem .5rem}}
+
+/* portfolio page and password gate */
+.pf-top{border-top:0;padding-bottom:3rem}.pf-h1{font:500 clamp(3rem,7vw,4.5rem)/1.15 var(--display);margin:0 0 1.5rem}
+.pf-quote{margin:1.5rem 0 0;color:var(--accent);font-size:1.4rem}
+.pf-img{display:block;width:100%;height:auto;margin:0 0 1.5rem;border:1px solid var(--edge)}
+.pf-outcome{color:var(--accent)}
+.gate{max-width:36rem;margin:0 auto;padding:6rem clamp(1.25rem,5vw,3rem)}
+.gate h1{font:500 clamp(2.4rem,5vw,3.2rem)/1.2 var(--display);margin:0 0 1.5rem}
+.gate label{display:block;margin:0 0 .5rem}
+.gate input{display:block;width:100%;min-height:48px;padding:.6rem .9rem;margin:0 0 1rem;background:var(--ink2);color:var(--bone);border:1px solid var(--edge);font:inherit}
+.gate button{min-height:48px;padding:.8rem 2rem;background:none;color:var(--accent);border:1px solid var(--accent);font:400 1rem var(--body);cursor:pointer}.gate button:hover{background:var(--accent);color:var(--ink)}
+.gate :focus-visible,.gate input:focus{outline:3px solid var(--accent);outline-offset:3px}
+.gate-error{color:var(--bone);border-left:3px solid var(--accent);padding-left:.8rem}
