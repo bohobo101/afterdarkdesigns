@@ -1,0 +1,79 @@
+{
+  "eyebrow": "UX architecture · Portfolio",
+  "intro": "I’m a Senior Service Designer with over two decades of experience redesigning complex, regulated services where getting it wrong causes real harm: clinical trials, medical devices and financial services.",
+  "quote": "Inclusive by design isn’t a nice-to-have. It’s the job.",
+  "workTitle": "Selected work",
+  "workNote": "Client names and artefacts are anonymised. Full extracts available on request.",
+  "projects": [
+    {
+      "label": "Global pharma · 2023–2026",
+      "title": "Clinical safety service redesign",
+      "summary": "I rebuilt the safety reporting service behind up to 150 concurrent trials a year across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
+      "role": "My role: I led end-to-end service design. I researched alongside safety case handlers, event adjudicators, trial nurses, principal investigators, clinical research associates, biostatisticians and several software vendors, then built the journey maps and re-engineered the form logic.",
+      "outcome": "Outcome: my journey maps became the company’s reference for trials covering 50,000+ participants.",
+      "image": "clinical-safety.png",
+      "imageAlt": "Journey map of connected circles and dotted arrows showing how the safety documents and workflows link together."
+    },
+    {
+      "label": "Global pharma · 2019–2022",
+      "title": "Clinical trial portal blueprint",
+      "summary": "I created a staged blueprint for one bespoke portal to replace five costly third-party clinical trial portals and their plug-ins.",
+      "role": "My role: I was project and UX manager. I scoped the budget and work packages, ran the agency tender, interviewed users, mapped the IA and liaised across the business.",
+      "outcome": "Outcome: I delivered a phased roadmap bringing randomisation and participant IDs into one portal.",
+      "image": "trial-portal.png",
+      "imageAlt": "Staged blueprint in five columns, from adding staff to updating data, with notes on activities, people involved and software used."
+    },
+    {
+      "label": "Biologic drug · 2020",
+      "title": "Autoinjector patient experience map",
+      "summary": "I built an experience map entirely from patients’ and carers’ own words.",
+      "role": "My role: I did the desk research and oversaw global attitudes and behaviours research. I built the map, managed the design thinking process, ran user testing and led product design for both the app and the autoinjector.",
+      "outcome": "Outcome: the autoinjector pen and companion app for injection training and logging, for a blockbuster drug.",
+      "image": "autoinjector.png",
+      "imageAlt": "Four phone screens guiding an injection: choose injection site, clean your site and remove the cap."
+    },
+    {
+      "label": "Medical device software · 2019–2022",
+      "title": "Translation and localisation",
+      "summary": "I re-engineered regionalisation and translation for every Software as a Medical Device product, including packaging, Instructions for Use and Patient Information Leaflets.",
+      "role": "My role: I redesigned the service across content, translators and regulatory review, including right-to-left scripts and local formats. I investigated software packages, ran feasibility studies and used AI to reduce errors and speed up processing.",
+      "outcome": "Outcome: faster, more accurate translations, adherence to editorial guidelines, better oversight and lower costs.",
+      "image": "translation.png",
+      "imageAlt": "Sticky notes grouped into themes such as content, effort and error correction, and approvals."
+    },
+    {
+      "label": "Medical device software · 2019–2022",
+      "title": "Computer game therapy for stereoptic vision",
+      "summary": "I led the UX on a Software as a Medical Device prescription game for amblyopia, built in partnership with McGill University and Ubisoft.",
+      "role": "My role: Running the feasibility study, investigating the proof of concept technology, leading the design thinking workshops with users involved. Creating the proof of concept for the first clinical trial.",
+      "outcome": "Outcome: A proof of concept study ready for clinical trials.",
+      "image": "game-therapy.png",
+      "imageAlt": "Instructions page for the game, with a brightness check step and a step to confirm which glasses you have."
+    },
+    {
+      "label": "Investor platform · 2023",
+      "title": "Investor platform",
+      "summary": "I researched and redesigned the investor platforms.",
+      "role": "My role: I was head of UX for investor platforms for the world’s biggest investment platform. I researched with real users (traders, money managers, portfolio managers) how they worked and pain points. I also investigated complaints and feedback. I led the strategy for redesigning the portal to make it more user-friendly and eliminate the causes of complaints.",
+      "outcome": "Outcome: Improved user experience on the trading platform.",
+      "image": "investor-platform.png",
+      "imageAlt": "Trading platform shown on a tablet, laptop and phone."
+    }
+  ],
+  "howTitle": "How I work",
+  "how": [
+    {
+      "title": "Research first",
+      "text": "I design and run the research, in people’s own workplaces, and make sure the findings survive all the way to build."
+    },
+    {
+      "title": "Map the whole service",
+      "text": "My journey maps and service blueprints show every actor, handover and failure point."
+    },
+    {
+      "title": "Re-engineer, don’t re-skin",
+      "text": "I change the service itself, not just move old problems onto new software."
+    }
+  ],
+  "talkTitle": "Let’s talk"
+}
