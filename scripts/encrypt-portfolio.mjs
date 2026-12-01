@@ -6,7 +6,7 @@ import { webcrypto as crypto } from 'node:crypto';
 import { join, extname } from 'node:path';
 
 const dist = 'dist';
-const file = join(dist, 'portfolio', 'index.html');
+const file = join(dist, 'portfolio.html');
 if (existsSync('.env')) {
   for (const line of readFileSync('.env', 'utf8').split('\n')) {
     const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
@@ -18,7 +18,7 @@ if (!password || password.length < 12) {
   console.error('\nPORTFOLIO_PASSWORD is missing or shorter than 12 characters. Add it to .env, then build again.\n');
   process.exit(1);
 }
-if (!existsSync(file)) { console.error('dist/portfolio/index.html not found. Run the build first.'); process.exit(1); }
+if (!existsSync(file)) { console.error('dist/portfolio.html not found. Run the build first.'); process.exit(1); }
 
 let html = readFileSync(file, 'utf8');
 const START = '<!--protected-start-->', END = '<!--protected-end-->';
