@@ -78,3 +78,6 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 
 /* portfolio page: turquoise headings, no divider lines */
 .pf h1,.pf h2,.pf h3{color:#40e0e6}.pf .block{border-top:0}.pf h2::after{display:none}
+
+/* UX cards: job title as prominent as the company */
+#ux .card .meta,#ux .card p.role{font-size:1.3rem;line-height:1.4;letter-spacing:.02em;color:var(--bone);margin:0 0 .4rem}#ux .card .meta{font-weight:500}#ux .card p.role{margin-bottom:.9rem}
