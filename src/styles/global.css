@@ -3,7 +3,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + .5rem);background:var(--ink);-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:300 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
 .card p,.entry p,.narrow p,.feature p{max-width:65ch;margin-bottom:1.2em}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--bone);text-decoration-thickness:2px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}a:hover{color:var(--bone);text-decoration-thickness:2px}
 em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--bone);color:var(--ink);padding:.75rem 1rem}
 .nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:nowrap;height:var(--nav-h);padding:0 clamp(1rem,5vw,4rem);background:var(--ink);border-bottom:1px solid var(--line)}
@@ -35,7 +35,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid
 .frame{display:grid;place-items:center;color:var(--line);font-size:2rem}
 figcaption{display:flex;flex-direction:column;padding-top:.6rem}figcaption span{color:var(--ash);font-size:1rem}
 .feature{max-width:46rem}
-.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:1rem;padding:.8rem 2rem;text-underline-offset:.2em;border:1px solid var(--accent);color:var(--accent);letter-spacing:.03em;font-size:1rem}.btn:hover{background:var(--accent);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:1rem;padding:.8rem 2rem;text-underline-offset:.4em;border:1px solid var(--accent);color:var(--accent);letter-spacing:.03em;font-size:1rem}.btn:hover{background:var(--accent);color:var(--ink)}
 .links{display:flex;gap:.5rem 2rem;flex-wrap:wrap}.links a{display:inline-flex;align-items:center;min-height:44px}
 footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);font-size:1rem;border-top:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--bone);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
