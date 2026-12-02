@@ -53,8 +53,8 @@ const gate = `<div class="gate" id="gate">
   <p>This page is private. Please enter the password to view it.</p>
   <form id="gate-form">
     <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" aria-describedby="gate-msg" required />
-    <label class="show-pw" for="show-pw"><input id="show-pw" type="checkbox" /> Show password</label>
+    <input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" required />
+    <label class="show-pw" for="hide-pw"><input id="hide-pw" type="checkbox" /> Hide password</label>
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
     <p id="gate-status" class="gate-status" role="status"></p>
     <button type="submit" id="gate-btn">View portfolio</button>
@@ -68,7 +68,7 @@ const gate = `<div class="gate" id="gate">
   var f=document.getElementById('gate-form'),msg=document.getElementById('gate-msg');
   var d=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
   var pw=document.getElementById('pw'),btn=document.getElementById('gate-btn'),st=document.getElementById('gate-status');
-  document.getElementById('show-pw').addEventListener('change',function(e){pw.type=e.target.checked?'text':'password';});
+  document.getElementById('hide-pw').addEventListener('change',function(e){pw.type=e.target.checked?'password':'text';});
   f.addEventListener('submit',async function(e){
     e.preventDefault();msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
     try{
