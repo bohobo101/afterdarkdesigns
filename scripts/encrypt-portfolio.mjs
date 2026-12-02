@@ -51,9 +51,10 @@ const email = JSON.parse(readFileSync('content/site/home.json', 'utf8')).email;
 const gate = `<div class="gate" id="gate">
   <h1>Portfolio</h1>
   <p>This page is private. Please enter the password to view it.</p>
-  <form id="gate-form">
+  <form id="gate-form" method="post" action="#" autocomplete="on">
+    <input class="sr-only" type="text" name="username" value="portfolio" autocomplete="username" readonly tabindex="-1" aria-hidden="true" />
     <label for="pw">Password</label>
-    <input id="pw" name="portfolio-gate" type="text" autocomplete="off" data-protonpass-ignore="true" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" required />
+    <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" required />
     <label class="show-pw" for="hide-pw"><input id="hide-pw" type="checkbox" /> Hide password</label>
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
     <p id="gate-status" class="gate-status" role="status"></p>
