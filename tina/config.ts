@@ -37,6 +37,7 @@ export default defineConfig({
           { type: 'string', name: 'client', label: 'Client' },
           { type: 'string', name: 'role', label: 'Role' },
           { type: 'string', name: 'years', label: 'Years' },
+          { type: 'string', name: 'logo', label: 'Logo file path (for example /logos/name.svg)' },
           { type: 'number', name: 'order', label: 'Order on page' },
           { type: 'rich-text', name: 'body', label: 'Summary', isBody: true },
         ],

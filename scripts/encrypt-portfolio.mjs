@@ -6,19 +6,19 @@ import { webcrypto as crypto } from 'node:crypto';
 import { join, extname } from 'node:path';
 
 const dist = 'dist';
-const file = join(dist, 'portfolio', 'index.html');
+const file = join(dist, 'portfolio.html');
 if (existsSync('.env')) {
   for (const line of readFileSync('.env', 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);
     if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
   }
 }
-const password = process.env.PORTFOLIO_PASSWORD;
+const password = (process.env.PORTFOLIO_PASSWORD || '').trim();
 if (!password || password.length < 12) {
   console.error('\nPORTFOLIO_PASSWORD is missing or shorter than 12 characters. Add it to .env, then build again.\n');
   process.exit(1);
 }
-if (!existsSync(file)) { console.error('dist/portfolio/index.html not found. Run the build first.'); process.exit(1); }
+if (!existsSync(file)) { console.error('dist/portfolio.html not found. Run the build first.'); process.exit(1); }
 
 let html = readFileSync(file, 'utf8');
 const START = '<!--protected-start-->', END = '<!--protected-end-->';
@@ -53,9 +53,11 @@ const gate = `<div class="gate" id="gate">
   <p>This page is private. Please enter the password to view it.</p>
   <form id="gate-form">
     <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" required />
+    <input id="pw" type="password" autocomplete="current-password" aria-describedby="gate-msg" required />
+    <label class="show-pw" for="show-pw"><input id="show-pw" type="checkbox" /> Show password</label>
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
-    <button type="submit">View portfolio</button>
+    <p id="gate-status" class="gate-status" role="status"></p>
+    <button type="submit" id="gate-btn">View portfolio</button>
   </form>
   <p>Don’t have the password? <a href="mailto:${email}?subject=Portfolio%20password%20request">Request it by email</a>.</p>
 </div>
@@ -65,17 +67,19 @@ const gate = `<div class="gate" id="gate">
   var P=JSON.parse(document.getElementById('payload').textContent);
   var f=document.getElementById('gate-form'),msg=document.getElementById('gate-msg');
   var d=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  var pw=document.getElementById('pw'),btn=document.getElementById('gate-btn'),st=document.getElementById('gate-status');
+  document.getElementById('show-pw').addEventListener('change',function(e){pw.type=e.target.checked?'text':'password';});
   f.addEventListener('submit',async function(e){
-    e.preventDefault();msg.hidden=true;
+    e.preventDefault();msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
     try{
-      var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+      var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.trim()),'PBKDF2',false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
       var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(P.i)},key,d(P.c));
-      var main=document.getElementById('main');
+      st.textContent='';var main=document.getElementById('main');
       main.innerHTML=new TextDecoder().decode(pt);
       var h=main.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
     }catch(err){
-      msg.textContent='That password is not right. Please try again.';msg.hidden=false;document.getElementById('pw').focus();
+      st.textContent='';btn.disabled=false;pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
     }
   });
 })();
@@ -88,4 +92,4 @@ writeFileSync(file, html);
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk(dist).filter((p) => /\.(html|css|js|xml)$/.test(p)).map((p) => readFileSync(p, 'utf8')).join('\n');
 for (const f of used) if (!pages.includes(f.slice(dist.length))) rmSync(f);
-console.log('Portfolio page encrypted. Images inlined: ' + used.size);
+console.log('Portfolio page encrypted. Images inlined: ' + used.size + '. Password length used: ' + password.length + ' characters.');
