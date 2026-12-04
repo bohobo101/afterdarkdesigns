@@ -47,8 +47,8 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
               </ul>
               {a.images.length > 1 && (
                 <p class="step-links">
-                  <button type="button" data-track={`shots-${i}`} data-dir="-1">Previous screenshot</button>
-                  <button type="button" data-track={`shots-${i}`} data-dir="1">Next screenshot</button>
+                  <button type="button" data-track={`shots-${i}`} data-dir="-1"><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
+                  <button type="button" data-track={`shots-${i}`} data-dir="1"><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
                 </p>
               )}
             </div>
@@ -80,7 +80,7 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
     .track li { flex: 0 0 min(15rem, 80%); scroll-snap-align: start; margin: 0; }
     .track :global(.app-shot) { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--edge); }
     .step-links { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; margin: 0.4rem 0 0; }
-    .step-links button { min-height: 44px; padding: 0.4rem 1.2rem; background: none; border: 1px solid var(--accent); color: var(--accent); font: inherit; font-size: 1rem; cursor: pointer; }
+    .step-links button { min-width: 44px; min-height: 44px; padding: 0 0.8rem; background: none; border: 1px solid var(--accent); color: var(--accent); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
     .step-links button:hover { background: var(--accent); color: var(--ink); }
   </style>
 </body>
