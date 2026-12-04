@@ -27,6 +27,14 @@
         {
           "file": "learn-mauritian-creole.png",
           "alt": "Phone screen of the app showing the Learn tab, a Start here card for Level 1, Greetings and who is who, and a Fact of the day about the dodo."
+        },
+        {
+          "file": "learn-mauritian-creole-unit.png",
+          "alt": "Phone screen of the app showing the unit What happened, with a card about Aapravasi Ghat, a grammar note on ti and finn, and examples with phonetic spelling."
+        },
+        {
+          "file": "learn-mauritian-creole-word-card.png",
+          "alt": "Phone screen of the app showing the word card for ti, which marks the past, with its English translation, French origin and an uncertain origin label."
         }
       ]
     },
@@ -59,6 +67,10 @@
         {
           "file": "shrunken-head-quick-compress.png",
           "alt": "Quick compress panel: the file goes from 72.5 KB to 41.1 KB, 43% smaller, with greyscale picked and a Save 1 shrunken file button."
+        },
+        {
+          "file": "shrunken-head-quick-compress-three-files.png",
+          "alt": "Quick compress panel: three files go from 619 KB to 202 KB, 67% smaller, with greyscale picked and a Save 3 shrunken files button."
         }
       ]
     }
