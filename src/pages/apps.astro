@@ -38,6 +38,7 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
           <article class="card">
             {a.images.map((im) => pick(im.file) && <Picture class="app-shot" src={pick(im.file)} widths={[480, 800]} sizes="(min-width: 60rem) 28rem, 100vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />)}
             <h2>{a.title}</h2>
+            <p class="links">{a.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</p>
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <h3>{a.featuresTitle}</h3>
             <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
