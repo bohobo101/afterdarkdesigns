@@ -34,10 +34,24 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
     <section class="block">
       <h1>Apps</h1>
       <div class="grid">
-        {data.apps.map((a) => (
+        {data.apps.map((a, i) => (
           <article class="card">
-            {a.images.map((im) => pick(im.file) && <Picture class="app-shot" src={pick(im.file)} widths={[480, 800]} sizes="(min-width: 60rem) 28rem, 100vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />)}
-            <h2>{a.title}</h2>
+            <h2><a href={a.links[0].url}>{a.title}</a></h2>
+            <div class="carousel" role="region" aria-label={`${a.title} screenshots`}>
+              <ul class="track" id={`shots-${i}`} tabindex="0">
+                {a.images.map((im) => pick(im.file) && (
+                  <li>
+                    <Picture class="app-shot" src={pick(im.file)} widths={[320, 480]} sizes="(min-width: 60rem) 15rem, 70vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />
+                  </li>
+                ))}
+              </ul>
+              {a.images.length > 1 && (
+                <p class="step-links">
+                  <button type="button" data-track={`shots-${i}`} data-dir="-1"><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
+                  <button type="button" data-track={`shots-${i}`} data-dir="1"><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
+                </p>
+              )}
+            </div>
             <p class="links">{a.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</p>
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <h3>{a.featuresTitle}</h3>
@@ -50,5 +64,24 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
     </section>
   </main>
   <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('button[data-track]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const track = document.getElementById(btn.dataset.track);
+        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
+    });
+  </script>
+  <style>
+    .carousel { margin: 0 0 1.2rem; }
+    .track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 0.6rem; scrollbar-width: thin; }
+    .track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+    .track li { flex: 0 0 min(15rem, 80%); scroll-snap-align: start; margin: 0; }
+    .track :global(.app-shot) { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--edge); }
+    .step-links { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; margin: 0.4rem 0 0; }
+    .step-links button { min-width: 44px; min-height: 44px; padding: 0 0.8rem; background: none; border: 1px solid var(--accent); color: var(--accent); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    .step-links button:hover { background: var(--accent); color: var(--ink); }
+  </style>
 </body>
 </html>
