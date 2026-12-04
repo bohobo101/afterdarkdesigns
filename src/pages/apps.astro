@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import home from '../../content/site/home.json';
+import data from '../../content/apps/apps.json';
+import { Picture } from 'astro:assets';
+const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
+const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
+const site = 'https://afterdarkdesigns.co.uk';
+const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps built by R. R. Forbes, with screenshots, key features and links.';
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apps · {home.name} · After Dark Designs</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={site + '/apps'} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300..600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a href="/" class="mark">After Dark Designs</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a><a href="/apps" aria-current="page">Apps</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="block">
+      <h1>Apps</h1>
+      <div class="grid">
+        {data.apps.map((a) => (
+          <article class="card">
+            {a.images.map((im) => pick(im.file) && <Picture class="app-shot" src={pick(im.file)} widths={[480, 800]} sizes="(min-width: 60rem) 28rem, 100vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />)}
+            <h2>{a.title}</h2>
+            {a.summary.split('\n').map((t) => <p>{t}</p>)}
+            <h3>{a.featuresTitle}</h3>
+            <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
+            <p>{a.note}</p>
+            <p class="links">{a.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+</body>
+</html>
