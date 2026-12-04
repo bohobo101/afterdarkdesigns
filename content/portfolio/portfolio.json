@@ -6,6 +6,13 @@
   "workNote": "Client names and artefacts are anonymised. Full extracts available on request.",
   "projects": [
     {
+      "label": "Personal project · 2026",
+      "title": "Mauritian Creole learning app",
+      "summary": "I designed and built a free app for learning Mauritian Creole, with 18 levels from first words to fluency.",
+      "role": "My role: I designed and built the app, from the lesson structure to the revision and progress features.",
+      "outcome": "Outcome: a live app that takes learners from greetings to native-register speech, one level at a time."
+    },
+    {
       "label": "Global pharma · 2023–2026",
       "title": "Clinical safety service redesign",
       "summary": "I rebuilt the safety reporting service behind up to 150 concurrent trials a year across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
