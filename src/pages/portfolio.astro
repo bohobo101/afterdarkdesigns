@@ -66,11 +66,16 @@ const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('
     </section>
     <section class="block">
       <h2>{data.creditsTitle}</h2>
-      <p class="intro">{data.creditsNote}</p>
-      <article class="card">
-        <ul>{data.credits.map((c) => <li>{c}</li>)}</ul>
-        <p>{data.creditsExtra}</p>
-      </article>
+      <div class="grid">
+        {data.creditGroups.map((g) => (
+          <article class="card">
+            <h3>{g.title}</h3>
+            {g.note && <p class="meta">{g.note}</p>}
+            <ul>{g.items.map((c) => <li>{c}</li>)}</ul>
+            {g.extra && <p>{g.extra}</p>}
+          </article>
+        ))}
+      </div>
     </section>
     <section class="block">
       <h2>{data.howTitle}</h2>
