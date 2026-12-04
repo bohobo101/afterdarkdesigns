@@ -60,6 +60,117 @@
       "imageAlt": "Trading platform shown on a tablet, laptop and phone."
     }
   ],
+  "appsTitle": "Apps I have built",
+  "apps": [
+    {
+      "title": "Learn Mauritian Creole",
+      "summary": "Learn Mauritian Creole is an installable web app (PWA) for adults learning to speak Mauritian Creole (Kreol Morisien). It is built with Next.js, TypeScript and Tailwind CSS, and packaged as an Android app with Capacitor.",
+      "featuresTitle": "Key features",
+      "features": [
+        "18 levels across 5 stages, with lesson content held as JSON rather than hard-coded",
+        "Units that combine vocabulary, a grammar point, pronunciation, a dialogue and drills",
+        "Word cards showing Creole, English, French-origin and phonetic spellings, each toggled on demand",
+        "Scored drills with an 80% pass mark and feedback on mistake patterns",
+        "Correction rounds that target recurring slips",
+        "Checkpoint tests per level, with a progress log",
+        "Timed revision using Leitner-style spaced repetition",
+        "A Mauritius progress map and a cultural fact for each unit",
+        "Sign-in with Google, email, or email link, with progress saved locally and to Firestore",
+        "Approved native-speaker audio contributors who record word clips"
+      ],
+      "note": "The app deliberately has no streaks, reminders or notifications.",
+      "links": [
+        {
+          "label": "Try the app",
+          "url": "https://mauritian-creole.web.app"
+        }
+      ],
+      "images": [
+        {
+          "file": "learn-mauritian-creole.png",
+          "alt": "Phone screen of the app showing the Learn tab, a Start here card for Level 1, Greetings and who is who, and a Fact of the day about the dodo."
+        }
+      ]
+    },
+    {
+      "title": "Shrunken Head PDF",
+      "summary": "Shrunken Head PDF is a free tool that makes PDF files smaller. It works as an extension to Google Drive, so you sign in, pick your files and shrink them from there.\nAll compression happens in your own browser. Files are never uploaded to a server, so private documents stay on your computer.",
+      "featuresTitle": "Key features",
+      "features": [
+        "Three compression levels: Maximum, Medium and Least. A Quick compress button applies Maximum and greyscale in one click.",
+        "Optional greyscale for each file, which saves extra space on scanned pages.",
+        "A clear file table showing sizes and how much each file saves.",
+        "A preview of each compression level before you choose.",
+        "Save next to the original, or into a new folder.",
+        "Originals are renamed with a ToBeDeleted_ prefix rather than overwritten, so you can check the result first.",
+        "Google Drive sign-in and file picker.",
+        "Built for everyone: plain language, WCAG 2.2 AAA accessibility, works on phones, and follows GOV.UK design patterns."
+      ],
+      "note": "The code is open source under the AGPL-3.0 licence.",
+      "links": [
+        {
+          "label": "Try the tool",
+          "url": "https://shrunken-head-pdf.web.app"
+        },
+        {
+          "label": "Read the code",
+          "url": "https://github.com/bohobo101/shrunken-head-pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "shrunken-head-pdf.png",
+          "alt": "Phone screen of Shrunken Head PDF with the stitched cartoon mascot, the Add files from Google Drive and Add files to compress buttons, and the three How it works steps."
+        },
+        {
+          "file": "shrunken-head-quick-compress.png",
+          "alt": "Quick compress panel: the file goes from 72.5 KB to 41.1 KB, 43% smaller, with greyscale picked and a Save 1 shrunken file button."
+        }
+      ]
+    }
+  ],
+  "creditsTitle": "Writing credits",
+  "creditGroups": [
+    {
+      "title": "Short fiction",
+      "note": "Published in magazines and anthologies",
+      "items": [
+        "Wicked Shadow Press, ‘Christmas of the Dead: Secret Santa Anthology 2026’",
+        "Red Raven Books, ‘Christmas Special Edition 2026’",
+        "GossamerWight Literary Magazine, quarterly digital anthology ‘Deep Roots’, October 2026",
+        "River River Journal, 2021",
+        "Inlandia, 2020"
+      ]
+    },
+    {
+      "title": "Awards and recognition",
+      "items": [
+        "Honourable mention, L. Ron Hubbard Writers of the Future Contest, third quarter 2026",
+        "Nominated for the Pushcart Prize, 2021",
+        "Shortlisted for the Bridport Prize, 2021",
+        "Longlisted for the Fiction Factory Short Story Competition, 2021",
+        "Shortlisted for the Exeter Short Story Prize, 2020"
+      ]
+    },
+    {
+      "title": "Poetry",
+      "note": "Published in literary magazines",
+      "items": [
+        "The Elevation Review, January 2023",
+        "Clepsydra Literary and Art Magazine, January 2023",
+        "The Elevation Review, National Poetry Month Special Edition, April 2022",
+        "Progenitor Art and Literary Journal, March 2022",
+        "Pensive Literary Journal, November 2021",
+        "Sad Girls’ Club, May 2021",
+        "Diaspora Baby Blues, March 2021",
+        "The Elevation Review, February 2021",
+        "Rigorous Literary Magazine, 2020",
+        "West Trade Review, 2020",
+        "Route 7 Review, 2020"
+      ],
+      "extra": "Featured in The Best New British and Irish Poets 2019 to 2021. The anthology reached Amazon UK’s top 100 bestselling poetry anthologies in August 2021."
+    }
+  ],
   "howTitle": "How I work",
   "how": [
     {
