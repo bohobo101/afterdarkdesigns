@@ -35,6 +35,22 @@
         {
           "file": "learn-mauritian-creole-word-card.png",
           "alt": "Phone screen of the app showing the word card for ti, which marks the past, with its English translation, French origin and an uncertain origin label."
+        },
+        {
+          "file": "learn-mauritian-creole-start.png",
+          "alt": "Phone screen of the app's Learn tab, with a Start here card for Level 1, Greetings and who is who, a Revise for 5 minutes button and a Fact of the day."
+        },
+        {
+          "file": "learn-mauritian-creole-all-levels.png",
+          "alt": "Phone screen of the app showing All levels: five coloured stages from Foundations to Mastery, with a short description of each."
+        },
+        {
+          "file": "learn-mauritian-creole-everyday-fluency.png",
+          "alt": "Phone screen of the app showing the Everyday Fluency stage, with levels 5 to 7 listed, including Level 5, The past, which is in progress."
+        },
+        {
+          "file": "learn-mauritian-creole-places.png",
+          "alt": "Phone screen of the app's Guide tab showing Places, with cards for Port Louis, Aapravasi Ghat, Pamplemousses Botanical Garden and Eureka House."
         }
       ]
     },
