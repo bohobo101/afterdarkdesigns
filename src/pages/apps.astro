@@ -48,7 +48,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
                   {a.shots.map((s, k) => (
                     <li>
                       <button type="button" class="zoom" data-dialog={`dlg-${a.i}`} data-index={k} aria-haspopup="dialog">
-                        <Picture class="app-shot" src={s.src} widths={[320, 480]} sizes="(min-width: 60rem) 15rem, 70vw" formats={['webp']} fallbackFormat="jpg" alt={s.im.alt} loading="lazy" />
+                        <Picture class="app-shot" src={s.src} widths={[320, 480]} sizes="(min-width: 60rem) 10rem, 45vw" formats={['webp']} fallbackFormat="jpg" alt={s.im.alt} loading="lazy" />
                       </button>
                     </li>
                   ))}
@@ -150,7 +150,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     .carousel { margin: 0 0 1.2rem; }
     .track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 0.6rem; scrollbar-width: thin; }
     .track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
-    .track li { flex: 0 0 min(15rem, 80%); scroll-snap-align: start; margin: 0; }
+    .track li { flex: 0 0 min(10rem, 45%); scroll-snap-align: start; margin: 0; }
     .track :global(.app-shot) { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--edge); }
     .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
     .zoom:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
