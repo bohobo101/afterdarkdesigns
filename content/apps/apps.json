@@ -91,6 +91,10 @@
         {
           "file": "shrunken-head-quick-compress-new.png",
           "alt": "Quick compress panel: one file goes from 865 KB to 327 KB, 62% smaller, with greyscale picked and a Compress 1 file button."
+        },
+        {
+          "file": "shrunken-head-compression-one-file.png",
+          "alt": "Compression level table for one PDF of 54.8 KB: Max gives 16.1 KB, 71% smaller; Medium gives 17.0 KB, 69% smaller; Least gives 21.1 KB, 62% smaller. Greyscale is ticked and a Compress 1 file button is below."
         }
       ]
     }
