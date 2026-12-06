@@ -22,6 +22,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
   <meta name="description" content={description} />
   <link rel="canonical" href={site + '/apps'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="/nav.js" defer></script>
   <script src="/analytics.js" data-id="G-K072HP5E2C" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +33,8 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <a href="/" class="mark">After Dark Designs</a>
-    <nav aria-label="Main">
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
       <a href="/">Home</a><a href="/apps" aria-current="page">Apps</a>
     </nav>
   </header>
