@@ -81,12 +81,16 @@
           "alt": "Phone screen of Shrunken Head PDF with the stitched cartoon mascot, the Add files from Google Drive and Add files to compress buttons, and the three How it works steps."
         },
         {
-          "file": "shrunken-head-quick-compress.png",
-          "alt": "Quick compress panel: the file goes from 72.5 KB to 41.1 KB, 43% smaller, with greyscale picked and a Save 1 shrunken file button."
+          "file": "shrunken-head-home.png",
+          "alt": "Home screen of Shrunken Head PDF, with the title, a short description and an Add files to compress button."
         },
         {
-          "file": "shrunken-head-quick-compress-three-files.png",
-          "alt": "Quick compress panel: three files go from 619 KB to 202 KB, 67% smaller, with greyscale picked and a Save 3 shrunken files button."
+          "file": "shrunken-head-compression-levels.png",
+          "alt": "Compression level table for one PDF of 865 KB: Max gives 327 KB, 62% smaller; Medium gives 399 KB; Least gives 424 KB. A Compress 1 file button is below."
+        },
+        {
+          "file": "shrunken-head-quick-compress-new.png",
+          "alt": "Quick compress panel: one file goes from 865 KB to 327 KB, 62% smaller, with greyscale picked and a Compress 1 file button."
         }
       ]
     }
