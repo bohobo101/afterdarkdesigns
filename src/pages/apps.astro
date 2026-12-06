@@ -7,7 +7,10 @@ const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true
 const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
 const site = 'https://afterdarkdesigns.co.uk';
 const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps built by R. R. Forbes, with screenshots, key features and links.';
-const apps = data.apps.map((a, i) => ({ ...a, i, shots: a.images.map((im) => ({ im, src: pick(im.file) })).filter((s) => s.src) }));
+const apps = data.apps.map((a, i) => {
+  const cut = a.title.lastIndexOf(' ');
+  return { ...a, i, head: a.title.slice(0, cut + 1), last: a.title.slice(cut + 1), shots: a.images.map((im) => ({ im, src: pick(im.file) })).filter((s) => s.src) };
+});
 const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
 ---
 <!doctype html>
@@ -38,7 +41,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
       <div class="grid">
         {apps.map((a) => (
           <article class="card">
-            <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.title}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a></h2>
+            <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.head}<span class="nw">{a.last}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg></span><span class="sr-only"> (opens in a new window)</span></a></h2>
             <div class="carousel" role="region" aria-label={`${a.title} screenshots`}>
               <div class="carousel-row">
                 {a.shots.length > 1 && (
@@ -147,6 +150,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     .card h2 { margin-bottom: 1.6rem; }
     .card h2::after { display: none; }
     .card h2 a { text-underline-offset: 0.35em; }
+    .nw { white-space: nowrap; }
     .carousel { margin: 0 0 1.2rem; }
     .track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 0.6rem; scrollbar-width: thin; }
     .track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
