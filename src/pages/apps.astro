@@ -55,7 +55,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
               {a.shots.length > 1 && (
                 <ul class="dots-inline">
                   {a.shots.map((s, k) => (
-                    <li><button type="button" class="dot" data-track-dot={`shots-${a.i}`} data-index={k}><span class="sr-only">Show screenshot {k + 1} of {a.shots.length}</span></button></li>
+                    <li><button type="button" class="dot" data-track-dot={`shots-${a.i}`} data-index={k}><span class="sr-only">Go to screenshot {k + 1} of {a.shots.length}</span></button></li>
                   ))}
                 </ul>
               )}
@@ -76,7 +76,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
                   <button type="button" class="step" data-slide-dir="-1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
                   <ul class="dots">
                     {a.shots.map((s, k) => (
-                      <li><button type="button" class="dot" data-dot data-dlg={`dlg-${a.i}`} data-index={k}><span class="sr-only">Show screenshot {k + 1} of {a.shots.length}</span></button></li>
+                      <li><button type="button" class="dot" data-dot data-dlg={`dlg-${a.i}`} data-index={k}><span class="sr-only">Go to screenshot {k + 1} of {a.shots.length}</span></button></li>
                     ))}
                   </ul>
                   <button type="button" class="step" data-slide-dir="1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
