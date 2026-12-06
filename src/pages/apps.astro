@@ -36,7 +36,7 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
       <div class="grid">
         {data.apps.map((a, i) => (
           <article class="card">
-            <h2><a href={a.links[0].url}>{a.title}</a></h2>
+            <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.title}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg><span class="sr-only"> (opens in a new window)</span></a></h2>
             <div class="carousel" role="region" aria-label={`${a.title} screenshots`}>
               <div class="carousel-row">
                 {a.images.length > 1 && (
@@ -54,7 +54,7 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
                 )}
               </div>
             </div>
-            <p class="links">{a.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</p>
+            <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <h3>{a.featuresTitle}</h3>
             <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
@@ -83,6 +83,7 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
     .track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
     .track li { flex: 0 0 min(15rem, 80%); scroll-snap-align: start; margin: 0; }
     .track :global(.app-shot) { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--edge); }
+    .ext { display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.35em; vertical-align: 0.05em; }
     .carousel-row { display: flex; align-items: center; gap: 0.5rem; }
     .carousel-row .track { flex: 1 1 0; min-width: 0; }
     .step { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 0.8rem; background: none; border: 1px solid var(--accent); color: var(--accent); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
