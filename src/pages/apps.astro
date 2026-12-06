@@ -7,6 +7,8 @@ const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true
 const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
 const site = 'https://afterdarkdesigns.co.uk';
 const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps built by R. R. Forbes, with screenshots, key features and links.';
+const apps = data.apps.map((a, i) => ({ ...a, i, shots: a.images.map((im) => ({ im, src: pick(im.file) })).filter((s) => s.src) }));
+const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -34,27 +36,52 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
     <section class="block">
       <h1>Apps</h1>
       <div class="grid">
-        {data.apps.map((a, i) => (
+        {apps.map((a) => (
           <article class="card">
-            <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.title}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg><span class="sr-only"> (opens in a new window)</span></a></h2>
+            <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.title}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a></h2>
             <div class="carousel" role="region" aria-label={`${a.title} screenshots`}>
               <div class="carousel-row">
-                {a.images.length > 1 && (
-                  <button type="button" class="step" data-track={`shots-${i}`} data-dir="-1"><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
+                {a.shots.length > 1 && (
+                  <button type="button" class="step" data-track={`shots-${a.i}`} data-dir="-1"><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
                 )}
-                <ul class="track" id={`shots-${i}`} tabindex="0">
-                  {a.images.map((im) => pick(im.file) && (
+                <ul class="track" id={`shots-${a.i}`} tabindex="0">
+                  {a.shots.map((s, k) => (
                     <li>
-                      <Picture class="app-shot" src={pick(im.file)} widths={[320, 480]} sizes="(min-width: 60rem) 15rem, 70vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />
+                      <button type="button" class="zoom" data-dialog={`dlg-${a.i}`} data-index={k} aria-haspopup="dialog">
+                        <Picture class="app-shot" src={s.src} widths={[320, 480]} sizes="(min-width: 60rem) 15rem, 70vw" formats={['webp']} fallbackFormat="jpg" alt={s.im.alt} loading="lazy" />
+                      </button>
                     </li>
                   ))}
                 </ul>
-                {a.images.length > 1 && (
-                  <button type="button" class="step" data-track={`shots-${i}`} data-dir="1"><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
+                {a.shots.length > 1 && (
+                  <button type="button" class="step" data-track={`shots-${a.i}`} data-dir="1"><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
                 )}
               </div>
             </div>
-            <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
+            <dialog id={`dlg-${a.i}`} class="shots" aria-label={`${a.title} screenshots`}>
+              <div class="shots-head">
+                <button type="button" class="close" data-close>Close</button>
+              </div>
+              <div class="shots-track" tabindex="0">
+                {a.shots.map((s) => (
+                  <figure class="shots-slide">
+                    <Picture src={s.src} widths={[480, 960]} sizes="90vw" formats={['webp']} fallbackFormat="jpg" alt={s.im.alt} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+              {a.shots.length > 1 && (
+                <div class="shots-nav">
+                  <button type="button" class="step" data-slide-dir="-1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
+                  <ul class="dots">
+                    {a.shots.map((s, k) => (
+                      <li><button type="button" class="dot" data-dot data-dlg={`dlg-${a.i}`} data-index={k}><span class="sr-only">Show screenshot {k + 1} of {a.shots.length}</span></button></li>
+                    ))}
+                  </ul>
+                  <button type="button" class="step" data-slide-dir="1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
+                </div>
+              )}
+            </dialog>
+            <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <h3>{a.featuresTitle}</h3>
             <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
@@ -68,26 +95,83 @@ const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps buil
   <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const behaviour = () => (reduceMotion.matches ? 'auto' : 'smooth');
+
     document.querySelectorAll('button[data-track]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const track = document.getElementById(btn.dataset.track);
-        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: behaviour() });
+      });
+    });
+
+    const slideIndex = (track) => Math.round(track.scrollLeft / track.clientWidth);
+    const showSlide = (dlg, k, behavior) => {
+      const track = dlg.querySelector('.shots-track');
+      const max = track.children.length - 1;
+      const target = Math.max(0, Math.min(max, k));
+      track.scrollTo({ left: target * track.clientWidth, behavior });
+    };
+    const markDots = (dlg) => {
+      const current = slideIndex(dlg.querySelector('.shots-track'));
+      dlg.querySelectorAll('[data-dot]').forEach((dot) => {
+        if (Number(dot.dataset.index) === current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    document.querySelectorAll('button.zoom').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dlg = document.getElementById(btn.dataset.dialog);
+        dlg.showModal();
+        showSlide(dlg, Number(btn.dataset.index), 'auto');
+        markDots(dlg);
+      });
+    });
+
+    document.querySelectorAll('dialog.shots').forEach((dlg) => {
+      const track = dlg.querySelector('.shots-track');
+      track.addEventListener('scroll', () => markDots(dlg));
+      dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+      dlg.querySelectorAll('[data-slide-dir]').forEach((btn) => {
+        btn.addEventListener('click', () => showSlide(dlg, slideIndex(track) + Number(btn.dataset.slideDir), behaviour()));
+      });
+      dlg.querySelectorAll('[data-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(dlg, Number(dot.dataset.index), behaviour()));
+      });
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
       });
     });
   </script>
   <style>
     .card h2 { margin-bottom: 1.6rem; }
     .card h2::after { display: none; }
+    .card h2 a { text-underline-offset: 0.35em; }
     .carousel { margin: 0 0 1.2rem; }
     .track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 0.6rem; scrollbar-width: thin; }
     .track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
     .track li { flex: 0 0 min(15rem, 80%); scroll-snap-align: start; margin: 0; }
     .track :global(.app-shot) { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--edge); }
-    .ext { display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.3em; vertical-align: 0.3em; }
+    .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .zoom:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+    .ext { display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.3em; vertical-align: 0; }
     .carousel-row { display: flex; align-items: center; gap: 0.5rem; }
     .carousel-row .track { flex: 1 1 0; min-width: 0; }
     .step { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 0.8rem; background: none; border: 1px solid var(--accent); color: var(--accent); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
     .step:hover { background: var(--accent); color: var(--ink); }
+    dialog.shots { width: min(96vw, 48rem); max-width: 96vw; max-height: 96vh; padding: 1rem; background: var(--ink2); color: var(--bone); border: 1px solid var(--edge); }
+    dialog.shots::backdrop { background: rgba(10, 18, 38, 0.88); }
+    .shots-head { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
+    .shots-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .shots-track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+    .shots-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; justify-content: center; }
+    .shots-slide img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--edge); }
+    .shots-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.8rem; }
+    .dots { order: -1; width: 100%; display: flex; gap: 0; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+    .dot { position: relative; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+    .dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
+    .dot[aria-current="true"]::before { background: var(--accent); }
+    .dot:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
   </style>
 </body>
 </html>
