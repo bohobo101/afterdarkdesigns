@@ -2,7 +2,7 @@
   "apps": [
     {
       "title": "Learn Mauritian Creole",
-      "summary": "Learn Mauritian Creole is a installable web app (PWA) for adults learning to speak Mauritian Creole (Kreol Morisien). It is built with Next.js, TypeScript and Tailwind CSS, and packaged as an Android app with Capacitor.",
+      "summary": "Learn Mauritian Creole is an installable web app (PWA) for adults learning to speak Mauritian Creole (Kreol Morisien). It is built with Next.js, TypeScript and Tailwind CSS, and packaged as an Android app with Capacitor.",
       "featuresTitle": "Key features",
       "features": [
         "18 levels across 5 stages, with lesson content held as JSON rather than hard-coded",
