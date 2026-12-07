@@ -6,7 +6,7 @@ import { Picture } from 'astro:assets';
 const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
 const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
 const site = 'https://afterdarkdesigns.co.uk';
-const description = 'Learn Mauritian Creole and Shrunken Head PDF: two apps built by R. R. Forbes, with screenshots, key features and links.';
+const description = 'Learn Mauritian Creole, Shrunken Head PDF and Cello Positions: three apps built by R. R. Forbes, with screenshots, key features and links.';
 const apps = data.apps.map((a, i) => {
   const cut = a.title.lastIndexOf(' ');
   return { ...a, i, head: a.title.slice(0, cut + 1), last: a.title.slice(cut + 1), shots: a.images.map((im) => ({ im, src: pick(im.file) })).filter((s) => s.src) };
@@ -90,7 +90,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <h3>{a.featuresTitle}</h3>
             <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
-            <p>{a.note}</p>
+            {a.note && <p>{a.note}</p>}
             <p class="links">{a.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
           </article>
         ))}
