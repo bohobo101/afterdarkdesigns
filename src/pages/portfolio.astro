@@ -51,19 +51,7 @@ const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('
     </section>
     <section class="block">
       <h2>{data.appsTitle}</h2>
-      <div class="grid">
-        {data.apps.map((a) => (
-          <article class="card">
-            {a.images.map((im) => pick(im.file) && <Picture class="pf-img pf-shot" src={pick(im.file)} widths={[480, 800]} sizes="(min-width: 60rem) 36rem, 100vw" formats={['webp']} fallbackFormat="jpg" alt={im.alt} loading="lazy" />)}
-            <h3>{a.title}</h3>
-            {a.summary.split('\n').map((t) => <p>{t}</p>)}
-            <h4>{a.featuresTitle}</h4>
-            <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
-            <p>{a.note}</p>
-            <p class="links">{a.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
-          </article>
-        ))}
-      </div>
+      <p class="links"><a href="/apps">afterdarkdesigns.co.uk/apps</a></p>
     </section>
     <section class="block">
       <h2>{data.creditsTitle}</h2>
