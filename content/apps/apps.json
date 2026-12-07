@@ -97,6 +97,43 @@
           "alt": "Compression level table for one PDF of 54.8 KB: Max gives 16.1 KB, 71% smaller; Medium gives 17.0 KB, 69% smaller; Least gives 21.1 KB, 62% smaller. Greyscale is ticked and a Compress 1 file button is below."
         }
       ]
+    },
+    {
+      "title": "Cello Positions",
+      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses Google Analytics 4 only after you give consent.",
+      "featuresTitle": "Key features",
+      "features": [
+        "A course for each string (C, G, D, A): a hand-position introduction, practice sessions, then combined sessions with the strings already learnt.",
+        "Finger and note charts for each string, with extended fingers marked and read aloud for screen readers.",
+        "Lessons grouped by position. First position is live, and half position is in review.",
+        "Play-along pieces (19 so far), each with a 'Ready to play' status.",
+        "A full-screen scrolling score with keyboard exit, and labelled volume controls.",
+        "Accessible and responsive throughout, with an optional Ko-fi tip."
+      ],
+      "links": [
+        {
+          "label": "Try the app",
+          "url": "https://cello.afterdarkdesigns.co.uk"
+        }
+      ],
+      "images": [
+        {
+          "file": "cello-positions-dashboard.png",
+          "alt": "Dashboard of Cello Positions, with a Start here card for D string: hand position and notes, and progress for lessons, practice time, streak and pieces ready to play."
+        },
+        {
+          "file": "cello-positions-unit.png",
+          "alt": "D string lesson in Cello Positions: a fingering chart of all four strings with the D string notes E3, F3, F♯3 and G3 marked, beside hand-position tips."
+        },
+        {
+          "file": "cello-positions-lessons.png",
+          "alt": "Lessons: 1st position page in Cello Positions, explaining that you learn one string at a time, with the D string steps listed below."
+        },
+        {
+          "file": "cello-positions-pieces.png",
+          "alt": "Pieces page in Cello Positions, with cards for Hot Cross Buns, Au clair de la lune and Largo, each showing how many notes are mastered."
+        }
+      ]
     }
   ]
 }
