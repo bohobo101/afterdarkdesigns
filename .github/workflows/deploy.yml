@@ -24,6 +24,7 @@ jobs:
         env:
           TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+          PORTFOLIO_PASSWORD: ${{ secrets.PORTFOLIO_PASSWORD }}
       - run: npx firebase-tools deploy --only hosting --project after-dark-designs
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
