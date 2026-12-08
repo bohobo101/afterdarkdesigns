@@ -50,6 +50,7 @@ const payload = JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct), n: ITER }
 const email = JSON.parse(readFileSync('content/site/home.json', 'utf8')).email;
 const gate = `<div class="gate" id="gate">
   <h1>Portfolio</h1>
+  <p>Selected work, apps I have built, writing credits and how I work.</p>
   <p>This page is private. Please enter the password to view it.</p>
   <form id="gate-form" method="post" action="#" autocomplete="on">
     <input class="sr-only" type="text" name="username" value="portfolio" autocomplete="username" readonly tabindex="-1" aria-hidden="true" />
