@@ -1,6 +1,5 @@
 ---
 title: Poetry
-kind: Published in literary magazines
 order: 3
 ---
 - The Elevation Review, January 2023
