@@ -19,7 +19,7 @@
       "note": "The app deliberately has no streaks, reminders or notifications.",
       "links": [
         {
-          "label": "Try the app",
+          "label": "Open Learn Mauritian Creole",
           "url": "https://mauritian-creole.web.app"
         }
       ],
@@ -56,7 +56,7 @@
     },
     {
       "title": "Shrunken Head PDF",
-      "summary": "Shrunken Head PDF is a free tool that makes PDF files smaller. It works as an extension to Google Drive, so you sign in, pick your files and shrink them from there.\nAll compression happens in your own browser. Files are never uploaded to a server, so private documents stay on your computer.",
+      "summary": "Shrunken Head PDF is a free tool that makes PDF files smaller. Sign in to Google Drive, pick your files and shrink them.\nAll compression happens in your own browser, and files are never uploaded to a server, so private documents stay on your computer.",
       "featuresTitle": "Key features",
       "features": [
         "Three compression levels: Maximum, Medium and Least. A Quick compress button applies Maximum and greyscale in one click.",
@@ -71,7 +71,7 @@
       "note": "The code is open source under the AGPL-3.0 licence.",
       "links": [
         {
-          "label": "Try the tool",
+          "label": "Open Shrunken Head PDF",
           "url": "https://shrunken-head-pdf.web.app"
         }
       ],
@@ -112,7 +112,7 @@
       ],
       "links": [
         {
-          "label": "Try the app",
+          "label": "Open Cello Positions",
           "url": "https://cello.afterdarkdesigns.co.uk"
         }
       ],
