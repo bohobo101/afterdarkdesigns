@@ -134,6 +134,25 @@
           "alt": "Pieces page in Cello Positions, with cards for Hot Cross Buns, Au clair de la lune and Largo, each showing how many notes are mastered."
         }
       ]
+    },
+    {
+      "title": "Sports Massage Anatomy",
+      "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. Module 1 (Foundations) is live, and more lessons are being written and checked. No adverts.",
+      "featuresTitle": "Key features",
+      "features": [
+        "Short lessons with picture prompts and memory aids",
+        "Quizzes after each section, with explanations for every answer",
+        "Spaced review of the topics you find tricky",
+        "Settings for reading comfort, including a dyslexia-friendly font and read-aloud",
+        "Free, with no adverts"
+      ],
+      "links": [
+        {
+          "label": "Open Sports Massage Anatomy",
+          "url": "https://sports-massage.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": []
     }
   ]
 }
