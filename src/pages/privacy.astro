@@ -12,13 +12,13 @@ const site = 'https://afterdarkdesigns.co.uk';
   <meta name="description" content="How After Dark Designs handles visitor information and cookies." />
   <link rel="canonical" href={site + '/privacy'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script src="/analytics.js" data-id="G-K072HP5E2C" defer></script>
+  <script src="/analytics.js" data-token="" defer></script>
 </head>
 <body>
   <main id="main">
     <p><a href="/">Back to After Dark Designs</a></p>
     <h1>Privacy</h1>
-    <p>Last updated 6 December 2026.</p>
+    <p>Last updated 9 December 2026.</p>
 
     <h2>Who we are</h2>
     <p>This website, afterdarkdesigns.co.uk, is run by {home.name}. You can contact us at <a href={`mailto:${home.email}`}>{home.email}</a>.</p>
@@ -26,25 +26,24 @@ const site = 'https://afterdarkdesigns.co.uk';
     <h2>What we collect</h2>
     <p>This site has no sign-up, no comments and no contact form. We collect information only in two ways:</p>
     <ul>
-      <li>If you accept analytics cookies, Google Analytics records anonymised visit information, such as the pages you view, how you arrived here and your rough location.</li>
+      <li>Cloudflare Web Analytics counts page views. It is cookieless: it does not set cookies or store anything on your device, and it does not identify you.</li>
       <li>If you email us, we keep your email and whatever you write, so we can reply.</li>
     </ul>
 
     <h2>Cookies and analytics</h2>
-    <p>A bar at the bottom of the page asks whether you accept Google Analytics cookies. If you click Decline, Google Analytics is not loaded and no analytics cookies are set. If you click Accept, Google Analytics sets its own cookies to count visits. Your choice is saved in your browser's local storage, so the bar does not return on later visits.</p>
-    <p>We do not use advertising cookies or tracking for advertising. See <a href="https://policies.google.com/privacy">Google's privacy policy</a> for how Google uses analytics data.</p>
+    <p>We set no analytics cookies. Analytics is Cloudflare Web Analytics, which sets no cookies and stores nothing on your device, so there is no cookie bar. We do not use advertising cookies or tracking for advertising. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> for how Cloudflare handles page-view data.</p>
 
     <h2>Hosting</h2>
     <p>The site is hosted on Google Firebase Hosting. Google may keep ordinary server logs, such as IP addresses, when you load a page.</p>
 
     <h2>How long we keep things</h2>
-    <p>Analytics data is kept by Google under its own retention settings. Emails you send us are kept only as long as needed to reply and deal with the matter.</p>
+    <p>Page-view counts are kept by Cloudflare under its own retention settings. Emails you send us are kept only as long as needed to reply and deal with the matter.</p>
 
     <h2>We do not sell your information</h2>
     <p>We do not sell your information or share it for advertising.</p>
 
     <h2>Your rights</h2>
-    <p>You can ask us what information we hold about you, ask us to correct or delete it, or withdraw your analytics consent at any time by clearing this site's data in your browser. To ask about your information, email <a href={`mailto:${home.email}`}>{home.email}</a>.</p>
+    <p>You can ask us what information we hold about you, ask us to correct or delete it, or ask us about analytics. Because analytics stores nothing on your device, there is no consent to withdraw. To ask about your information, email <a href={`mailto:${home.email}`}>{home.email}</a>.</p>
     <p>If you are unhappy with how we handle your information, you can complain to the <a href="https://ico.org.uk/">Information Commissioner's Office</a>.</p>
 
     <h2>Changes</h2>
