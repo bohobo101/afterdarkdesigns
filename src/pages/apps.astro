@@ -67,6 +67,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
               <div class="shots-head">
                 <button type="button" class="close" data-close>Close</button>
               </div>
+              <div class="shots-stage">
               <div class="shots-track" tabindex="0">
                 {a.shots.map((s) => (
                   <figure class="shots-slide">
@@ -75,15 +76,18 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
                 ))}
               </div>
               {a.shots.length > 1 && (
-                <div class="shots-nav">
+                <div class="shots-arrows">
                   <button type="button" class="step" data-slide-dir="-1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">‹</span><span class="sr-only">Previous screenshot</span></button>
-                  <ul class="dots">
-                    {a.shots.map((s, k) => (
-                      <li><button type="button" class="dot" data-dot data-dlg={`dlg-${a.i}`} data-index={k}><span class="sr-only">Go to screenshot {k + 1} of {a.shots.length}</span></button></li>
-                    ))}
-                  </ul>
                   <button type="button" class="step" data-slide-dir="1" data-dlg={`dlg-${a.i}`}><span aria-hidden="true">›</span><span class="sr-only">Next screenshot</span></button>
                 </div>
+              )}
+              </div>
+              {a.shots.length > 1 && (
+                <ul class="dots">
+                  {a.shots.map((s, k) => (
+                    <li><button type="button" class="dot" data-dot data-dlg={`dlg-${a.i}`} data-index={k}><span class="sr-only">Go to screenshot {k + 1} of {a.shots.length}</span></button></li>
+                  ))}
+                </ul>
               )}
             </dialog>
             <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
@@ -134,7 +138,14 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
       const target = Math.max(0, Math.min(max, k));
       track.scrollTo({ left: target * track.clientWidth, behavior });
     };
+    const fitStage = (dlg) => {
+      const stage = dlg.querySelector('.shots-stage');
+      if (!stage) return;
+      const img = dlg.querySelectorAll('.shots-slide img')[slideIndex(dlg.querySelector('.shots-track'))];
+      if (img && img.naturalWidth) stage.style.width = `${img.clientWidth}px`;
+    };
     const markDots = (dlg) => {
+      fitStage(dlg);
       const current = slideIndex(dlg.querySelector('.shots-track'));
       dlg.querySelectorAll('[data-dot]').forEach((dot) => {
         if (Number(dot.dataset.index) === current) dot.setAttribute('aria-current', 'true');
@@ -154,6 +165,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     document.querySelectorAll('dialog.shots').forEach((dlg) => {
       const track = dlg.querySelector('.shots-track');
       track.addEventListener('scroll', () => markDots(dlg));
+      dlg.querySelectorAll('.shots-slide img').forEach((img) => img.addEventListener('load', () => fitStage(dlg)));
       dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
       dlg.querySelectorAll('[data-slide-dir]').forEach((btn) => {
         btn.addEventListener('click', () => showSlide(dlg, slideIndex(track) + Number(btn.dataset.slideDir), behaviour()));
@@ -223,12 +235,17 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     .shots-track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
     .shots-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; justify-content: center; }
     .shots-slide img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--edge); }
-    .shots-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.8rem; }
-    .dots { order: -1; width: 100%; display: flex; gap: 0; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
-    .dot { position: relative; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
-    .dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
-    .dot[aria-current="true"]::before { background: var(--accent); }
-    .dot:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+    .shots-stage { position: relative; margin: 0 auto; max-width: 100%; }
+    .shots-stage img { cursor: default; }
+    .shots-arrows { position: absolute; left: 0; right: 0; bottom: 0; height: 33.4%; display: flex; justify-content: space-between; align-items: center; padding: 0 0.6rem; pointer-events: none; }
+    .shots-arrows .step { pointer-events: auto; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 999px; background: rgba(10, 18, 38, 0.72); border: 2px solid var(--bone); color: var(--bone); }
+    .shots-arrows .step:hover { background: rgba(10, 18, 38, 0.9); color: var(--bone); }
+    .shots-arrows .step:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+    .dots { display: flex; gap: 0; list-style: none; margin: 0.8rem 0 0; padding: 0; justify-content: center; flex-wrap: wrap; }
+    .dots .dot { position: relative; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+    .dots .dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(10, 18, 38, 0.85); border: 3px solid var(--accent); box-sizing: border-box; }
+    .dots .dot[aria-current="true"]::before { background: var(--accent); }
+    .dots .dot:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
   </style>
 </body>
 </html>
