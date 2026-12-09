@@ -152,7 +152,28 @@
           "url": "https://sports-massage.afterdarkdesigns.co.uk/"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "file": "sports-massage-lessons.png",
+          "alt": "Lessons screen on a phone, listing Module 1: Foundations with three lessons, each with its length and status."
+        },
+        {
+          "file": "sports-massage-lesson.png",
+          "alt": "Lesson screen on a phone, showing lesson 1.1, The anatomical position, with the text 'anatomical position' highlighted."
+        },
+        {
+          "file": "sports-massage-review.png",
+          "alt": "Questions to revisit screen on a phone, saying there is nothing to revisit right now."
+        },
+        {
+          "file": "sports-massage-settings.png",
+          "alt": "Settings screen on a phone, with Reading options for dyslexia-friendly text and reading muscle facts aloud, both switched off."
+        },
+        {
+          "file": "sports-massage-home.png",
+          "alt": "Home screen of Sports Massage Anatomy on a phone, showing a dark blue drop with a line drawing of a figure, and the Start learning card."
+        }
+      ]
     }
   ]
 }
