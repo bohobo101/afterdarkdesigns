@@ -48,7 +48,6 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
         {apps.map((a) => (
           <article class="card">
             <h2><a href={a.links[0].url} target="_blank" rel="noopener noreferrer">{a.head}<span class="nw">{a.last}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg></span><span class="sr-only"> (opens in a new window)</span></a></h2>
-            {a.shots.length > 0 && (<>
             <div class="carousel" role="region" aria-label={`${a.title} screenshots`}>
               <ul class="track" id={`shots-${a.i}`} tabindex="0" data-track-id={`shots-${a.i}`}>
                 {a.shots.map((s, k) => (
@@ -94,7 +93,6 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
                 </ul>
               )}
             </dialog>
-            </>)}
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <div class="features" data-features>
               <h3>{a.featuresTitle}</h3>
