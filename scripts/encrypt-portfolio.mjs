@@ -77,6 +77,7 @@ const gate = `<div class="gate" id="gate">
       var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.trim()),'PBKDF2',false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
       var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(P.i)},key,d(P.c));
+      if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:'portfolio',password:pw.value.trim(),name:'Portfolio'}));}catch(_){}}
       st.textContent='';var g=document.getElementById('gate');var out=document.createElement('div');out.id='portfolio-content';out.innerHTML=new TextDecoder().decode(pt);
       g.style.display='none';g.after(out);
       var h=out.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
