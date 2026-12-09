@@ -134,6 +134,46 @@
           "alt": "Pieces page in Cello Positions, with cards for Hot Cross Buns, Au clair de la lune and Largo, each showing how many notes are mastered."
         }
       ]
+    },
+    {
+      "title": "Sports Massage Anatomy",
+      "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. Module 1 (Foundations) is live, and more lessons are being written and checked. No adverts.",
+      "featuresTitle": "Key features",
+      "features": [
+        "Short lessons with picture prompts and memory aids",
+        "Quizzes after each section, with explanations for every answer",
+        "Spaced review of the topics you find tricky",
+        "Settings for reading comfort, including a dyslexia-friendly font and read-aloud",
+        "Free, with no adverts"
+      ],
+      "links": [
+        {
+          "label": "Sports Massage Anatomy",
+          "url": "https://sports-massage.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": [
+        {
+          "file": "sports-massage-lessons.png",
+          "alt": "Lessons screen on a phone, listing Module 1: Foundations with three lessons, each with its length and status."
+        },
+        {
+          "file": "sports-massage-lesson.png",
+          "alt": "Lesson screen on a phone, showing lesson 1.1, The anatomical position, with the text 'anatomical position' highlighted."
+        },
+        {
+          "file": "sports-massage-review.png",
+          "alt": "Questions to revisit screen on a phone, saying there is nothing to revisit right now."
+        },
+        {
+          "file": "sports-massage-settings.png",
+          "alt": "Settings screen on a phone, with Reading options for dyslexia-friendly text and reading muscle facts aloud, both switched off."
+        },
+        {
+          "file": "sports-massage-home.png",
+          "alt": "Home screen of Sports Massage Anatomy on a phone, showing a dark blue drop with a line drawing of a figure, and the Start learning card."
+        }
+      ]
     }
   ]
 }
