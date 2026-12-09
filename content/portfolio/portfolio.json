@@ -87,6 +87,7 @@
     {
       "title": "Poetry",
       "note": "Published in literary magazines",
+      "layout": "paragraph",
       "items": [
         "The Elevation Review, January 2023",
         "Clepsydra Literary and Art Magazine, January 2023",
