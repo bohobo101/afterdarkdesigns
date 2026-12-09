@@ -90,3 +90,6 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 
 .menubtn{display:none;align-items:center;gap:.6rem;min-height:48px;padding:0 1rem;border:2px solid var(--accent);border-radius:.4rem;background:transparent;color:var(--bone);font:400 1.1rem var(--body,inherit);cursor:pointer}.menubtn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.5}.menubtn .cross{display:none}.menubtn[aria-expanded=true] .bars{display:none}.menubtn[aria-expanded=true] .cross{display:inline}
 @media (max-width:40rem){.js .menubtn{display:inline-flex}.js .nav nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;overflow:visible;background:var(--ink);border-bottom:1px solid var(--line);padding:.5rem clamp(1rem,5vw,4rem) 1rem}.js .nav nav.open{display:flex}.js .nav nav a{min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}}
+
+/* Home: Sports Massage intro spacing */
+.sm-home{margin-top:3.5rem}.sm-home h3{margin:0 0 .6rem}.sm-home p{margin:0 0 1.5rem}.sm-home img{display:block;max-width:14rem;height:auto}
