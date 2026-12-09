@@ -60,8 +60,17 @@ const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('
           <article class="card">
             <h3>{g.title}</h3>
             {g.note && <p class="meta">{g.note}</p>}
-            <ul>{g.items.map((c) => <li>{c}</li>)}</ul>
-            {g.extra && <p>{g.extra}</p>}
+            {g.layout === 'paragraph' ? (
+              <>
+                {g.extra && <p>{g.extra}</p>}
+                <p>{g.items.join('; ')}.</p>
+              </>
+            ) : (
+              <>
+                <ul>{g.items.map((c) => <li>{c}</li>)}</ul>
+                {g.extra && <p>{g.extra}</p>}
+              </>
+            )}
           </article>
         ))}
       </div>
