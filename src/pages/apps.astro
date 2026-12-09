@@ -217,8 +217,8 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     .dots-inline { position: absolute; left: 0; right: 0; bottom: 0.6rem; display: flex; justify-content: center; list-style: none; margin: 0; padding: 0; pointer-events: none; }
     .dots-inline li { pointer-events: auto; }
     .dots-inline .dot { position: relative; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
-    .dots-inline .dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: rgba(10, 18, 38, 0.6); border: 1px solid var(--bone); box-sizing: border-box; }
-    .dots-inline .dot[aria-current="true"]::before { background: var(--bone); }
+    .dots-inline .dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(10, 18, 38, 0.85); border: 3px solid var(--bone); box-sizing: border-box; }
+    .dots-inline .dot[aria-current="true"]::before { background: var(--accent); border-color: var(--accent); }
     .dots-inline .dot:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
     .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
     .zoom:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
