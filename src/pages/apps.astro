@@ -140,14 +140,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
       const target = Math.max(0, Math.min(max, k));
       track.scrollTo({ left: target * track.clientWidth, behavior });
     };
-    const fitStage = (dlg) => {
-      const stage = dlg.querySelector('.shots-stage');
-      if (!stage) return;
-      const img = dlg.querySelectorAll('.shots-slide img')[slideIndex(dlg.querySelector('.shots-track'))];
-      if (img && img.naturalWidth) stage.style.width = `${img.clientWidth}px`;
-    };
     const markDots = (dlg) => {
-      fitStage(dlg);
       const current = slideIndex(dlg.querySelector('.shots-track'));
       dlg.querySelectorAll('[data-dot]').forEach((dot) => {
         if (Number(dot.dataset.index) === current) dot.setAttribute('aria-current', 'true');
@@ -167,7 +160,6 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     document.querySelectorAll('dialog.shots').forEach((dlg) => {
       const track = dlg.querySelector('.shots-track');
       track.addEventListener('scroll', () => markDots(dlg));
-      dlg.querySelectorAll('.shots-slide img').forEach((img) => img.addEventListener('load', () => fitStage(dlg)));
       dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
       dlg.querySelectorAll('[data-slide-dir]').forEach((btn) => {
         btn.addEventListener('click', () => showSlide(dlg, slideIndex(track) + Number(btn.dataset.slideDir), behaviour()));
@@ -237,7 +229,7 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
     .shots-track:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
     .shots-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; justify-content: center; }
     .shots-slide img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--edge); }
-    .shots-stage { position: relative; margin: 0 auto; max-width: 100%; }
+    .shots-stage { position: relative; margin: 0 auto; width: min(90vw, 44rem); max-width: 100%; }
     .shots-stage img { cursor: default; }
     .shots-arrows { position: absolute; left: 0; right: 0; bottom: 0; height: 33.4%; display: flex; justify-content: space-between; align-items: center; padding: 0 0.6rem; pointer-events: none; }
     .shots-arrows .step { pointer-events: auto; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 999px; background: rgba(10, 18, 38, 0.72); border: 2px solid var(--bone); color: var(--bone); }
