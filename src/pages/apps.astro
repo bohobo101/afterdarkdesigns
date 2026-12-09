@@ -90,19 +90,18 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
                 </ul>
               )}
             </dialog>
-            <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
             {a.summary.split('\n').map((t) => <p>{t}</p>)}
             <div class="features" data-features>
               <h3>{a.featuresTitle}</h3>
               <div class="features-body" id={`feat-${a.i}`} data-features-body>
                 <ul>{a.features.map((f) => <li>{f}</li>)}</ul>
+                {a.note && <p>{a.note}</p>}
+                <p class="links">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<svg class="ext" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={ext} /></svg><span class="sr-only"> (opens in a new window)</span></a>)}</p>
               </div>
               <button type="button" class="features-toggle" aria-expanded="false" aria-controls={`feat-${a.i}`}>
                 <span class="arrow" aria-hidden="true"></span><span class="when-closed">Expand</span><span class="when-open">Collapse</span>
               </button>
             </div>
-            {a.note && <p>{a.note}</p>}
-            <p class="links">{a.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
           </article>
         ))}
       </div>
