@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>After Dark Designs kit playbook</title>
+<meta name="claude:search" content="A single-page style guide and rulebook for a set of small web apps. It shows colours with contrast ratios, type, spacing, buttons, forms, messages, progress, links, Ko-fi and screenshot-tour components as live demos, plus words, tone of voice and do's and don'ts. Also called a design system, styleguide or brand guidelines page.">
+<meta name="description" content="Private style guide, rules and tone of voice for every After Dark Designs app.">
+<style>
+@font-face{font-family:"Lexend";font-weight:400;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-weight:600 700;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(/playbook/fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(/playbook/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(/playbook/fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+/* Base styles for kit components. Each app overrides the tokens with its own palette.
+   Spacing on an 8px grid; all text pairs must meet 7:1 (WCAG AAA). */
+:root {
+  --kit-tint: #e6e6e6; --kit-ink: #0a1f44; --kit-bg: #ffffff; --kit-accent: #17407f; --kit-line: #7f93b8;
+  --kit-error: #a3231b; --kit-ok: #2e7d32; --kit-focus: #ffdd00; --kit-radius: 12px;
+  /* Type scale (PLAYBOOK 10b). Sizes in rem so they follow the reader's setting. */
+  --kit-fs-body: 1.125rem; --kit-fs-lead: 1.25rem; --kit-fs-h1: 2rem; --kit-fs-h2: 1.5rem; --kit-fs-h3: 1.25rem; --kit-fs-small: 1rem;
+  --kit-fw-regular: 400; --kit-fw-semibold: 600; --kit-fw-bold: 700;
+  --kit-lh-body: 1.6; --kit-lh-heading: 1.25;
+  --kit-body: "Lexend", Arial, system-ui, sans-serif;
+  --kit-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+.kit-sr-only { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.kit-btn { display:inline-flex; align-items:center; justify-content:flex-start; text-align:left; gap:8px; min-height:44px; padding:8px 16px; border:2px solid var(--kit-accent); border-radius:8px; background:var(--kit-bg); color:var(--kit-accent); font:inherit; font-size:var(--kit-fs-body); font-weight:var(--kit-fw-semibold); line-height:1.25; text-decoration:none; cursor:pointer; }
+.kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
+/* Icons on buttons sit on the left, at the button text size (PLAYBOOK 10c). */
+.kit-icon { width:1.25em; height:1.25em; flex:none; fill:currentColor; }
+.kit-btn > .kit-icon, .kit-btn > [aria-hidden="true"]:first-child { flex:none; }
+.kit-btn.kit-quiet { border-color:transparent; text-decoration:underline; }
+.kit-btn.kit-grey { background:var(--kit-tint, #e6e6e6); border-color:var(--kit-tint, #e6e6e6); color:var(--kit-ink); text-decoration:none; }
+.kit-btn.kit-grey:hover { filter:brightness(.96); }
+.kit-btn.kit-danger { border-color:var(--kit-error); color:var(--kit-error); }
+.kit-link-btn { min-height:44px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
+:where(.kit-btn, .kit-link-btn, .kit-kofi, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+.kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
+.kit-support { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; }
+.kit-support .kit-row { grid-column:1 / -1; }
+.kit-support-heading { margin:0 0 12px; font-family:var(--kit-display); font-size:var(--kit-fs-h2); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
+.kit-support-photo { border-radius:50%; object-fit:cover; }
+.kit-support .kit-btn { justify-content:flex-start; text-align:left; }
+.kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
+.kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
+.kit-cookie .kit-btn { min-height:44px; background:transparent; border-color:#fff; color:#fff; }
+.kit-cookie-actions { display:flex; gap:8px; }
+.kit-update { position:sticky; top:0; z-index:40; display:flex; gap:16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; }
+.kit-update .kit-btn { border-color:#fff; color:#fff; background:transparent; }
+.kit-footer { padding:24px 16px; text-align:center; font-size:1rem; }
+.kit-field { margin:0 0 24px; } .kit-field label { display:block; margin:0 0 8px; }
+.kit-field input:not([type=checkbox]):not([type=radio]), .kit-field textarea { display:block; width:100%; min-height:48px; padding:8px 12px; border:2px solid var(--kit-ink); border-radius:4px; font:inherit; }
+.kit-field [aria-invalid=true] { border-color:var(--kit-error); }
+.kit-hint { margin:0 0 8px; } .kit-error { margin:0 0 8px; color:var(--kit-error); font-weight:700; }
+.kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
+.kit-show-pw, .kit-radio { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
+.kit-show-pw input, .kit-radio input { width:24px; height:24px; accent-color:var(--kit-accent); }
+.kit-warning { border-left:4px solid var(--kit-error); padding-left:12px; }
+@media (prefers-reduced-motion: reduce) { .kit-paw { opacity:1; } * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media (forced-colors: active) { .kit-btn { border:2px solid ButtonText; } }
+.kit-ext-icon { display:inline-block; vertical-align:-0.125em; margin-inline-start:0.25em; }
+
+
+/* Expandable text (PLAYBOOK section 5.7). The +/- is decorative; the word state is the open attribute. */
+.kit-expandable { margin:24px 0 8px; }
+.kit-expandable summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; padding:6px 0; font:500 1.5rem/1.3 var(--kit-display); cursor:pointer; list-style:none; }
+.kit-expandable summary::-webkit-details-marker { display:none; }
+.kit-expandable summary::after { content:"+"; font-size:1.8rem; line-height:1; color:var(--kit-accent); }
+.kit-expandable[open] summary::after { content:"\2212"; }
+.kit-expandable summary:focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+.kit-expandable > ul, .kit-expandable > p { margin-top:10px; }
+
+/* Messages and progress (PLAYBOOK sections 21 and 22). Never colour alone: emoji, bold lead word and border all carry meaning. */
+.kit-message { display:flex; gap:12px; align-items:flex-start; padding:16px; margin:0 0 24px; border:2px solid var(--kit-ink); border-left-width:8px; border-radius:var(--kit-radius); background:var(--kit-bg); }
+.kit-message p { margin:0; max-width:70ch; }
+.kit-message-icon { flex:none; }
+.kit-emoji-icon { font-size:2rem; line-height:1; }
+.kit-face { display:block; flex:none; border-radius:12px; }
+.kit-message-error { border-color:var(--kit-error); border-style:solid; }
+.kit-message-success { border-color:var(--kit-ok); border-style:solid; }
+.kit-progress { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:16px; margin:0 0 24px; border:2px dashed var(--kit-ink); border-radius:var(--kit-radius); }
+.kit-progress p { margin:0 0 8px; }
+.kit-paws { flex-basis:100%; display:flex; justify-content:space-around; align-items:center; height:48px; color:var(--kit-ink); }
+.kit-paws .kit-paw { opacity:0; animation:kit-paw 5.6s ease-in-out infinite; }
+.kit-paws .kit-paw { transform:translateY(-8px) rotate(90deg); } .kit-paws .kit-paw:nth-child(even) { transform:translateY(8px) rotate(90deg); }
+.kit-paws .kit-paw:nth-child(2) { animation-delay:.7s; } .kit-paws .kit-paw:nth-child(3) { animation-delay:1.4s; } .kit-paws .kit-paw:nth-child(4) { animation-delay:2.1s; } .kit-paws .kit-paw:nth-child(5) { animation-delay:2.8s; } .kit-paws .kit-paw:nth-child(6) { animation-delay:3.5s; } .kit-paws .kit-paw:nth-child(7) { animation-delay:4.2s; }
+@keyframes kit-paw { 0% { opacity:0; } 12%,70% { opacity:1; } 90%,100% { opacity:0; } }
+.kit-path { width:min(320px,100%); height:auto; overflow:visible; margin-top:28px; }
+.kit-path-track, .kit-path-fill { fill:none; stroke-linecap:round; stroke-width:8; }
+.kit-path-track { stroke:var(--kit-line); stroke-dasharray:1 12; stroke-width:4; }
+.kit-path-fill { stroke:var(--kit-accent); transition:stroke-dasharray .3s linear; }
+.kit-path .kit-paw { color:var(--kit-ink); fill:var(--kit-ink); animation:none; opacity:1; transition:opacity .4s; }
+.kit-path .kit-paw[data-on="false"] { opacity:0 !important; }
+.kit-progress-bar { width:min(320px,100%); height:16px; accent-color:var(--kit-accent); vertical-align:middle; }
+.kit-progress-num { margin-inline-start:8px; font-variant-numeric:tabular-nums; }
+/* Reduced motion: the global rule above stops the animation, so the paw prints all show, still. */
+
+/* Done banner and cat silhouette (PLAYBOOK section 5.6). The word carries the meaning, the cat is decoration. */
+.kit-done { align-items:center; }
+.kit-cat { flex:none; }
+.kit-cat-eye { transform-box:fill-box; transform-origin:center; animation:kit-blink 4s ease-in-out infinite; }
+@keyframes kit-blink { 0%,90%,100% { transform:scaleY(1); } 94% { transform:scaleY(.1); } }
+
+/* Links: room between the text and the underline so it never touches letter tails (PLAYBOOK section 5.2). */
+a, .kit-link-btn, .kit-btn.kit-quiet { text-decoration-thickness:2px; text-underline-offset:.3em; text-decoration-skip-ink:auto; }
+a:hover, .kit-link-btn:hover, .kit-btn.kit-quiet:hover { text-decoration-thickness:3px; }
+a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
+
+/* Fading long text (PLAYBOOK section 5.8). The words "Show more" and "Show less" carry the meaning, the fade is a hint. */
+.kit-readmore-body { line-height:1.5; overflow:hidden; position:relative; }
+.kit-readmore-clamped::after { content:""; position:absolute; inset:auto 0 0 0; height:3em; background:linear-gradient(to bottom, transparent, var(--kit-bg)); pointer-events:none; }
+.kit-readmore .kit-link-btn { display:inline-block; margin-top:8px; }
+/* Ko-fi card: buttons sit in a row that wraps, normal size (PLAYBOOK section 5.10). */
+
+/* Winding path progress (PLAYBOOK section 5.6): the percentage sits large in the top right, and the text keeps clear of it. */
+.kit-progress-path { position:relative; }
+.kit-progress-path p { padding-right:96px; }
+.kit-progress-path .kit-progress-num { position:absolute; top:12px; right:16px; margin:0; font:700 2.25rem/1 var(--kit-display); color:var(--kit-ink); }
+.kit-shots { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:16px; }
+.kit-shots li { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.kit-shots img { height:96px; width:auto; border:2px solid var(--kit-line, #b1b4b6); border-radius:8px; }
+.kit-file { left:0; }
+
+/* Footer tip box: line and button together (PLAYBOOK 5.10) */
+.kit-footer-tip { display:flex; flex-direction:column; align-items:center; gap:8px; max-width:44rem; margin:12px auto; padding:16px; background:var(--kit-bg); border:2px solid var(--kit-accent); border-radius:var(--kit-radius); }
+.kit-footer-tip p { margin:0; }
+.kit-footer-cup { font-size:1.6rem; line-height:1; }
+.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border-radius:999px; background:var(--kit-accent); color:#fff; font-weight:700; text-decoration:none; }
+.kit-footer-tip .kit-kofi-label { text-decoration:none; }
+.kit-footer-tip .kit-ext { margin-left:6px; }
+/* Header Ko-fi link: small, top right, in the flow, never over content (PLAYBOOK 5.10) */
+.kit-header-tip { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-accent); border-radius:999px; color:var(--kit-accent); font-size:.9rem; text-decoration:none; }
+.kit-header-tip:hover { text-decoration:underline; }
+.kit-header-tip-full { display:none; }
+@media (min-width:1100px) { .kit-header-tip-full { display:inline; } }
+
+/* Page styles (this page only, built on the kit tokens) */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--kit-bg);color:var(--kit-ink);font:400 var(--kit-fs-body)/1.6 var(--kit-body);letter-spacing:.01em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--kit-display);line-height:1.25;margin:0 0 16px;letter-spacing:0}
+h1{font-size:var(--kit-fs-h1);font-weight:700} h2{font-size:var(--kit-fs-h2);font-weight:600;margin-top:0} h3{font-size:var(--kit-fs-h3);font-weight:600;margin:32px 0 8px}
+p,ul,ol{margin:0 0 16px} li{margin-bottom:8px}
+a{color:var(--kit-accent);text-decoration:underline}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 16px;background:var(--kit-ink);color:#fff}
+.skip:focus{top:16px}
+header.top{background:var(--kit-ink);color:#fff;padding:48px 0 32px}
+header.top h1{color:#fff;margin-bottom:16px} header.top p{max-width:70ch;margin-bottom:8px}
+.tag{display:inline-block;padding:0 8px;border:2px solid currentColor;border-radius:4px;font-weight:600;font-size:1rem}
+nav.toc{border-bottom:1px solid var(--kit-line);padding:24px 0}
+nav.toc h2{margin-bottom:8px}
+nav.toc ol{columns:3 240px;column-gap:32px;padding-left:24px;margin:0}
+nav.toc li{margin-bottom:4px;break-inside:avoid}
+section.block{padding:48px 0;border-bottom:1px solid var(--kit-line)}
+.demo{border:2px dashed var(--kit-ink);border-radius:var(--kit-radius);padding:24px;margin:16px 0 24px;background:var(--kit-bg)}
+.demo-label{display:inline-block;margin:0 0 16px;padding:0 8px;background:var(--kit-ink);color:#fff;font-weight:600;font-size:1rem;border-radius:4px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:0;list-style:none}
+.swatch{border:1px solid var(--kit-line);border-radius:var(--kit-radius);overflow:hidden;margin:0}
+.swatch .chip{height:80px;border-bottom:1px solid var(--kit-line)}
+.swatch .info{padding:16px} .swatch b{display:block}
+.swatch code{font-size:1rem}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:1rem}
+.spacing-row{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.spacing-row .bar{background:var(--kit-accent);height:24px;border-radius:4px}
+.spacing-row span.n{min-width:6ch;font-variant-numeric:tabular-nums}
+.dd{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:0 0 24px}
+.do,.dont{border:2px solid var(--kit-ink);border-radius:var(--kit-radius);padding:16px 24px}
+.dont{border-style:dashed}
+.do h3,.dont h3{margin-top:0}
+.do li::marker{content:"Do: ";font-weight:600} .dont li::marker{content:"Don't: ";font-weight:600}
+.do ul{padding-left:6ch;margin:0} .dont ul{padding-left:8ch;margin:0}
+.table-wrap{overflow-x:auto;margin:0 0 24px}
+table{border-collapse:collapse;width:100%;min-width:520px} th,td{text-align:left;padding:8px 12px;border:1px solid var(--kit-line);vertical-align:top}
+th{background:#eef2f9}
+.example{border-left:4px solid var(--kit-ink);padding:8px 16px;margin:0 0 16px;max-width:70ch}
+.example.bad{border-left-style:dashed}
+.example .lead{display:block;font-weight:600;font-size:1rem}
+.note{border-left:4px solid var(--kit-accent);padding:8px 16px;margin:0 0 16px;max-width:70ch;background:#eef2f9}
+.kit-btn{border-radius:8px}
+.kit-icon{width:1.25em;height:1.25em;flex:none;fill:currentColor}
+.kit-btn:hover{text-decoration:underline}
+.kit-support{display:flex;flex-direction:column;gap:16px;max-width:36rem}
+.kit-support-top{display:flex;align-items:center;gap:16px}
+.kit-support-top .kit-support-heading{margin:0}
+.kit-support p{margin:0}
+.kit-support .kit-row{margin-top:0}
+.kit-support-photo{width:72px;height:72px}
+.range-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.range-row input[type=range]{width:min(320px,100%);min-height:44px;accent-color:var(--kit-accent)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.modes .kit-btn[aria-pressed=true]{background:var(--kit-accent);color:#fff}
+#pr-host .kit-path{width:min(480px,100%)}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px}
+.pager span{flex:1}
+.pager .kit-btn{text-decoration:none}
+.pager .kit-btn:hover{text-decoration:none;background:var(--kit-accent);color:#fff}
+.pager-next{margin-inline-start:auto}
+.tour{width:min(100%,44rem)}
+.tour-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#eef2f9;border:1px solid var(--kit-line);border-radius:var(--kit-radius);padding:16px;height:680px}
+.tour-stage img{max-width:100%;max-height:100%;width:auto;height:auto;border:1px solid var(--kit-line);border-radius:var(--kit-radius);background:#fff}
+.tour-arrow{position:absolute;top:66%;transform:translateY(-50%);min-width:48px;min-height:48px;border:0;border-radius:8px;background:rgba(10,31,68,.7);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tour-arrow .kit-icon{width:28px;height:28px}
+.tour-prev{left:12px} .tour-next{right:12px}
+.tour-arrow:focus-visible{outline:3px solid var(--kit-focus);box-shadow:0 0 0 6px var(--kit-ink)}
+.tour-dots{display:flex;justify-content:center;margin-top:8px}
+.tour-dot{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tour-dot span{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--kit-ink);background:transparent}
+.tour-dot[aria-current=true] span{background:var(--kit-ink)}
+.tour-dot:focus-visible{outline:3px solid var(--kit-focus);box-shadow:0 0 0 6px var(--kit-ink)}
+.tour-caption{text-align:center;margin-top:8px}
+footer.page{padding:32px 0 96px}
+@media (max-width:600px){.wrap{padding:0 16px}.tour-stage{height:520px}}
+@media print{.demo{break-inside:avoid} nav.toc ol{columns:2}}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the playbook</a>
+<header class="top">
+  <div class="wrap">
+    <p><strong>After Dark Designs</strong> · private page</p>
+    <h1>The kit playbook</h1>
+    <p>One page for how every app looks, behaves and sounds: foundations, words, components, patterns, live demos, and do's and don'ts. Built from PLAYBOOK.md in the add-pwa-kit repo (chaptered version, decisions up to 10 December 2026).</p>
+    <p>Every demo on this page is real and usable. Try them with a mouse, a keyboard and a screen reader.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <div class="wrap">
+    <h2 id="toc-h">Contents</h2>
+    <ol>
+      <li><a href="#start">How to read this page</a></li>
+      <li><a href="#working">Working with B3x</a></li>
+      <li><a href="#sources">Principles and sources</a></li>
+      <li><a href="#a11y">Accessibility baseline</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#space">Spacing, layout and shadows</a></li>
+      <li><a href="#colour">Colour and imagery</a></li>
+      <li><a href="#motion">Motion</a></li>
+      <li><a href="#icons">Icons</a></li>
+      <li><a href="#words">Words and tone of voice</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#links">Links and footer</a></li>
+      <li><a href="#forms">Password and sign-in fields</a></li>
+      <li><a href="#messages">Failure and success messages</a></li>
+      <li><a href="#banners">Banners and notifications</a></li>
+      <li><a href="#progress">Progress</a></li>
+      <li><a href="#expand">Expandable and fading text</a></li>
+      <li><a href="#kofi">Ko-fi</a></li>
+      <li><a href="#tour">Screenshot tour</a></li>
+      <li><a href="#empty">Empty states</a></li>
+      <li><a href="#patterns">Patterns</a></li>
+      <li><a href="#privacy">Analytics and privacy</a></li>
+      <li><a href="#dd">Do's and don'ts</a></li>
+      <li><a href="#check">Checklists</a></li>
+      <li><a href="#source">Where the rules live</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<section class="block" id="start" aria-labelledby="start-h">
+  <h2 id="start-h">How to read this page</h2>
+  <div class="prose">
+    <p>The playbook is the single source of truth for every After Dark Designs app. This page is the quick, visual version. When the two differ, PLAYBOOK.md wins. Each section names its playbook number.</p>
+    <p>Tags used in the playbook:</p>
+    <ul>
+      <li><span class="tag">KIT</span> reuse in every app. This is the default where no tag is shown.</li>
+      <li><span class="tag">APP</span> belongs to one app only, such as its colours and ornaments.</li>
+      <li><span class="tag">PICK</span> the apps disagreed, so a default was proposed.</li>
+    </ul>
+    <p>The kit fixes <em>structure</em>. Each app keeps its own colour palette, ornaments and wording. The colours shown here are the kit's defaults.</p>
+    <p>All example wording on this page is quoted from the playbook. Where the playbook has no example yet, the page says "[copy from B3x]", because Claude does not write app copy.</p>
+  </div>
+  <nav class="pager" aria-label="Move from How to read this page to another section">
+    <span></span>
+    <a class="kit-btn kit-primary pager-next" href="#working" rel="next">Next: Working with B3x<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="working" aria-labelledby="working-h">
+  <h2 id="working-h">Working with B3x</h2>
+  <div class="prose">
+    <p>Playbook chapter 1. These apply in every app and every chat.</p>
+    <ul>
+      <li>Usage-limited plan: short replies, work in batches, and say when a fresh chat would save effort.</li>
+      <li>Use the lowest model that can do the job: Haiku for small edits, Sonnet for most building, Opus only when stuck.</li>
+      <li>Every question comes with quick-reply buttons. Say what B3x needs to do in one short list, or "nothing yet".</li>
+      <li>Every manual step is explained for a beginner: what is being done, why, then numbered steps with one action each, using the exact button and menu names, then what success looks like.</li>
+      <li>One branch and one draft pull request per change. Merge only when told "merge". Never publish or deploy without asking.</li>
+      <li>Show phone (390px) and desktop (1280px) screenshots in the thread with every pull request that changes what people see. B3x cannot open preview links.</li>
+      <li>All app and playbook copy is in B3x's tone of voice. Claude asks B3x for any example or real copy and does not write it.</li>
+      <li>When a site will not load for Claude, offer a /bp prompt for Claude in Chrome straight away.</li>
+      <li>afterdarkdesigns.co.uk is called "afterd".</li>
+      <li>Alt text for real images, and privacy pages written by Claude, are drafts until B3x approves them.</li>
+      <li>Say "B3x" and "Claude" instead of "I" and "you", so it is always clear who does what.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Working with B3x to another section">
+    <a class="kit-btn pager-back" href="#start" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: How to read this page</a>
+    <a class="kit-btn kit-primary pager-next" href="#sources" rel="next">Next: Principles and sources<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Principles and sources</h2>
+  <div class="prose">
+    <p>Playbook chapter 2. Borrow proven patterns instead of inventing them, then apply the kit's own tokens. Where sources disagree, accessibility (WCAG 2.2 AAA) wins, then B3x's decisions.</p>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Which design system to follow, scrolls sideways on small screens">
+    <table>
+      <caption class="kit-sr-only">Which design system to follow when the kit has no rule</caption>
+      <thead><tr><th scope="col">System</th><th scope="col">Why</th><th scope="col">Wins on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GOV.UK</th><td>Closest to B3x's values: plain words, access for everyone, no tricks, one thing per screen</td><td>Structure, forms, errors, accessibility</td></tr>
+        <tr><th scope="row">Atlassian</th><td>Closest to B3x's tone: practical, warm, with a wink at good moments</td><td>Tone by moment, token naming</td></tr>
+        <tr><th scope="row">Skyscanner Backpack</th><td>Clear, tested component rules</td><td>Buttons, motion, shadows, label length</td></tr>
+        <tr><th scope="row">IBM Carbon</th><td>Thorough guidance on messages</td><td>Notifications, empty states</td></tr>
+        <tr><th scope="row">Airbnb</th><td>Simple, friendly cards</td><td>Cards only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Never copy the soft colours and small grey text that Skyscanner and Airbnb use. Text stays at 7:1 contrast and never smaller than 1rem.</p>
+    <h3>Before any new screen</h3>
+    <p>One main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.</p>
+  </div>
+  <nav class="pager" aria-label="Move from Principles and sources to another section">
+    <a class="kit-btn pager-back" href="#working" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Working with B3x</a>
+    <a class="kit-btn kit-primary pager-next" href="#a11y" rel="next">Next: Accessibility baseline<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="a11y" aria-labelledby="a11y-h">
+  <h2 id="a11y-h">Accessibility baseline</h2>
+  <div class="prose">
+    <p>Playbook 3.1. The target is WCAG 2.2 AAA.</p>
+    <ul>
+      <li>Text contrast at least 7:1. Tested with axe-core via Playwright.</li>
+      <li>Targets at least 44px. Fields and form buttons 48px.</li>
+      <li>Yellow GOV.UK focus (#ffdd00 with a dark outline) on every interactive element. Never removed.</li>
+      <li>A skip link, and the page's <code>h1</code> focused on each route change.</li>
+      <li>Meaning is never carried by colour or icon alone.</li>
+      <li>Reduced motion respected. Forced colours work.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Accessibility baseline to another section">
+    <a class="kit-btn pager-back" href="#sources" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Principles and sources</a>
+    <a class="kit-btn kit-primary pager-next" href="#type" rel="next">Next: Type<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="type" aria-labelledby="type-h">
+  <h2 id="type-h">Type</h2>
+  <div class="prose"><p>Playbook 3.2. Two faces only, bundled with @fontsource so every device sees the same. They match the sports massage app.</p></div>
+  <div class="grid">
+    <div class="kit-card">
+      <p style="font:700 2rem/1.2 var(--kit-display);margin-bottom:8px">Source Serif 4</p>
+      <p>Headings and expandable titles, bold or semibold.</p>
+    </div>
+    <div class="kit-card">
+      <p style="font:400 2rem/1.2 var(--kit-body);margin-bottom:8px">Lexend</p>
+      <p>Body text, buttons and labels.</p>
+    </div>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Type scale, scrolls sideways on small screens" style="margin-top:24px">
+    <table>
+      <caption class="kit-sr-only">Type scale</caption>
+      <thead><tr><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Face</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" style="font:700 var(--kit-fs-h1)/1.25 var(--kit-display)">h1</th><td>2rem</td><td>700</td><td>Source Serif 4</td></tr>
+        <tr><th scope="row" style="font:600 var(--kit-fs-h2)/1.25 var(--kit-display)">h2</th><td>1.5rem</td><td>600</td><td>Source Serif 4</td></tr>
+        <tr><th scope="row" style="font:600 var(--kit-fs-h3)/1.25 var(--kit-display)">h3</th><td>1.25rem</td><td>600</td><td>Source Serif 4</td></tr>
+        <tr><th scope="row" style="font-size:1.25rem;font-weight:400">Lead paragraph</th><td>1.25rem</td><td>400</td><td>Lexend</td></tr>
+        <tr><th scope="row" style="font-weight:400">Body text</th><td>1.125rem, line height 1.6</td><td>400</td><td>Lexend</td></tr>
+        <tr><th scope="row" style="font-weight:600">Buttons and labels</th><td>1.125rem</td><td>600</td><td>Lexend</td></tr>
+        <tr><th scope="row" style="font-size:1rem;font-weight:600">Tags and chips</th><td>1rem</td><td>600</td><td>Lexend</td></tr>
+        <tr><th scope="row" style="font-size:1rem;font-weight:400">Small text and footer</th><td>1rem</td><td>400</td><td>Lexend</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <ul>
+      <li>Nothing is ever smaller than 1rem (16px). Larger and darker beats pale and small.</li>
+      <li>Bold is for headings, buttons and labels. Body text never goes above 400. Links are never bold.</li>
+      <li>Lines are 70 characters at most, with generous line height and letter spacing, to help readers with dyslexia.</li>
+      <li>Sentence case everywhere: labels, buttons and headings.</li>
+      <li>Montserrat or another face is an app override and must say why. Mauritian Creole keeps Montserrat. Sports massage's dyslexia setting switches to Atkinson Hyperlegible.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Type to another section">
+    <a class="kit-btn pager-back" href="#a11y" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Accessibility baseline</a>
+    <a class="kit-btn kit-primary pager-next" href="#space" rel="next">Next: Spacing, layout and shadows<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="space" aria-labelledby="space-h">
+  <h2 id="space-h">Spacing, layout and shadows</h2>
+  <div class="prose"><p>Playbook 3.3 and 3.5. An 8px grid with no odd values: 8, 16, 24, 32 and 48.</p></div>
+  <div role="img" aria-label="Bars showing the spacing scale: 8, 16, 24, 32 and 48 pixels">
+    <div class="spacing-row"><span class="n">8px</span><div class="bar" style="width:8px"></div></div>
+    <div class="spacing-row"><span class="n">16px</span><div class="bar" style="width:16px"></div></div>
+    <div class="spacing-row"><span class="n">24px</span><div class="bar" style="width:24px"></div></div>
+    <div class="spacing-row"><span class="n">32px</span><div class="bar" style="width:32px"></div></div>
+    <div class="spacing-row"><span class="n">48px</span><div class="bar" style="width:48px"></div></div>
+  </div>
+  <div class="prose">
+    <ul>
+      <li>Cards have a 12px radius and 24px padding: image or icon, one clear title, one action. The whole card is tappable only if it has one action.</li>
+      <li>Wide screens: a photo fills the sides and the app sits on a solid panel, about 1,100px wide at most.</li>
+      <li>Shadows (Backpack): sm is a card at rest, lg is a card on hover, xl is only for a floating button or sheet. A shadow adds lift, never state on its own. Full shadow values are still to come.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Spacing, layout and shadows to another section">
+    <a class="kit-btn pager-back" href="#type" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Type</a>
+    <a class="kit-btn kit-primary pager-next" href="#colour" rel="next">Next: Colour and imagery<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="colour" aria-labelledby="colour-h">
+  <h2 id="colour-h">Colour and imagery</h2>
+  <div class="prose">
+    <p>Playbook 3.4. Every text pair reaches 7:1. Each swatch shows its name, value and measured ratio in words, so colour is never the only signal.</p>
+  </div>
+  <ul class="swatches" id="swatches" aria-label="Kit colour tokens"></ul>
+  <div class="prose">
+    <ul>
+      <li>The brand palette, ornaments and tone stay with each app (cello is blue-and-white chinoiserie, Mauritian Creole is off-black with pastel fills).</li>
+      <li>Name new tokens by purpose, not value (Atlassian): foundation, property, then modifier, for example <code>--kit-color-text-danger</code>.</li>
+      <li>Neighbouring cards never share the same colour or picture. Imagery is inclusive: varied skin tones, mostly women.</li>
+      <li><strong>Emoji skin tone is always the default yellow, never white or pale</strong>, because white is not the default for everyone.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Colour and imagery to another section">
+    <a class="kit-btn pager-back" href="#space" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Spacing, layout and shadows</a>
+    <a class="kit-btn kit-primary pager-next" href="#motion" rel="next">Next: Motion<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="motion" aria-labelledby="motion-h">
+  <h2 id="motion-h">Motion</h2>
+  <div class="prose">
+    <p>Playbook 3.6, timings from Backpack.</p>
+    <ul>
+      <li>50ms for the smallest moves, 200ms for small ones and 400ms for larger ones.</li>
+      <li>Motion gives feedback only. No autoplay, no flashing, and no looping animation except the progress paw prints.</li>
+      <li>When the device asks for less motion, keep the same change as text or colour, so nothing is lost.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Motion to another section">
+    <a class="kit-btn pager-back" href="#colour" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Colour and imagery</a>
+    <a class="kit-btn kit-primary pager-next" href="#icons" rel="next">Next: Icons<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="icons" aria-labelledby="icons-h">
+  <h2 id="icons-h">Icons</h2>
+  <div class="prose">
+    <p>Playbook 3.7.</p>
+    <ul>
+      <li>Decorative spots (Ko-fi, support) use emoji marked <code>aria-hidden</code>. Functional icons use Material icons from a local file, with no network request.</li>
+      <li>An icon sits on the left of the button text, 8px away, at 1.25em, in the text colour.</li>
+      <li>Buttons with a left icon have left-aligned text, so wrapped lines line up under the label.</li>
+      <li>No icon-only buttons. The label stays visible.</li>
+      <li>Exceptions: the external-link icon goes on the right, and Back and Next arrows sit on the outer side.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <div class="kit-row" style="margin-top:0;max-width:22rem">
+      <a class="kit-btn kit-primary" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-icons" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+    </div>
+    <p style="margin:16px 0 0">The label wraps under itself, not under the icon. The external-link icon stays on the right.</p>
+  </div>
+  <nav class="pager" aria-label="Move from Icons to another section">
+    <a class="kit-btn pager-back" href="#motion" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Motion</a>
+    <a class="kit-btn kit-primary pager-next" href="#words" rel="next">Next: Words and tone of voice<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="words" aria-labelledby="words-h">
+  <h2 id="words-h">Words and tone of voice</h2>
+  <div class="prose">
+    <h3 style="margin-top:0">Who is speaking (4.1)</h3>
+    <p>In app text, "I", "me" and "my" always mean the person using the app. Never the developer. Use "Becks", or "the developer" where no name fits.</p>
+  </div>
+  <p class="example"><span class="lead">Right</span>"I can't afford it right now" (the user speaking). "Treat Becks to a cup of tea". "Tell us all about it". "Delete my account".</p>
+  <p class="example bad"><span class="lead">Wrong</span>"Treat me to a cup of tea", "Buy me a cuppa", "tell me all about it and I'll squish it".</p>
+  <div class="prose">
+    <p>"Us" and "we" are fine when they clearly mean the app and its developer together, as on the feedback form. Before merging any text change, search for "me", "my" and "I" and check each one.</p>
+    <h3>Spelling and plain English (4.2)</h3>
+    <ul>
+      <li>OUP British English: Oxford -ize spelling, serial comma, single quotation marks, curly apostrophes, "per cent" in running text.</li>
+      <li>GOV.UK plain English: sentence case, front-load key words, a reading age a 9-year-old can follow, no jargon, <strong>no em dashes</strong>.</li>
+      <li>No closing full stop on single words and short phrases (labels, buttons, card text). Full sentences keep it.</li>
+      <li>One term for one thing, used everywhere. Never reword the same control in different places.</li>
+      <li>Errors in plain words, then the error code in brackets. Never blame the person.</li>
+      <li>Never invent facts. Flag unverified content and show a small "Sources" link.</li>
+    </ul>
+    <h3>Tone of voice (4.3)</h3>
+    <p>Encouragement in Becks's own voice: warm, cheeky and British, such as "Well done, you!", "clever little sausage" and "Oopsie". Praise only follows a real pass or right answer. A miss gets kindness, never a softened score. No "so close" unless it really was, within 20 points. Lines are picked by a seed so they never flicker.</p>
+    <h3>Labels and words (4.4, from Backpack)</h3>
+    <ul>
+      <li>Sentences of about 15 words, never over 25. One idea per paragraph.</li>
+      <li>Lead with the action: "To create your account, enter your email".</li>
+      <li>Conversational: contractions are fine.</li>
+      <li>Apologise once if the app is at fault, then offer a way forward.</li>
+      <li>"Please" and "thank you" belong in body copy, never on a button.</li>
+    </ul>
+    <h3>Tone by moment (4.5, from Atlassian)</h3>
+    <ul>
+      <li>Practical and direct when someone is stuck or has an error. No jokes there.</li>
+      <li>Save the wink for moments when people feel successful or relieved.</li>
+      <li>Gentler, with more guidance, for new or confused people.</li>
+      <li>A line that is funny once can grate on the tenth time. Vary it or keep it rare.</li>
+    </ul>
+    <h3>The words, side by side</h3>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Wording examples, scrolls sideways on small screens">
+    <table>
+      <caption class="kit-sr-only">Wording examples quoted from the playbook</caption>
+      <thead><tr><th scope="col">Moment</th><th scope="col">Say</th><th scope="col">Don't say</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Failure</th><td>Oops! Looks like that email address isn't right. Try again.</td><td>Anything that blames the person</td></tr>
+        <tr><th scope="row">Success</th><td>👍 Good job! You're signed in.</td><td>Streaks, praise ladders or nudges</td></tr>
+        <tr><th scope="row">Waiting</th><td>Busy uploading 14 files. Breathe, hydrate, have a little wiggle.</td><td>Have a little patience</td></tr>
+        <tr><th scope="row">Finished</th><td>Done! 14 files uploaded</td><td>"Done!" when the job failed</td></tr>
+        <tr><th scope="row">Ko-fi</th><td>Treat Becks to a cup of tea</td><td>Treat me to a cup of tea, or Buy me a cuppa</td></tr>
+        <tr><th scope="row">Feedback</th><td>Tell us all about it and we will try to squish it</td><td>Tell me all about it and I'll squish it</td></tr>
+        <tr><th scope="row">Near miss</th><td>Kindness, and the real score</td><td>So close (unless within 20 points)</td></tr>
+        <tr><th scope="row">Update ready</th><td>A new version of &lt;App&gt; is ready. Update now</td><td>[copy from B3x]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <nav class="pager" aria-label="Move from Words and tone of voice to another section">
+    <a class="kit-btn pager-back" href="#icons" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Icons</a>
+    <a class="kit-btn kit-primary pager-next" href="#buttons" rel="next">Next: Buttons<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="buttons" aria-labelledby="buttons-h">
+  <h2 id="buttons-h">Buttons</h2>
+  <div class="prose">
+    <p>Playbook 5.1, from GOV.UK and Backpack.</p>
+    <ul>
+      <li>One primary button per screen. Cancel, Reset, Clear and Preview are links, not buttons.</li>
+      <li>Styles: primary, secondary, link and destructive. Default and large sizes. 8px radius on every size and style.</li>
+      <li><strong>No greyed-out buttons anywhere:</strong> hide a button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress.</li>
+      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are B3x's exception.</li>
+      <li>A delete needs a confirmation step: type "delete" to confirm.</li>
+      <li>Arrows only for Back and Next, or when the button leaves for another site.</li>
+      <li>Toggles keep a constant label and carry state in <code>aria-pressed</code>. A button never sits inside a link.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <div class="kit-row" style="margin-top:0">
+      <button type="button" class="kit-btn kit-primary" data-demo="Primary pressed. Only one of these per screen."><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8v14z"/></svg>Sign in</button>
+      <button type="button" class="kit-btn" data-demo="Secondary pressed."><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>Take the test again</button>
+      <button type="button" class="kit-btn kit-danger" data-demo="Destructive pressed. It stays active, and the next step asks for the word delete."><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>Delete my account</button>
+      <button type="button" class="kit-btn kit-quiet" data-demo="Cancel is a link-style button.">Cancel</button>
+    </div>
+    <p id="btn-out" role="status" style="margin:16px 0 0;min-height:1.6em"></p>
+    <h3 style="margin-top:16px">Back and Next</h3>
+    <p>At the foot of a step-by-step flow or a long guide. Back is an outlined secondary button with a left arrow, on the left. Next is the primary button with a right arrow, on the right. Each names where it goes. Every section of this page ends with a pair.</p>
+  </div>
+  <nav class="pager" aria-label="Move from Buttons to another section">
+    <a class="kit-btn pager-back" href="#words" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Words and tone of voice</a>
+    <a class="kit-btn kit-primary pager-next" href="#links" rel="next">Next: Links and footer<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="links" aria-labelledby="links-h">
+  <h2 id="links-h">Links and footer</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.2. Underline every text link and link-style button, with room below the underline so it never touches g, j, p, q or y. The line is 2px, set 0.3em below the text, and 3px on hover. Skip-ink breaks it around any descender it would still meet.</li>
+      <li>A link that opens a new tab has <code>target="_blank" rel="noopener"</code>, the words "(opens in a new tab)", and a small external-link icon on the right, marked <code>aria-hidden</code>.</li>
+      <li>Plain text links show those words. Button-style and icon-style links keep them for screen readers only.</li>
+      <li>Footer: a bordered tip box with a ☕, the line "Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip." and a "Treat Becks to a cup of tea" button. Then Privacy and contact. All at body text size.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <p><a href="https://ko-fi.com/afterdarkdesigns?ref=playbook" target="_blank" rel="noopener">A plain external link (opens in a new tab)<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></a></p>
+    <p><a href="#links">An internal link, no icon</a></p>
+    <footer class="kit-footer" style="border-top:1px solid var(--kit-line);margin-top:16px">
+      <div class="kit-footer-tip">
+        <span class="kit-footer-cup" aria-hidden="true">☕</span>
+        <p>Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip.</p>
+        <a class="kit-kofi" href="https://ko-fi.com/afterdarkdesigns?ref=footer" target="_blank" rel="noopener">Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+      </div>
+      <p><a href="#privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="#links">Contact</a></p>
+    </footer>
+  </div>
+  <nav class="pager" aria-label="Move from Links and footer to another section">
+    <a class="kit-btn pager-back" href="#buttons" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Buttons</a>
+    <a class="kit-btn kit-primary pager-next" href="#forms" rel="next">Next: Password and sign-in fields<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="forms" aria-labelledby="forms-h">
+  <h2 id="forms-h">Password and sign-in fields</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.3. A visible label above every field, never a placeholder alone.</li>
+      <li>The password shows by default, with a "Hide password" toggle. Minimum 10 characters for app accounts.</li>
+      <li>On submit the field switches to hidden, so browsers and password managers offer to save it. If the password is wrong, the shown state comes back.</li>
+      <li>A real form with a hidden username field and <code>autocomplete="current-password"</code>. Typing aids off. Spaces trimmed.</li>
+      <li>While checking: "Checking password, please wait." in a status region.</li>
+      <li>Wrong password: "That password is not right. Please check it and try again.", with the field marked invalid and focus returned to it.</li>
+      <li>An "I've forgotten my password" link on every sign-in form. Never store or log a password.</li>
+    </ul>
+  </div>
+  <div class="demo" id="form-demo">
+    <p class="demo-label">Live demo (the password is "correct horse battery")</p>
+    <div id="form-msg" tabindex="-1" hidden></div>
+    <form id="pw-form" novalidate>
+      <input type="text" name="username" autocomplete="username" value="demo" readonly hidden>
+      <div class="kit-field">
+        <label for="pw">Password</label>
+        <p class="kit-error" id="pw-err" hidden></p>
+        <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-err">
+        <label class="kit-show-pw"><input type="checkbox" id="pw-hide"> Hide password</label>
+      </div>
+      <button type="submit" class="kit-btn kit-primary" style="min-height:48px"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8v14z"/></svg>Sign in</button>
+      <p style="margin-top:16px"><a href="#forms" data-demo-link>I've forgotten my password</a></p>
+      <p id="pw-status" role="status"></p>
+    </form>
+  </div>
+  <nav class="pager" aria-label="Move from Password and sign-in fields to another section">
+    <a class="kit-btn pager-back" href="#links" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Links and footer</a>
+    <a class="kit-btn kit-primary pager-next" href="#messages" rel="next">Next: Failure and success messages<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="messages" aria-labelledby="messages-h">
+  <h2 id="messages-h">Failure and success messages</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.4. Every message has a friendly graphic, a bold lead word, and words saying what happened and what to do.</li>
+      <li>Failure: a pale blue face, then "Oops!" and a clear sentence saying what to correct. Solid red border.</li>
+      <li>Success: a yellow thumbs up 👍, then "Good job!" and a short sentence. Solid dark green border, the same weight.</li>
+      <li>Failures use <code>role="alert"</code> and move focus to the first problem. Success uses <code>role="status"</code> and never takes focus. Graphics are decoration; the words carry the meaning.</li>
+      <li>Errors read as plain words, then the code in brackets.</li>
+    </ul>
+  </div>
+  <p class="note">Apps use the rawpixel face for failures. Its licence does not allow the image files to be shared, so this page shows 😢 as a stand-in. Apps credit "Image by rawpixel.com on Magnific" in their credits page or footer.</p>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <div class="kit-message kit-message-error" role="alert"><span class="kit-message-icon kit-emoji-icon" aria-hidden="true">😢</span><p><strong>Oops!</strong> Enter an email address in the correct format, like name@example.com (auth/invalid-email)</p></div>
+    <div class="kit-message kit-message-success" role="status"><span class="kit-message-icon kit-emoji-icon" aria-hidden="true">👍</span><p><strong>Good job!</strong> You're signed in.</p></div>
+  </div>
+  <nav class="pager" aria-label="Move from Failure and success messages to another section">
+    <a class="kit-btn pager-back" href="#forms" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Password and sign-in fields</a>
+    <a class="kit-btn kit-primary pager-next" href="#banners" rel="next">Next: Banners and notifications<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="banners" aria-labelledby="banners-h">
+  <h2 id="banners-h">Banners and notifications</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.5. Four banner types from Backpack: Info, Success, Warning and Error. Each only for its own kind of message. No extra decoration or colours.</li>
+      <li>Notification types from IBM Carbon: inline (beside the item, stays until fixed or dismissed), toast (a short system update), and actionable (one optional button, used sparingly).</li>
+      <li>Toasts sit at the top right, newest on top, and always have a close button. Only one banner at a time, never sticky.</li>
+      <li>Critical messages never clear on a timer. A dismissible banner never holds anything needed to finish a task. No links in a banner's default state.</li>
+      <li>Every message says what happened and what to do next. Dismissed notices stay hidden on that device.</li>
+    </ul>
+    <p>Banner wording: [copy from B3x].</p>
+  </div>
+  <nav class="pager" aria-label="Move from Banners and notifications to another section">
+    <a class="kit-btn pager-back" href="#messages" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Failure and success messages</a>
+    <a class="kit-btn kit-primary pager-next" href="#progress" rel="next">Next: Progress<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="progress" aria-labelledby="progress-h">
+  <h2 id="progress-h">Progress</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.6. Say what is happening in plain words, with numbers where known. Never a blank screen or an unexplained spinner. Show it for anything over about a second.</li>
+      <li>Bold line: "Busy uploading 14 files." Then the calm line: "Breathe, hydrate, have a little wiggle."</li>
+      <li>Amount known: a winding path fills while 14 cat paw prints weave from side to side of it, like a curious cat following the line. They cross the line but never sit on it. The percentage is large, in the top right.</li>
+      <li>Amount unknown: the paw prints appear one by one along the bottom in a slow loop.</li>
+      <li>At 100 per cent the progress becomes a Done message, such as "Done! 14 files uploaded", with a small black-and-white cat that blinks now and then. If the job failed, show a failure message instead.</li>
+      <li>Reduced motion: no looping, fading or blinking. No fake progress, ever.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo (slide to 14 to see Done)</p>
+    <div class="modes" role="group" aria-label="Progress type">
+      <button type="button" class="kit-btn" id="mode-known" aria-pressed="true"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>Amount known</button>
+      <button type="button" class="kit-btn" id="mode-unknown" aria-pressed="false"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>Amount unknown</button>
+    </div>
+    <div class="range-row" id="range-row">
+      <label for="pr-range">Files done: <output id="pr-out">7</output> of 14</label>
+      <input type="range" id="pr-range" min="0" max="14" value="7">
+    </div>
+    <div id="pr-host"></div>
+  </div>
+  <nav class="pager" aria-label="Move from Progress to another section">
+    <a class="kit-btn pager-back" href="#banners" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Banners and notifications</a>
+    <a class="kit-btn kit-primary pager-next" href="#expand" rel="next">Next: Expandable and fading text<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="expand" aria-labelledby="expand-h">
+  <h2 id="expand-h">Expandable and fading text</h2>
+  <div class="prose">
+    <h3 style="margin-top:0">Expandable (5.7)</h3>
+    <ul>
+      <li>Fold long lists and secondary text behind the browser's own <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. No custom accordion.</li>
+      <li>Summary in Source Serif 4, at least 1.5rem, with the whole row tappable. A "+" that becomes "−", as decoration.</li>
+      <li>Closed by default. It opens by itself only when a link points straight at it.</li>
+      <li>Never hides the main action, errors, or anything needed to finish a task. One level only. Several on a page are independent.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <details class="kit-expandable"><summary>Key features</summary><ul><li>Free with no ads</li><li>Cookieless analytics</li><li>Offline-first where the app allows</li></ul></details>
+  </div>
+  <div class="prose">
+    <h3>Fading text with Show more (5.8)</h3>
+    <ul>
+      <li>For one long block where the start is useful alone. The first few lines show, then fade, with a "Show more" button that becomes "Show less".</li>
+      <li>The fade is a hint; the words carry the meaning. All the text stays in the page for screen readers. Focus never moves.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo</p>
+    <div class="kit-readmore">
+      <div id="rm-body" class="kit-readmore-body kit-readmore-clamped" style="max-height:6em">
+        <p>Analytics is Cloudflare Web Analytics. It is cookieless: the beacon sets no cookies and stores nothing on the device. It counts page views without identifying anyone, so no consent banner is needed for analytics alone. Google Analytics is no longer used. Do not add GA4 or any other analytics that sets cookies without first adding a cookie banner. Privacy wording must stay accurate: say the analytics is cookieless and does not store anything on the device. Do not say "anonymous" unless it is true of the whole app. Custom events are not recorded, because Cloudflare counts page views only.</p>
+      </div>
+      <button type="button" class="kit-link-btn" id="rm-btn" aria-expanded="false" aria-controls="rm-body">Show more</button>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Move from Expandable and fading text to another section">
+    <a class="kit-btn pager-back" href="#progress" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Progress</a>
+    <a class="kit-btn kit-primary pager-next" href="#kofi" rel="next">Next: Ko-fi<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="kofi" aria-labelledby="kofi-h">
+  <h2 id="kofi-h">Ko-fi</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.10. The page is ko-fi.com/afterdarkdesigns. Links carry <code>?ref=&lt;placement&gt;</code>, open in a new tab and show the external-link icon. Web only, never in the Android app.</li>
+      <li>Always visible, and nowhere else: the footer tip box on every page, a small ☕ link at the top right of the header, and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
+      <li>The timed ask is an inline card, never a pop-up, and never takes focus. It shows after the 3rd completed action or 15 minutes of active use, whichever comes first, and only at a calm moment: the home page or a success screen. At most once per visit, at least 14 days apart, no more than 5 times ever. Silent for 60 days after a Ko-fi click. Never again after "I've already donated". Never mid-task, in a quiz or during sign-in.</li>
+      <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are light grey. No feedback line on the card.</li>
+      <li>The Support section is a signed note from Becks, the one place where "I" means the developer.</li>
+      <li>The same round photo of Becks in every app. Each app's own colours and fonts. Local storage only; nothing is sent anywhere.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo: the timed card</p>
+    <div id="kofi-host">
+      <section class="kit-card kit-support" aria-label="Timed Ko-fi card, Psst, do you like this app?" id="kofi-card">
+        <div class="kit-support-top">
+          <img class="kit-support-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="72" height="72">
+          <h3 class="kit-support-heading" id="kofi-card-h">Psst, do you like this app?</h3>
+        </div>
+        <p>This web app is free with no ads. If you like it, a £3 tip on Ko-fi helps cover the running costs.</p>
+        <div class="kit-row">
+          <a class="kit-btn kit-primary" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-card" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+          <button type="button" class="kit-btn kit-grey" data-kofi-hide><span aria-hidden="true">😔</span> I can't afford it right now</button>
+          <button type="button" class="kit-btn kit-grey" data-kofi-hide>I've already donated</button>
+        </div>
+      </section>
+    </div>
+    <p id="kofi-note" role="status" style="margin-top:16px"></p>
+    <button type="button" class="kit-link-btn" id="kofi-reset" hidden>Show the card again (demo only)</button>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo: the Support section and header link</p>
+    <section class="kit-card kit-support" aria-label="Support section, Psst, do you like this app?">
+      <div class="kit-support-top">
+        <img class="kit-support-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="72" height="72">
+        <h3 class="kit-support-heading" id="kofi-sup-h">Psst, do you like this app?</h3>
+      </div>
+      <p>Hey there, I'm Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. ❤</p>
+      <div class="kit-row">
+        <a class="kit-btn kit-primary" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-account" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+      </div>
+    </section>
+    <p style="margin:24px 0 8px">Header link, top right:</p>
+    <a class="kit-header-tip" style="margin-left:0" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-header" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span class="kit-header-tip-full">Free with no ads, in this economy!? </span><span>Treat Becks to a cup of tea</span> <span aria-hidden="true">↗</span><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+  </div>
+  <nav class="pager" aria-label="Move from Ko-fi to another section">
+    <a class="kit-btn pager-back" href="#expand" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Expandable and fading text</a>
+    <a class="kit-btn kit-primary pager-next" href="#tour" rel="next">Next: Screenshot tour<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+    </div>
+    <p id="kofi-note" role="status" style="margin-top:16px"></p>
+    <button type="button" class="kit-link-btn" id="kofi-reset" hidden>Show the card again (demo only)</button>
+  </div>
+</section>
+
+<section class="block" id="tour" aria-labelledby="tour-h">
+  <h2 id="tour-h">Screenshot tour</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.11. Previous and Next arrows sit over the bottom third of the screenshot, on a rounded, semi-opaque dark backing. Each is at least 44px, with a screen-reader label.</li>
+      <li>Arrows hide at the ends instead of wrapping round.</li>
+      <li>Dots are at least 16px with a clear outline. The current one is filled, so it is shown by fill, not colour. Each dot is a 44px button labelled, for example, "Screenshot 2 of 4".</li>
+      <li>The viewer keeps one fixed width, so the arrows and dots never move. No sliding animation.</li>
+    </ul>
+  </div>
+  <div class="demo">
+    <p class="demo-label">Live demo: this page's components at phone width</p>
+    <div class="tour" id="tour-box" role="group" aria-roledescription="carousel" aria-label="Phone screenshots">
+      <div class="tour-stage">
+        <img id="tour-img" src="/playbook/img/phone-messages.png" alt="" width="358" height="300">
+        <button type="button" class="tour-arrow tour-prev" id="tour-prev" aria-label="Previous screenshot"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+        <button type="button" class="tour-arrow tour-next" id="tour-next" aria-label="Next screenshot"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+      </div>
+      <p class="tour-caption" id="tour-cap" aria-live="polite"></p>
+      <div class="tour-dots" id="tour-dots"></div>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Move from Screenshot tour to another section">
+    <a class="kit-btn pager-back" href="#kofi" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Ko-fi</a>
+    <a class="kit-btn kit-primary pager-next" href="#empty" rel="next">Next: Empty states<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="empty" aria-labelledby="empty-h">
+  <h2 id="empty-h">Empty states</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 5.12, from IBM Carbon. A short, positive title, one line of body copy, and one clear action. An image is optional.</li>
+      <li>The body says why the space is empty, what to do next, and the benefit.</li>
+      <li>Always a path forward, so nobody reaches a dead end. Never a joke at an error.</li>
+      <li>Hide empty secondary sections until they have content. Use an empty state only where the main task would otherwise be blank.</li>
+    </ul>
+    <p>Empty state wording: [copy from B3x].</p>
+  </div>
+  <nav class="pager" aria-label="Move from Empty states to another section">
+    <a class="kit-btn pager-back" href="#tour" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Screenshot tour</a>
+    <a class="kit-btn kit-primary pager-next" href="#patterns" rel="next">Next: Patterns<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="patterns" aria-labelledby="patterns-h">
+  <h2 id="patterns-h">Patterns</h2>
+  <div class="prose">
+    <h3 style="margin-top:0">Screen layout (6.1)</h3>
+    <ul>
+      <li>One clear task and one primary action per screen, one <code>h1</code>, a back link on deeper pages, and a unique page title.</li>
+      <li>One tap starts the common action. Options sit behind a fold. Remember the last choice on the device. Never make people choose before doing.</li>
+      <li>On-off switches show their state in words, with the label on the left.</li>
+    </ul>
+    <h3>Calm design (6.2)</h3>
+    <p>No streaks, nudges, reminders, push notifications or guilt wording, ever. Show calm progress counts instead.</p>
+    <h3>Account and settings (6.3)</h3>
+    <p>Sign in with Google, email and password, or an email link. Guest first, with progress merged on sign-in. The account page shows who is signed in, sign out, and delete account (type "delete" to confirm).</p>
+    <h3>Feedback form (6.4)</h3>
+    <p>Two kinds: "Something to fix" and "Something nice". Sign-in required, to stop spam. Up to 2,000 characters.</p>
+    <p class="example">This app is built and maintained by one little human bean. If you spot a bug, tell us all about it and we will try to squish it. And if you have something nice to say, we love a compliment too.</p>
+    <h3>Learning apps (6.5)</h3>
+    <ul>
+      <li>Pass mark 80 per cent, never inflated. Answers show a tick or cross plus words. Never test anything not yet taught.</li>
+      <li>Reviews scheduled with FSRS on the device. After a check, one "Take the test again" button.</li>
+      <li>On a fail, the first button is Revise. "Report this fact" on every content card.</li>
+      <li>The first use of each new term in a module is bold.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Patterns to another section">
+    <a class="kit-btn pager-back" href="#empty" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Empty states</a>
+    <a class="kit-btn kit-primary pager-next" href="#privacy" rel="next">Next: Analytics and privacy<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Analytics and privacy</h2>
+  <div class="prose">
+    <ul>
+      <li>Playbook 6.6. Analytics is Cloudflare Web Analytics. It is cookieless and counts page views without identifying anyone, so <strong>there is no cookie banner</strong> and no "Change cookie settings" button.</li>
+      <li>Google Analytics is no longer used. Any app that adds a cookie must add a consent banner first.</li>
+      <li>Say the analytics is cookieless and stores nothing on the device. Do not say "anonymous" unless it is true of the whole app.</li>
+      <li>Every app has a privacy page: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with the ICO link), changes, and a "Last updated" date.</li>
+      <li>Process on the device where possible. Firestore rules deny by default. Never commit the admin email.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Analytics and privacy to another section">
+    <a class="kit-btn pager-back" href="#patterns" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Patterns</a>
+    <a class="kit-btn kit-primary pager-next" href="#dd" rel="next">Next: Do's and don'ts<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="dd" aria-labelledby="dd-h">
+  <h2 id="dd-h">Do's and don'ts</h2>
+  <div class="dd">
+    <div class="do"><h3>Look and feel</h3><ul>
+      <li>Keep text at 7:1 contrast or better.</li>
+      <li>Use the 8px grid, 12px cards and 8px buttons.</li>
+      <li>Underline every text link, with room below.</li>
+      <li>Use default yellow emoji.</li>
+      <li>Use varied skin tones, mostly women, in images.</li>
+    </ul></div>
+    <div class="dont"><h3>Look and feel</h3><ul>
+      <li>Use pale grey or small text.</li>
+      <li>Use odd spacing values.</li>
+      <li>Remove the focus ring.</li>
+      <li>Use white or pale skin tones.</li>
+      <li>Rely on colour to show state.</li>
+    </ul></div>
+    <div class="do"><h3>Behaviour</h3><ul>
+      <li>One primary action per screen.</li>
+      <li>Start the common action in one tap.</li>
+      <li>Show real progress, with words and numbers.</li>
+      <li>Warn before an accidental repeat.</li>
+      <li>Remember the last choice on the device.</li>
+    </ul></div>
+    <div class="dont"><h3>Behaviour</h3><ul>
+      <li>Grey out or disable buttons.</li>
+      <li>Add streaks, nudges, reminders or push notifications.</li>
+      <li>Show a Ko-fi pop-up, or interrupt a task.</li>
+      <li>Make icon-only buttons.</li>
+      <li>Overwrite a person's file or make duplicates.</li>
+    </ul></div>
+    <div class="do"><h3>Words</h3><ul>
+      <li>Say what is wrong and what to do next.</li>
+      <li>Add the error code in brackets.</li>
+      <li>Name Becks when the developer is meant.</li>
+      <li>Get example copy from B3x.</li>
+      <li>Praise real wins only.</li>
+    </ul></div>
+    <div class="dont"><h3>Words</h3><ul>
+      <li>Use "I" or "me" for the developer.</li>
+      <li>Use em dashes or jargon.</li>
+      <li>Blame the person.</li>
+      <li>Put a full stop after a label or button.</li>
+      <li>Invent facts or example copy.</li>
+    </ul></div>
+    <div class="do"><h3>Build and ship</h3><ul>
+      <li>Check with axe-core (AAA tags) at 390px and wide.</li>
+      <li>Post phone and desktop screenshots with each PR.</li>
+      <li>Open a draft pull request per change.</li>
+      <li>Hard refresh after a deploy (Cmd+Shift+R).</li>
+    </ul></div>
+    <div class="dont"><h3>Build and ship</h3><ul>
+      <li>Publish or deploy without asking.</li>
+      <li>Force-push, or commit secrets or the admin email.</li>
+      <li>Add cookies without a consent banner.</li>
+      <li>Put Ko-fi inside the Android app.</li>
+    </ul></div>
+  </div>
+  <nav class="pager" aria-label="Move from Do's and don'ts to another section">
+    <a class="kit-btn pager-back" href="#privacy" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Analytics and privacy</a>
+    <a class="kit-btn kit-primary pager-next" href="#check" rel="next">Next: Checklists<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="check" aria-labelledby="check-h">
+  <h2 id="check-h">Checklists</h2>
+  <div class="prose">
+    <p>Playbook chapter 9 and 7.6.</p>
+    <h3 style="margin-top:0">Before a pull request is ready</h3>
+    <ol>
+      <li>Phone and desktop screenshots in the thread.</li>
+      <li>axe-core with the AAA tags at 390px and a wide screen, including modal, fold and signed-in states.</li>
+      <li>Keyboard only, 320px wide, 200% and 400% zoom without sideways scroll.</li>
+      <li>Reduced motion, forced colours, and AAA focus appearance.</li>
+      <li>Search the text for "me", "my" and "I".</li>
+      <li>Any new copy came from B3x, or is marked "[copy from B3x]".</li>
+      <li>No greyed-out buttons, and one primary button per screen.</li>
+    </ol>
+  </div>
+  <nav class="pager" aria-label="Move from Checklists to another section">
+    <a class="kit-btn pager-back" href="#dd" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Do's and don'ts</a>
+    <a class="kit-btn kit-primary pager-next" href="#source" rel="next">Next: Where the rules live<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="source" aria-labelledby="source-h">
+  <h2 id="source-h">Where the rules live</h2>
+  <div class="prose">
+    <ul>
+      <li><code>PLAYBOOK.md</code> in bohobo101/add-pwa-kit: the full rules, the decisions log (Appendix A) and old section numbers (Appendix D).</li>
+      <li><code>components/kit.css</code>: the tokens and styles shown here.</li>
+      <li><code>CLAUDE.md</code>: the short rules every app points to.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Where the rules live to another section">
+    <a class="kit-btn pager-back" href="#check" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Checklists</a>
+  </nav>
+</section>
+
+</div>
+</main>
+<footer class="page"><div class="wrap"><p>Private page. Not for search engines. Playbook decisions up to 10 December 2026.</p></div></footer>
+
+<script>
+(function(){
+  var $=function(s,c){return(c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  function lum(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var c=[0,2,4].map(function(i){var x=parseInt(h.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  function ratio(a,b){var x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return((hi+.05)/(lo+.05)).toFixed(1)}
+  var cs=getComputedStyle(document.documentElement);
+  var tokens=[
+    ['Ink','--kit-ink','Text and dark panels','#ffffff'],
+    ['Accent','--kit-accent','Links and primary buttons','#ffffff'],
+    ['Error','--kit-error','Failure border and error text','#ffffff'],
+    ['OK','--kit-ok','Success border (not for text)','#ffffff'],
+    ['Line','--kit-line','Card borders and decorative lines (not text)','#ffffff'],
+    ['Tint','--kit-tint','Light grey buttons, with ink text','#0a1f44'],
+    ['Focus','--kit-focus','Focus ring, always with a dark outline','#0a1f44'],
+    ['Background','--kit-bg','Page and card background','#0a1f44']
+  ];
+  var ul=$('#swatches');
+  tokens.forEach(function(t){
+    var v=cs.getPropertyValue(t[1]).trim(), r=ratio(v,t[3]);
+    var li=document.createElement('li');li.className='swatch';
+    var onName=t[3]==='#ffffff'?'white':'ink';
+    var n=parseFloat(r),pass=n>=7?'AAA text pass':(n>=3?'Passes for borders and focus (3:1), not for text':'Fails');
+    li.innerHTML='<div class="chip" style="background:'+v+'" aria-hidden="true"></div><div class="info"><b>'+t[0]+'</b><code>'+t[1]+': '+v+'</code><br>'+t[2]+'<br><strong>'+r+':1</strong> against '+onName+'. '+pass+'.</div>';
+    ul.appendChild(li);
+  });
+  $$('[data-demo]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();$('#btn-out').textContent=b.getAttribute('data-demo')})});
+  var pw=$('#pw'),hide=$('#pw-hide'),form=$('#pw-form'),err=$('#pw-err'),st=$('#pw-status'),msg=$('#form-msg');
+  hide.addEventListener('change',function(){pw.type=hide.checked?'password':'text'});
+  $('[data-demo-link]').addEventListener('click',function(e){e.preventDefault();st.textContent='This is where the reset link starts.'});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var v=pw.value.trim();var wasShown=!hide.checked;pw.type='password';
+    st.textContent='Checking password, please wait.';err.hidden=true;msg.hidden=true;pw.removeAttribute('aria-invalid');
+    setTimeout(function(){
+      st.textContent='';
+      if(v!=='correct horse battery'){
+        var t='That password is not right. Please check it and try again.';
+        err.textContent=t;err.hidden=false;pw.setAttribute('aria-invalid','true');
+        msg.className='kit-message kit-message-error';msg.setAttribute('role','alert');msg.innerHTML='<span class="kit-message-icon kit-emoji-icon" aria-hidden="true">😢</span><p><strong>Oops!</strong> '+t+'</p>';msg.hidden=false;
+        if(wasShown)pw.type='text';pw.focus();
+      } else {
+        msg.className='kit-message kit-message-success';msg.setAttribute('role','status');msg.innerHTML='<span class="kit-message-icon kit-emoji-icon" aria-hidden="true">👍</span><p><strong>Good job!</strong> You’re signed in.</p>';msg.hidden=false;
+      }
+    },700);
+  });
+  var PATH='M12 64 C70 64 60 20 120 20 S170 64 228 64 S270 20 308 20';
+  var PAW='<path d="M12 11.5c-4.6 0-6.6 4.6-5.2 7.4 1.2 2.4 3.4 1.4 5.2 1.4s4 1 5.2-1.4c1.4-2.8-.6-7.4-5.2-7.4z" fill="currentColor"/><ellipse cx="4.2" cy="9.6" rx="2" ry="2.8" transform="rotate(-22 4.2 9.6)" fill="currentColor"/><ellipse cx="9" cy="4.6" rx="2" ry="2.8" transform="rotate(-6 9 4.6)" fill="currentColor"/><ellipse cx="15" cy="4.6" rx="2" ry="2.8" transform="rotate(6 15 4.6)" fill="currentColor"/><ellipse cx="19.8" cy="9.6" rx="2" ry="2.8" transform="rotate(22 19.8 9.6)" fill="currentColor"/>';
+  var CAT='<svg class="kit-cat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false"><g fill="#333" stroke="#333" stroke-width="4" stroke-linejoin="round"><path d="M14 36 L16 10 L40 20 Z"/><path d="M82 36 L80 10 L56 20 Z"/></g><rect x="8" y="16" width="80" height="74" rx="24" fill="#333"/><g fill="#fff"><ellipse class="kit-cat-eye" cx="33" cy="52" rx="4.5" ry="5.5"/><ellipse class="kit-cat-eye" cx="63" cy="52" rx="4.5" ry="5.5"/><path d="M43 61 H53 L48 67 Z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M48 68 Q45 74 39 72"/><path d="M48 68 Q51 74 57 72"/><path d="M12 60 L28 63"/><path d="M12 70 L28 67"/><path d="M84 60 L68 63"/><path d="M84 70 L68 67"/></g></svg>';
+  var host=$('#pr-host'),mode='known',spots=null;
+  function getSpots(){
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 320 84');
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',PATH);svg.appendChild(p);svg.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.appendChild(svg);
+    var len=p.getTotalLength(),out=[];
+    var N=14,S=[];for(var k=0;k<=400;k++){S.push(p.getPointAtLength(k/400*len))}
+    function atX(x){var lo=0,hi=len;for(var j=0;j<30;j++){var m=(lo+hi)/2;if(p.getPointAtLength(m).x<x)lo=m;else hi=m}return lo}
+    function dmin(x,y){var d=1e9;S.forEach(function(q){var e=Math.hypot(q.x-x,q.y-y);if(e<d)d=e});return d}
+    var x0=S[0].x+8,x1=S[S.length-1].x-6,pts=[];
+    for(var i=0;i<N;i++){var x=x0+(x1-x0)*(i+.5)/N,L=atX(x),a=p.getPointAtLength(L),off=30*Math.sin(i*1.05+.6);if(Math.abs(off)<22)off=off<0?-22:22;var y=a.y+off+(i%2?3:-3),dir=off<0?-1:1;for(var g=0;g<20&&dmin(x,y)<22;g++)y+=2*dir;pts.push({t:L/len*100,x:x,y:y})}
+    pts.forEach(function(q,i){var A=pts[Math.max(0,i-1)],B=pts[Math.min(pts.length-1,i+1)];q.deg=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;out.push(q)});
+    document.body.removeChild(svg);return out;
+  }
+  function renderProgress(){
+    var done=+$('#pr-range').value,total=14,pct=Math.floor(done/total*100);
+    if(mode==='known'&&done>=total){host.innerHTML='<div class="kit-message kit-message-success kit-done" role="status">'+CAT+'<p><strong>Done! 14 files uploaded</strong></p></div>';return}
+    var detail=mode==='known'?'Busy uploading '+total+' files.':'Busy uploading your files.';
+    var h='<div class="kit-progress'+(mode==='known'?' kit-progress-path':'')+'" role="status" aria-live="polite"><p><strong>'+detail+'</strong></p><p>Breathe, hydrate, have a little wiggle.</p>';
+    if(mode==='known'){
+      spots=spots||getSpots();
+      h+='<progress class="kit-sr-only" max="100" value="'+pct+'" aria-label="'+detail+'"></progress><svg class="kit-path" viewBox="0 -34 320 152" aria-hidden="true" focusable="false"><path class="kit-path-track" d="'+PATH+'" pathLength="100"/><path class="kit-path-fill" d="'+PATH+'" pathLength="100" stroke-dasharray="'+pct+' 100"/>';
+      spots.forEach(function(s){h+='<g class="kit-paw" data-on="'+(pct>=s.t)+'" transform="translate('+s.x.toFixed(1)+' '+s.y.toFixed(1)+') rotate('+(s.deg+90).toFixed(1)+') translate(-12 -12)">'+PAW+'</g>'});
+      h+='</svg><span class="kit-progress-num">'+pct+'%</span>';
+    } else {
+      h+='<span class="kit-paws" aria-hidden="true">';
+      for(var i=0;i<7;i++)h+='<svg class="kit-paw" viewBox="0 0 24 24" width="24" height="24" focusable="false">'+PAW+'</svg>';
+      h+='</span>';
+    }
+    host.innerHTML=h+'</div>';
+  }
+  $('#pr-range').addEventListener('input',function(){$('#pr-out').textContent=this.value;renderProgress()});
+  function setMode(m){mode=m;$('#mode-known').setAttribute('aria-pressed',m==='known');$('#mode-unknown').setAttribute('aria-pressed',m==='unknown');$('#range-row').hidden=m!=='known';renderProgress()}
+  $('#mode-known').addEventListener('click',function(){setMode('known')});
+  $('#mode-unknown').addEventListener('click',function(){setMode('unknown')});
+  renderProgress();
+  var rmb=$('#rm-body'),rbtn=$('#rm-btn');
+  rbtn.addEventListener('click',function(){var open=rbtn.getAttribute('aria-expanded')!=='true';rbtn.setAttribute('aria-expanded',open);rbtn.textContent=open?'Show less':'Show more';rmb.classList.toggle('kit-readmore-clamped',!open);rmb.style.maxHeight=open?'':'6em'});
+  var card=$('#kofi-card'),note=$('#kofi-note'),reset=$('#kofi-reset');
+  $$('[data-kofi-hide]').forEach(function(b){b.addEventListener('click',function(){card.hidden=true;note.textContent='Message hidden.';reset.hidden=false;reset.focus()})});
+  reset.addEventListener('click',function(){card.hidden=false;note.textContent='';reset.hidden=true});
+  var SHOTS=[
+    ['/playbook/img/phone-messages.png','Phone-width screenshot: a failure message with a sad face and Oops, and a success message with a thumbs up and Good job','Messages'],
+    ['/playbook/img/phone-progress.png','Phone-width screenshot: progress box saying Busy uploading 14 files, with paw prints weaving along a winding path and the percentage in the top right','Progress'],
+    ['/playbook/img/phone-kofi.png','Phone-width screenshot: the Ko-fi card with Becks’s photo, the heading Psst, do you like this app?, and three buttons','Ko-fi card'],
+    ['/playbook/img/phone-form.png','Phone-width screenshot: the password field with a Hide password toggle and a Sign in button','Password field']
+  ];
+  var cur=0,img=$('#tour-img'),cap=$('#tour-cap'),dots=$('#tour-dots'),prev=$('#tour-prev'),next=$('#tour-next');
+  SHOTS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='tour-dot';b.setAttribute('aria-label','Screenshot '+(i+1)+' of '+SHOTS.length);b.innerHTML='<span></span>';b.addEventListener('click',function(){show(i)});dots.appendChild(b)});
+  function show(i){cur=i;img.src=SHOTS[i][0];img.alt=SHOTS[i][1];cap.textContent=SHOTS[i][2]+', '+(i+1)+' of '+SHOTS.length;prev.hidden=i===0;next.hidden=i===SHOTS.length-1;$$('.tour-dot',dots).forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')})}
+  prev.addEventListener('click',function(){show(cur-1);if(prev.hidden)next.focus()});
+  next.addEventListener('click',function(){show(cur+1);if(next.hidden)prev.focus()});
+  $('#tour-box').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'&&cur>0)show(cur-1);if(e.key==='ArrowRight'&&cur<SHOTS.length-1)show(cur+1)});
+  show(0);
+})();
+</script>
+</body>
+</html>
