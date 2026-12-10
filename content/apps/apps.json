@@ -100,7 +100,7 @@
     },
     {
       "title": "Cello Positions",
-      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses Google Analytics 4 only after you give consent.",
+      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses cookieless Cloudflare Web Analytics, so there is no cookie bar.",
       "featuresTitle": "Key features",
       "features": [
         "A course for each string (C, G, D, A): a hand-position introduction, practice sessions, then combined sessions with the strings already learnt.",
