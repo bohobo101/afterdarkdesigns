@@ -6,6 +6,13 @@
   "workNote": "Client names and artefacts are anonymised. Full extracts available on request.",
   "projects": [
     {
+      "label": "Personal project · 2026",
+      "title": "Shrunken Head PDF",
+      "summary": "I built a free tool that makes PDFs smaller without uploading them. Everything runs on the user’s own computer, and it picks the smallest sensible size for each file.",
+      "role": "My role: I designed and built the tool, from the compression approach to the sign-in and Google Drive import.",
+      "outcome": "Outcome: a live tool that keeps original files unchanged and saves a smaller copy alongside them."
+    },
+    {
       "label": "Global pharma · 2023–2026",
       "title": "Clinical safety service redesign",
       "summary": "I rebuilt the safety reporting service behind up to 150 concurrent trials a year across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
