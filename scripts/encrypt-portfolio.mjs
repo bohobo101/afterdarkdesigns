@@ -50,6 +50,7 @@ const payload = JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct), n: ITER }
 const email = JSON.parse(readFileSync('content/site/home.json', 'utf8')).email;
 const gate = `<div class="gate" id="gate">
   <h1>Portfolio</h1>
+  <p>Selected work, apps I have built, writing credits and how I work.</p>
   <p>This page is private. Please enter the password to view it.</p>
   <form id="gate-form" method="post" action="#" autocomplete="on">
     <input class="sr-only" type="text" name="username" value="portfolio" autocomplete="username" readonly tabindex="-1" aria-hidden="true" />
@@ -71,16 +72,17 @@ const gate = `<div class="gate" id="gate">
   var pw=document.getElementById('pw'),btn=document.getElementById('gate-btn'),st=document.getElementById('gate-status');
   document.getElementById('hide-pw').addEventListener('change',function(e){pw.type=e.target.checked?'password':'text';});
   f.addEventListener('submit',async function(e){
-    e.preventDefault();msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
+    e.preventDefault();pw.type='password';msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
     try{
       var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.trim()),'PBKDF2',false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
       var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(P.i)},key,d(P.c));
-      st.textContent='';var main=document.getElementById('main');
-      main.innerHTML=new TextDecoder().decode(pt);
-      var h=main.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
+      if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:'portfolio',password:pw.value.trim(),name:'Portfolio'}));}catch(_){}}
+      st.textContent='';var g=document.getElementById('gate');var out=document.createElement('div');out.id='portfolio-content';out.innerHTML=new TextDecoder().decode(pt);
+      g.style.display='none';g.after(out);
+      var h=out.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
     }catch(err){
-      st.textContent='';btn.disabled=false;pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
+      st.textContent='';btn.disabled=false;pw.type=document.getElementById('hide-pw').checked?'password':'text';pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
     }
   });
 })();

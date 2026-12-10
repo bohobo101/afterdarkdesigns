@@ -1,6 +1,5 @@
 ---
 title: Short fiction
-kind: Published in magazines and anthologies
 order: 2
 ---
 - Wicked Shadow Press, ‘Christmas of the Dead: Secret Santa Anthology 2026’

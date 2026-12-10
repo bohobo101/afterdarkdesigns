@@ -1,0 +1,179 @@
+{
+  "apps": [
+    {
+      "title": "Learn Mauritian Creole",
+      "summary": "Learn Mauritian Creole is an installable web app (PWA) for adults learning to speak Mauritian Creole (Kreol Morisien). It is built with Next.js, TypeScript and Tailwind CSS, and packaged as an Android app with Capacitor.",
+      "featuresTitle": "Key features",
+      "features": [
+        "18 levels across 5 stages, with lesson content held as JSON rather than hard-coded",
+        "Units that combine vocabulary, a grammar point, pronunciation, a dialogue and drills",
+        "Word cards showing Creole, English, French-origin and phonetic spellings, each toggled on demand",
+        "Scored drills with an 80% pass mark and feedback on mistake patterns",
+        "Correction rounds that target recurring slips",
+        "Checkpoint tests per level, with a progress log",
+        "Timed revision using Leitner-style spaced repetition",
+        "A Mauritius progress map and a cultural fact for each unit",
+        "Sign-in with Google, email, or email link, with progress saved locally and to Firestore",
+        "Approved native-speaker audio contributors who record word clips"
+      ],
+      "note": "The app deliberately has no streaks, reminders or notifications.",
+      "links": [
+        {
+          "label": "Open Learn Mauritian Creole",
+          "url": "https://mauritiancreole.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": [
+        {
+          "file": "learn-mauritian-creole.png",
+          "alt": "Phone screen of the app showing the Learn tab, a Start here card for Level 1, Greetings and who is who, and a Fact of the day about the dodo."
+        },
+        {
+          "file": "learn-mauritian-creole-unit.png",
+          "alt": "Phone screen of the app showing the unit What happened, with a card about Aapravasi Ghat, a grammar note on ti and finn, and examples with phonetic spelling."
+        },
+        {
+          "file": "learn-mauritian-creole-word-card.png",
+          "alt": "Phone screen of the app showing the word card for ti, which marks the past, with its English translation, French origin and an uncertain origin label."
+        },
+        {
+          "file": "learn-mauritian-creole-start.png",
+          "alt": "Phone screen of the app's Learn tab, with a Start here card for Level 1, Greetings and who is who, a Revise for 5 minutes button and a Fact of the day."
+        },
+        {
+          "file": "learn-mauritian-creole-all-levels.png",
+          "alt": "Phone screen of the app showing All levels: five coloured stages from Foundations to Mastery, with a short description of each."
+        },
+        {
+          "file": "learn-mauritian-creole-everyday-fluency.png",
+          "alt": "Phone screen of the app showing the Everyday Fluency stage, with levels 5 to 7 listed, including Level 5, The past, which is in progress."
+        },
+        {
+          "file": "learn-mauritian-creole-places.png",
+          "alt": "Phone screen of the app's Guide tab showing Places, with cards for Port Louis, Aapravasi Ghat, Pamplemousses Botanical Garden and Eureka House."
+        }
+      ]
+    },
+    {
+      "title": "Shrunken Head PDF",
+      "summary": "Shrunken Head PDF is a free tool that makes PDF files smaller. Sign in to Google Drive, pick your files and shrink them.\nAll compression happens in your own browser, and files are never uploaded to a server, so private documents stay on your computer.",
+      "featuresTitle": "Key features",
+      "features": [
+        "Three compression levels: Maximum, Medium and Least. A Quick compress button applies Maximum and greyscale in one click.",
+        "Optional greyscale for each file, which saves extra space on scanned pages.",
+        "A clear file table showing sizes and how much each file saves.",
+        "A preview of each compression level before you choose.",
+        "Save next to the original, or into a new folder.",
+        "Originals are renamed with a ToBeDeleted_ prefix rather than overwritten, so you can check the result first.",
+        "Google Drive sign-in and file picker.",
+        "Built for everyone: plain language, WCAG 2.2 AAA accessibility, works on phones, and follows GOV.UK design patterns."
+      ],
+      "note": "The code is open source under the AGPL-3.0 licence.",
+      "links": [
+        {
+          "label": "Open Shrunken Head PDF",
+          "url": "https://shrunken.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": [
+        {
+          "file": "shrunken-head-pdf.png",
+          "alt": "Phone screen of Shrunken Head PDF with the stitched cartoon mascot, the Add files from Google Drive and Add files to compress buttons, and the three How it works steps."
+        },
+        {
+          "file": "shrunken-head-home.png",
+          "alt": "Home screen of Shrunken Head PDF, with the title, a short description and an Add files to compress button."
+        },
+        {
+          "file": "shrunken-head-compression-levels.png",
+          "alt": "Compression level table for one PDF of 865 KB: Max gives 327 KB, 62% smaller; Medium gives 399 KB; Least gives 424 KB. A Compress 1 file button is below."
+        },
+        {
+          "file": "shrunken-head-quick-compress-new.png",
+          "alt": "Quick compress panel: one file goes from 865 KB to 327 KB, 62% smaller, with greyscale picked and a Compress 1 file button."
+        },
+        {
+          "file": "shrunken-head-compression-one-file.png",
+          "alt": "Compression level table for one PDF of 54.8 KB: Max gives 16.1 KB, 71% smaller; Medium gives 17.0 KB, 69% smaller; Least gives 21.1 KB, 62% smaller. Greyscale is ticked and a Compress 1 file button is below."
+        }
+      ]
+    },
+    {
+      "title": "Cello Positions",
+      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses cookieless Cloudflare Web Analytics, so there is no cookie bar.",
+      "featuresTitle": "Key features",
+      "features": [
+        "A course for each string (C, G, D, A): a hand-position introduction, practice sessions, then combined sessions with the strings already learnt.",
+        "Finger and note charts for each string, with extended fingers marked and read aloud for screen readers.",
+        "Lessons grouped by position. First position is live, and half position is in review.",
+        "Play-along pieces (19 so far), each with a 'Ready to play' status.",
+        "A full-screen scrolling score with keyboard exit, and labelled volume controls.",
+        "Accessible and responsive throughout, with an optional Ko-fi tip."
+      ],
+      "links": [
+        {
+          "label": "Open Cello Positions",
+          "url": "https://cello.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": [
+        {
+          "file": "cello-positions-dashboard.png",
+          "alt": "Dashboard of Cello Positions, with a Start here card for D string: hand position and notes, and progress for lessons, practice time, streak and pieces ready to play."
+        },
+        {
+          "file": "cello-positions-unit.png",
+          "alt": "D string lesson in Cello Positions: a fingering chart of all four strings with the D string notes E3, F3, F♯3 and G3 marked, beside hand-position tips."
+        },
+        {
+          "file": "cello-positions-lessons.png",
+          "alt": "Lessons: 1st position page in Cello Positions, explaining that you learn one string at a time, with the D string steps listed below."
+        },
+        {
+          "file": "cello-positions-pieces.png",
+          "alt": "Pieces page in Cello Positions, with cards for Hot Cross Buns, Au clair de la lune and Largo, each showing how many notes are mastered."
+        }
+      ]
+    },
+    {
+      "title": "Sports Massage Anatomy",
+      "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. Module 1 (Foundations) is live, and more lessons are being written and checked. No adverts.",
+      "featuresTitle": "Key features",
+      "features": [
+        "Short lessons with picture prompts and memory aids",
+        "Quizzes after each section, with explanations for every answer",
+        "Spaced review of the topics you find tricky",
+        "Settings for reading comfort, including a dyslexia-friendly font and read-aloud",
+        "Free, with no adverts"
+      ],
+      "links": [
+        {
+          "label": "Sports Massage Anatomy",
+          "url": "https://sports-massage.afterdarkdesigns.co.uk/"
+        }
+      ],
+      "images": [
+        {
+          "file": "sports-massage-lessons.png",
+          "alt": "Lessons screen on a phone, listing Module 1: Foundations with three lessons, each with its length and status."
+        },
+        {
+          "file": "sports-massage-lesson.png",
+          "alt": "Lesson screen on a phone, showing lesson 1.1, The anatomical position, with the text 'anatomical position' highlighted."
+        },
+        {
+          "file": "sports-massage-review.png",
+          "alt": "Questions to revisit screen on a phone, saying there is nothing to revisit right now."
+        },
+        {
+          "file": "sports-massage-settings.png",
+          "alt": "Settings screen on a phone, with Reading options for dyslexia-friendly text and reading muscle facts aloud, both switched off."
+        },
+        {
+          "file": "sports-massage-home.png",
+          "alt": "Home screen of Sports Massage Anatomy on a phone, showing a dark blue drop with a line drawing of a figure, and the Start learning card."
+        }
+      ]
+    }
+  ]
+}

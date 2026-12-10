@@ -13,6 +13,13 @@
       "outcome": "Outcome: a live app that takes learners from greetings to native-register speech, one level at a time."
     },
     {
+      "label": "Personal project · 2026",
+      "title": "Shrunken Head PDF",
+      "summary": "I built a free tool that makes PDFs smaller without uploading them. Everything runs on the user’s own computer, and it picks the smallest sensible size for each file.",
+      "role": "My role: I designed and built the tool, from the compression approach to the sign-in and Google Drive import.",
+      "outcome": "Outcome: a live tool that keeps original files unchanged and saves a smaller copy alongside them."
+    },
+    {
       "label": "Global pharma · 2023–2026",
       "title": "Clinical safety service redesign",
       "summary": "I rebuilt the safety reporting service behind up to 150 concurrent trials a year across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
@@ -50,7 +57,7 @@
     },
     {
       "label": "Medical device software · 2019–2022",
-      "title": "Computer game therapy for stereoptic vision",
+      "title": "Computer game therapy for stereopsis (3D depth perception from having two eyes work together)",
       "summary": "I led the UX on a Software as a Medical Device prescription game for amblyopia, built in partnership with McGill University and Ubisoft.",
       "role": "My role: Running the feasibility study, investigating the proof of concept technology, leading the design thinking workshops with users involved. Creating the proof of concept for the first clinical trial.",
       "outcome": "Outcome: A proof of concept study ready for clinical trials.",
@@ -65,6 +72,50 @@
       "outcome": "Outcome: Improved user experience on the trading platform.",
       "image": "investor-platform.png",
       "imageAlt": "Trading platform shown on a tablet, laptop and phone."
+    }
+  ],
+  "appsTitle": "Apps I have built",
+  "creditsTitle": "Writing credits",
+  "creditGroups": [
+    {
+      "title": "Short fiction",
+      "note": "Published in magazines and anthologies",
+      "items": [
+        "Wicked Shadow Press, ‘Christmas of the Dead: Secret Santa Anthology 2026’",
+        "Red Raven Books, ‘Christmas Special Edition 2026’",
+        "GossamerWight Literary Magazine, quarterly digital anthology ‘Deep Roots’, October 2026",
+        "River River Journal, 2021",
+        "Inlandia, 2020"
+      ]
+    },
+    {
+      "title": "Awards and recognition",
+      "items": [
+        "Honourable mention, L. Ron Hubbard Writers of the Future Contest, third quarter 2026",
+        "Nominated for the Pushcart Prize, 2021",
+        "Shortlisted for the Bridport Prize, 2021",
+        "Longlisted for the Fiction Factory Short Story Competition, 2021",
+        "Shortlisted for the Exeter Short Story Prize, 2020"
+      ]
+    },
+    {
+      "title": "Poetry",
+      "note": "Published in literary magazines",
+      "layout": "paragraph",
+      "items": [
+        "The Elevation Review, January 2023",
+        "Clepsydra Literary and Art Magazine, January 2023",
+        "The Elevation Review, National Poetry Month Special Edition, April 2022",
+        "Progenitor Art and Literary Journal, March 2022",
+        "Pensive Literary Journal, November 2021",
+        "Sad Girls’ Club, May 2021",
+        "Diaspora Baby Blues, March 2021",
+        "The Elevation Review, February 2021",
+        "Rigorous Literary Magazine, 2020",
+        "West Trade Review, 2020",
+        "Route 7 Review, 2020"
+      ],
+      "extra": "Featured in The Best New British and Irish Poets 2019 to 2021. The anthology reached Amazon UK’s top 100 bestselling poetry anthologies in August 2021."
     }
   ],
   "howTitle": "How I work",

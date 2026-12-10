@@ -1,4 +1,5 @@
 ---
+import smHome from '../assets/apps/sports-massage-home.png';
 import '../styles/global.css';
 import home from '../../content/site/home.json';
 import { Picture, getImage } from 'astro:assets';
@@ -38,6 +39,8 @@ const person = {
   <meta name="description" content={description} />
   <link rel="canonical" href={site + '/'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="/nav.js" defer></script>
+  <script src="/analytics.js" data-token="8781240a42f74934b0736c5c8c60b366" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="After Dark Designs" />
@@ -61,8 +64,9 @@ const person = {
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <a href="#top" class="mark">After Dark Designs</a>
-    <nav aria-label="Main">
-      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="#app">Creole app</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <a href="#ux">UX</a><a href="#writing">Writing</a><a href="#art">Art</a><a href="#comedy">Comedy</a><a href="/apps">Apps</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -137,9 +141,13 @@ const person = {
     </section>
 
     <section id="app" class="block feature">
-      <h2><span aria-hidden="true">V.</span> {home.appTitle}</h2>
+      <h2><span aria-hidden="true">V.</span> <a href="/apps">{home.appTitle}</a></h2>
       {home.appText.split("\n\n").map((t) => <p>{t}</p>)}
-      <a class="btn" href={home.appUrl}>Open the Learn Mauritian Creole app</a>
+      <div class="sm-home">
+        <h3><a href="/apps">Sports Massage Anatomy</a></h3>
+        <p>Learn the anatomy and physiology behind sports massage, a little at a time.</p>
+        <img src={smHome.src} width={smHome.width} height={smHome.height} alt="Home screen of Sports Massage Anatomy on a phone, showing a dark blue drop with a line drawing of a figure, and the Start learning card." loading="lazy" />
+      </div>
     </section>
 
     <section id="about" class="block narrow">
