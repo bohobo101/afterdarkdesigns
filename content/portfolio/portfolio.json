@@ -7,6 +7,13 @@
   "projects": [
     {
       "label": "Personal project · 2026",
+      "title": "Mauritian Creole learning app",
+      "summary": "I designed and built a free app for learning Mauritian Creole, with 18 levels from first words to fluency.",
+      "role": "My role: I designed and built the app, from the lesson structure to the revision and progress features.",
+      "outcome": "Outcome: a live app that takes learners from greetings to native-register speech, one level at a time."
+    },
+    {
+      "label": "Personal project · 2026",
       "title": "Shrunken Head PDF",
       "summary": "I built a free tool that makes PDFs smaller without uploading them. Everything runs on the user’s own computer, and it picks the smallest sensible size for each file.",
       "role": "My role: I designed and built the tool, from the compression approach to the sign-in and Google Drive import.",
