@@ -62,6 +62,8 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .lightbox img{display:block;max-width:100%;max-height:calc(96vh - 9rem);width:auto;height:auto;object-fit:contain}
 .lightbox-caption{margin:0;font-size:1rem}
 .close{min-height:44px;min-width:44px;padding:.5rem 1.5rem;border:1px solid var(--accent);background:none;color:var(--accent);font:400 1rem var(--body);letter-spacing:.03em;cursor:pointer}.close:hover{background:var(--accent);color:var(--ink)}
+/* Spacing rhythm: tighter section and heading gaps on phones, same 8px grid */
+@media (max-width:40rem){.block{padding-top:4rem;padding-bottom:4rem}h2{margin-bottom:2rem}.grid{gap:1rem}.card,.entry{padding:1.4rem}}
 @media (max-width:40rem){:root{--nav-h:3.75rem}.mark{font-size:1.15rem}.nav{gap:.6rem}.nav nav{gap:.2rem .5rem}}
 
 /* portfolio page and password gate */
