@@ -219,6 +219,7 @@ footer.page{padding:32px 0 96px}
 @media (max-width:600px){.wrap{padding:0 16px}.tour-stage{height:520px}}
 @media print{.demo{break-inside:avoid} nav.toc ol{columns:2}}
 [hidden]{display:none !important}
+.kit-pw-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.kit-pw-row input{flex:1 1 12rem;min-width:0}.kit-pw-toggle{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;background:var(--kit-bg);border:2px solid var(--kit-ink);border-radius:8px;color:var(--kit-ink);font:inherit;font-weight:600;cursor:pointer}.kit-pw-toggle svg{width:24px;height:24px;flex:none}.kit-pw-toggle[aria-pressed='true']{background:var(--kit-tint,#e9eef8)}.kit-pw-toggle:focus-visible{outline:3px solid #ffdd00;outline-offset:0;box-shadow:inset 0 0 0 2px var(--kit-ink)}
 .fb-set{border:0;margin:0 0 24px;padding:0}.fb-set legend{font-weight:700;margin:0 0 8px;padding:0}.fb-rhint{margin:0 0 8px 36px}.fb-lab{margin:0 0 8px}#fb-form .kit-field label.kit-btn{display:inline-flex;margin:0;cursor:pointer}#fb-file:focus-visible+label{outline:3px solid var(--kit-focus);outline-offset:2px;box-shadow:0 0 0 6px var(--kit-ink)}
 </style>
 </head>
@@ -614,7 +615,7 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <ul>
       <li>Playbook 5.3. A visible label above every field, never a placeholder alone.</li>
-      <li>The password shows by default, with a "Hide password" toggle. Minimum 10 characters for app accounts.</li>
+      <li>The password shows by default, with a "Hide password" eye button beside the field. The label stays the same and <code>aria-pressed</code> carries the state. Minimum 10 characters for app accounts.</li>
       <li>On submit the field switches to hidden, so browsers and password managers offer to save it. If the password is wrong, the shown state comes back.</li>
       <li>A real form with a hidden username field and <code>autocomplete="current-password"</code>. Typing aids off. Spaces trimmed.</li>
       <li>While checking: "Checking password, please wait." in a status region.</li>
@@ -630,8 +631,10 @@ footer.page{padding:32px 0 96px}
       <div class="kit-field">
         <label for="pw">Password</label>
         <p class="kit-error" id="pw-err" hidden></p>
+        <div class="kit-pw-row">
         <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-err">
-        <label class="kit-show-pw"><input type="checkbox" id="pw-hide"> Hide password</label>
+        <button type="button" class="kit-pw-toggle" id="pw-hide" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hide password</span></button>
+        </div>
       </div>
       <button type="submit" class="kit-btn kit-primary" style="min-height:48px"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8v14z"/></svg>Sign in</button>
       <p style="margin-top:16px"><a href="#forms" data-demo-link>I've forgotten my password</a></p>
@@ -1061,10 +1064,10 @@ footer.page{padding:32px 0 96px}
   });
   $$('[data-demo]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();$('#btn-out').textContent=b.getAttribute('data-demo')})});
   var pw=$('#pw'),hide=$('#pw-hide'),form=$('#pw-form'),err=$('#pw-err'),st=$('#pw-status'),msg=$('#form-msg');
-  hide.addEventListener('change',function(){pw.type=hide.checked?'password':'text'});
+  var EYE='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',SHUT='<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.1A10.4 10.4 0 0112 5c6.5 0 10 7 10 7a17.6 17.6 0 01-3.2 4.1M6.6 6.6A17.4 17.4 0 002 12s3.5 7 10 7a10 10 0 005.4-1.6"/>';function isHid(){return hide.getAttribute('aria-pressed')==='true'}hide.addEventListener('click',function(){var h=!isHid();hide.setAttribute('aria-pressed',h);hide.querySelector('svg').innerHTML=h?SHUT:EYE;pw.type=h?'password':'text'});
   $('[data-demo-link]').addEventListener('click',function(e){e.preventDefault();st.textContent='This is where the reset link starts.'});
   form.addEventListener('submit',function(e){
-    e.preventDefault();var v=pw.value.trim();var wasShown=!hide.checked;pw.type='password';
+    e.preventDefault();var v=pw.value.trim();var wasShown=!isHid();pw.type='password';
     st.textContent='Checking password, please wait.';err.hidden=true;msg.hidden=true;pw.removeAttribute('aria-invalid');
     setTimeout(function(){
       st.textContent='';
@@ -1150,7 +1153,7 @@ footer.page{padding:32px 0 96px}
     ['/playbook/img/phone-messages.png','Phone-width screenshot: a failure message with a sad face and Oops, and a success message with a thumbs up and Good job','Messages'],
     ['/playbook/img/phone-progress.png','Phone-width screenshot: progress box saying Busy uploading 14 files, with paw prints weaving along a winding path and the percentage in the top right','Progress'],
     ['/playbook/img/phone-kofi.png','Phone-width screenshot: the Ko-fi card with Becks’s photo, the heading Psst, do you like this app?, and three buttons','Ko-fi card'],
-    ['/playbook/img/phone-form.png','Phone-width screenshot: the password field with a Hide password toggle and a Sign in button','Password field']
+    ['/playbook/img/phone-form.png','Phone-width screenshot: the password field with a Hide password eye button and a Sign in button','Password field']
   ];
   var cur=0,img=$('#tour-img'),cap=$('#tour-cap'),dots=$('#tour-dots'),prev=$('#tour-prev'),next=$('#tour-next');
   SHOTS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='tour-dot';b.setAttribute('aria-label','Screenshot '+(i+1)+' of '+SHOTS.length);b.innerHTML='<span></span>';b.addEventListener('click',function(){show(i)});dots.appendChild(b)});
