@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>After Dark Designs kit playbook</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="claude:search" content="A single-page style guide and rulebook for a set of small web apps. It shows colours with contrast ratios, type, spacing, buttons, forms, messages, progress, links, Ko-fi and screenshot-tour components as live demos, plus words, tone of voice and do's and don'ts. Also called a design system, styleguide or brand guidelines page.">
 <meta name="description" content="Private style guide, rules and tone of voice for every After Dark Designs app.">
 <style>
@@ -219,6 +219,7 @@ footer.page{padding:32px 0 96px}
 @media (max-width:600px){.wrap{padding:0 16px}.tour-stage{height:520px}}
 @media print{.demo{break-inside:avoid} nav.toc ol{columns:2}}
 [hidden]{display:none !important}
+.fb-set{border:0;margin:0 0 24px;padding:0}.fb-set legend{font-weight:700;margin:0 0 8px;padding:0}.fb-rhint{margin:0 0 8px 36px}.fb-lab{margin:0 0 8px}#fb-form .kit-field label.kit-btn{display:inline-flex;margin:0;cursor:pointer}#fb-file:focus-visible+label{outline:3px solid var(--kit-focus);outline-offset:2px;box-shadow:0 0 0 6px var(--kit-ink)}
 </style>
 </head>
 <body>
@@ -869,6 +870,36 @@ footer.page{padding:32px 0 96px}
     <h3>Feedback form (6.4)</h3>
     <p>Two kinds: "Something to fix" and "Something nice". Sign-in required, to stop spam. Up to 2,000 characters.</p>
     <p class="example">This app is built and maintained by one little human bean. If you spot a bug, tell us all about it and we will try to squish it. And if you have something nice to say, we love a compliment too.</p>
+    <div class="demo" id="feedback-demo">
+      <p class="demo-label">Live demo (nothing is sent)</p>
+      <p class="kit-hint">Shown here signed in. A guest sees "Please sign in to send a message, so we know who to thank or reply to." and a Sign in button instead.</p>
+      <div id="fb-msg" tabindex="-1" hidden></div>
+      <form id="fb-form" novalidate>
+        <fieldset class="fb-set">
+          <legend>What would you like to tell us?</legend>
+          <label class="kit-radio"><input type="radio" name="fb-kind" value="fix" checked aria-describedby="fb-fix-hint"> Something to fix</label>
+          <p class="kit-hint fb-rhint" id="fb-fix-hint">What happened, and what did you expect?</p>
+          <label class="kit-radio"><input type="radio" name="fb-kind" value="nice" aria-describedby="fb-nice-hint"> Something nice</label>
+          <p class="kit-hint fb-rhint" id="fb-nice-hint">What did you enjoy?</p>
+        </fieldset>
+        <div class="kit-field">
+          <label for="fb-text">Your message</label>
+          <p class="kit-hint" id="fb-count">Up to 2,000 characters</p>
+          <p class="kit-error" id="fb-err" hidden></p>
+          <textarea id="fb-text" rows="5" aria-describedby="fb-count fb-err"></textarea>
+        </div>
+        <div class="kit-field">
+          <p class="fb-lab" id="fb-shots-h">Screenshots (optional)</p>
+          <p class="kit-hint" id="fb-shots-hint">Up to 3. We can’t take screen recordings yet, so a screenshot and a few words work best.</p>
+          <input type="file" id="fb-file" class="kit-sr-only kit-file" accept="image/*" multiple aria-describedby="fb-shots-hint">
+          <label for="fb-file" class="kit-btn kit-grey"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Add a screenshot</label>
+          <p id="fb-note" role="status"></p>
+          <ul class="kit-shots" id="fb-shots" aria-labelledby="fb-shots-h"></ul>
+        </div>
+        <button type="submit" class="kit-btn kit-primary"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>Send</button>
+        <p id="fb-status" role="status"></p>
+      </form>
+    </div>
     <h3>Learning apps (6.5)</h3>
     <ul>
       <li>Pass mark 80 per cent, never inflated. Answers show a tick or cross plus words. Never test anything not yet taught.</li>
@@ -1047,6 +1078,31 @@ footer.page{padding:32px 0 96px}
       }
     },700);
   });
+
+  (function(){
+    var f=$('#fb-form'),ta=$('#fb-text'),err=$('#fb-err'),msg=$('#fb-msg'),st=$('#fb-status'),note=$('#fb-note'),list=$('#fb-shots'),file=$('#fb-file'),shots=[],busy=false;
+    function draw(){list.innerHTML='';shots.forEach(function(u,i){var li=document.createElement('li');li.innerHTML='<img src="'+u+'" alt="Screenshot '+(i+1)+'"><button type="button" class="kit-btn kit-grey">Remove screenshot '+(i+1)+'</button>';li.querySelector('button').addEventListener('click',function(){URL.revokeObjectURL(u);shots.splice(i,1);draw();note.textContent='';file.focus()});list.appendChild(li)})}
+    file.addEventListener('change',function(){
+      var fs=[].slice.call(file.files),ok=fs.filter(function(x){return /^image\//.test(x.type)}),room=3-shots.length;
+      if(ok.length<fs.length)note.textContent='Only screenshots and photos can be added. For a screen recording, please describe what happened';
+      else if(room<=0)note.textContent='You can add up to 3 screenshots';
+      else if(ok.length>room)note.textContent='Only '+room+' added. The limit is 3 screenshots';
+      else note.textContent='';
+      ok.slice(0,Math.max(room,0)).forEach(function(x){shots.push(URL.createObjectURL(x))});file.value='';draw();
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(busy)return;var v=ta.value.trim(),t='';
+      if(!v)t='Enter your feedback';else if(v.length>2000)t='Feedback must be 2,000 characters or fewer';
+      if(t){err.textContent=t;err.hidden=false;ta.setAttribute('aria-invalid','true');
+        msg.className='kit-error-summary';msg.setAttribute('role','alert');msg.innerHTML='<h4 style="margin:0 0 8px">There is a problem</h4><p style="margin:0"><a href="#fb-text">'+t+'</a></p>';msg.hidden=false;
+        msg.querySelector('a').addEventListener('click',function(ev){ev.preventDefault();ta.focus()});msg.focus();return}
+      err.hidden=true;ta.removeAttribute('aria-invalid');msg.hidden=true;busy=true;st.textContent='Sending, please wait';
+      setTimeout(function(){busy=false;st.textContent='';
+        msg.className='kit-message kit-message-success';msg.setAttribute('role','status');msg.innerHTML='<span class="kit-message-icon kit-emoji-icon" aria-hidden="true">👍</span><p><strong>Good job!</strong> Thank you. Your message has been sent.</p>';msg.hidden=false;
+        ta.value='';shots.forEach(function(u){URL.revokeObjectURL(u)});shots=[];draw();
+      },800);
+    });
+  })();
   var PATH='M12 64 C70 64 60 20 120 20 S170 64 228 64 S270 20 308 20';
   var PAW='<path d="M12 11.5c-4.6 0-6.6 4.6-5.2 7.4 1.2 2.4 3.4 1.4 5.2 1.4s4 1 5.2-1.4c1.4-2.8-.6-7.4-5.2-7.4z" fill="currentColor"/><ellipse cx="4.2" cy="9.6" rx="2" ry="2.8" transform="rotate(-22 4.2 9.6)" fill="currentColor"/><ellipse cx="9" cy="4.6" rx="2" ry="2.8" transform="rotate(-6 9 4.6)" fill="currentColor"/><ellipse cx="15" cy="4.6" rx="2" ry="2.8" transform="rotate(6 15 4.6)" fill="currentColor"/><ellipse cx="19.8" cy="9.6" rx="2" ry="2.8" transform="rotate(22 19.8 9.6)" fill="currentColor"/>';
   var CAT='<svg class="kit-cat" viewBox="0 0 96 96" width="48" height="48" aria-hidden="true" focusable="false"><g fill="#333" stroke="#333" stroke-width="4" stroke-linejoin="round"><path d="M14 36 L16 10 L40 20 Z"/><path d="M82 36 L80 10 L56 20 Z"/></g><rect x="8" y="16" width="80" height="74" rx="24" fill="#333"/><g fill="#fff"><ellipse class="kit-cat-eye" cx="33" cy="52" rx="4.5" ry="5.5"/><ellipse class="kit-cat-eye" cx="63" cy="52" rx="4.5" ry="5.5"/><path d="M43 61 H53 L48 67 Z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M48 68 Q45 74 39 72"/><path d="M48 68 Q51 74 57 72"/><path d="M12 60 L28 63"/><path d="M12 70 L28 67"/><path d="M84 60 L68 63"/><path d="M84 70 L68 67"/></g></svg>';
