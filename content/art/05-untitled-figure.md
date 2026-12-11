@@ -2,6 +2,6 @@
 title: Departure
 medium: Photography and digital
 image: /art/untitled-figure.jpg
-alt: Soft, blurred figure of a dancer in a black dress, on a white background.
+alt: Soft focus image of a woman running into the sea.
 order: 5
 ---
