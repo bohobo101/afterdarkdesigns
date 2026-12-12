@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { copy } from './copy';
 import { Markets } from './Markets';
 import { mcopy } from './market-copy';
+import { Insights } from './Insights';
+import { icopy } from './insights-copy';
 import { fundLabel, fundName } from './funds';
 import { Chart } from './Chart';
 import { CompareRows, Gains, OTHER, SegBar, Swatch, colourParts } from './Viz';
@@ -11,13 +13,14 @@ import {
   today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend,
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
   if (h === '#add') return { view: 'add' };
   if (h === '#backup') return { view: 'backup' };
   if (h === '#markets') return { view: 'markets' };
+  if (h === '#insights') return { view: 'insights' };
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
@@ -46,6 +49,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   let title = copy.overviewTitle, body: ReactNode;
   if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
+  else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
@@ -122,6 +126,8 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
           <p className="kinds">{split.map((k) => `${k.label} ${fmt(k.p)} (${Math.round((k.p / pos) * 100)}%)`).join(', ')}</p>
         </div>
       </section>
+
+      <p className="kit-card mk-link"><a href="#insights" className="acc-name">{icopy.link}</a><br />{icopy.linkHint}</p>
 
       <MonthlyPanel m={monthly ?? { income: [], bills: [] }} card={spendAverage(spending)} onChange={onMonthly} />
 
