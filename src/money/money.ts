@@ -1,5 +1,5 @@
 /** Accounts, balances and totals. Money is held in pence (whole numbers) so sums never drift. */
-export type Kind = 'invest' | 'cash' | 'savings';
+export type Kind = 'invest' | 'cash' | 'savings' | 'property';
 export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: pence
 export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
@@ -17,6 +17,7 @@ export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
   { id: 'cash', label: 'Current accounts' },
   { id: 'savings', label: 'Savings' },
+  { id: 'property', label: 'Property' },
 ];
 export const kindLabel = (k: Kind) => KINDS.find((x) => x.id === k)?.label ?? k;
 
