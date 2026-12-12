@@ -1,7 +1,9 @@
 /** Accounts, balances and totals. Money is held in pence (whole numbers) so sums never drift. */
 export type Kind = 'invest' | 'cash' | 'savings';
 export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: pence
-export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[] };
+export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
+export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
+export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings };
 export type Data = { v: 1; accounts: Account[] };
 
 export const KINDS: { id: Kind; label: string }[] = [
@@ -90,5 +92,30 @@ export function isData(x: unknown): x is Data {
   const d = x as Data;
   return !!d && d.v === 1 && Array.isArray(d.accounts) && d.accounts.every((a) =>
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
-    && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p)));
+    && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
+    && (a.holdings === undefined || isHoldings(a.holdings)));
+}
+
+export function isHoldings(h: unknown): h is Holdings {
+  const x = h as Holdings;
+  return !!x && typeof x.d === 'string' && Number.isInteger(x.cash) && Array.isArray(x.items)
+    && x.items.every((i) => typeof i.ticker === 'string' && typeof i.name === 'string' && Number.isInteger(i.p)
+      && (i.gain === undefined || Number.isInteger(i.gain)));
+}
+
+/** Adds or replaces a holding by ticker, largest first. */
+export function setHolding(h: Holdings | undefined, item: Holding, d: string): Holdings {
+  const items = (h?.items ?? []).filter((i) => i.ticker.toUpperCase() !== item.ticker.toUpperCase());
+  return { cash: h?.cash ?? 0, ...h, d, items: [...items, item].sort((a, b) => b.p - a.p) };
+}
+
+/** Every holding across accounts, combined by ticker, largest first. */
+export function allHoldings(accounts: Account[]) {
+  const m = new Map<string, Holding & { accounts: string[] }>();
+  for (const a of accounts) for (const i of a.holdings?.items ?? []) {
+    const k = i.ticker.toUpperCase(), cur = m.get(k);
+    if (cur) { cur.p += i.p; cur.gain = (cur.gain ?? 0) + (i.gain ?? 0); cur.accounts.push(a.name); }
+    else m.set(k, { ...i, ticker: k, accounts: [a.name] });
+  }
+  return [...m.values()].sort((a, b) => b.p - a.p);
 }
