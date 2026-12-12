@@ -1,0 +1,341 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { copy } from './copy';
+import { Chart } from './Chart';
+import { extract, guess, parseMoney, type Guess } from './csv';
+import {
+  KINDS, byKind, change30, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
+  today, total, type Account, type Data, type Kind,
+} from './money';
+
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' };
+const parse = (h: string): Route => {
+  const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
+  if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
+  if (h === '#add') return { view: 'add' };
+  if (h === '#backup') return { view: 'backup' };
+  return { view: 'home' };
+};
+const go = (h: string) => { location.hash = h; };
+
+export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
+  const [route, setRoute] = useState<Route>(() => parse(location.hash));
+  const [saveError, setSaveError] = useState(false);
+  const h1 = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+
+  useEffect(() => {
+    const on = () => setRoute(parse(location.hash));
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    h1.current?.focus();
+    scrollTo(0, 0);
+  }, [route]);
+
+  const update = (d: Data) => { void onSave(d).then((ok) => setSaveError(!ok)); };
+  const setAccount = (a: Account) => update({ ...data, accounts: data.accounts.map((x) => (x.id === a.id ? a : x)) });
+  const acc = 'id' in route ? data.accounts.find((a) => a.id === route.id) : undefined;
+
+  let title = copy.overviewTitle, body: ReactNode;
+  if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
+  else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
+  else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
+  else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
+  else body = <Overview accounts={data.accounts} />;
+
+  useEffect(() => { document.title = route.view === 'home' ? copy.appName : `${title}: ${copy.appName}`; }, [title, route.view]);
+
+  return (
+    <>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); h1.current?.focus(); }}>Skip to main content</a>
+      <header className="top">
+        <a href="#" className="brand">{copy.appName}</a>
+        <span className="who">Signed in as {who} <button type="button" className="kit-link-btn signout" onClick={onSignOut}>Sign out</button></span>
+      </header>
+      <main id="main">
+        {route.view !== 'home' && <p><a href={acc && route.view === 'import' ? `#account-${acc.id}` : '#'} className="back">Back</a></p>}
+        <h1 ref={h1} tabIndex={-1}>{title}</h1>
+        {saveError && <Msg kind="error">{copy.saveFailed}</Msg>}
+        {body}
+      </main>
+      <footer className="kit-footer">
+        <p>{copy.privacy}</p>
+        <p><a href="#backup">{copy.backupTitle}</a></p>
+      </footer>
+    </>
+  );
+}
+
+function Msg({ kind, children }: { kind: 'error' | 'success'; children: ReactNode }) {
+  return (
+    <div className={`kit-message kit-message-${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
+      <p><strong>{kind === 'error' ? 'Problem: ' : 'Done: '}</strong>{children}</p>
+    </div>
+  );
+}
+
+function Overview({ accounts }: { accounts: Account[] }) {
+  if (!accounts.length) {
+    return (
+      <section className="kit-card empty">
+        <h2>{copy.emptyTitle}</h2>
+        <p>{copy.emptyBody}</p>
+        <a className="kit-btn kit-primary" href="#add">Add account</a>
+      </section>
+    );
+  }
+  const s = series(accounts), net = total(accounts), ch = change30(s), split = byKind(accounts);
+  const pos = split.reduce((x, k) => x + Math.max(0, k.p), 0) || 1;
+  return (
+    <>
+      <section className="hero" aria-labelledby="nw">
+        <h2 id="nw" className="label">{copy.netWorth}</h2>
+        <p className="big">{fmt(net)}</p>
+        <p>{ch === null ? copy.noChange : `${copy.change30}: ${ch >= 0 ? 'up' : 'down'} ${fmt(Math.abs(ch))}`}</p>
+        <Chart points={s} label={copy.chartTitle} />
+        {s.length > 1 && (
+          <details className="kit-expandable">
+            <summary>{copy.chartTable}</summary>
+            <div className="scroll" tabIndex={0} role="region" aria-label="Net worth by date">
+              <table>
+                <thead><tr><th scope="col">Date</th><th scope="col" className="num">Net worth</th></tr></thead>
+                <tbody>{[...s].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+        )}
+      </section>
+
+      <section aria-labelledby="split">
+        <h2 id="split">{copy.splitTitle}</h2>
+        <ul className="bars">
+          {split.map((k) => (
+            <li key={k.id}>
+              <span className="bar-label">{k.label}</span>
+              <span className="bar-val">{fmt(k.p)}{k.p > 0 && ` (${Math.round((k.p / pos) * 100)}%)`}</span>
+              <span className={`bar bar-${k.id}`} style={{ width: `${Math.max(0, (k.p / pos) * 100)}%` }} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="accs">
+        <h2 id="accs">{copy.accountsTitle}</h2>
+        <ul className="accounts">
+          {[...accounts].sort((a, b) => (latest(b)?.p ?? 0) - (latest(a)?.p ?? 0)).map((a) => (
+            <li key={a.id} className="kit-card">
+              <a href={`#account-${a.id}`} className="acc-name">{a.name}</a>
+              <span>{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</span>
+              <span className="acc-val">{fmt(latest(a)?.p ?? 0)}</span>
+              {latest(a) && <span>Updated {fmtDate(latest(a)!.d)}</span>}
+            </li>
+          ))}
+        </ul>
+        <a className="kit-btn kit-primary" href="#add">Add account</a>
+      </section>
+    </>
+  );
+}
+
+function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
+  return (
+    <div className="kit-field">
+      <label htmlFor={id}>{label}</label>
+      {hint && <p className="kit-hint" id={`${id}-hint`}>{hint}</p>}
+      {error && <p className="kit-error" id={`${id}-err`}><span className="kit-sr-only">Error: </span>{error}</p>}
+      {children}
+    </div>
+  );
+}
+const describedBy = (id: string, hint: boolean, err?: string) => [hint && `${id}-hint`, err && `${id}-err`].filter(Boolean).join(' ') || undefined;
+
+type Errs = Record<string, string>;
+function ErrorSummary({ errs }: { errs: Errs }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const keys = Object.keys(errs);
+  useEffect(() => { if (keys.length) ref.current?.focus(); }, [errs]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!keys.length) return null;
+  return (
+    <div className="kit-error-summary" tabIndex={-1} ref={ref} role="alert">
+      <h2>There is a problem</h2>
+      <ul>{keys.map((k) => <li key={k}><a href={`#${k}`} onClick={(e) => { e.preventDefault(); document.getElementById(k)?.focus(); }}>{errs[k]}</a></li>)}</ul>
+    </div>
+  );
+}
+
+function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
+  const [errs, setErrs] = useState<Errs>({});
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const name = String(f.get('name') ?? '').trim(), kind = f.get('kind') as Kind | null;
+    const p = parseMoney(String(f.get('balance') ?? '')), d = String(f.get('date') || today());
+    const er: Errs = {};
+    if (!name) er.name = 'Enter a name for the account';
+    if (!kind) er['kind-invest'] = 'Choose the type of account';
+    if (p === null) er.balance = 'Enter the balance in pounds, like 1250.50';
+    setErrs(er);
+    if (Object.keys(er).length) return;
+    onAdd({ id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }] });
+  };
+  return (
+    <form onSubmit={submit} noValidate>
+      <ErrorSummary errs={errs} />
+      <p className="lead">{copy.addHint}</p>
+      <Field id="name" label="Account name" hint="For example Stocks and shares ISA" error={errs.name}>
+        <input id="name" name="name" autoComplete="off" aria-describedby={describedBy('name', true, errs.name)} aria-invalid={!!errs.name} />
+      </Field>
+      <fieldset className="kit-field" aria-describedby={errs['kind-invest'] ? 'kind-err' : undefined}>
+        <legend>Type of account</legend>
+        {errs['kind-invest'] && <p className="kit-error" id="kind-err"><span className="kit-sr-only">Error: </span>{errs['kind-invest']}</p>}
+        {KINDS.map((k) => (
+          <label key={k.id} className="kit-radio"><input type="radio" name="kind" value={k.id} id={`kind-${k.id}`} /> {k.label}</label>
+        ))}
+      </fieldset>
+      <Field id="provider" label="Provider (optional)" hint={copy.providerHint}>
+        <input id="provider" name="provider" list="providers" autoComplete="off" aria-describedby="provider-hint" />
+        <datalist id="providers"><option value="InvestEngine" /><option value="Trading 212" /></datalist>
+      </Field>
+      <Field id="balance" label="Balance today, in pounds" hint={copy.balanceHint} error={errs.balance}>
+        <input id="balance" name="balance" inputMode="decimal" className="short" aria-describedby={describedBy('balance', true, errs.balance)} aria-invalid={!!errs.balance} />
+      </Field>
+      <input type="hidden" name="date" value={today()} />
+      <div className="kit-row">
+        <button className="kit-btn kit-primary" type="submit">Add account</button>
+        <a className="kit-link-btn cancel" href="#">Cancel</a>
+      </div>
+    </form>
+  );
+}
+
+function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Account) => void; onDelete: () => void }) {
+  const [err, setErr] = useState('');
+  const [done, setDone] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [delErr, setDelErr] = useState('');
+  const cur = latest(a);
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const p = parseMoney(String(f.get('value') ?? '')), d = String(f.get('when') || today());
+    if (p === null) { setErr('Enter the balance in pounds, like 1250.50'); setDone(''); return; }
+    setErr('');
+    onChange({ ...a, points: mergePoints(a.points, [{ d, p }]) });
+    setDone(`Balance of ${fmt(p)} saved for ${fmtDate(d)}`);
+    e.currentTarget.reset();
+  };
+  return (
+    <>
+      <p className="lead">{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</p>
+      <p className="big">{fmt(cur?.p ?? 0)}</p>
+      {cur && <p>Updated {fmtDate(cur.d)}</p>}
+      {done && <Msg kind="success">{done}</Msg>}
+
+      <form onSubmit={submit} noValidate className="kit-card">
+        <h2>Update balance</h2>
+        <Field id="value" label="New balance, in pounds" hint={copy.balanceHint} error={err}>
+          <input id="value" name="value" inputMode="decimal" className="short" aria-describedby={describedBy('value', true, err)} aria-invalid={!!err} />
+        </Field>
+        <Field id="when" label="Date of this balance" hint="Leave as today unless it is an older figure">
+          <input id="when" name="when" type="date" defaultValue={today()} max={today()} className="short" aria-describedby="when-hint" />
+        </Field>
+        <button className="kit-btn kit-primary" type="submit">Save balance</button>
+        <p className="gap"><a href={`#import-${a.id}`}>Import balances from a file</a></p>
+      </form>
+
+      {a.points.length > 1 && <Chart points={a.points} label={`${a.name} over time`} />}
+      <details className="kit-expandable">
+        <summary>All balances ({a.points.length})</summary>
+        <div className="scroll" tabIndex={0} role="region" aria-label="Balances by date">
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col" className="num">Balance</th></tr></thead>
+            <tbody>{[...a.points].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+
+      <details className="kit-expandable">
+        <summary>Delete this account</summary>
+        <div className="kit-warning">
+          <p>{copy.deleteWarn}</p>
+          <div className="kit-field">
+            <label htmlFor="confirm">Type delete to confirm</label>
+            {delErr && <p className="kit-error" id="confirm-err"><span className="kit-sr-only">Error: </span>{delErr}</p>}
+            <input id="confirm" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" className="short" aria-describedby={delErr ? 'confirm-err' : undefined} aria-invalid={!!delErr} />
+          </div>
+          <button type="button" className="kit-btn kit-danger" onClick={() => (confirm.trim().toLowerCase() === 'delete' ? onDelete() : setDelErr('Type the word delete to confirm'))}>Delete account</button>
+        </div>
+      </details>
+    </>
+  );
+}
+
+function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: number }[]) => void }) {
+  const [g, setG] = useState<Guess | null>(null);
+  const [cols, setCols] = useState<[number, number]>([-1, -1]);
+  const [err, setErr] = useState('');
+  const pick = async (file?: File) => {
+    if (!file) return;
+    const r = guess(await file.text());
+    if (!r) { setG(null); setErr(copy.importNone); return; }
+    setErr(''); setG(r); setCols([r.dateCol, r.valueCol]);
+  };
+  const pts = g && cols[0] >= 0 && cols[1] >= 0 ? extract(g, cols[0], cols[1]) : [];
+  const sel = (i: 0 | 1, label: string) => g && (
+    <Field id={`col${i}`} label={label}>
+      <select id={`col${i}`} value={cols[i]} onChange={(e) => setCols((c) => (i ? [c[0], +e.target.value] : [+e.target.value, c[1]]))}>
+        <option value={-1}>Choose a column</option>
+        {g.header.map((h, j) => <option key={j} value={j}>{h || `Column ${j + 1}`}</option>)}
+      </select>
+    </Field>
+  );
+  return (
+    <>
+      <p className="lead">{copy.importBody}</p>
+      <p>Adding to <strong>{a.name}</strong>. Balances on the same date are replaced.</p>
+      <Field id="file" label="CSV file" error={err}>
+        <input id="file" type="file" accept=".csv,text/csv" onChange={(e) => void pick(e.target.files?.[0])} aria-describedby={err ? 'file-err' : undefined} />
+      </Field>
+      {sel(0, 'Column with the date')}
+      {sel(1, 'Column with the balance')}
+      {g && (pts.length
+        ? <>
+            <p>Found {pts.length} {pts.length === 1 ? 'balance' : 'balances'}, from {fmtDate(pts[0].d)} ({fmt(pts[0].p)}) to {fmtDate(pts[pts.length - 1].d)} ({fmt(pts[pts.length - 1].p)})</p>
+            <button className="kit-btn kit-primary" type="button" onClick={() => onImport(pts)}>Import {pts.length} {pts.length === 1 ? 'balance' : 'balances'}</button>
+          </>
+        : <Msg kind="error">{copy.importNone}</Msg>)}
+    </>
+  );
+}
+
+function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void }) {
+  const [msg, setMsg] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = `finance-backup-${today()}.json`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const restore = async (file?: File) => {
+    if (!file) return;
+    try {
+      const d = JSON.parse(await file.text());
+      if (!isData(d)) throw new Error();
+      onRestore(d); setMsg({ kind: 'success', text: copy.restoreDone });
+    } catch { setMsg({ kind: 'error', text: copy.restoreBad }); }
+  };
+  return (
+    <>
+      <p className="lead">{copy.backupBody}</p>
+      {msg && <Msg kind={msg.kind}>{msg.text}</Msg>}
+      {data.accounts.length > 0 && <button className="kit-btn kit-primary" type="button" onClick={download}>Download backup</button>}
+      <h2>Restore</h2>
+      <p>Accounts in the backup are added. Accounts you already have keep their balances, and gain any from the backup.</p>
+      <Field id="restore" label="Backup file">
+        <input id="restore" type="file" accept=".json,application/json" onChange={(e) => void restore(e.target.files?.[0])} />
+      </Field>
+    </>
+  );
+}
