@@ -74,3 +74,33 @@ describe('monthly', () => {
     expect(isMonthly({ income: [{ id: 'a', name: 'x', p: 1.5 }], bills: [] })).toBe(false);
   });
 });
+
+import { isSpending, mergeSpending, spendAverage, spendByMonth, spendCats } from '../src/money/money';
+describe('spending', () => {
+  const sp = [
+    { d: '2026-10-01', name: 'Shop', p: 3000, cat: 'Groceries' },
+    { d: '2026-10-30', name: 'Shop', p: 3000, cat: 'Groceries' },
+    { d: '2026-11-05', name: 'Garage', p: 40000, cat: 'Car', oneOff: true },
+    { d: '2026-11-10', name: 'Insurer', p: 120000, cat: 'Insurance', yearly: true },
+    { d: '2026-11-11', name: 'Shop', p: -500, cat: 'Groceries' },
+  ];
+  it('averages everyday spending, spreads yearly costs and leaves out one-offs', () => {
+    // 5500p over 42 days, scaled to a month, plus 120000 / 12
+    expect(spendAverage(sp)).toBe(Math.round((5500 / 42) * (365.25 / 12) + 10000));
+  });
+  it('splits by month and category', () => {
+    const m = spendByMonth(sp);
+    expect(m.map((x) => x.m)).toEqual(['2026-10', '2026-11']);
+    expect(m[1].cats[0]).toEqual({ cat: 'Insurance', p: 120000 });
+    expect(spendCats(sp)[0]).toBe('Insurance');
+  });
+  it('merges without doubling, keeping real repeats', () => {
+    const a = [{ d: '2026-11-28', name: 'Inn', p: 250, cat: 'Out' }, { d: '2026-11-28', name: 'Inn', p: 250, cat: 'Out' }];
+    expect(mergeSpending(a, a)).toHaveLength(2);
+    expect(mergeSpending([a[0]], a)).toHaveLength(2);
+  });
+  it('checks shape', () => {
+    expect(isSpending(sp)).toBe(true);
+    expect(isSpending([{ d: '2026-1-1', name: 'x', p: 1, cat: 'y' }])).toBe(false);
+  });
+});
