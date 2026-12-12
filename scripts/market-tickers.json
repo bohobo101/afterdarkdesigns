@@ -1,0 +1,11 @@
+[
+  {"ticker": "XMWX", "name": "Xtrackers MSCI World ex USA UCITS ETF 1C", "symbol": "XMWX.L", "news": "\"MSCI World ex USA\" OR \"developed markets\" stocks"},
+  {"ticker": "FWRG", "name": "Invesco FTSE All-World UCITS ETF Acc", "symbol": "FWRG.L", "news": "global stock markets"},
+  {"ticker": "EMIM", "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)", "symbol": "EMIM.L", "news": "emerging markets stocks"},
+  {"ticker": "TDGB", "name": "VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF", "symbol": "TDGB.L", "news": "dividend stocks"},
+  {"ticker": "TECW", "name": "SPDR MSCI World Technology UCITS ETF (Acc)", "symbol": "TECW.L", "news": "technology stocks"},
+  {"ticker": "SGLN", "name": "iShares Physical Gold ETC", "symbol": "SGLN.L", "news": "gold price"},
+  {"ticker": "SMGB", "name": "VanEck Semiconductor UCITS ETF", "symbol": "SMGB.L", "news": "semiconductor stocks"},
+  {"ticker": "BRYN", "name": "Berkshire Hathaway Inc. Class B", "symbol": "BRK-B", "news": "\"Berkshire Hathaway\" shares"},
+  {"ticker": "NVO", "name": "Novo Nordisk A/S", "symbol": "NVO", "news": "\"Novo Nordisk\" shares"}
+]

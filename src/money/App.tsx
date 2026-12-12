@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { copy } from './copy';
+import { Markets } from './Markets';
+import { mcopy } from './market-copy';
 import { fundLabel, fundName } from './funds';
 import { Chart } from './Chart';
 import { CompareRows, Gains, OTHER, SegBar, Swatch, colourParts } from './Viz';
@@ -9,12 +11,13 @@ import {
   today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend,
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
   if (h === '#add') return { view: 'add' };
   if (h === '#backup') return { view: 'backup' };
+  if (h === '#markets') return { view: 'markets' };
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
@@ -42,6 +45,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
 
   let title = copy.overviewTitle, body: ReactNode;
   if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
+  else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
@@ -124,6 +128,9 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
       {spending.length > 0 && <SpendingPanel sp={spending} />}
 
       <Funds accounts={accounts} />
+      {accounts.some((a) => a.kind === 'invest') && (
+        <p className="kit-card mk-link"><a href="#markets" className="acc-name">{mcopy.link}</a><br />{mcopy.linkHint}</p>
+      )}
 
       <section aria-labelledby="accs">
         <h2 id="accs">{copy.accountsTitle}</h2>
