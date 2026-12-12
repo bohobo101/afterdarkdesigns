@@ -104,3 +104,14 @@ describe('spending', () => {
     expect(isSpending([{ d: '2026-1-1', name: 'x', p: 1, cat: 'y' }])).toBe(false);
   });
 });
+
+import { byKind, total } from '../src/money/money';
+describe('property', () => {
+  it('counts a house in net worth and shows it as its own type', () => {
+    const house: Account = { id: 'h', name: 'House', kind: 'property', provider: '', points: [{ d: '2026-12-12', p: 20000000 }] };
+    const mortgage: Account = { id: 'm', name: 'Mortgage', kind: 'property', provider: '', points: [{ d: '2026-12-12', p: -5000000 }] };
+    expect(total([house, mortgage])).toBe(15000000);
+    expect(byKind([house]).map((k) => k.label)).toEqual(['Property']);
+    expect(isData({ v: 1, accounts: [house] })).toBe(true);
+  });
+});
