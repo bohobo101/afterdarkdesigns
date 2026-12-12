@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { copy } from './copy';
 import { Chart } from './Chart';
-import { CompareRows, SegBar, Swatch, colourParts } from './Viz';
+import { CompareRows, OTHER, SegBar, Swatch, colourParts } from './Viz';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, type Account, type Data, type Holdings, type Kind, type Line, type Monthly,
+  today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend,
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' };
@@ -44,7 +44,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
-  else body = <Overview accounts={data.accounts} monthly={data.monthly} onMonthly={(m) => update({ ...data, monthly: m })} />;
+  else body = <Overview accounts={data.accounts} monthly={data.monthly} spending={data.spending ?? []} onMonthly={(m) => update({ ...data, monthly: m })} />;
 
   useEffect(() => { document.title = route.view === 'home' ? copy.appName : `${title}: ${copy.appName}`; }, [title, route.view]);
 
@@ -77,7 +77,7 @@ function Msg({ kind, children }: { kind: 'error' | 'success'; children: ReactNod
   );
 }
 
-function Overview({ accounts, monthly, onMonthly }: { accounts: Account[]; monthly?: Monthly; onMonthly: (m: Monthly) => void }) {
+function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Account[]; monthly?: Monthly; spending: Spend[]; onMonthly: (m: Monthly) => void }) {
   if (!accounts.length) {
     return (
       <section className="kit-card empty">
@@ -117,7 +117,9 @@ function Overview({ accounts, monthly, onMonthly }: { accounts: Account[]; month
         </div>
       </section>
 
-      <MonthlyPanel m={monthly ?? { income: [], bills: [] }} onChange={onMonthly} />
+      <MonthlyPanel m={monthly ?? { income: [], bills: [] }} card={spendAverage(spending)} onChange={onMonthly} />
+
+      {spending.length > 0 && <SpendingPanel sp={spending} />}
 
       <Funds accounts={accounts} />
 
@@ -437,10 +439,10 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
   );
 }
 
-function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => void }) {
+function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChange: (m: Monthly) => void }) {
   const [errs, setErrs] = useState<Errs>({});
   const [done, setDone] = useState('');
-  const inc = sumLines(m.income), out = sumLines(m.bills), left = inc - out;
+  const inc = sumLines(m.income), out = sumLines(m.bills), left = inc - out - card;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -478,12 +480,14 @@ function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => v
             return [
               { label: 'Money in', parts: colourParts(ids, m.income.map((l) => ({ key: l.id, label: l.name, value: l.p }))) },
               { label: 'Bills', parts: colourParts(ids, m.bills.map((l) => ({ key: l.id, label: l.name, value: l.p }))) },
+              ...(card > 0 ? [{ label: 'Card', parts: [{ key: '_card', label: copy.spendAverage, value: card, color: OTHER }] }] : []),
             ];
           })()} />
           <ul className="legend">
             {colourParts([...m.income, ...m.bills].map((l) => l.id), [...m.income, ...m.bills].map((l) => ({ key: l.id, label: l.name, value: l.p }))).map((p) => (
               <li key={p.key}><Swatch color={p.color} /><span className="legend-name">{p.label}</span><span className="legend-val">{fmt(p.value)}</span></li>
             ))}
+            {card > 0 && <li><Swatch color={OTHER} /><span className="legend-name">{copy.spendAverage}</span><span className="legend-val">{fmt(card)}</span></li>}
           </ul>
         </div>
       )}
@@ -491,6 +495,7 @@ function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => v
         <ul className="month-figs">
           <li><span>Money in</span><strong>{fmt(inc)}</strong></li>
           <li><span>Bills</span><strong>{fmt(out)}</strong></li>
+          {card > 0 && <li><span>{copy.spendAverage}</span><strong>{fmt(card)}</strong><span className="kit-hint">{copy.spendAverageHint}</span></li>}
           <li><span>Left over</span><strong>{left < 0 ? `minus ${fmt(-left)}` : fmt(left)}</strong></li>
         </ul>
       ) : <p>{copy.monthlyEmpty}</p>}
@@ -515,6 +520,26 @@ function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => v
           <button className="kit-btn" type="submit">Save figure</button>
         </form>
       </details>
+    </section>
+  );
+}
+
+/** Card spending as one bar per month on a shared scale, split by category with fixed colours. */
+function SpendingPanel({ sp }: { sp: Spend[] }) {
+  const cats = spendCats(sp), months = spendByMonth(sp);
+  const totals = cats.map((cat) => ({ key: cat, label: cat, value: Math.max(0, sp.filter((x) => x.cat === cat).reduce((s, x) => s + x.p, 0)) }));
+  return (
+    <section aria-labelledby="spend">
+      <h2 id="spend">{copy.spendTitle}</h2>
+      <p>{copy.spendBody}</p>
+      <div className="panel">
+        <CompareRows rows={months.map((mo) => ({ label: fmtMonth(mo.m), parts: colourParts(cats, mo.cats.map((c) => ({ key: c.cat, label: c.cat, value: c.p }))) }))} />
+        <ul className="legend">
+          {colourParts(cats, totals).map((p) => (
+            <li key={p.key}><Swatch color={p.color} /><span className="legend-name">{p.label}</span><span className="legend-val">{fmt(p.value)}</span></li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

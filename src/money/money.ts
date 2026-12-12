@@ -6,7 +6,12 @@ export type Holdings = { d: string; cash: number; contributions?: number; items:
 export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings };
 export type Line = { id: string; name: string; p: number }; // pence per month
 export type Monthly = { income: Line[]; bills: Line[] };
-export type Data = { v: 1; accounts: Account[]; monthly?: Monthly };
+/**
+ * A card payment. p in pence: positive is spending, negative is a refund.
+ * oneOff leaves it out of the monthly average; yearly counts a twelfth of it each month instead.
+ */
+export type Spend = { d: string; name: string; p: number; cat: string; oneOff?: boolean; yearly?: boolean };
+export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[] };
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -39,6 +44,7 @@ export const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().
 const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 export const fmt = (p: number) => gbp.format(p / 100);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fmtMonth = (m: string) => { const [y, mm] = m.split('-').map(Number); return `${MONTHS[mm - 1]} ${y}`; };
 export const fmtDate = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 
 /** Adds or replaces points by date, kept in date order. */
@@ -87,8 +93,12 @@ export function mergeBackup(cur: Data, add: Data): Data {
     const i = out.findIndex((a) => a.id === b.id);
     if (i < 0) out.push(b); else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points) };
   }
+  const res: Data = { v: 1, accounts: out };
   const m = cur.monthly ?? add.monthly;
-  return m ? { v: 1, accounts: out, monthly: m } : { v: 1, accounts: out };
+  if (m) res.monthly = m;
+  const sp = mergeSpending(cur.spending ?? [], add.spending ?? []);
+  if (sp.length) res.spending = sp;
+  return res;
 }
 
 export function isData(x: unknown): x is Data {
@@ -97,7 +107,8 @@ export function isData(x: unknown): x is Data {
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
     && (a.holdings === undefined || isHoldings(a.holdings)))
-    && (d.monthly === undefined || isMonthly(d.monthly));
+    && (d.monthly === undefined || isMonthly(d.monthly))
+    && (d.spending === undefined || isSpending(d.spending));
 }
 
 export function isHoldings(h: unknown): h is Holdings {
@@ -127,3 +138,51 @@ export function allHoldings(accounts: Account[]) {
 const isLines = (l: unknown) => Array.isArray(l) && l.every((x: Line) => typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.p));
 export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills);
 export const sumLines = (l: Line[]) => l.reduce((s, x) => s + x.p, 0);
+
+export const isSpending = (l: unknown): l is Spend[] => Array.isArray(l) && l.every((x: Spend) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(x.d) && typeof x.name === 'string' && typeof x.cat === 'string' && Number.isInteger(x.p)
+  && (x.oneOff === undefined || typeof x.oneOff === 'boolean') && (x.yearly === undefined || typeof x.yearly === 'boolean'));
+
+/** Adds payments that are not already there. Two payments match on date, name and amount, and repeats are kept by count. */
+export function mergeSpending(old: Spend[], add: Spend[]): Spend[] {
+  const key = (x: Spend) => `${x.d}|${x.name}|${x.p}`;
+  const have = new Map<string, number>();
+  for (const x of old) have.set(key(x), (have.get(key(x)) ?? 0) + 1);
+  const out = [...old];
+  for (const x of add) { const n = have.get(key(x)) ?? 0; if (n > 0) have.set(key(x), n - 1); else out.push(x); }
+  return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+
+/** Spending per calendar month (yyyy-mm), each split by category, oldest first. One-offs are included. */
+export function spendByMonth(sp: Spend[]): { m: string; cats: { cat: string; p: number }[] }[] {
+  const months = new Map<string, Map<string, number>>();
+  for (const x of sp) {
+    const m = x.d.slice(0, 7), c = months.get(m) ?? new Map<string, number>();
+    c.set(x.cat, (c.get(x.cat) ?? 0) + x.p);
+    months.set(m, c);
+  }
+  return [...months].sort(([a], [b]) => a.localeCompare(b))
+    .map(([m, c]) => ({ m, cats: [...c].map(([cat, p]) => ({ cat, p: Math.max(0, p) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p) }));
+}
+
+/** Categories by total spend, largest first, so colours stay fixed across months. */
+export const spendCats = (sp: Spend[]) => {
+  const t = new Map<string, number>();
+  for (const x of sp) t.set(x.cat, (t.get(x.cat) ?? 0) + x.p);
+  return [...t].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+};
+
+/**
+ * Average spending per month. Everyday payments are averaged over the days from the first to the last (at least 30).
+ * Yearly payments add a twelfth of the latest one for each name. One-offs are left out.
+ */
+export function spendAverage(sp: Spend[]): number {
+  const reg = sp.filter((x) => !x.oneOff && !x.yearly).sort((a, b) => a.d.localeCompare(b.d));
+  const yearly = new Map<string, Spend>();
+  for (const x of sp) if (x.yearly && !x.oneOff && (!yearly.has(x.name) || yearly.get(x.name)!.d < x.d)) yearly.set(x.name, x);
+  const perYear = [...yearly.values()].reduce((s, x) => s + x.p, 0) / 12;
+  if (!reg.length) return Math.round(perYear);
+  const day = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd) / 864e5; };
+  const days = Math.max(30, day(reg[reg.length - 1].d) - day(reg[0].d) + 1);
+  return Math.round((reg.reduce((s, x) => s + x.p, 0) / days) * (365.25 / 12) + perYear);
+}
