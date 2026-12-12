@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { extract, guess, parseDate, parseMoney } from '../src/money/csv';
-import { change30, mergeBackup, series, type Account } from '../src/money/money';
+import { change30, mergeBackup, profits, series, type Account } from "../src/money/money";
 
 describe('csv', () => {
   it('reads UK dates', () => {
@@ -113,5 +113,24 @@ describe('property', () => {
     expect(total([house, mortgage])).toBe(15000000);
     expect(byKind([house]).map((k) => k.label)).toEqual(['Property']);
     expect(isData({ v: 1, accounts: [house] })).toBe(true);
+  });
+});
+
+describe('profits', () => {
+  const acc = (id: string, value: number, extra: object) => ({ id, name: id, kind: 'invest' as const, provider: '', points: [{ d: '2026-12-01', p: value }], ...extra });
+  it('uses paidIn, falls back to holdings contributions, and skips accounts without either', () => {
+    const r = profits([
+      acc('a', 15000, { paidIn: 10000 }),
+      acc('b', 9000, { holdings: { d: '2026-12-01', cash: 0, contributions: 10000, items: [] } }),
+      acc('c', 5000, {}),
+    ]);
+    expect(r.map((x) => [x.id, x.profit])).toEqual([['a', 5000], ['b', -1000]]);
+  });
+  it('restoring a backup brings in newer paidIn and holdings for an existing account', () => {
+    const cur = { v: 1 as const, accounts: [acc('a', 100, {})] };
+    const add = { v: 1 as const, accounts: [acc('a', 200, { paidIn: 150, holdings: { d: '2026-12-02', cash: 1, items: [] } })] };
+    const out = mergeBackup(cur, add).accounts[0];
+    expect(out.paidIn).toBe(150);
+    expect(out.holdings?.cash).toBe(1);
   });
 });

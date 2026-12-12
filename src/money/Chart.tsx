@@ -49,7 +49,6 @@ export function Chart({ points, label }: { points: Point[]; label: string }) {
   const X = (i: number) => pl + ((t[i] - t[0]) / (t[t.length - 1] - t[0] || 1)) * (w - pl - pr);
   const Y = (v: number) => pt + (1 - (v - lo) / (hi - lo || 1)) * (h - pt - pb);
   const line = points.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(x.p).toFixed(1)}`).join('');
-  const area = `${line}L${X(points.length - 1).toFixed(1)},${Y(lo)}L${X(0).toFixed(1)},${Y(lo)}Z`;
   const first = points[0], last = points[points.length - 1];
 
   // Date labels: first and last always, plus month starts when there is room.
@@ -91,8 +90,8 @@ export function Chart({ points, label }: { points: Point[]; label: string }) {
             <text x={pl - 8} y={Y(v)} dy="0.35em" textAnchor="end" className="axis">{short(v)}</text>
           </g>
         ))}
-        <path d={area} className="area" />
         <path d={line} className="line" />
+        {!cur && <text x={X(points.length - 1) - 10} y={Y(last.p) - 12} textAnchor="end" className="end-label">{fmt(last.p)}</text>}
         {monthTicks.map((m) => <text key={m.x} x={m.x} y={h - 12} textAnchor="middle" className="axis">{m.text}</text>)}
         <text x={pl} y={h - 12} className="axis">{fmtDate(first.d)}</text>
         <text x={w - pr} y={h - 12} className="axis" textAnchor="end">{fmtDate(last.d)}</text>

@@ -4,11 +4,12 @@ import { Markets } from './Markets';
 import { mcopy } from './market-copy';
 import { fundLabel, fundName } from './funds';
 import { Chart } from './Chart';
-import { CompareRows, Gains, OTHER, SegBar, Swatch, colourParts } from './Viz';
+import { CompareRows, GAIN, Gains, LOSS, OTHER, SegBar, Source, Swatch, Takeaway, colourParts } from './Viz';
+import { fmt0 } from './vizTokens';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend,
+  today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' };
@@ -115,9 +116,16 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
         )}
       </section>
 
+      <ProfitPanel accounts={accounts} />
+
       <section aria-labelledby="split">
         <h2 id="split">{copy.splitTitle}</h2>
         <div className="panel">
+          {(() => {
+            const top = [...accounts].sort((a, b) => (latest(b)?.p ?? 0) - (latest(a)?.p ?? 0))[0];
+            const tot = accounts.reduce((x, a) => x + Math.max(0, latest(a)?.p ?? 0), 0) || 1;
+            return <Takeaway title={`${top.name} holds ${Math.round(((latest(top)?.p ?? 0) / tot) * 100)}% of everything you have`} sub="Share of your net worth by account, £" />;
+          })()}
           <SegBar label="Net worth by account" parts={colourParts(accounts.map((a) => a.id), accounts.map((a) => ({ key: a.id, label: a.name, value: Math.max(0, latest(a)?.p ?? 0) })).sort((a, b) => b.value - a.value))} />
           <p className="kinds">{split.map((k) => `${k.label} ${fmt(k.p)} (${Math.round((k.p / pos) * 100)}%)`).join(', ')}</p>
         </div>
@@ -356,6 +364,49 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
 
 const gainText = (g?: number) => (g === undefined ? '' : `${g >= 0 ? 'up' : 'down'} ${fmt(Math.abs(g))}`);
 
+const pctText = (n: number, d: number) => `${n >= 0 ? 'up' : 'down'} ${(Math.abs(n) / (d || 1) * 100).toFixed(1)}%`;
+
+/** Total profit per investment account and combined: value now against net money paid in. Includes funds already sold. */
+function ProfitPanel({ accounts }: { accounts: Account[] }) {
+  const rows = profits(accounts);
+  if (!rows.length) return null;
+  const paid = rows.reduce((s, r) => s + r.paid, 0), value = rows.reduce((s, r) => s + r.value, 0), profit = value - paid;
+  const scale = Math.max(...rows.map((r) => Math.max(r.paid, r.value)), 1);
+  const anyLoss = rows.some((r) => r.profit < 0);
+  return (
+    <section aria-labelledby="profit">
+      <h2 id="profit">{copy.profitTitle}</h2>
+      <div className="panel">
+        <Takeaway title={profit >= 0 ? `Your investments have made ${fmt0(profit)}, ${pctText(profit, paid)} on what you paid in` : `Your investments are down ${fmt0(-profit)} on what you paid in`}
+          sub="What each account is worth now against the money you paid in, £" />
+        <p className="profit-big">{fmt(Math.abs(profit))} <span className="profit-label">{profit >= 0 ? copy.profitTotal.toLowerCase() : copy.lossTotal.toLowerCase()}</span></p>
+        <p>{fmt(paid)} paid in, worth {fmt(value)} now. {copy.profitHint}</p>
+        <ul className="legend legend-inline">
+          <li><Swatch color={OTHER} /><span className="legend-name">{anyLoss ? 'Paid in, or worth now if lower' : 'Paid in'}</span></li>
+          <li><Swatch color={GAIN} /><span className="legend-name">Profit</span></li>
+          {anyLoss && <li><Swatch color={LOSS} /><span className="legend-name">Loss</span></li>}
+        </ul>
+        <ul className="profit-rows">
+          {rows.map((r) => (
+            <li key={r.id}>
+              <span className="pr-name">{r.name}</span>
+              <span className="pr-val">{r.profit >= 0 ? 'Profit' : 'Loss'} {fmt(Math.abs(r.profit))} <span className="pr-pct">({pctText(r.profit, r.paid)})</span></span>
+              <div className="pr-bar">
+                <SegBar label={`${r.name}: paid in ${fmt(r.paid)}, worth ${fmt(r.value)}`} legend={false} scale={scale}
+                  parts={r.profit >= 0
+                    ? [{ key: 'paid', label: 'Paid in', value: r.paid, color: OTHER }, { key: 'profit', label: 'Profit', value: r.profit, color: GAIN }]
+                    : [{ key: 'paid', label: 'Worth now', value: r.value, color: OTHER }, { key: 'loss', label: 'Loss', value: -r.profit, color: LOSS }]} />
+              </div>
+              <span className="pr-sub">Paid in {fmt(r.paid)}, worth {fmt(r.value)}</span>
+            </li>
+          ))}
+        </ul>
+        <Source>{copy.profitSource}</Source>
+      </div>
+    </section>
+  );
+}
+
 function Funds({ accounts }: { accounts: Account[] }) {
   const all = allHoldings(accounts);
   if (!all.length) return null;
@@ -364,10 +415,16 @@ function Funds({ accounts }: { accounts: Account[] }) {
     <section aria-labelledby="funds">
       <h2 id="funds">{copy.fundsTitle}</h2>
       <div className="panel">
+        {(() => { const tot = all.reduce((x, i) => x + i.p, 0) || 1; return (
+          <Takeaway title={`${fundName(all[0].ticker, all[0].name)} is ${Math.round((all[0].p / tot) * 100)}% of your funds`}
+            sub={`${copy.fundsBody} ${accounts.filter((a) => a.holdings?.items.length).map((a) => a.name).join(' and ')}. Value now, £`} />
+        ); })()}
         <SegBar label="Funds across your accounts" parts={parts} />
         {all.some((i) => i.gain !== undefined) && (
           <>
             <h3 className="sub-h">{copy.gainsTitle}</h3>
+            {(() => { const g = all.filter((i) => i.gain !== undefined).sort((a, b) => b.gain! - a.gain!)[0]; return g && g.gain! > 0
+              ? <p className="cs-subtitle"><strong>{fundName(g.ticker, g.name)}</strong> has gained the most, up {fmt0(g.gain!)}.</p> : null; })()}
             <p className="kit-hint">{copy.gainsHint}</p>
             <Gains label={copy.gainsTitle} rows={all.filter((i) => i.gain !== undefined).map((i) => ({ key: i.ticker, label: fundLabel(i.ticker, i.name), sub: `In ${i.accounts.join(', ')}`, value: i.gain! }))} />
           </>
@@ -489,6 +546,8 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
       <h2 id="month">{copy.monthlyTitle}</h2>
       {has && (
         <div className="panel">
+          <Takeaway title={left >= 0 ? `You keep ${fmt0(left)} a month, ${Math.round((left / (inc || 1)) * 100)}p of every £1 that comes in` : `Bills and card spending are ${fmt0(-left)} a month more than comes in`}
+            sub="Money in against bills and average card spending, £ a month" />
           <CompareRows rows={(() => {
             const ids = [...m.income, ...m.bills].map((l) => l.id);
             return [
@@ -545,8 +604,9 @@ function SpendingPanel({ sp }: { sp: Spend[] }) {
   return (
     <section aria-labelledby="spend">
       <h2 id="spend">{copy.spendTitle}</h2>
-      <p>{copy.spendBody}</p>
       <div className="panel">
+        {(() => { const t = [...totals].sort((a, b) => b.value - a.value)[0]; return t
+          ? <Takeaway title={`${t.label} is your biggest card spend, ${fmt0(t.value)} so far`} sub={copy.spendBody} /> : null; })()}
         <CompareRows rows={months.map((mo) => ({ label: fmtMonth(mo.m), parts: colourParts(cats, mo.cats.map((c) => ({ key: c.cat, label: c.cat, value: c.p }))) }))} />
         <ul className="legend">
           {colourParts(cats, totals).map((p) => (

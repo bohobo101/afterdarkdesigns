@@ -175,3 +175,27 @@ legend { font-weight: 700; margin-bottom: 8px; }
   .gainbars li { grid-template-columns: minmax(0, 1fr); }
   .gb-val { text-align: left; }
 }
+
+/* Investment profit */
+.profit-label { font-weight: 600; margin: 0 0 4px; }
+.profit-big { font-family: var(--kit-display); font-size: clamp(2.25rem, 7vw, 3rem); font-weight: 700; line-height: 1.1; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.profit-rows { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; }
+.profit-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+.pr-name { font-weight: 600; }
+.pr-val { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pr-pct { font-weight: 400; }
+.pr-bar, .pr-sub { grid-column: 1 / -1; }
+.pr-bar .seg-track { padding: 0; }
+.pr-sub { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.legend-inline { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legend-inline li { display: flex; }
+@media (max-width: 40rem) { .profit-rows li { grid-template-columns: minmax(0, 1fr); } .pr-val { text-align: left; } }
+
+/* Editorial chart headers. Temporary: chart-style.css (market insights branch) will own these */
+.cs-headline { font-family: var(--kit-display); font-size: var(--kit-fs-h3); font-weight: 600; line-height: 1.3; margin: 0 0 4px; }
+.cs-subtitle { margin: 0 0 16px; }
+.cs-source { font-size: 1rem; margin: 16px 0 0; }
+.profit-big .profit-label { font-family: var(--kit-body); font-size: var(--kit-fs-body); font-weight: 600; }
+.chart .end-label { fill: currentColor; font: 700 1rem var(--kit-body); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--kit-bg); stroke-width: 4px; }
+.hero .chart .end-label { stroke: var(--navy); }
+.chart .line { stroke-width: 3; }
