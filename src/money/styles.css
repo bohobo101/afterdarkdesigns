@@ -102,7 +102,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
   .stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid currentColor; }
   .stack td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; }
   .stack td::before { content: attr(data-l); font-weight: 600; text-align: left; }
-  .stack td.fund { font-weight: 600; text-align: left; }
+  .stack td.fund { font-weight: 600; text-align: left; display: block; }
+  .stack td.fund .swatch { margin-right: 8px; }
   .stack td.fund::before { content: none; }
   .stack td:empty { display: none; }
 }
@@ -139,4 +140,38 @@ legend { font-weight: 700; margin-bottom: 8px; }
 @media (forced-colors: active) { .seg-part, .swatch { forced-color-adjust: none; border: 1px solid CanvasText; } }
 .legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
 .legend-val { white-space: normal; text-align: right; }
-.legend-pct { display: block; }
+.legend-pct { margin-left: 8px; }
+
+/* Line chart: value axis, crosshair readout */
+.chart { position: relative; }
+.chart svg:focus-visible { outline: 3px solid var(--kit-focus); outline-offset: 4px; }
+.chart .baseline { stroke: currentColor; stroke-width: 1; opacity: .6; }
+.chart .grid { stroke-dasharray: none; opacity: .35; }
+.chart .line { stroke-width: 2.5; }
+.chart .cross { stroke: currentColor; stroke-width: 1; }
+.chart .dot { stroke: var(--kit-bg); stroke-width: 2; }
+.hero .chart .dot { stroke: var(--navy); }
+.chart .axis { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.chart-tip { position: absolute; top: 0; transform: translateX(-50%); padding: 8px 12px; background: #fff; color: var(--kit-ink); border: 1px solid var(--kit-line); border-radius: 8px; white-space: nowrap; pointer-events: none; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.chart-tip strong { font-size: 1.125rem; }
+
+/* Gains either side of zero */
+.sub-h { font-size: var(--kit-fs-h3); margin: 24px 0 8px; }
+.gainbars { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.gainbars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+.gb-name { font-weight: 600; }
+.gb-sub { display: block; font-weight: 400; font-size: 1rem; }
+.gb-val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.gb-track { grid-column: 1 / -1; position: relative; height: 16px; }
+.gb-zero { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--kit-ink); }
+.gb-bar { position: absolute; top: 0; height: 16px; border-radius: 4px; }
+@media (forced-colors: active) { .gb-bar { forced-color-adjust: none; border: 1px solid CanvasText; } }
+.empty .kit-btn + p { margin-top: 16px; }
+
+/* Long fund names on narrow screens: name gets the full width, figures sit underneath */
+@media (max-width: 40rem) {
+  .legend li { grid-template-columns: auto minmax(0, 1fr); }
+  .legend-val { grid-column: 2; text-align: left; }
+  .gainbars li { grid-template-columns: minmax(0, 1fr); }
+  .gb-val { text-align: left; }
+}

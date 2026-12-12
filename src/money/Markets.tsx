@@ -5,6 +5,7 @@ import {
   weights, type Bar, type Fan, type Grain, type Instrument, type Market,
 } from './market';
 import { allHoldings, fmtDate, type Account } from './money';
+import { fundLabel, fundName } from './funds';
 import './markets.css';
 
 const whole = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -85,7 +86,7 @@ export function Markets({ accounts, market }: { accounts: Account[]; market?: Ma
             <tbody>
               {funds.map((i) => (
                 <tr key={i.ticker}>
-                  <td data-l="Fund" className="fund"><span>{i.name} <span className="ticker">{i.ticker}</span></span></td>
+                  <td data-l="Fund" className="fund"><span>{fundName(i.ticker, i.name)} <span className="ticker">{i.ticker}</span></span></td>
                   {PERIODS.map((p) => { const r = trailing(i.daily, p.days); return <td key={p.id} data-l={p.label} className="num">{r === null ? 'Not enough history' : <Change r={r} />}</td>; })}
                 </tr>
               ))}
@@ -108,9 +109,9 @@ function FundDetail({ i }: { i: Instrument }) {
   const end = months.length >= 24 ? simulate(months)[12] : null;
   return (
     <details className="kit-expandable mk-fund">
-      <summary><span>{i.name} <span className="ticker">{i.ticker}</span></span></summary>
+      <summary><span>{fundName(i.ticker, i.name)} <span className="ticker">{i.ticker}</span></span></summary>
       <p>{mcopy.currency(i.currency)}</p>
-      <Breakdown id={i.ticker} title={mcopy.breakdownTitle} get={(g) => breakdown(i, g)} subject={i.name} level={3} />
+      <Breakdown id={i.ticker} title={mcopy.breakdownTitle} get={(g) => breakdown(i, g)} subject={fundLabel(i.ticker, i.name)} level={3} />
       <h3>{mcopy.newsTitle}</h3>
       <p>{mcopy.newsBody}</p>
       {i.news.length ? (

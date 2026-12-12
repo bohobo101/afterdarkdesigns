@@ -1,12 +1,18 @@
 /**
  * Every sentence people read, in one place, so B3x can replace them (PLAYBOOK sections 1 and 4.4).
- * Draft wording written by Claude; B3x can change any line here.
+ * Written by Claude in the playbook's tone of voice. B3x can change any line here.
  */
 export const copy = {
   appName: 'Finance dashboard',
   overviewTitle: 'Money overview',
-  emptyTitle: 'Add your first account',
-  emptyBody: 'Add an account and its balance to see your total here.',
+  emptyTitle: 'Load your saved figures',
+  emptyBody: 'Your accounts, income, bills and card spending are all in one saved file. Load it once and they stay here, ready every time you sign in.',
+  emptyAction: 'Load saved figures',
+  emptyAlt: 'Or add an account yourself',
+  loadTitle: 'Choose your saved file',
+  loadBody: 'Pick your backup file and everything in it appears on your dashboard. You only need to do this once.',
+  loadHint: 'It ends in .json and is usually in your Downloads folder.',
+  seeFigures: 'See your dashboard',
   netWorth: 'Net worth',
   change30: 'In the last 30 days',
   noChange: 'Add balances over time to see how it changes',
@@ -22,7 +28,8 @@ export const copy = {
   importNone: 'No dates and balances were found. Check the columns below, or try another file',
   backupTitle: 'Back up or restore',
   backupBody: 'Everything is saved to your Google account, so it shows on any device you sign in on. Download a backup now and then to keep your own copy.',
-  restoreDone: 'Backup restored. Accounts in it were added or brought up to date',
+  restoreDone: 'All loaded, and looking good. Your figures are saved to your Google sign-in, so they will be here next time',
+  restoreHint: 'Accounts in the backup are added. Accounts you already have keep their balances, and pick up any new ones from the backup.',
   restoreBad: 'That file is not a backup from this app. Choose a file that ends in .json',
   deleteWarn: 'This deletes the account and all its balances from this device. It cannot be undone',
   saveFailed: 'That change was not saved. Check your connection, then try again',
@@ -34,10 +41,12 @@ export const copy = {
   spendAverageHint: 'Average a month. Yearly costs like insurance are split over 12 months, and one-off costs are left out.',
   fundsTitle: 'Funds across your accounts',
   holdingsTitle: 'Holdings',
+  gainsTitle: 'Gain or loss on each fund',
+  gainsHint: 'Since you bought in, biggest gain at the top. Bars to the right are up, bars to the left are down.',
   holdingsEmpty: 'Add the funds in this account to see what it holds.',
   privacy: 'Only you can see these figures. They are saved privately to your Google sign-in.',
   signInTitle: 'Sign in to see your finances',
-  signInBody: 'This page is private. Sign in with Google to carry on.',
+  signInBody: 'This page is private, so sign in with Google to see your figures.',
   notAllowed: 'This page is private to its owner. Sign out and sign in with the right Google account.',
   loadFailed: 'Your figures did not load. Check your connection, then reload the page',
 };
