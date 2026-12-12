@@ -3,8 +3,8 @@ import { copy } from './copy';
 import { Chart } from './Chart';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
-  KINDS, byKind, change30, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, type Account, type Data, type Kind,
+  KINDS, allHoldings, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
+  today, total, type Account, type Data, type Holdings, type Kind,
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' };
@@ -120,6 +120,8 @@ function Overview({ accounts }: { accounts: Account[] }) {
           ))}
         </ul>
       </section>
+
+      <Funds accounts={accounts} />
 
       <section aria-labelledby="accs">
         <h2 id="accs">{copy.accountsTitle}</h2>
@@ -245,6 +247,8 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
         <p className="gap"><a href={`#import-${a.id}`}>Import balances from a file</a></p>
       </form>
 
+      {(a.kind === 'invest' || a.holdings) && <HoldingsPanel a={a} onChange={onChange} />}
+
       {a.points.length > 1 && <Chart points={a.points} label={`${a.name} over time`} />}
       <details className="kit-expandable">
         <summary>All balances ({a.points.length})</summary>
@@ -337,5 +341,100 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
         <input id="restore" type="file" accept=".json,application/json" onChange={(e) => void restore(e.target.files?.[0])} />
       </Field>
     </>
+  );
+}
+
+const gainText = (g?: number) => (g === undefined ? '' : `${g >= 0 ? 'up' : 'down'} ${fmt(Math.abs(g))}`);
+
+function Funds({ accounts }: { accounts: Account[] }) {
+  const all = allHoldings(accounts);
+  if (!all.length) return null;
+  const sum = all.reduce((x, i) => x + i.p, 0) || 1;
+  return (
+    <section aria-labelledby="funds">
+      <h2 id="funds">{copy.fundsTitle}</h2>
+      <ul className="bars">
+        {all.map((i) => (
+          <li key={i.ticker}>
+            <span className="bar-label">{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></span>
+            <span className="bar-val">{fmt(i.p)} ({Math.round((i.p / sum) * 100)}%)</span>
+            <span className="bar bar-invest" style={{ width: `${(i.p / sum) * 100}%` }} />
+            <span className="fund-meta">{[gainText(i.gain), i.accounts.join(', ')].filter(Boolean).join('. In ')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => void }) {
+  const h = a.holdings;
+  const [errs, setErrs] = useState<Errs>({});
+  const [done, setDone] = useState('');
+  const save = (holdings: Holdings) => onChange({ ...a, holdings });
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const ticker = String(f.get('ticker') ?? '').trim().toUpperCase(), name = String(f.get('fund') ?? '').trim();
+    const p = parseMoney(String(f.get('fvalue') ?? '')), gs = String(f.get('fgain') ?? '').trim(), gain = gs ? parseMoney(gs) : undefined;
+    const er: Errs = {};
+    if (!ticker) er.ticker = 'Enter the fund’s ticker, like XMWX';
+    if (p === null) er.fvalue = 'Enter the value in pounds, like 1250.50';
+    if (gain === null) er.fgain = 'Enter the gain in pounds, like 120 or -45.50, or leave it empty';
+    setErrs(er);
+    if (Object.keys(er).length) { setDone(''); return; }
+    save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}) }, today()));
+    setDone(`${name || ticker} saved at ${fmt(p!)}`);
+    e.currentTarget.reset();
+  };
+  const sum = (h?.items ?? []).reduce((x, i) => x + i.p, 0) + (h?.cash ?? 0);
+  return (
+    <section aria-labelledby="hold" className="holdings">
+      <h2 id="hold">{copy.holdingsTitle}</h2>
+      {h && h.items.length > 0 ? (
+        <>
+          <p>As of {fmtDate(h.d)}. Funds and cash add up to {fmt(sum)}.</p>
+          <div className="holdings-wrap">
+            <table className="stack">
+              <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
+              <tbody>
+                {h.items.map((i) => (
+                  <tr key={i.ticker}>
+                    <td data-l="Fund" className="fund">{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></td>
+                    <td data-l="Value" className="num">{fmt(i.p)}</td>
+                    <td data-l="Gain" className="num">{gainText(i.gain)}</td>
+                    <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
+                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${i.name} removed`); }}>Remove<span className="kit-sr-only"> {i.name}</span></button></td>
+                  </tr>
+                ))}
+                <tr><td data-l="Fund" className="fund">Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
+              </tbody>
+            </table>
+          </div>
+          {h.contributions !== undefined && <p>Paid in: {fmt(h.contributions)}</p>}
+        </>
+      ) : <p>{copy.holdingsEmpty}</p>}
+      {done && <Msg kind="success">{done}</Msg>}
+      <details className="kit-expandable">
+        <summary>Add or update a fund</summary>
+        <form onSubmit={submit} noValidate>
+          <ErrorSummary errs={errs} />
+          <p>A fund with the same ticker is replaced.</p>
+          <Field id="ticker" label="Ticker" hint="For example XMWX" error={errs.ticker}>
+            <input id="ticker" name="ticker" autoComplete="off" className="short" aria-describedby={describedBy('ticker', true, errs.ticker)} aria-invalid={!!errs.ticker} />
+          </Field>
+          <Field id="fund" label="Fund name (optional)">
+            <input id="fund" name="fund" autoComplete="off" />
+          </Field>
+          <Field id="fvalue" label="Value, in pounds" error={errs.fvalue}>
+            <input id="fvalue" name="fvalue" inputMode="decimal" className="short" aria-describedby={describedBy('fvalue', false, errs.fvalue)} aria-invalid={!!errs.fvalue} />
+          </Field>
+          <Field id="fgain" label="Gain, in pounds (optional)" hint="Use a minus sign for a loss" error={errs.fgain}>
+            <input id="fgain" name="fgain" inputMode="decimal" className="short" aria-describedby={describedBy('fgain', true, errs.fgain)} aria-invalid={!!errs.fgain} />
+          </Field>
+          <button className="kit-btn" type="submit">Save fund</button>
+        </form>
+      </details>
+    </section>
   );
 }

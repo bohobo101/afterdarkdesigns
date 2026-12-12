@@ -92,3 +92,17 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .who { color: #fff; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .signout { color: #fff; }
 .signout:focus-visible { box-shadow: 0 0 0 6px #fff; }
+.ticker { font-weight: 400; white-space: nowrap; }
+.fund-meta { grid-column: 1 / -1; }
+.holdings { margin: 32px 0; }
+.holdings td .kit-link-btn { min-height: 44px; }
+.holdings-wrap table { max-width: none; }
+@media (max-width: 600px) {
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid currentColor; }
+  .stack td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; }
+  .stack td::before { content: attr(data-l); font-weight: 600; text-align: left; }
+  .stack td.fund { font-weight: 600; text-align: left; }
+  .stack td.fund::before { content: none; }
+  .stack td:empty { display: none; }
+}

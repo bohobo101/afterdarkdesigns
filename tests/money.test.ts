@@ -40,3 +40,27 @@ describe('money', () => {
     expect(m.accounts[0].points).toHaveLength(3);
   });
 });
+
+import { allHoldings, setHolding, isData } from '../src/money/money';
+describe('holdings', () => {
+  it('replaces a holding by ticker and keeps the largest first', () => {
+    let h = setHolding(undefined, { ticker: 'XMWX', name: 'World', p: 100 }, '2026-12-12');
+    h = setHolding(h, { ticker: 'emim', name: 'EM', p: 300 }, '2026-12-12');
+    h = setHolding(h, { ticker: 'xmwx', name: 'World', p: 500 }, '2026-12-13');
+    expect(h.items.map((i) => i.p)).toEqual([500, 300]);
+    expect(h.d).toBe('2026-12-13');
+  });
+  it('combines the same fund across accounts', () => {
+    const acc = (id: string, p: number) => ({ id, name: id, kind: 'invest' as const, provider: '', points: [], holdings: { d: '2026-12-12', cash: 0, items: [{ ticker: 'FWRG', name: 'All-World', p, gain: 10 }] } });
+    const all = allHoldings([acc('a', 100), acc('b', 200)]);
+    expect(all).toHaveLength(1);
+    expect(all[0].p).toBe(300);
+    expect(all[0].gain).toBe(20);
+    expect(all[0].accounts).toEqual(['a', 'b']);
+  });
+  it('accepts a backup with holdings and rejects bad ones', () => {
+    const good = { v: 1, accounts: [{ id: 'a', name: 'A', kind: 'invest', provider: '', points: [], holdings: { d: '2026-12-12', cash: 3349, items: [{ ticker: 'X', name: 'X', p: 1 }] } }] };
+    expect(isData(good)).toBe(true);
+    expect(isData({ ...good, accounts: [{ ...good.accounts[0], holdings: { d: 'x', cash: 1.5, items: [] } }] })).toBe(false);
+  });
+});
