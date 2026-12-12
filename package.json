@@ -8,18 +8,28 @@
     "build": "tinacms build && astro build && node scripts/encrypt-portfolio.mjs",
     "build:site": "astro build && node scripts/encrypt-portfolio.mjs",
     "preview": "astro preview",
-    "preview:branch": "bash scripts/preview-branch.sh"
+    "preview:branch": "bash scripts/preview-branch.sh",
+    "test": "vitest run tests"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/lexend": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
     "@tinacms/cli": "^4.0.5",
     "astro": "^7.4.13",
+    "firebase": "^13.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tinacms": "^3.15.2"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "vitest": "^5.1.2"
+  }
 }

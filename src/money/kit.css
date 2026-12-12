@@ -1,0 +1,129 @@
+/* Base styles for kit components. Each app overrides the tokens with its own palette.
+   Spacing on an 8px grid; all text pairs must meet 7:1 (WCAG AAA). */
+:root {
+  --kit-tint: #e6e6e6; --kit-ink: #0a1f44; --kit-bg: #ffffff; --kit-accent: #17407f; --kit-line: #7f93b8;
+  --kit-error: #a3231b; --kit-ok: #2e7d32; --kit-focus: #ffdd00; --kit-radius: 12px;
+  /* Type scale (PLAYBOOK 10b). Sizes in rem so they follow the reader's setting. */
+  --kit-fs-body: 1.125rem; --kit-fs-lead: 1.25rem; --kit-fs-h1: 2rem; --kit-fs-h2: 1.5rem; --kit-fs-h3: 1.25rem; --kit-fs-small: 1rem;
+  --kit-fw-regular: 400; --kit-fw-semibold: 600; --kit-fw-bold: 700;
+  --kit-lh-body: 1.6; --kit-lh-heading: 1.25;
+  --kit-body: "Lexend", Arial, system-ui, sans-serif;
+  --kit-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+.kit-sr-only { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.kit-btn { display:inline-flex; align-items:center; justify-content:flex-start; text-align:left; gap:8px; min-height:44px; padding:8px 16px; border:2px solid var(--kit-accent); border-radius:8px; background:var(--kit-bg); color:var(--kit-accent); font:inherit; font-size:var(--kit-fs-body); font-weight:var(--kit-fw-semibold); line-height:1.25; text-decoration:none; cursor:pointer; }
+.kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
+/* Icons on buttons sit on the left, at the button text size (PLAYBOOK 10c). */
+.kit-icon { width:1.25em; height:1.25em; flex:none; fill:currentColor; }
+.kit-btn > .kit-icon, .kit-btn > [aria-hidden="true"]:first-child { flex:none; }
+.kit-btn.kit-quiet { border-color:transparent; text-decoration:underline; }
+.kit-btn.kit-grey { background:var(--kit-tint, #e6e6e6); border-color:var(--kit-tint, #e6e6e6); color:var(--kit-ink); text-decoration:none; }
+.kit-btn.kit-grey:hover { filter:brightness(.96); }
+.kit-btn.kit-danger { border-color:var(--kit-error); color:var(--kit-error); }
+.kit-link-btn { min-height:44px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
+:where(.kit-btn, .kit-link-btn, .kit-kofi, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+.kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
+.kit-support { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; }
+.kit-support .kit-row { grid-column:1 / -1; }
+.kit-support-heading { margin:0 0 12px; font-family:var(--kit-display); font-size:var(--kit-fs-h2); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
+.kit-support-photo { border-radius:50%; object-fit:cover; }
+.kit-support .kit-btn { justify-content:flex-start; text-align:left; }
+.kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
+.kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
+.kit-cookie .kit-btn { min-height:44px; background:transparent; border-color:#fff; color:#fff; }
+.kit-cookie-actions { display:flex; gap:8px; }
+.kit-update { position:sticky; top:0; z-index:40; display:flex; gap:16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; }
+.kit-update .kit-btn { border-color:#fff; color:#fff; background:transparent; }
+.kit-footer { padding:24px 16px; text-align:center; font-size:1rem; }
+.kit-field { margin:0 0 24px; } .kit-field label { display:block; margin:0 0 8px; }
+.kit-field input:not([type=checkbox]):not([type=radio]), .kit-field textarea { display:block; width:100%; min-height:48px; padding:8px 12px; border:2px solid var(--kit-ink); border-radius:4px; font:inherit; }
+.kit-field [aria-invalid=true] { border-color:var(--kit-error); }
+.kit-hint { margin:0 0 8px; } .kit-error { margin:0 0 8px; color:var(--kit-error); font-weight:700; }
+.kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
+.kit-pw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.kit-pw-row input { flex:1 1 12rem; min-width:0; }
+.kit-pw-toggle { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:8px 12px; background:var(--kit-bg); border:2px solid var(--kit-ink); border-radius:8px; color:var(--kit-ink); font:inherit; font-weight:600; cursor:pointer; }
+.kit-pw-toggle svg { width:24px; height:24px; flex:none; }
+.kit-pw-toggle[aria-pressed='true'] { background:var(--kit-tint, #e9eef8); }
+.kit-pw-toggle:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:inset 0 0 0 2px var(--kit-ink); }
+.kit-show-pw, .kit-radio { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
+.kit-show-pw input, .kit-radio input { width:24px; height:24px; accent-color:var(--kit-accent); }
+.kit-warning { border-left:4px solid var(--kit-error); padding-left:12px; }
+@media (prefers-reduced-motion: reduce) { .kit-paw { opacity:1; } * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media (forced-colors: active) { .kit-btn { border:2px solid ButtonText; } }
+.kit-ext-icon { display:inline-block; vertical-align:-0.125em; margin-inline-start:0.25em; }
+
+
+/* Expandable text (PLAYBOOK section 5.7). The +/- is decorative; the word state is the open attribute. */
+.kit-expandable { margin:24px 0 8px; }
+.kit-expandable summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; padding:6px 0; font:500 1.5rem/1.3 var(--kit-display); cursor:pointer; list-style:none; }
+.kit-expandable summary::-webkit-details-marker { display:none; }
+.kit-expandable summary::after { content:"+"; font-size:1.8rem; line-height:1; color:var(--kit-accent); }
+.kit-expandable[open] summary::after { content:"\2212"; }
+.kit-expandable summary:focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+.kit-expandable > ul, .kit-expandable > p { margin-top:10px; }
+
+/* Messages and progress (PLAYBOOK sections 21 and 22). Never colour alone: emoji, bold lead word and border all carry meaning. */
+.kit-message { display:flex; gap:12px; align-items:flex-start; padding:16px; margin:0 0 24px; border:2px solid var(--kit-ink); border-left-width:8px; border-radius:var(--kit-radius); background:var(--kit-bg); }
+.kit-message p { margin:0; max-width:70ch; }
+.kit-message-icon { flex:none; }
+.kit-emoji-icon { font-size:2rem; line-height:1; }
+.kit-face { display:block; flex:none; border-radius:12px; }
+.kit-message-error { border-color:var(--kit-error); border-style:solid; }
+.kit-message-success { border-color:var(--kit-ok); border-style:solid; }
+.kit-progress { display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:16px; margin:0 0 24px; border:2px dashed var(--kit-ink); border-radius:var(--kit-radius); }
+.kit-progress p { margin:0 0 8px; }
+.kit-paws { flex-basis:100%; display:flex; justify-content:space-around; align-items:center; height:48px; color:var(--kit-ink); }
+.kit-paws .kit-paw { opacity:0; animation:kit-paw 5.6s ease-in-out infinite; }
+.kit-paws .kit-paw { transform:translateY(-8px) rotate(90deg); } .kit-paws .kit-paw:nth-child(even) { transform:translateY(8px) rotate(90deg); }
+.kit-paws .kit-paw:nth-child(2) { animation-delay:.7s; } .kit-paws .kit-paw:nth-child(3) { animation-delay:1.4s; } .kit-paws .kit-paw:nth-child(4) { animation-delay:2.1s; } .kit-paws .kit-paw:nth-child(5) { animation-delay:2.8s; } .kit-paws .kit-paw:nth-child(6) { animation-delay:3.5s; } .kit-paws .kit-paw:nth-child(7) { animation-delay:4.2s; }
+@keyframes kit-paw { 0% { opacity:0; } 12%,70% { opacity:1; } 90%,100% { opacity:0; } }
+.kit-path { width:min(320px,100%); height:auto; overflow:visible; margin-top:28px; }
+.kit-path-track, .kit-path-fill { fill:none; stroke-linecap:round; stroke-width:8; }
+.kit-path-track { stroke:var(--kit-line); stroke-dasharray:1 12; stroke-width:4; }
+.kit-path-fill { stroke:var(--kit-accent); transition:stroke-dasharray .3s linear; }
+.kit-path .kit-paw { color:var(--kit-ink); fill:var(--kit-ink); animation:none; opacity:1; transition:opacity .4s; }
+.kit-path .kit-paw[data-on="false"] { opacity:0 !important; }
+.kit-progress-bar { width:min(320px,100%); height:16px; accent-color:var(--kit-accent); vertical-align:middle; }
+.kit-progress-num { margin-inline-start:8px; font-variant-numeric:tabular-nums; }
+/* Reduced motion: the global rule above stops the animation, so the paw prints all show, still. */
+
+/* Done banner and cat silhouette (PLAYBOOK section 5.6). The word carries the meaning, the cat is decoration. */
+.kit-done { align-items:center; }
+.kit-cat { flex:none; }
+.kit-cat-eye { transform-box:fill-box; transform-origin:center; animation:kit-blink 4s ease-in-out infinite; }
+@keyframes kit-blink { 0%,90%,100% { transform:scaleY(1); } 94% { transform:scaleY(.1); } }
+
+/* Links: room between the text and the underline so it never touches letter tails (PLAYBOOK section 5.2). */
+a, .kit-link-btn, .kit-btn.kit-quiet { text-decoration-thickness:2px; text-underline-offset:.3em; text-decoration-skip-ink:auto; }
+a:hover, .kit-link-btn:hover, .kit-btn.kit-quiet:hover { text-decoration-thickness:3px; }
+a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
+
+/* Fading long text (PLAYBOOK section 5.8). The words "Show more" and "Show less" carry the meaning, the fade is a hint. */
+.kit-readmore-body { line-height:1.5; overflow:hidden; position:relative; }
+.kit-readmore-clamped::after { content:""; position:absolute; inset:auto 0 0 0; height:3em; background:linear-gradient(to bottom, transparent, var(--kit-bg)); pointer-events:none; }
+.kit-readmore .kit-link-btn { display:inline-block; margin-top:8px; }
+/* Ko-fi card: buttons sit in a row that wraps, normal size (PLAYBOOK section 5.10). */
+
+/* Winding path progress (PLAYBOOK section 5.6): the percentage sits large in the top right, and the text keeps clear of it. */
+.kit-progress-path { position:relative; }
+.kit-progress-path p { padding-right:96px; }
+.kit-progress-path .kit-progress-num { position:absolute; top:12px; right:16px; margin:0; font:700 2.25rem/1 var(--kit-display); color:var(--kit-ink); }
+.kit-shots { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:16px; }
+.kit-shots li { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.kit-shots img { height:96px; width:auto; border:2px solid var(--kit-line, #b1b4b6); border-radius:8px; }
+.kit-file { left:0; }
+
+/* Footer tip box: line and button together (PLAYBOOK 5.10) */
+.kit-footer-tip { display:flex; flex-direction:column; align-items:center; gap:8px; max-width:44rem; margin:12px auto; padding:16px; background:var(--kit-bg); border:2px solid var(--kit-accent); border-radius:var(--kit-radius); }
+.kit-footer-tip p { margin:0; }
+.kit-footer-cup { font-size:1.6rem; line-height:1; }
+.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border-radius:999px; background:var(--kit-accent); color:#fff; font-weight:700; text-decoration:none; }
+.kit-footer-tip .kit-kofi-label { text-decoration:none; }
+.kit-footer-tip .kit-ext { margin-left:6px; }
+/* Header Ko-fi link: small, top right, in the flow, never over content (PLAYBOOK 5.10) */
+.kit-header-tip { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-accent); border-radius:999px; color:var(--kit-accent); font-size:.9rem; text-decoration:none; }
+.kit-header-tip:hover { text-decoration:underline; }
+.kit-header-tip-full { display:none; }
+@media (min-width:1100px) { .kit-header-tip-full { display:inline; } }
