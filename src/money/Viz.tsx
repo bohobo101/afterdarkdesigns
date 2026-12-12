@@ -1,0 +1,78 @@
+import { useState, type ReactNode } from 'react';
+import { fmt } from './money';
+
+/** Categorical colours (dataviz reference palette, light mode, validated). Assigned by entity, never by rank. */
+export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+export const OTHER = '#6b7280';
+export type Part = { key: string; label: string; value: number; color: string };
+
+/** Gives each key a fixed colour from its position in a stable list, folding a 9th and later into Other. */
+export function colourParts(stable: string[], items: { key: string; label: string; value: number }[]): Part[] {
+  const out: Part[] = [];
+  let other = 0;
+  for (const it of items) {
+    const i = stable.indexOf(it.key);
+    if (i >= 0 && i < SERIES.length) out.push({ ...it, color: SERIES[i] });
+    else other += it.value;
+  }
+  if (other > 0) out.push({ key: '_other', label: 'Other', value: other, color: OTHER });
+  return out;
+}
+
+const pct = (v: number, t: number) => `${Math.round((v / (t || 1)) * 100)}%`;
+
+/**
+ * A tall segmented bar: one whole split into parts, with a legend that names every part with its amount and share.
+ * The legend is the text alternative; hovering a block shows the same figures.
+ */
+export function SegBar({ parts, label, scale, legend = true }: { parts: Part[]; label: string; scale?: number; legend?: boolean }) {
+  const [tip, setTip] = useState<{ p: Part; x: number } | null>(null);
+  const shown = parts.filter((p) => p.value > 0);
+  const total = shown.reduce((s, p) => s + p.value, 0);
+  const width = scale ? (total / scale) * 100 : 100;
+  return (
+    <div className="seg">
+      <div className="seg-track" role="img" aria-label={`${label}: ${shown.map((p) => `${p.label} ${fmt(p.value)}, ${pct(p.value, total)}`).join('; ')}`}
+        onPointerLeave={() => setTip(null)}>
+        <div className="seg-bar" style={{ width: `${width}%` }}>
+          {shown.map((p) => (
+            <span key={p.key} className="seg-part" style={{ flexGrow: p.value, background: p.color }}
+              onPointerMove={(e) => setTip({ p, x: e.clientX - e.currentTarget.parentElement!.parentElement!.getBoundingClientRect().left })} />
+          ))}
+        </div>
+        {tip && (
+          <div className="seg-tip" style={{ left: tip.x }} aria-hidden="true">
+            <strong>{tip.p.label}</strong><br />{fmt(tip.p.value)} ({pct(tip.p.value, total)})
+          </div>
+        )}
+      </div>
+      {legend && (
+        <ul className="legend">
+          {shown.map((p) => (
+            <li key={p.key}><Swatch color={p.color} /><span className="legend-name">{p.label}</span>
+              <span className="legend-val">{fmt(p.value)} <span className="legend-pct">{pct(p.value, total)}</span></span></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export const Swatch = ({ color }: { color: string }) => <span className="swatch" style={{ background: color }} aria-hidden="true" />;
+
+/** Rows on one shared scale, for comparing totals such as money in against bills. */
+export function CompareRows({ rows }: { rows: { label: string; parts: Part[]; note?: ReactNode }[] }) {
+  const max = Math.max(...rows.map((r) => r.parts.reduce((s, p) => s + p.value, 0)), 1);
+  return (
+    <div className="compare">
+      {rows.map((r) => (
+        <div key={r.label} className="compare-row">
+          <span className="compare-label">{r.label}</span>
+          <span className="compare-val">{fmt(r.parts.reduce((s, p) => s + p.value, 0))}</span>
+          <div className="compare-bar"><SegBar parts={r.parts} label={r.label} scale={max} legend={false} /></div>
+          {r.note}
+        </div>
+      ))}
+    </div>
+  );
+}

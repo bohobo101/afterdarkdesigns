@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { copy } from './copy';
 import { Chart } from './Chart';
+import { CompareRows, SegBar, Swatch, colourParts } from './Viz';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
@@ -110,15 +111,10 @@ function Overview({ accounts, monthly, onMonthly }: { accounts: Account[]; month
 
       <section aria-labelledby="split">
         <h2 id="split">{copy.splitTitle}</h2>
-        <ul className="bars">
-          {split.map((k) => (
-            <li key={k.id}>
-              <span className="bar-label">{k.label}</span>
-              <span className="bar-val">{fmt(k.p)}{k.p > 0 && ` (${Math.round((k.p / pos) * 100)}%)`}</span>
-              <span className={`bar bar-${k.id}`} style={{ width: `${Math.max(0, (k.p / pos) * 100)}%` }} />
-            </li>
-          ))}
-        </ul>
+        <div className="panel">
+          <SegBar label="Net worth by account" parts={colourParts(accounts.map((a) => a.id), accounts.map((a) => ({ key: a.id, label: a.name, value: Math.max(0, latest(a)?.p ?? 0) })).sort((a, b) => b.value - a.value))} />
+          <p className="kinds">{split.map((k) => `${k.label} ${fmt(k.p)} (${Math.round((k.p / pos) * 100)}%)`).join(', ')}</p>
+        </div>
       </section>
 
       <MonthlyPanel m={monthly ?? { income: [], bills: [] }} onChange={onMonthly} />
@@ -351,20 +347,16 @@ const gainText = (g?: number) => (g === undefined ? '' : `${g >= 0 ? 'up' : 'dow
 function Funds({ accounts }: { accounts: Account[] }) {
   const all = allHoldings(accounts);
   if (!all.length) return null;
-  const sum = all.reduce((x, i) => x + i.p, 0) || 1;
+  const parts = colourParts(all.map((i) => i.ticker).sort(), all.map((i) => ({ key: i.ticker, label: i.name, value: i.p })));
   return (
     <section aria-labelledby="funds">
       <h2 id="funds">{copy.fundsTitle}</h2>
-      <ul className="bars">
-        {all.map((i) => (
-          <li key={i.ticker}>
-            <span className="bar-label">{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></span>
-            <span className="bar-val">{fmt(i.p)} ({Math.round((i.p / sum) * 100)}%)</span>
-            <span className="bar bar-invest" style={{ width: `${(i.p / sum) * 100}%` }} />
-            <span className="fund-meta">{[gainText(i.gain), i.accounts.join(', ')].filter(Boolean).join('. In ')}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="panel">
+        <SegBar label="Funds across your accounts" parts={parts} />
+        <ul className="gains">
+          {all.map((i) => <li key={i.ticker}><span className="ticker">{i.ticker}</span> {gainText(i.gain)}{i.gain !== undefined && '. '}In {i.accounts.join(', ')}</li>)}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -390,26 +382,30 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
     e.currentTarget.reset();
   };
   const sum = (h?.items ?? []).reduce((x, i) => x + i.p, 0) + (h?.cash ?? 0);
+  const order = (h?.items ?? []).map((i) => i.ticker).sort();
+  const hparts = [...colourParts(order, (h?.items ?? []).map((i) => ({ key: i.ticker, label: i.name, value: i.p }))), ...(h?.cash ? [{ key: '_cash', label: 'Cash', value: h.cash, color: '#6b7280' }] : [])];
+  const colour = (t: string) => hparts.find((x) => x.key === t)?.color ?? '#6b7280';
   return (
     <section aria-labelledby="hold" className="holdings">
       <h2 id="hold">{copy.holdingsTitle}</h2>
       {h && h.items.length > 0 ? (
         <>
           <p>As of {fmtDate(h.d)}. Funds and cash add up to {fmt(sum)}.</p>
+          <div className="panel"><SegBar label={`${a.name} holdings`} legend={false} parts={hparts} /></div>
           <div className="holdings-wrap">
             <table className="stack">
               <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
               <tbody>
                 {h.items.map((i) => (
                   <tr key={i.ticker}>
-                    <td data-l="Fund" className="fund">{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></td>
+                    <td data-l="Fund" className="fund"><Swatch color={colour(i.ticker)} />{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></td>
                     <td data-l="Value" className="num">{fmt(i.p)}</td>
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
                     <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${i.name} removed`); }}>Remove<span className="kit-sr-only"> {i.name}</span></button></td>
                   </tr>
                 ))}
-                <tr><td data-l="Fund" className="fund">Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
+                <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
               </tbody>
             </table>
           </div>
@@ -475,6 +471,22 @@ function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => v
   return (
     <section aria-labelledby="month">
       <h2 id="month">{copy.monthlyTitle}</h2>
+      {has && (
+        <div className="panel">
+          <CompareRows rows={(() => {
+            const ids = [...m.income, ...m.bills].map((l) => l.id);
+            return [
+              { label: 'Money in', parts: colourParts(ids, m.income.map((l) => ({ key: l.id, label: l.name, value: l.p }))) },
+              { label: 'Bills', parts: colourParts(ids, m.bills.map((l) => ({ key: l.id, label: l.name, value: l.p }))) },
+            ];
+          })()} />
+          <ul className="legend">
+            {colourParts([...m.income, ...m.bills].map((l) => l.id), [...m.income, ...m.bills].map((l) => ({ key: l.id, label: l.name, value: l.p }))).map((p) => (
+              <li key={p.key}><Swatch color={p.color} /><span className="legend-name">{p.label}</span><span className="legend-val">{fmt(p.value)}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
       {has ? (
         <ul className="month-figs">
           <li><span>Money in</span><strong>{fmt(inc)}</strong></li>

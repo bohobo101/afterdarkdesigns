@@ -57,7 +57,7 @@ th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid cur
 .bar { grid-column: 1 / -1; display: block; height: 16px; border-radius: 8px; min-width: 4px; }
 .bar-invest { background: var(--invest); } .bar-cash { background: var(--cash); } .bar-savings { background: var(--savings); }
 
-.accounts { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.accounts { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
 .accounts .kit-card { margin: 0; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 1px 3px rgba(10, 31, 68, .15); }
 .acc-name { font-family: var(--kit-display); font-size: var(--kit-fs-h3); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
 .acc-val { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -114,3 +114,29 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .lines li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-bottom: 1px solid currentColor; }
 .lines li span:first-child { flex: 1 1 10rem; }
 .month-lists h3 { margin-top: 16px; }
+/* Charts (dataviz method: thin marks, 2px surface gaps, legend carries the figures) */
+.panel { background: var(--kit-bg); border-radius: var(--kit-radius); padding: 24px; margin-bottom: 16px; }
+.seg { margin: 0; }
+.seg-track { position: relative; padding: 8px 0; }
+.seg-bar { display: flex; gap: 2px; height: 28px; min-width: 4px; }
+.seg-part { display: block; min-width: 2px; border-radius: 4px; }
+.seg-tip { position: absolute; bottom: calc(100% - 4px); transform: translateX(-50%); padding: 8px 12px; background: var(--kit-ink); color: #fff; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 5; font-size: 1rem; }
+.legend { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.legend li { display: flex; align-items: baseline; gap: 8px; }
+.legend-name { flex: 1 1 auto; }
+.legend-val { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.legend-pct { font-weight: 400; }
+.swatch { display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+.legend .swatch { margin-right: 0; }
+.kinds { margin: 16px 0 0; }
+.gains { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 4px; }
+.compare { display: grid; gap: 16px; }
+.compare-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+.compare-label { font-weight: 600; }
+.compare-val { font-variant-numeric: tabular-nums; font-weight: 600; }
+.compare-bar { grid-column: 1 / -1; }
+.compare-bar .seg-track { padding: 0; }
+@media (forced-colors: active) { .seg-part, .swatch { forced-color-adjust: none; border: 1px solid CanvasText; } }
+.legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+.legend-val { white-space: normal; text-align: right; }
+.legend-pct { display: block; }
