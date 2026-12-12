@@ -39,11 +39,18 @@ export function parseNews(xml, max = 5) {
   return out.sort((a, b) => b.d.localeCompare(a.d)).slice(0, max);
 }
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Google News turns away quick bursts (HTTP 429), so requests are spaced out and a refusal is retried once, later. */
 async function news(q) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:30d`)}&hl=en-GB&gl=GB&ceid=GB:en`;
-  const r = await fetch(url, { headers: UA });
-  if (!r.ok) throw new Error(`news ${q}: HTTP ${r.status}`);
-  return parseNews(await r.text());
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await wait(attempt ? 20000 : 3000);
+    const r = await fetch(url, { headers: UA });
+    if (r.ok) return parseNews(await r.text());
+    if (r.status !== 429) throw new Error(`news ${q}: HTTP ${r.status}`);
+  }
+  throw new Error(`news ${q}: HTTP 429 twice`);
 }
 
 async function main() {

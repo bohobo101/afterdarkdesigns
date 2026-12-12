@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breakdown, closeOn, mixBreakdown, mixMonths, rolling, simulate, stats, trailing, weights, pctWords } from '../src/money/market';
+import { ticks, breakdown, closeOn, mixBreakdown, mixMonths, rolling, simulate, stats, trailing, weights, pctWords } from '../src/money/market';
 import { parseNews } from '../scripts/market-data.mjs';
 import { sampleMarket } from './market-sample';
 
@@ -52,5 +52,16 @@ describe('market', () => {
     const xml = `<rss><channel><item><title>Gold hits high - Example</title><link>https://news.example/a</link><pubDate>Wed, 10 Dec 2026 09:00:00 GMT</pubDate><source url="x">Example</source></item>
       <item><title>Bad link</title><link>javascript:alert(1)</link><pubDate>Wed, 10 Dec 2026 09:00:00 GMT</pubDate></item></channel></rss>`;
     expect(parseNews(xml)).toEqual([{ title: 'Gold hits high', source: 'Example', d: '2026-12-10', url: 'https://news.example/a' }]);
+  });
+  it('makes round gridline values', () => {
+    expect(ticks(-0.03, 0.05)).toEqual([-0.02, 0, 0.02, 0.04]);
+    expect(ticks(0, 100, 4)).toEqual([0, 25, 50, 75, 100]);
+  });
+  it('keeps a long mix history when one fund is new', () => {
+    const m = sampleMarket();
+    m.items[0].monthly = m.items[0].monthly.slice(-30);
+    const ws = weights([{ ticker: 'XMWX', p: 400 }, { ticker: 'FWRG', p: 600 }], m);
+    expect(mixMonths(m, ws).length).toBeGreaterThan(100);
+    expect(mixMonths(m, weights([{ ticker: 'XMWX', p: 600 }, { ticker: 'FWRG', p: 400 }], m), 0.7).length).toBeLessThan(31);
   });
 });

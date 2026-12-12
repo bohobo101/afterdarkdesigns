@@ -1,0 +1,33 @@
+/*
+ * Shared chart style for /money (all charts). Inspired by newspaper data journalism: a headline that states the
+ * takeaway, a short subtitle with units, light horizontal gridlines, direct labels, muted marks with one highlight,
+ * and a quiet source line. Values match src/money/vizTokens.ts. Text colours meet 7:1 on white (AAA).
+ */
+:root {
+  --cs-ink: #0a1f44;          /* headline, labels, zero line */
+  --cs-text-muted: #3f4654;   /* subtitle, source, axis text: 9.6:1 on white */
+  --cs-muted: #6b7280;        /* context marks (not text) */
+  --cs-grid: #d4d8df;         /* hairline gridlines */
+  --cs-highlight: #2160a8;    /* the one thing to look at */
+  --cs-up: #2160a8;
+  --cs-down: #b0283a;
+  --cs-band: #2160a8;         /* ranges, at low opacity */
+  --cs-surface: #ffffff;
+}
+.cs-figure { margin: 0 0 16px; padding: 24px; background: var(--cs-surface); border-radius: var(--kit-radius, 12px); color: var(--cs-ink); }
+.cs-headline { font-family: var(--kit-display); font-size: 1.375rem; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
+.cs-subtitle { margin: 0 0 16px; color: var(--cs-text-muted); }
+.cs-source { margin: 8px 0 0; font-size: 1rem; color: var(--cs-text-muted); }
+.cs-figure svg { display: block; overflow: visible; }
+.cs-axis { fill: var(--cs-text-muted); font: 1rem var(--kit-body); font-variant-numeric: tabular-nums; }
+.cs-label { fill: var(--cs-ink); font: 600 1rem var(--kit-body); font-variant-numeric: tabular-nums; }
+.cs-grid { stroke: var(--cs-grid); stroke-width: 1; }
+.cs-zero { stroke: var(--cs-ink); stroke-width: 1.5; }
+.cs-halo { paint-order: stroke; stroke: var(--cs-surface); stroke-width: 4px; stroke-linejoin: round; }
+@media (forced-colors: active) {
+  .cs-figure svg * { forced-color-adjust: none; }
+  .cs-axis, .cs-label { fill: CanvasText; }
+}
+.cs-row { margin: 0 0 12px; }
+.cs-rowlabel { margin: 0 0 2px; color: var(--cs-text-muted); }
+.cs-rowlabel strong { color: var(--cs-ink); }
