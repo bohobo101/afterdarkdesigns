@@ -3,8 +3,8 @@ import { copy } from './copy';
 import { Chart } from './Chart';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
-  KINDS, allHoldings, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, type Account, type Data, type Holdings, type Kind,
+  KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
+  today, total, type Account, type Data, type Holdings, type Kind, type Line, type Monthly,
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' };
@@ -43,7 +43,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
-  else body = <Overview accounts={data.accounts} />;
+  else body = <Overview accounts={data.accounts} monthly={data.monthly} onMonthly={(m) => update({ ...data, monthly: m })} />;
 
   useEffect(() => { document.title = route.view === 'home' ? copy.appName : `${title}: ${copy.appName}`; }, [title, route.view]);
 
@@ -76,7 +76,7 @@ function Msg({ kind, children }: { kind: 'error' | 'success'; children: ReactNod
   );
 }
 
-function Overview({ accounts }: { accounts: Account[] }) {
+function Overview({ accounts, monthly, onMonthly }: { accounts: Account[]; monthly?: Monthly; onMonthly: (m: Monthly) => void }) {
   if (!accounts.length) {
     return (
       <section className="kit-card empty">
@@ -120,6 +120,8 @@ function Overview({ accounts }: { accounts: Account[] }) {
           ))}
         </ul>
       </section>
+
+      <MonthlyPanel m={monthly ?? { income: [], bills: [] }} onChange={onMonthly} />
 
       <Funds accounts={accounts} />
 
@@ -433,6 +435,72 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
             <input id="fgain" name="fgain" inputMode="decimal" className="short" aria-describedby={describedBy('fgain', true, errs.fgain)} aria-invalid={!!errs.fgain} />
           </Field>
           <button className="kit-btn" type="submit">Save fund</button>
+        </form>
+      </details>
+    </section>
+  );
+}
+
+function MonthlyPanel({ m, onChange }: { m: Monthly; onChange: (m: Monthly) => void }) {
+  const [errs, setErrs] = useState<Errs>({});
+  const [done, setDone] = useState('');
+  const inc = sumLines(m.income), out = sumLines(m.bills), left = inc - out;
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const type = f.get('ltype') as 'income' | 'bills' | null, name = String(f.get('lname') ?? '').trim(), p = parseMoney(String(f.get('lamount') ?? ''));
+    const er: Errs = {};
+    if (!type) er['ltype-income'] = 'Choose money in or a bill';
+    if (!name) er.lname = 'Enter a name, like Rent or Bills';
+    if (p === null || p < 0) er.lamount = 'Enter the amount each month in pounds, like 600';
+    setErrs(er);
+    if (Object.keys(er).length) { setDone(''); return; }
+    onChange({ ...m, [type!]: [...m[type!], { id: newId(), name, p: p! }] });
+    setDone(`${name} saved at ${fmt(p!)} a month`);
+    e.currentTarget.reset();
+  };
+  const remove = (type: 'income' | 'bills', l: Line) => { onChange({ ...m, [type]: m[type].filter((x) => x.id !== l.id) }); setDone(`${l.name} removed`); };
+  const list = (type: 'income' | 'bills', title: string) => m[type].length > 0 && (
+    <div>
+      <h3>{title}</h3>
+      <ul className="lines">
+        {m[type].map((l) => (
+          <li key={l.id}><span>{l.name}</span><span className="num">{fmt(l.p)}</span>
+            <button type="button" className="kit-link-btn" onClick={() => remove(type, l)}>Remove<span className="kit-sr-only"> {l.name}</span></button></li>
+        ))}
+      </ul>
+    </div>
+  );
+  const has = m.income.length + m.bills.length > 0;
+  return (
+    <section aria-labelledby="month">
+      <h2 id="month">{copy.monthlyTitle}</h2>
+      {has ? (
+        <ul className="month-figs">
+          <li><span>Money in</span><strong>{fmt(inc)}</strong></li>
+          <li><span>Bills</span><strong>{fmt(out)}</strong></li>
+          <li><span>Left over</span><strong>{left < 0 ? `minus ${fmt(-left)}` : fmt(left)}</strong></li>
+        </ul>
+      ) : <p>{copy.monthlyEmpty}</p>}
+      {done && <Msg kind="success">{done}</Msg>}
+      <details className="kit-expandable">
+        <summary>{has ? 'Change monthly figures' : 'Add monthly figures'}</summary>
+        <div className="month-lists">{list('income', 'Money in')}{list('bills', 'Bills')}</div>
+        <form onSubmit={submit} noValidate>
+          <ErrorSummary errs={errs} />
+          <fieldset className="kit-field" aria-describedby={errs['ltype-income'] ? 'ltype-err' : undefined}>
+            <legend>Type</legend>
+            {errs['ltype-income'] && <p className="kit-error" id="ltype-err"><span className="kit-sr-only">Error: </span>{errs['ltype-income']}</p>}
+            <label className="kit-radio"><input type="radio" name="ltype" value="income" id="ltype-income" /> Money in</label>
+            <label className="kit-radio"><input type="radio" name="ltype" value="bills" id="ltype-bills" /> Bill</label>
+          </fieldset>
+          <Field id="lname" label="Name" hint="For example Rent or Phone" error={errs.lname}>
+            <input id="lname" name="lname" autoComplete="off" aria-describedby={describedBy('lname', true, errs.lname)} aria-invalid={!!errs.lname} />
+          </Field>
+          <Field id="lamount" label="Amount each month, in pounds" error={errs.lamount}>
+            <input id="lamount" name="lamount" inputMode="decimal" className="short" aria-describedby={describedBy('lamount', false, errs.lamount)} aria-invalid={!!errs.lamount} />
+          </Field>
+          <button className="kit-btn" type="submit">Save figure</button>
         </form>
       </details>
     </section>

@@ -64,3 +64,13 @@ describe('holdings', () => {
     expect(isData({ ...good, accounts: [{ ...good.accounts[0], holdings: { d: 'x', cash: 1.5, items: [] } }] })).toBe(false);
   });
 });
+
+import { isMonthly, sumLines } from '../src/money/money';
+describe('monthly', () => {
+  it('adds up lines and checks shape', () => {
+    const m = { income: [{ id: 'a', name: 'Rent', p: 60000 }, { id: 'b', name: 'Rent 2', p: 52500 }], bills: [{ id: 'c', name: 'Bills', p: 30000 }] };
+    expect(sumLines(m.income) - sumLines(m.bills)).toBe(82500);
+    expect(isMonthly(m)).toBe(true);
+    expect(isMonthly({ income: [{ id: 'a', name: 'x', p: 1.5 }], bills: [] })).toBe(false);
+  });
+});
