@@ -4,7 +4,9 @@ export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: 
 export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
 export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings };
-export type Data = { v: 1; accounts: Account[] };
+export type Line = { id: string; name: string; p: number }; // pence per month
+export type Monthly = { income: Line[]; bills: Line[] };
+export type Data = { v: 1; accounts: Account[]; monthly?: Monthly };
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -85,7 +87,8 @@ export function mergeBackup(cur: Data, add: Data): Data {
     const i = out.findIndex((a) => a.id === b.id);
     if (i < 0) out.push(b); else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points) };
   }
-  return { v: 1, accounts: out };
+  const m = cur.monthly ?? add.monthly;
+  return m ? { v: 1, accounts: out, monthly: m } : { v: 1, accounts: out };
 }
 
 export function isData(x: unknown): x is Data {
@@ -93,7 +96,8 @@ export function isData(x: unknown): x is Data {
   return !!d && d.v === 1 && Array.isArray(d.accounts) && d.accounts.every((a) =>
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
-    && (a.holdings === undefined || isHoldings(a.holdings)));
+    && (a.holdings === undefined || isHoldings(a.holdings)))
+    && (d.monthly === undefined || isMonthly(d.monthly));
 }
 
 export function isHoldings(h: unknown): h is Holdings {
@@ -119,3 +123,7 @@ export function allHoldings(accounts: Account[]) {
   }
   return [...m.values()].sort((a, b) => b.p - a.p);
 }
+
+const isLines = (l: unknown) => Array.isArray(l) && l.every((x: Line) => typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.p));
+export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills);
+export const sumLines = (l: Line[]) => l.reduce((s, x) => s + x.p, 0);

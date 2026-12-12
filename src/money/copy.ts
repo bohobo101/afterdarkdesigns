@@ -26,6 +26,8 @@ export const copy = {
   restoreBad: 'That file is not a backup from this app. Choose a file that ends in .json',
   deleteWarn: 'This deletes the account and all its balances from this device. It cannot be undone',
   saveFailed: 'That change was not saved. Check your connection, then try again',
+  monthlyTitle: 'Each month',
+  monthlyEmpty: '[copy from B3x] Add your regular income and bills to see what is left each month.',
   fundsTitle: 'Funds across your accounts',
   holdingsTitle: 'Holdings',
   holdingsEmpty: '[copy from B3x] Add the funds in this account to see what it holds.',

@@ -106,3 +106,11 @@ legend { font-weight: 700; margin-bottom: 8px; }
   .stack td.fund::before { content: none; }
   .stack td:empty { display: none; }
 }
+.month-figs { list-style: none; margin: 0 0 16px; padding: 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); background: var(--kit-bg); border-radius: var(--kit-radius); }
+.month-figs li { display: flex; flex-direction: column; }
+.month-figs strong { font-family: var(--kit-display); font-size: 2rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.month-figs li:last-child strong { color: var(--kit-accent); }
+.lines { list-style: none; padding: 0; margin: 0 0 16px; max-width: 40rem; }
+.lines li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-bottom: 1px solid currentColor; }
+.lines li span:first-child { flex: 1 1 10rem; }
+.month-lists h3 { margin-top: 16px; }
