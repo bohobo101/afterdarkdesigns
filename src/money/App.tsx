@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { copy } from './copy';
+import { fundLabel, fundName } from './funds';
 import { Chart } from './Chart';
 import { CompareRows, Gains, OTHER, SegBar, Swatch, colourParts } from './Viz';
 import { extract, guess, parseMoney, type Guess } from './csv';
@@ -351,7 +352,7 @@ const gainText = (g?: number) => (g === undefined ? '' : `${g >= 0 ? 'up' : 'dow
 function Funds({ accounts }: { accounts: Account[] }) {
   const all = allHoldings(accounts);
   if (!all.length) return null;
-  const parts = colourParts(all.map((i) => i.ticker).sort(), all.map((i) => ({ key: i.ticker, label: i.name, value: i.p })));
+  const parts = colourParts(all.map((i) => i.ticker).sort(), all.map((i) => ({ key: i.ticker, label: fundLabel(i.ticker, i.name), value: i.p })));
   return (
     <section aria-labelledby="funds">
       <h2 id="funds">{copy.fundsTitle}</h2>
@@ -361,7 +362,7 @@ function Funds({ accounts }: { accounts: Account[] }) {
           <>
             <h3 className="sub-h">{copy.gainsTitle}</h3>
             <p className="kit-hint">{copy.gainsHint}</p>
-            <Gains label={copy.gainsTitle} rows={all.filter((i) => i.gain !== undefined).map((i) => ({ key: i.ticker, label: i.ticker, sub: i.accounts.join(', '), value: i.gain! }))} />
+            <Gains label={copy.gainsTitle} rows={all.filter((i) => i.gain !== undefined).map((i) => ({ key: i.ticker, label: fundLabel(i.ticker, i.name), sub: `In ${i.accounts.join(', ')}`, value: i.gain! }))} />
           </>
         )}
       </div>
@@ -391,7 +392,7 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
   };
   const sum = (h?.items ?? []).reduce((x, i) => x + i.p, 0) + (h?.cash ?? 0);
   const order = (h?.items ?? []).map((i) => i.ticker).sort();
-  const hparts = [...colourParts(order, (h?.items ?? []).map((i) => ({ key: i.ticker, label: i.name, value: i.p }))), ...(h?.cash ? [{ key: '_cash', label: 'Cash', value: h.cash, color: '#6b7280' }] : [])];
+  const hparts = [...colourParts(order, (h?.items ?? []).map((i) => ({ key: i.ticker, label: fundLabel(i.ticker, i.name), value: i.p }))), ...(h?.cash ? [{ key: '_cash', label: 'Cash', value: h.cash, color: '#6b7280' }] : [])];
   const colour = (t: string) => hparts.find((x) => x.key === t)?.color ?? '#6b7280';
   return (
     <section aria-labelledby="hold" className="holdings">
@@ -406,11 +407,11 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
               <tbody>
                 {h.items.map((i) => (
                   <tr key={i.ticker}>
-                    <td data-l="Fund" className="fund"><Swatch color={colour(i.ticker)} />{i.name !== i.ticker && <>{i.name} </>}<span className="ticker">{i.ticker}</span></td>
+                    <td data-l="Fund" className="fund"><Swatch color={colour(i.ticker)} />{fundName(i.ticker, i.name) !== i.ticker && <>{fundName(i.ticker, i.name)} </>}<span className="ticker">({i.ticker})</span></td>
                     <td data-l="Value" className="num">{fmt(i.p)}</td>
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
-                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${i.name} removed`); }}>Remove<span className="kit-sr-only"> {i.name}</span></button></td>
+                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${fundLabel(i.ticker, i.name)} removed`); }}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
                   </tr>
                 ))}
                 <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
