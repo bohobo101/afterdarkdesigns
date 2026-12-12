@@ -1,0 +1,11 @@
+[
+  { "ticker": "XMWX", "name": "Xtrackers MSCI World", "symbol": "XMWX.L", "news": "\"MSCI World\" stocks" },
+  { "ticker": "FWRG", "name": "Invesco FTSE All-World", "symbol": "FWRG.L", "news": "global stock markets" },
+  { "ticker": "EMIM", "name": "iShares Core MSCI EM IMI", "symbol": "EMIM.L", "news": "emerging markets stocks" },
+  { "ticker": "TDGB", "name": "VanEck Morningstar Developed Markets Dividend Leaders", "symbol": "TDGB.L", "news": "dividend stocks" },
+  { "ticker": "TECW", "name": "SPDR MSCI World Technology", "symbol": "TECW.L", "news": "technology stocks" },
+  { "ticker": "SGLN", "name": "iShares Physical Gold", "symbol": "SGLN.L", "news": "gold price" },
+  { "ticker": "SMGB", "name": "VanEck Semiconductor", "symbol": "SMGB.L", "news": "semiconductor stocks" },
+  { "ticker": "BRYN", "name": "Berkshire Hathaway", "symbol": "BRK-B", "news": "\"Berkshire Hathaway\" shares" },
+  { "ticker": "NVO", "name": "Novo Nordisk", "symbol": "NVO", "news": "\"Novo Nordisk\" shares" }
+]

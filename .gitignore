@@ -3,3 +3,4 @@ dist
 public/admin
 .env
 tina/__generated__
+public/money/market.json
