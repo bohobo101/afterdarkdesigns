@@ -19,9 +19,9 @@ function walk(seed: number, start: number, drift: number, vol: number, days: num
 
 export function sampleMarket(end = '2026-12-11'): Market {
   const spec: [string, string, number, number, number][] = [
-    ['XMWX', 'Xtrackers MSCI World', 0.09, 0.15, 1], ['FWRG', 'Invesco FTSE All-World', 0.08, 0.14, 2],
-    ['EMIM', 'iShares Core MSCI EM IMI', 0.05, 0.19, 3], ['TECW', 'SPDR MSCI World Technology', 0.15, 0.24, 4],
-    ['SGLN', 'iShares Physical Gold', 0.07, 0.15, 5], ['NVO', 'Novo Nordisk', 0.06, 0.32, 6],
+    ['XMWX', 'Xtrackers MSCI World ex USA UCITS ETF 1C', 0.09, 0.15, 1], ['FWRG', 'Invesco FTSE All-World UCITS ETF Acc', 0.08, 0.14, 2],
+    ['EMIM', 'iShares Core MSCI EM IMI UCITS ETF (Acc)', 0.05, 0.19, 3], ['TECW', 'SPDR MSCI World Technology UCITS ETF (Acc)', 0.15, 0.24, 4],
+    ['SGLN', 'iShares Physical Gold ETC', 0.07, 0.15, 5], ['NVO', 'Novo Nordisk A/S', 0.06, 0.32, 6],
   ];
   const items: Instrument[] = spec.map(([ticker, name, mu, vol, seed]) => {
     const daily = walk(seed * 7919, 100, mu, vol, 3650, end);
