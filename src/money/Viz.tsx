@@ -76,3 +76,35 @@ export function CompareRows({ rows }: { rows: { label: string; parts: Part[]; no
     </div>
   );
 }
+
+/** Diverging pair (dataviz reference: blue for gains, red for losses, grey zero line). Words carry the sign too. */
+export const GAIN = '#257de0', LOSS = '#ec4647';
+
+/**
+ * Gain or loss per fund as bars either side of a zero line, largest first.
+ * Each row says "up" or "down" in words, so colour is never the only cue.
+ */
+export function Gains({ rows, label }: { rows: { key: string; label: string; sub?: string; value: number }[]; label: string }) {
+  const sorted = [...rows].sort((a, b) => b.value - a.value);
+  const maxUp = Math.max(0, ...sorted.map((r) => r.value)), maxDown = Math.max(0, ...sorted.map((r) => -r.value));
+  const span = maxUp + maxDown || 1;
+  const zero = (maxDown / span) * 100;
+  return (
+    <ul className="gainbars" aria-label={label}>
+      {sorted.map((r) => {
+        const wpc = (Math.abs(r.value) / span) * 100;
+        const up = r.value >= 0;
+        return (
+          <li key={r.key}>
+            <span className="gb-name">{r.label}{r.sub && <span className="gb-sub">{r.sub}</span>}</span>
+            <span className="gb-val">{up ? 'Up' : 'Down'} {fmt(Math.abs(r.value))}</span>
+            <span className="gb-track" aria-hidden="true">
+              <span className="gb-zero" style={{ left: `${zero}%` }} />
+              <span className="gb-bar" style={{ left: up ? `${zero}%` : `${zero - wpc}%`, width: `${Math.max(wpc, 0.6)}%`, background: up ? GAIN : LOSS }} />
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
