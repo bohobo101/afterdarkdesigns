@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { copy } from './copy';
 import { Chart } from './Chart';
-import { CompareRows, OTHER, SegBar, Swatch, colourParts } from './Viz';
+import { CompareRows, Gains, OTHER, SegBar, Swatch, colourParts } from './Viz';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
@@ -83,7 +83,8 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
       <section className="kit-card empty">
         <h2>{copy.emptyTitle}</h2>
         <p>{copy.emptyBody}</p>
-        <a className="kit-btn kit-primary" href="#add">Add account</a>
+        <a className="kit-btn kit-primary" href="#backup">{copy.emptyAction}</a>
+        <p><a href="#add">{copy.emptyAlt}</a></p>
       </section>
     );
   }
@@ -332,11 +333,12 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
   };
   return (
     <>
-      <p className="lead">{copy.backupBody}</p>
+      <p className="lead">{data.accounts.length ? copy.backupBody : copy.loadBody}</p>
       {msg && <Msg kind={msg.kind}>{msg.text}</Msg>}
-      {data.accounts.length > 0 && <button className="kit-btn kit-primary" type="button" onClick={download}>Download backup</button>}
-      <h2>Restore</h2>
-      <p>Accounts in the backup are added. Accounts you already have keep their balances, and gain any from the backup.</p>
+      {msg?.kind === 'success' && <p><a className="kit-btn kit-primary" href="#">{copy.seeFigures}</a></p>}
+      {data.accounts.length > 0 && msg?.kind !== 'success' && <button className="kit-btn kit-primary" type="button" onClick={download}>Download backup</button>}
+      <h2>{data.accounts.length ? 'Restore' : copy.loadTitle}</h2>
+      <p>{data.accounts.length ? copy.restoreHint : copy.loadHint}</p>
       <Field id="restore" label="Backup file">
         <input id="restore" type="file" accept=".json,application/json" onChange={(e) => void restore(e.target.files?.[0])} />
       </Field>
@@ -355,9 +357,13 @@ function Funds({ accounts }: { accounts: Account[] }) {
       <h2 id="funds">{copy.fundsTitle}</h2>
       <div className="panel">
         <SegBar label="Funds across your accounts" parts={parts} />
-        <ul className="gains">
-          {all.map((i) => <li key={i.ticker}><span className="ticker">{i.ticker}</span> {gainText(i.gain)}{i.gain !== undefined && '. '}In {i.accounts.join(', ')}</li>)}
-        </ul>
+        {all.some((i) => i.gain !== undefined) && (
+          <>
+            <h3 className="sub-h">{copy.gainsTitle}</h3>
+            <p className="kit-hint">{copy.gainsHint}</p>
+            <Gains label={copy.gainsTitle} rows={all.filter((i) => i.gain !== undefined).map((i) => ({ key: i.ticker, label: i.ticker, sub: i.accounts.join(', '), value: i.gain! }))} />
+          </>
+        )}
       </div>
     </section>
   );
