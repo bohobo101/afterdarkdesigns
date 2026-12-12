@@ -13,7 +13,7 @@ em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
 .nav nav{display:flex;gap:.4rem 1rem;flex-wrap:nowrap;min-width:0;overflow-x:auto;padding:6px 6px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}.nav nav a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;color:var(--ash);font-size:1rem;letter-spacing:.03em;}
 .nav nav a:hover{color:var(--bone);text-decoration-thickness:3px}
 .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem clamp(1.25rem,5vw,4rem)}
-.moon{width:72px;color:var(--bone);opacity:.85;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(233,227,214,.25))}
+.moon{width:120px;height:auto;color:var(--bone);opacity:.85;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(233,227,214,.25))}
 .eyebrow{letter-spacing:.04em;font-size:1rem;color:var(--accent);margin:0}
 h1{font:400 clamp(3rem,9vw,6rem)/1.1 var(--display);margin:.6rem 0 1.2rem}
 .lede{max-width:38rem;font-size:1.4rem;color:var(--ash)}
