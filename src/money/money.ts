@@ -3,7 +3,7 @@ export type Kind = 'invest' | 'cash' | 'savings' | 'property';
 export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: pence
 export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
-export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings };
+export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number }; // paidIn: pence, net of withdrawals
 export type Line = { id: string; name: string; p: number }; // pence per month
 export type Monthly = { income: Line[]; bills: Line[] };
 /**
@@ -98,7 +98,8 @@ export function mergeBackup(cur: Data, add: Data): Data {
   const out = cur.accounts.map((a) => ({ ...a }));
   for (const b of add.accounts) {
     const i = out.findIndex((a) => a.id === b.id);
-    if (i < 0) out.push(b); else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points) };
+    if (i < 0) out.push(b);
+    else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points), ...(b.holdings ? { holdings: b.holdings } : {}), ...(b.paidIn !== undefined ? { paidIn: b.paidIn } : {}) };
   }
   const res: Data = { v: 1, accounts: out };
   const m = cur.monthly ?? add.monthly;
@@ -124,7 +125,8 @@ export function isData(x: unknown): x is Data {
   return !!d && d.v === 1 && Array.isArray(d.accounts) && d.accounts.every((a) =>
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
-    && (a.holdings === undefined || isHoldings(a.holdings)))
+    && (a.holdings === undefined || isHoldings(a.holdings))
+    && (a.paidIn === undefined || Number.isInteger(a.paidIn)))
     && (d.monthly === undefined || isMonthly(d.monthly))
     && (d.spending === undefined || isSpending(d.spending))
     && (d.prefs === undefined || isPrefs(d.prefs));
@@ -212,4 +214,17 @@ export function spendAverage(sp: Spend[]): number {
   const day = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd) / 864e5; };
   const days = Math.max(30, day(reg[reg.length - 1].d) - day(reg[0].d) + 1);
   return Math.round((reg.reduce((s, x) => s + x.p, 0) / days) * (365.25 / 12) + perYear);
+}
+
+/** What was paid in (net), from the account or its holdings. */
+export const paidIn = (a: Account): number | undefined => a.paidIn ?? a.holdings?.contributions;
+
+/**
+ * Profit per investment account: value now minus net money paid in.
+ * This counts every fund ever held, including ones since sold, unlike per-fund gains.
+ */
+export function profits(accounts: Account[]) {
+  return accounts.filter((a) => a.kind === 'invest' && paidIn(a) !== undefined && latest(a))
+    .map((a) => { const paid = paidIn(a)!, value = latest(a)!.p; return { id: a.id, name: a.name, paid, value, profit: value - paid }; })
+    .sort((x, y) => y.value - x.value);
 }

@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { fmt } from './money';
 
-/** Categorical colours (dataviz reference palette, light mode, validated). Assigned by entity, never by rank. */
-export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
-export const OTHER = '#6b7280';
+import { HIGHLIGHT, LOSS as LOSS_T, MUTED, SERIES } from './vizTokens';
+export { SERIES };
+export const OTHER = MUTED;
 export type Part = { key: string; label: string; value: number; color: string };
 
 /** Gives each key a fixed colour from its position in a stable list, folding a 9th and later into Other. */
@@ -78,7 +78,7 @@ export function CompareRows({ rows }: { rows: { label: string; parts: Part[]; no
 }
 
 /** Diverging pair (dataviz reference: blue for gains, red for losses, grey zero line). Words carry the sign too. */
-export const GAIN = '#257de0', LOSS = '#ec4647';
+export const GAIN = HIGHLIGHT, LOSS = LOSS_T;
 
 /**
  * Gain or loss per fund as bars either side of a zero line, largest first.
@@ -108,3 +108,10 @@ export function Gains({ rows, label }: { rows: { key: string; label: string; sub
     </ul>
   );
 }
+
+/** Editorial chart header: the takeaway as a sentence, then what is measured and in what units. */
+export function Takeaway({ title, sub }: { title: string; sub?: string }) {
+  return (<><p className="cs-headline">{title}</p>{sub && <p className="cs-subtitle">{sub}</p>}</>);
+}
+/** Quiet source line under a chart. */
+export const Source = ({ children }: { children: ReactNode }) => <p className="cs-source">{children}</p>;
