@@ -1,0 +1,23 @@
+/* Insights page (Insights.tsx). Separate from styles.css so the two can change independently. */
+.in-advice { background: var(--kit-bg); border-left: 8px solid var(--kit-accent); border-radius: 4px; padding: 8px 16px; margin: 0 0 24px; }
+.in-summary { background: var(--kit-bg); border-radius: var(--kit-radius); padding: 8px 24px; margin: 0 0 24px; }
+.in-summary p { font-size: var(--kit-fs-lead); }
+.in-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
+.in-card { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.in-card h3 { margin: 0; }
+.in-card p { margin: 0; }
+.in-head { font-size: var(--kit-fs-lead); font-weight: 600; }
+.in-facts { margin: 0; display: grid; gap: 4px; }
+.in-facts div { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, max-content); gap: 16px; border-bottom: 1px solid var(--kit-line); padding: 4px 0; }
+.in-facts dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-weight: 600; }
+.in-tip { border-left: 4px solid var(--kit-accent); padding-left: 12px; }
+.in-est { border-left: 4px dashed currentColor; padding-left: 12px; }
+.in-card .kit-link-btn { align-self: flex-start; min-height: 44px; margin-top: auto; }
+.in-key { margin: 8px 0 0; grid-column: 1 / -1; }
+.in-keep { align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.in-keep .kit-field { margin: 0; }
+.in-settings .kit-card { margin-top: 16px; }
+@media (max-width: 40rem) {
+  .in-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .in-facts dd { text-align: left; }
+}

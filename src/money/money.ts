@@ -11,7 +11,13 @@ export type Monthly = { income: Line[]; bills: Line[] };
  * oneOff leaves it out of the monthly average; yearly counts a twelfth of it each month instead.
  */
 export type Spend = { d: string; name: string; p: number; cat: string; oneOff?: boolean; yearly?: boolean };
-export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[] };
+/**
+ * Private choices for the insights page, kept with the figures and never in the repo.
+ * keep: names or spending types never to suggest cutting. hidden: insights marked "Not for me".
+ * cashMonths: months of outgoings to keep as a cash safety net. isaUsed: pence paid into ISAs this tax year.
+ */
+export type Prefs = { keep?: string[]; hidden?: string[]; cashMonths?: number; isaUsed?: number };
+export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs };
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -99,7 +105,18 @@ export function mergeBackup(cur: Data, add: Data): Data {
   if (m) res.monthly = m;
   const sp = mergeSpending(cur.spending ?? [], add.spending ?? []);
   if (sp.length) res.spending = sp;
+  const pr = mergePrefs(cur.prefs, add.prefs);
+  if (pr) res.prefs = pr;
   return res;
+}
+
+/** Keeps the current settings, adds any keep or hidden entries from the backup, and fills settings not yet set. */
+export function mergePrefs(cur?: Prefs, add?: Prefs): Prefs | undefined {
+  if (!cur && !add) return undefined;
+  const uniq = (a?: string[], b?: string[]) => [...new Set([...(a ?? []), ...(b ?? [])])];
+  const out: Prefs = { ...add, ...cur, keep: uniq(cur?.keep, add?.keep), hidden: uniq(cur?.hidden, add?.hidden) };
+  for (const k of Object.keys(out) as (keyof Prefs)[]) if (out[k] === undefined) delete out[k];
+  return out;
 }
 
 export function isData(x: unknown): x is Data {
@@ -109,8 +126,17 @@ export function isData(x: unknown): x is Data {
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
     && (a.holdings === undefined || isHoldings(a.holdings)))
     && (d.monthly === undefined || isMonthly(d.monthly))
-    && (d.spending === undefined || isSpending(d.spending));
+    && (d.spending === undefined || isSpending(d.spending))
+    && (d.prefs === undefined || isPrefs(d.prefs));
 }
+
+const isStrings = (l: unknown) => Array.isArray(l) && l.every((x) => typeof x === 'string');
+export const isPrefs = (x: unknown): x is Prefs => {
+  const p = x as Prefs;
+  return !!p && typeof p === 'object' && (p.keep === undefined || isStrings(p.keep)) && (p.hidden === undefined || isStrings(p.hidden))
+    && (p.cashMonths === undefined || (typeof p.cashMonths === 'number' && p.cashMonths >= 0))
+    && (p.isaUsed === undefined || Number.isInteger(p.isaUsed));
+};
 
 export function isHoldings(h: unknown): h is Holdings {
   const x = h as Holdings;
