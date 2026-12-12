@@ -41,3 +41,4 @@
 .mk-link { padding: 16px 24px; border-radius: var(--kit-radius); }
 .mk-fund .kit-expandable:not([open]) > summary::after { content: "+"; }
 .mk-fund > summary .ticker { margin-left: 8px; }
+.mk-fund .cs-figure { padding: 0; }

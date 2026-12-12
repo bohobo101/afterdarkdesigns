@@ -98,12 +98,21 @@ export function monthReturns(rows: Row[]): Map<string, number> {
   return out;
 }
 
-/** Months in which every fund in the mix has a return, and the mix's weighted return in each. */
-export function mixMonths(m: Market, ws: Weight[]): number[] {
+/**
+ * The mix's weighted return in each past month. A month counts when funds making up at least half of today's mix
+ * have a price for it; funds with no price that month are left out and the rest reweighted. This keeps a long
+ * history even when one fund is new.
+ */
+export function mixMonths(m: Market, ws: Weight[], cover = 0.5): number[] {
   const maps = ws.map((w) => ({ w: w.w, r: monthReturns(m.items.find((i) => i.ticker === w.ticker)!.monthly) }));
-  if (!maps.length) return [];
-  const keys = [...maps[0].r.keys()].filter((k) => maps.every((x) => x.r.has(k))).sort();
-  return keys.map((k) => maps.reduce((s, x) => s + x.w * x.r.get(k)!, 0));
+  const keys = [...new Set(maps.flatMap((x) => [...x.r.keys()]))].sort();
+  const out: number[] = [];
+  for (const k of keys) {
+    let s = 0, wt = 0;
+    for (const x of maps) { const r = x.r.get(k); if (r !== undefined) { s += x.w * r; wt += x.w; } }
+    if (wt >= cover) out.push(s / wt);
+  }
+  return out;
 }
 
 /** Small seeded generator so the same prices always give the same picture. */
@@ -155,3 +164,12 @@ const pc = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDig
 export const pctWords = (r: number) => (Math.abs(r) < 0.0005 ? 'no change' : `${r > 0 ? 'up' : 'down'} ${pc.format(Math.abs(r))}`);
 export const pctSigned = (r: number) => `${r > 0 ? '+' : r < 0 ? '−' : ''}${pc.format(Math.abs(r))}`;
 export const pct = (r: number) => pc.format(r);
+
+/** Nice round gridline values covering lo..hi, about n of them. */
+export function ticks(lo: number, hi: number, n = 4): number[] {
+  const span = hi - lo || Math.abs(hi) || 1, raw = span / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((f) => f * mag).find((x) => x >= raw)!;
+  const out: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
