@@ -10,7 +10,7 @@ export const icopy = {
   notAdvice: 'This is not financial advice. For decisions about tax or investing, check with your provider or a regulated adviser.',
   summaryTitle: 'This month in short',
   areas: { saving: 'Money in and out', spending: 'Spending', investing: 'Investing' } as const,
-  empty: 'Load your saved figures to see insights here.',
+  empty: 'Once your figures are loaded, ideas based on them will show up here.',
   rulePrefix: 'How this is worked out: ',
   tipPrefix: 'Suggestion: ',
   estimatePrefix: 'Estimate: ',
