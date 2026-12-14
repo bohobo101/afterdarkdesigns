@@ -4,7 +4,7 @@
  * Names of things B3x wants to keep live in their private data (Prefs), never in this file.
  */
 import { icopy as c } from './insights-copy';
-import { fundName } from './funds';
+import { fundLabel, fundName } from './funds';
 import { allHoldings, fmt as fmtP, latest, spendAverage, sumLines, type Account, type Data, type Prefs, type Spend } from './money';
 
 export type Fact = { label: string; value: string };
@@ -96,7 +96,7 @@ export function insights(data: Data, now: string): Insight[] {
     out.push({
       id: 'yearly-costs', area: 'saving', title: c.yearlyTitle, headline: c.yearlyHeadline(fmt(per)),
       facts: ys.map((x) => ({ label: x.name, value: `${fmt(x.p)} a year, ${fmt(Math.round(x.p / 12))} a month` })),
-      rule: c.yearlyRule, tip: c.yearlyTip(fmt(per)),
+      rule: c.yearlyRule,
     });
   }
 
@@ -178,7 +178,7 @@ export function insights(data: Data, now: string): Insight[] {
       id: 'bed-and-isa', area: 'investing', title: c.isaTitle, headline: c.isaHeadline(fmt(g), list(gen.map((a) => a.name))),
       facts: [{ label: c.fOutside, value: fmt(g) }, { label: c.fOutsideGains, value: fmt(gains) },
         { label: c.fIsaLeft(taxYear(now)), value: left === undefined ? c.notSet : fmt(left) }],
-      rule: c.isaRule(fmt(ISA_ALLOWANCE), fmt(CGT_ALLOWANCE)), tip: c.isaTip(fmt(left ?? ISA_ALLOWANCE), fmt(CGT_ALLOWANCE)),
+      rule: c.isaRule(fmt(ISA_ALLOWANCE), fmt(CGT_ALLOWANCE)), tip: left === 0 ? undefined : c.isaTip(fmt(left ?? ISA_ALLOWANCE), fmt(CGT_ALLOWANCE)),
       estimate: left === undefined ? c.isaGuess : undefined,
     });
   }
@@ -201,17 +201,17 @@ export function insights(data: Data, now: string): Insight[] {
       out.push({
         id: 'us-share', area: 'investing', title: c.usTitle, headline: c.usHeadline(pct(us)),
         facts: [{ label: c.fYourUs, value: pct(us) }, { label: c.fWorldUs, value: pct(world) },
-          ...known.filter((i) => FUND_FACTS[i.ticker].us === 0).slice(0, 2).map((i) => ({ label: `${i.ticker}`, value: c.noUs }))],
+          ...known.filter((i) => FUND_FACTS[i.ticker].us === 0).slice(0, 2).map((i) => ({ label: fundLabel(i.ticker, i.name), value: c.noUs }))],
         rule: c.usRule, tip: us < world / 2 ? c.usTip(fundName(WORLD_FUND), WORLD_FUND) : undefined, estimate: c.factsGuess,
       });
     }
     // 11. Fund charges
     if (known.length) {
       const fee = known.reduce((s, i) => s + i.p * FUND_FACTS[i.ticker].ocf, 0), rate = fee / kt;
-      const dear = known.filter((i) => FUND_FACTS[i.ticker].ocf >= 0.003).map((i) => i.ticker);
+      const dear = known.filter((i) => FUND_FACTS[i.ticker].ocf >= 0.003).map((i) => fundLabel(i.ticker, i.name));
       out.push({
         id: 'fund-charges', area: 'investing', title: c.feeTitle, headline: c.feeHeadline(fmt(Math.round(fee)), (rate * 100).toFixed(2)),
-        facts: known.slice(0, 7).map((i) => ({ label: i.ticker, value: `${(FUND_FACTS[i.ticker].ocf * 100).toFixed(2)}%, about ${fmt(Math.round(i.p * FUND_FACTS[i.ticker].ocf))} a year` })),
+        facts: known.slice(0, 7).map((i) => ({ label: fundLabel(i.ticker, i.name), value: `${(FUND_FACTS[i.ticker].ocf * 100).toFixed(2)}%, about ${fmt(Math.round(i.p * FUND_FACTS[i.ticker].ocf))} a year` })),
         rule: c.feeRule, tip: dear.length ? c.feeTip(list(dear)) : undefined, estimate: c.factsGuess,
       });
     }

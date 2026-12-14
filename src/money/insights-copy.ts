@@ -58,7 +58,6 @@ export const icopy = {
   yearlyTitle: 'Yearly costs, spread out',
   yearlyHeadline: (per: string) => `Your yearly payments work out at ${per} a month.`,
   yearlyRule: 'The latest payment for each yearly cost, divided by 12.',
-  yearlyTip: (per: string) => `Set aside ${per} a month in savings, so each renewal is already covered when it lands on your card.`,
 
   // Room in everyday spending
   roomTitle: 'Where there is room',
@@ -81,7 +80,7 @@ export const icopy = {
   cashTitle: 'Cash and your safety net',
   cashHeadline: (cash: string, len: string) => `You have ${cash} in cash and savings, enough for about ${len} of outgoings.`,
   cashRule: (n: number) => `Current accounts and savings, against ${n} months of bills and average card spending.`,
-  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so if none of it is set aside for something, it could earn more in a cash ISA or a better savings rate, or be invested.`,
+  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so it could earn more in a cash ISA or a better savings rate, or be invested.`,
   cashGuess: 'This uses a safety net of 6 months. You can change it in your settings below.',
 
   // Gains
@@ -94,7 +93,7 @@ export const icopy = {
   isaTitle: 'Money outside your ISA',
   isaHeadline: (g: string, names: string) => `${g} is invested in ${names}, outside an ISA.`,
   isaRule: (allow: string, cgt: string) => `Each tax year you can put up to ${allow} into ISAs, where gains and dividends are tax free. Outside an ISA, gains over ${cgt} a year can be taxed when you sell.`,
-  isaTip: (left: string, cgt: string) => `Consider moving up to ${left} a year from your General account into your ISA (often called bed and ISA; InvestEngine can do it for you). Selling counts for capital gains tax, so moving it in yearly steps keeps the gains you take under ${cgt}.`,
+  isaTip: (left: string, cgt: string) => `When a new tax year gives you fresh ISA allowance that your regular payments do not use, you could move up to ${left} from your General account into your ISA (often called bed and ISA; InvestEngine can do it for you). Selling counts for capital gains tax, so moving it in yearly steps keeps the gains you take under ${cgt}.`,
   isaGuess: 'Your ISA payments this tax year are not set, so this assumes the full allowance is free. Add them in your settings below.',
 
   // One fund

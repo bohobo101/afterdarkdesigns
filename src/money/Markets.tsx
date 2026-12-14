@@ -6,6 +6,7 @@ import {
 } from './market';
 import { allHoldings, fmtDate, type Account } from './money';
 import { fundLabel, fundName } from './funds';
+import { Forecasts } from './Forecasts';
 import './chart-style.css';
 import './markets.css';
 
@@ -109,6 +110,8 @@ export function Markets({ accounts, market }: { accounts: Account[]; market?: Ma
       </section>
 
       {ws.length > 0 && <Forecast months={mixMonths(m, ws)} value={value} source={source} />}
+
+      <Forecasts funds={funds} ws={ws} />
 
       <section aria-labelledby="mk-funds">
         <h2 id="mk-funds">{mcopy.holdingsTitle}</h2>
