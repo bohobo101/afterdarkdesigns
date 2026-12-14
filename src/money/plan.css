@@ -1,0 +1,21 @@
+/* Plans page (Plan.tsx). Reuses .in-* classes from insights.css for cards and facts. */
+.pl-total { font-weight: 600; border-bottom-width: 2px !important; }
+.pl-warn { display: block; color: var(--kit-error); font-weight: 600; }
+.pl-moves { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; }
+.pl-tasks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.pl-tasks li { display: grid; grid-template-columns: minmax(10rem, max-content) 1fr; gap: 16px; align-items: center; margin: 0; }
+.pl-when { display: flex; flex-direction: column; }
+.pl-overdue { border-left: 8px solid var(--kit-error); }
+.pl-check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.pl-check input { width: 28px; height: 28px; flex: none; margin: 0; }
+.pl-check label { margin: 0 !important; }
+.pl-edit { margin: 24px 0; }
+.pl-edit summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--kit-accent); text-decoration: underline; font-weight: 600; }
+.pl-lines { border: 0; padding: 0; margin: 32px 0; }
+.pl-lines legend { font-weight: 600; font-size: var(--kit-fs-lead); }
+.pl-lines ul { list-style: none; padding: 0; margin: 0 0 16px; }
+.pl-lines li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--kit-line); }
+.pl-lines select { display: block; width: 100%; min-height: 48px; padding: 8px 12px; border: 2px solid var(--kit-ink); border-radius: 4px; font: inherit; }
+.pl-add { margin-top: 24px; }
+@media (max-width: 40rem) { .pl-tasks li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.pl-sale { margin-top: 24px; }
