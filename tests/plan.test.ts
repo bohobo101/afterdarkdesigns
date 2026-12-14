@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { houseSums, moves, upcoming } from '../src/money/plan';
+import { houseSums, moves, todo, upcoming } from '../src/money/plan';
 import { isData, mergeBackup, type Data } from '../src/money/money';
 
 // Made-up figures only: the repo is public.
@@ -24,9 +24,13 @@ describe('plans', () => {
     const s = houseSums(sample.plan!.house!);
     expect(s).toMatchObject({ needed: 5200000, from: 3700000, gap: 1500000, loans: 1000000, back: 1500000 });
   });
-  it('lists the next three months, soonest first, without done or later reminders', () => {
+  it('lists key dates in the next three months, soonest first', () => {
     const l = upcoming(sample, '2026-12-14');
-    expect(l.map((x) => x.id)).toEqual(['t1', 'auto-2027-01-31', 'auto-buy']);
+    expect(l.map((x) => x.id)).toEqual(['auto-2027-01-31', 'auto-buy']);
+  });
+  it('orders the to-do list by priority, then date, without done items', () => {
+    const l = todo([...sample.plan!.tasks!, { id: 'p1', d: '2027-06-01', text: 'Urgent', pri: 1 }]);
+    expect(l.map((x) => x.id)).toEqual(['p1', 't1', 't2']);
   });
   it('suggests moves from balances and the plan', () => {
     const m = moves(sample, '2026-12-14').join(' | ');
@@ -38,6 +42,7 @@ describe('plans', () => {
   it('validates and merges plans', () => {
     expect(isData(sample)).toBe(true);
     expect(isData({ ...sample, plan: { tasks: [{ id: 'x', d: 'soon', text: 'x' }] } })).toBe(false);
+    expect(isData({ ...sample, plan: { tips: [{ id: 'x', title: 'T', body: 'B' }] } })).toBe(true);
     const merged = mergeBackup({ v: 1, accounts: [], plan: { tasks: [{ id: 'new', d: '2027-02-01', text: 'Mine' }] } }, sample);
     expect(merged.plan?.house?.price).toBe(5000000);
     expect(merged.plan?.tasks?.map((t) => t.id)).toEqual(['t3', 't1', 'new', 't2']);

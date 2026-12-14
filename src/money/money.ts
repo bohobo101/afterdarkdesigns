@@ -24,9 +24,12 @@ export type Prefs = { keep?: string[]; hidden?: string[]; cashMonths?: number; i
 export type PlanLine = { id: string; name: string; p: number; acc?: string; loan?: boolean };
 /** A home purchase: price, extra costs, where the money comes from, and an optional sale of the current home. */
 export type House = { price: number; buyBy?: string; costs: PlanLine[]; from: PlanLine[]; sell?: { p: number; by?: string } };
-export type Task = { id: string; d: string; text: string; done?: boolean };
+/** A to-do. pri: 1 do first, 2 next, 3 when you can (missing counts as 3). */
+export type Task = { id: string; d: string; text: string; done?: boolean; pri?: 1 | 2 | 3 };
+/** A money-saving tip written for this person, kept private with the figures. */
+export type Tip = { id: string; title: string; body: string };
 /** Private plans, kept with the figures and never in the repo. */
-export type Plan = { house?: House; tasks?: Task[] };
+export type Plan = { house?: House; tasks?: Task[]; tips?: Tip[] };
 export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs; plan?: Plan };
 
 export const KINDS: { id: Kind; label: string }[] = [
@@ -132,6 +135,8 @@ export function mergePlan(cur?: Plan, add?: Plan): Plan | undefined {
   const tasks = [...(cur?.tasks ?? [])];
   for (const t of add?.tasks ?? []) if (!tasks.some((x) => x.id === t.id)) tasks.push(t);
   if (tasks.length) out.tasks = tasks.sort((a, b) => a.d.localeCompare(b.d));
+  const tips = cur?.tips?.length ? cur.tips : add?.tips;
+  if (tips?.length) out.tips = tips;
   return out;
 }
 
@@ -167,8 +172,9 @@ export const isPlan = (x: unknown): x is Plan => {
   const okHouse = h === undefined || (Number.isInteger(h.price) && (h.buyBy === undefined || isDate(h.buyBy)) && isPlanLines(h.costs) && isPlanLines(h.from)
     && (h.sell === undefined || (Number.isInteger(h.sell.p) && (h.sell.by === undefined || isDate(h.sell.by)))));
   const okTasks = p.tasks === undefined || (Array.isArray(p.tasks) && p.tasks.every((t) => typeof t.id === 'string' && isDate(t.d)
-    && typeof t.text === 'string' && (t.done === undefined || typeof t.done === 'boolean')));
-  return okHouse && okTasks;
+    && typeof t.text === 'string' && (t.done === undefined || typeof t.done === 'boolean') && (t.pri === undefined || [1, 2, 3].includes(t.pri))));
+  const okTips = p.tips === undefined || (Array.isArray(p.tips) && p.tips.every((t) => typeof t.id === 'string' && typeof t.title === 'string' && typeof t.body === 'string'));
+  return okHouse && okTasks && okTips;
 };
 
 const isStrings = (l: unknown) => Array.isArray(l) && l.every((x) => typeof x === 'string');

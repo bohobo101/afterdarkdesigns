@@ -1,9 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { pcopy as c, TIPS } from './plan-copy';
-import { daysBetween, houseSums, moves, upcoming } from './plan';
+import { daysBetween, houseSums, moves, todo, upcoming } from './plan';
 import { CompareRows, SERIES, Source, Takeaway } from './Viz';
 import { parseMoney } from './csv';
-import { fmt, fmtDate, latest, newId, today, type Account, type Data, type House, type Plan as PlanData, type PlanLine } from './money';
+import { fmt, fmtDate, latest, newId, today, type Account, type Data, type House, type Plan as PlanData, type PlanLine, type Task } from './money';
 import './plan.css';
 
 /** Plans page (/money#plan): a home purchase, dates in the next three months, ideas for moving money, and general tips. */
@@ -17,15 +17,25 @@ export function Plan({ data, onPlan }: { data: Data; onPlan: (p: PlanData) => vo
     <>
       <p className="lead">{c.lead}</p>
       <p className="in-advice">{c.notAdvice}</p>
+      <Todo tasks={plan.tasks ?? []} now={now} onTasks={(tasks) => set({ tasks })} />
       <HouseSection h={plan.house} accounts={data.accounts} now={now} onChange={(house) => set({ house })} />
-      <Tasks data={data} now={now} onTasks={(tasks) => set({ tasks })} />
+      <Dates data={data} now={now} />
       <section aria-labelledby="pl-moves">
         <h2 id="pl-moves">{c.movesTitle}</h2>
         <p>{c.movesBody}</p>
         {ideas.length ? <ul className="pl-moves">{ideas.map((m) => <li key={m} className="in-tip">{m}</li>)}</ul> : <p>{c.movesNone}</p>}
       </section>
+      {plan.tips?.length ? (
+        <section aria-labelledby="pl-mine">
+          <h2 id="pl-mine">{c.myTipsTitle}</h2>
+          <p>{c.myTipsBody}</p>
+          <ol className="in-list pl-mine">
+            {plan.tips.map((t) => <li key={t.id} className="kit-card in-card"><h3>{t.title}</h3><p>{t.body}</p></li>)}
+          </ol>
+        </section>
+      ) : null}
       <section aria-labelledby="pl-tips">
-        <h2 id="pl-tips">{c.tipsTitle}</h2>
+        <h2 id="pl-tips">{plan.tips?.length ? c.tipsTitleMore : c.tipsTitle}</h2>
         <p className="kit-hint">{c.tipsChecked}</p>
         <ul className="in-list">
           {TIPS.map((t) => (
@@ -46,6 +56,7 @@ const clean = (p: PlanData): PlanData => {
   const o: PlanData = {};
   if (p.house) o.house = JSON.parse(JSON.stringify(p.house)) as House;
   if (p.tasks?.length) o.tasks = p.tasks;
+  if (p.tips?.length) o.tips = p.tips;
   return o;
 };
 
@@ -213,52 +224,74 @@ function Lines({ title, hint, id, lines, accounts, onChange }: { title: string; 
   );
 }
 
-function Tasks({ data, now, onTasks }: { data: Data; now: string; onTasks: (t: NonNullable<PlanData['tasks']>) => void }) {
-  const [err, setErr] = useState<Record<string, string>>({});
-  const tasks = data.plan?.tasks ?? [];
+function Dates({ data, now }: { data: Data; now: string }) {
   const list = upcoming(data, now);
-  const nDone = tasks.filter((t) => t.done).length;
+  return (
+    <section aria-labelledby="pl-dates">
+      <h2 id="pl-dates">{c.tasksTitle}</h2>
+      <p>{c.tasksBody}</p>
+      {list.length ? (
+        <ul className="pl-tasks">
+          {list.map((t) => (
+            <li key={t.id} className="kit-card"><span className="pl-when"><strong>{fmtDate(t.d)}</strong> {when(now, t.d)}</span><span>{t.text}</span></li>
+          ))}
+        </ul>
+      ) : <p>{c.tasksNone}</p>}
+    </section>
+  );
+}
+
+const when = (now: string, d: string) => { const n = daysBetween(now, d); return n < 0 ? c.overdue : n === 0 ? c.today : c.inDays(n); };
+
+function Todo({ tasks, now, onTasks }: { tasks: Task[]; now: string; onTasks: (t: Task[]) => void }) {
+  const [err, setErr] = useState<Record<string, string>>({});
+  const list = todo(tasks);
+  const nDone = tasks.length - list.length;
   const add = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget, f = new FormData(form);
-    const text = String(f.get('text') ?? '').trim(), d = String(f.get('d') ?? '');
+    const text = String(f.get('text') ?? '').trim(), d = String(f.get('d') ?? ''), pri = Number(f.get('pri') ?? 3) as 1 | 2 | 3;
     const er: Record<string, string> = {};
     if (!text) er.text = c.taskTextErr;
     if (!d || !dateOk(d)) er.d = c.dateErr;
     setErr(er);
     if (Object.keys(er).length) return;
-    onTasks([...tasks, { id: newId(), d, text }].sort((a, b) => a.d.localeCompare(b.d)));
+    onTasks([...tasks, { id: newId(), d, text, pri }].sort((a, b) => a.d.localeCompare(b.d)));
     form.reset();
   };
-  const when = (d: string) => { const n = daysBetween(now, d); return n < 0 ? c.overdue : n === 0 ? c.today : c.inDays(n); };
   return (
-    <section aria-labelledby="pl-tasks">
-      <h2 id="pl-tasks">{c.tasksTitle}</h2>
-      <p>{c.tasksBody}</p>
+    <section aria-labelledby="pl-todo">
+      <h2 id="pl-todo">{c.todoTitle}</h2>
+      <p>{c.todoBody}</p>
       {list.length ? (
-        <ul className="pl-tasks">
+        <ol className="pl-tasks">
           {list.map((t) => (
-            <li key={t.id} className={`kit-card${t.d < now ? ' pl-overdue' : ''}`}>
-              <span className="pl-when"><strong>{fmtDate(t.d)}</strong> {when(t.d)}</span>
-              {t.own ? (
-                <span className="pl-check"><input type="checkbox" id={`t-${t.id}`}
-                  onChange={() => onTasks(tasks.map((x) => (x.id === t.id ? { ...x, done: true } : x)))} /><label htmlFor={`t-${t.id}`}><span className="kit-sr-only">{c.doneLabel} </span>{t.text}</label></span>
-              ) : <span>{t.text}</span>}
+            <li key={t.id} className={`kit-card pl-pri${t.pri ?? 3}${t.d < now ? ' pl-overdue' : ''}`}>
+              <span className="pl-when"><strong>{c.pri[t.pri ?? 3]}</strong> {fmtDate(t.d)}, {when(now, t.d).toLowerCase()}</span>
+              <span className="pl-check"><input type="checkbox" id={`t-${t.id}`}
+                onChange={() => onTasks(tasks.map((x) => (x.id === t.id ? { ...x, done: true } : x)))} /><label htmlFor={`t-${t.id}`}><span className="kit-sr-only">{c.doneLabel} </span>{t.text}</label></span>
             </li>
           ))}
-        </ul>
-      ) : <p>{c.tasksNone}</p>}
+        </ol>
+      ) : <p>{c.todoNone}</p>}
       {nDone > 0 && <p>{c.doneCount(nDone)} <button type="button" className="kit-link-btn" onClick={() => onTasks(tasks.filter((t) => !t.done))}>{c.clearDone}</button></p>}
-      <form onSubmit={add} noValidate className="pl-add">
-        <h3>{c.addTaskTitle}</h3>
-        <Fld id="task-text" label={c.taskText} hint={c.taskTextHint} error={err.text}>
-          <input id="task-text" name="text" aria-invalid={!!err.text || undefined} aria-describedby={desc('task-text', true, err.text)} />
-        </Fld>
-        <Fld id="task-d" label={c.taskDate} error={err.d}>
-          <input id="task-d" name="d" type="date" aria-invalid={!!err.d || undefined} aria-describedby={desc('task-d', false, err.d)} />
-        </Fld>
-        <button type="submit" className="kit-btn">{c.taskAdd}</button>
-      </form>
+      <details className="pl-edit">
+        <summary>{c.addTaskTitle}</summary>
+        <form onSubmit={add} noValidate className="pl-add">
+          <Fld id="task-text" label={c.taskText} hint={c.taskTextHint} error={err.text}>
+            <input id="task-text" name="text" aria-invalid={!!err.text || undefined} aria-describedby={desc('task-text', true, err.text)} />
+          </Fld>
+          <Fld id="task-d" label={c.taskDate} error={err.d}>
+            <input id="task-d" name="d" type="date" aria-invalid={!!err.d || undefined} aria-describedby={desc('task-d', false, err.d)} />
+          </Fld>
+          <Fld id="task-pri" label={c.taskPri}>
+            <select id="task-pri" name="pri" defaultValue="2">
+              {([1, 2, 3] as const).map((n) => <option key={n} value={n}>{c.pri[n]}</option>)}
+            </select>
+          </Fld>
+          <button type="submit" className="kit-btn">{c.taskAdd}</button>
+        </form>
+      </details>
     </section>
   );
 }
