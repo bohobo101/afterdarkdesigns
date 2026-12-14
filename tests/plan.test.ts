@@ -15,6 +15,7 @@ const sample: Data = {
     house: { price: 5000000, buyBy: '2027-03-01', costs: [{ id: 'c', name: 'Fees', p: 200000 }],
       from: [{ id: 's', name: 'Savings', p: 1200000, acc: 'sav' }, { id: 'l', name: 'Loan', p: 1000000, loan: true }, { id: 'i', name: 'ISA', p: 1500000, acc: 'inv' }],
       sell: { p: 2500000, by: '2027-06-01' } },
+    dates: [{ id: 'k1', d: '2026-12-19', text: 'Deal window opens' }],
     tasks: [{ id: 't1', d: '2027-01-10', text: 'Bonus rate ends' }, { id: 't2', d: '2027-05-01', text: 'Later' }, { id: 't3', d: '2027-01-02', text: 'Done', done: true }],
   },
 };
@@ -26,7 +27,7 @@ describe('plans', () => {
   });
   it('lists key dates in the next three months, soonest first', () => {
     const l = upcoming(sample, '2026-12-14');
-    expect(l.map((x) => x.id)).toEqual(['auto-2027-01-31', 'auto-buy']);
+    expect(l.map((x) => x.id)).toEqual(['k1', 'auto-2027-01-31', 'auto-buy']);
   });
   it('orders the to-do list by priority, then date, without done items', () => {
     const l = todo([...sample.plan!.tasks!, { id: 'p1', d: '2027-06-01', text: 'Urgent', pri: 1 }]);

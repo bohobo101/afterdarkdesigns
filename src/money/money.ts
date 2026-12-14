@@ -29,7 +29,9 @@ export type Task = { id: string; d: string; text: string; done?: boolean; pri?: 
 /** A money-saving tip written for this person, kept private with the figures. */
 export type Tip = { id: string; title: string; body: string };
 /** Private plans, kept with the figures and never in the repo. */
-export type Plan = { house?: House; tasks?: Task[]; tips?: Tip[] };
+/** A date to be reminded of, such as an energy deal ending. Shown with the key dates, not on the to-do list. */
+export type KeyDate = { id: string; d: string; text: string };
+export type Plan = { house?: House; tasks?: Task[]; tips?: Tip[]; dates?: KeyDate[] };
 export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs; plan?: Plan };
 
 export const KINDS: { id: Kind; label: string }[] = [
@@ -137,6 +139,9 @@ export function mergePlan(cur?: Plan, add?: Plan): Plan | undefined {
   if (tasks.length) out.tasks = tasks.sort((a, b) => a.d.localeCompare(b.d));
   const tips = cur?.tips?.length ? cur.tips : add?.tips;
   if (tips?.length) out.tips = tips;
+  const dates = [...(cur?.dates ?? [])];
+  for (const x of add?.dates ?? []) if (!dates.some((y) => y.id === x.id)) dates.push(x);
+  if (dates.length) out.dates = dates.sort((a, b) => a.d.localeCompare(b.d));
   return out;
 }
 
@@ -174,7 +179,8 @@ export const isPlan = (x: unknown): x is Plan => {
   const okTasks = p.tasks === undefined || (Array.isArray(p.tasks) && p.tasks.every((t) => typeof t.id === 'string' && isDate(t.d)
     && typeof t.text === 'string' && (t.done === undefined || typeof t.done === 'boolean') && (t.pri === undefined || [1, 2, 3].includes(t.pri))));
   const okTips = p.tips === undefined || (Array.isArray(p.tips) && p.tips.every((t) => typeof t.id === 'string' && typeof t.title === 'string' && typeof t.body === 'string'));
-  return okHouse && okTasks && okTips;
+  const okDates = p.dates === undefined || (Array.isArray(p.dates) && p.dates.every((x) => typeof x.id === 'string' && isDate(x.d) && typeof x.text === 'string'));
+  return okHouse && okTasks && okTips && okDates;
 };
 
 const isStrings = (l: unknown) => Array.isArray(l) && l.every((x) => typeof x === 'string');

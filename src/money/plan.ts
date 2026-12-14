@@ -21,12 +21,13 @@ export const WINDOW = 92; // about three months
 /** Open to-dos, most important first, then by date. */
 export const todo = (tasks: Task[]) => tasks.filter((t) => !t.done).sort((a, b) => (a.pri ?? 3) - (b.pri ?? 3) || a.d.localeCompare(b.d));
 
-/** Key dates in the next three months, soonest first: from the home plan and the tax year. To-dos are listed separately. */
+/** Key dates in the next three months, soonest first: saved reminders, the home plan and the tax year. To-dos are listed separately. */
 export function upcoming(data: Data, now: string): Upcoming[] {
   const end = addDays(now, WINDOW);
   const inWin = (d?: string) => !!d && d >= now && d <= end;
   const out: Upcoming[] = [];
   const h = data.plan?.house;
+  for (const x of data.plan?.dates ?? []) if (inWin(x.d)) out.push({ id: x.id, d: x.d, text: x.text });
   if (inWin(h?.buyBy)) out.push({ id: 'auto-buy', d: h!.buyBy!, text: c.auto.buy });
   if (inWin(h?.sell?.by)) out.push({ id: 'auto-sell', d: h!.sell!.by!, text: c.auto.sell });
   const y = Number(now.slice(0, 4));

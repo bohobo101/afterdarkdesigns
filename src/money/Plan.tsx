@@ -34,8 +34,8 @@ export function Plan({ data, onPlan }: { data: Data; onPlan: (p: PlanData) => vo
           </ol>
         </section>
       ) : null}
-      <section aria-labelledby="pl-tips">
-        <h2 id="pl-tips">{plan.tips?.length ? c.tipsTitleMore : c.tipsTitle}</h2>
+      {!plan.tips?.length && <section aria-labelledby="pl-tips">
+        <h2 id="pl-tips">{c.tipsTitle}</h2>
         <p className="kit-hint">{c.tipsChecked}</p>
         <ul className="in-list">
           {TIPS.map((t) => (
@@ -46,7 +46,7 @@ export function Plan({ data, onPlan }: { data: Data; onPlan: (p: PlanData) => vo
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
     </>
   );
 }
