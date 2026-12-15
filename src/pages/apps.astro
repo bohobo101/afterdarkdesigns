@@ -6,7 +6,8 @@ import { Picture } from 'astro:assets';
 const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
 const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
 const site = 'https://afterdarkdesigns.co.uk';
-const description = 'Learn Mauritian Creole, Shrunken Head PDF and Cello Positions: three apps built by R. R. Forbes, with screenshots, key features and links.';
+const description = 'Learn Mauritian Creole, Shrunken Head PDF, Cello Positions and Sports Massage Anatomy: four apps built by R. R. Forbes, with screenshots, key features and links.';
+const pageTitle = `Apps · ${home.name} · After Dark Designs`;
 const apps = data.apps.map((a, i) => {
   const cut = a.title.lastIndexOf(' ');
   return { ...a, i, head: a.title.slice(0, cut + 1), last: a.title.slice(cut + 1), shots: a.images.map((im) => ({ im, src: pick(im.file) })).filter((s) => s.src) };
@@ -21,6 +22,19 @@ const ext = 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6';
   <title>Apps · {home.name} · After Dark Designs</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={site + '/apps'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="After Dark Designs" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={site + '/apps'} />
+  <meta property="og:image" content={site + '/og-image.jpg'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={site + '/og-image.jpg'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="/nav.js" defer></script>
   <script src="/analytics.js" data-token="8781240a42f74934b0736c5c8c60b366" defer></script>
