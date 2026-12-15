@@ -25,32 +25,24 @@
       ],
       "images": [
         {
-          "file": "learn-mauritian-creole.png",
-          "alt": "Phone screen of the app showing the Learn tab, a Start here card for Level 1, Greetings and who is who, and a Fact of the day about the dodo."
+          "file": "learn-mauritian-creole-home.png",
+          "alt": "Phone screen of the app showing the Home tab, with a Start here card for Level 1 and a Fact of the day."
         },
         {
           "file": "learn-mauritian-creole-unit.png",
-          "alt": "Phone screen of the app showing the unit What happened, with a card about Aapravasi Ghat, a grammar note on ti and finn, and examples with phonetic spelling."
+          "alt": "Phone screen of a unit in the app, with its vocabulary, grammar note and example sentences."
         },
         {
-          "file": "learn-mauritian-creole-word-card.png",
-          "alt": "Phone screen of the app showing the word card for ti, which marks the past, with its English translation, French origin and an uncertain origin label."
+          "file": "learn-mauritian-creole-progress.png",
+          "alt": "Phone screen of the app’s Progress tab, with the levels and checkpoint results."
         },
         {
-          "file": "learn-mauritian-creole-start.png",
-          "alt": "Phone screen of the app's Learn tab, with a Start here card for Level 1, Greetings and who is who, a Revise for 5 minutes button and a Fact of the day."
+          "file": "learn-mauritian-creole-guide.png",
+          "alt": "Phone screen of the app’s Guide tab, with cards for places in Mauritius."
         },
         {
-          "file": "learn-mauritian-creole-all-levels.png",
-          "alt": "Phone screen of the app showing All levels: five coloured stages from Foundations to Mastery, with a short description of each."
-        },
-        {
-          "file": "learn-mauritian-creole-everyday-fluency.png",
-          "alt": "Phone screen of the app showing the Everyday Fluency stage, with levels 5 to 7 listed, including Level 5, The past, which is in progress."
-        },
-        {
-          "file": "learn-mauritian-creole-places.png",
-          "alt": "Phone screen of the app's Guide tab showing Places, with cards for Port Louis, Aapravasi Ghat, Pamplemousses Botanical Garden and Eureka House."
+          "file": "learn-mauritian-creole-guide-facts.png",
+          "alt": "Phone screen of the Guide tab showing a place with its cultural facts."
         }
       ]
     },
@@ -77,24 +69,16 @@
       ],
       "images": [
         {
-          "file": "shrunken-head-pdf.png",
-          "alt": "Phone screen of Shrunken Head PDF with the stitched cartoon mascot, the Add files from Google Drive and Add files to compress buttons, and the three How it works steps."
+          "file": "shrunken-head-main.png",
+          "alt": "Desktop screen of the main Shrunken Head PDF tool, ready for files."
         },
         {
-          "file": "shrunken-head-home.png",
-          "alt": "Home screen of Shrunken Head PDF, with the title, a short description and an Add files to compress button."
+          "file": "shrunken-head-result.png",
+          "alt": "Desktop screen of a compressed PDF, with a table showing sizes and the total saving."
         },
         {
-          "file": "shrunken-head-compression-levels.png",
-          "alt": "Compression level table for one PDF of 865 KB: Max gives 327 KB, 62% smaller; Medium gives 399 KB; Least gives 424 KB. A Compress 1 file button is below."
-        },
-        {
-          "file": "shrunken-head-quick-compress-new.png",
-          "alt": "Quick compress panel: one file goes from 865 KB to 327 KB, 62% smaller, with greyscale picked and a Compress 1 file button."
-        },
-        {
-          "file": "shrunken-head-compression-one-file.png",
-          "alt": "Compression level table for one PDF of 54.8 KB: Max gives 16.1 KB, 71% smaller; Medium gives 17.0 KB, 69% smaller; Least gives 21.1 KB, 62% smaller. Greyscale is ticked and a Compress 1 file button is below."
+          "file": "shrunken-head-privacy.png",
+          "alt": "Desktop screen of the Privacy page."
         }
       ]
     },
@@ -118,20 +102,20 @@
       ],
       "images": [
         {
-          "file": "cello-positions-dashboard.png",
-          "alt": "Dashboard of Cello Positions, with a Start here card for D string: hand position and notes, and progress for lessons, practice time, streak and pieces ready to play."
+          "file": "cello-positions-home.png",
+          "alt": "Desktop screen of the Cello Positions dashboard, showing the practice overview."
         },
         {
-          "file": "cello-positions-unit.png",
-          "alt": "D string lesson in Cello Positions: a fingering chart of all four strings with the D string notes E3, F3, F♯3 and G3 marked, beside hand-position tips."
-        },
-        {
-          "file": "cello-positions-lessons.png",
-          "alt": "Lessons: 1st position page in Cello Positions, explaining that you learn one string at a time, with the D string steps listed below."
+          "file": "cello-positions-lesson.png",
+          "alt": "Desktop screen of a first position lesson, with the score and fingering chart."
         },
         {
           "file": "cello-positions-pieces.png",
-          "alt": "Pieces page in Cello Positions, with cards for Hot Cross Buns, Au clair de la lune and Largo, each showing how many notes are mastered."
+          "alt": "Desktop screen of the Pieces page, listing pieces to play."
+        },
+        {
+          "file": "cello-positions-tuner.png",
+          "alt": "Desktop screen of the tuner, with reference tones."
         }
       ]
     },
@@ -154,24 +138,49 @@
       ],
       "images": [
         {
+          "file": "sports-massage-home.png",
+          "alt": "Phone screen of the app’s Home tab."
+        },
+        {
           "file": "sports-massage-lessons.png",
-          "alt": "Lessons screen on a phone, listing Module 1: Foundations with three lessons, each with its length and status."
+          "alt": "Phone screen of the Lessons list."
         },
         {
           "file": "sports-massage-lesson.png",
-          "alt": "Lesson screen on a phone, showing lesson 1.1, The anatomical position, with the text 'anatomical position' highlighted."
+          "alt": "Phone screen of a lesson on the anatomy of a muscle group."
         },
         {
           "file": "sports-massage-review.png",
-          "alt": "Questions to revisit screen on a phone, saying there is nothing to revisit right now."
+          "alt": "Phone screen of the Practise page, with the review queue."
         },
         {
           "file": "sports-massage-settings.png",
-          "alt": "Settings screen on a phone, with Reading options for dyslexia-friendly text and reading muscle facts aloud, both switched off."
+          "alt": "Phone screen of the Settings page."
+        }
+      ]
+    },
+    {
+      "title": "PWA playbook",
+      "summary": "",
+      "featuresTitle": "",
+      "features": [],
+      "links": [],
+      "images": [
+        {
+          "file": "playbook-contents.png",
+          "alt": "Desktop screen of the PWA playbook contents page."
         },
         {
-          "file": "sports-massage-home.png",
-          "alt": "Home screen of Sports Massage Anatomy on a phone, showing a dark blue drop with a line drawing of a figure, and the Start learning card."
+          "file": "playbook-sources.png",
+          "alt": "Desktop screen of the playbook section on principles and sources."
+        },
+        {
+          "file": "playbook-buttons.png",
+          "alt": "Desktop screen of the playbook section on buttons."
+        },
+        {
+          "file": "playbook-header.png",
+          "alt": "Desktop screen of the playbook section on the header, menu and tab bar."
         }
       ]
     }
