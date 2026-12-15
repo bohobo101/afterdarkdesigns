@@ -2,4 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
+# AI search and assistant crawlers may read the site
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
 Sitemap: https://afterdarkdesigns.co.uk/sitemap-index.xml
