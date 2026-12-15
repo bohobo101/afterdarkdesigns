@@ -167,12 +167,8 @@
       "links": [],
       "images": [
         {
-          "file": "playbook-contents.png",
-          "alt": "Desktop screen of the PWA playbook contents page."
-        },
-        {
           "file": "playbook-sources.png",
-          "alt": "Desktop screen of the playbook section on principles and sources."
+          "alt": "Desktop screen of the playbook section on principles and sources, with the chart of sources the playbook draws on."
         },
         {
           "file": "playbook-buttons.png",
@@ -181,6 +177,14 @@
         {
           "file": "playbook-header.png",
           "alt": "Desktop screen of the playbook section on the header, menu and tab bar."
+        },
+        {
+          "file": "playbook-footer.png",
+          "alt": "Desktop screen of the playbook section on links and the footer."
+        },
+        {
+          "file": "playbook-kofi.png",
+          "alt": "Desktop screen of the playbook section on the Ko-fi link and card."
         }
       ]
     }
