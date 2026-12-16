@@ -87,12 +87,12 @@
       "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses cookieless Cloudflare Web Analytics, so there is no cookie bar.",
       "featuresTitle": "Key features",
       "features": [
-        "A course for each string (C, G, D, A): a hand-position introduction, practice sessions, then combined sessions with the strings already learnt.",
-        "Finger and note charts for each string, with extended fingers marked and read aloud for screen readers.",
-        "Lessons grouped by position. First position is live, and half position is in review.",
-        "Play-along pieces (19 so far), each with a 'Ready to play' status.",
-        "A full-screen scrolling score with keyboard exit, and labelled volume controls.",
-        "Accessible and responsive throughout, with an optional Ko-fi tip."
+        "Play-along: the cello part plays with the score, with its own volume, and the current note is highlighted.",
+        "Metronome and count-in, each with its own switch and volume.",
+        "Speed starts at 50 per cent and rises by 10 per cent after two play-throughs, up to full speed.",
+        "A note counts as learned after three completed sessions that use it.",
+        "Finger numbers, a live fingering chart and optional note names.",
+        "A tuner with reference tones."
       ],
       "links": [
         {
@@ -116,6 +116,14 @@
         {
           "file": "cello-positions-tuner.png",
           "alt": "Desktop screen of the tuner, with reference tones."
+        },
+        {
+          "file": "cello-positions-music.png",
+          "alt": "Desktop screen of a first position unit, showing the sheet music card with the speed and player controls above the notation."
+        },
+        {
+          "file": "cello-positions-playalong.png",
+          "alt": "Desktop screen of the same unit with playback running, with the current note highlighted on the score."
         }
       ]
     },
@@ -124,11 +132,11 @@
       "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. Module 1 (Foundations) is live, and more lessons are being written and checked. No adverts.",
       "featuresTitle": "Key features",
       "features": [
-        "Short lessons with picture prompts and memory aids",
-        "Quizzes after each section, with explanations for every answer",
-        "Spaced review of the topics you find tricky",
-        "Settings for reading comfort, including a dyslexia-friendly font and read-aloud",
-        "Free, with no adverts"
+        "Lessons with a short quiz at the end of each one. A failed quiz sends the learner back to revise and try again.",
+        "Spaced repetition using the FSRS algorithm: questions missed come back sooner, so recall is tested just before it fades.",
+        "Muscle cards to learn the anatomy of each muscle group.",
+        "Memory aids written for each topic, to help recall under pressure.",
+        "Favourites, to save the cards and lessons worth revisiting."
       ],
       "links": [
         {
@@ -157,7 +165,8 @@
           "file": "sports-massage-settings.png",
           "alt": "Phone screen of the Settings page."
         }
-      ]
+      ],
+      "note": "For massage learners and yoga teachers."
     },
     {
       "title": "PWA playbook",
