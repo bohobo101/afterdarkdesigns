@@ -115,7 +115,7 @@ const person = {
       <h2><span aria-hidden="true">III.</span> Art</h2>
       <div class="gallery">
         {art.map((a) => (
-          <figure>
+          <figure class={a.wide ? 'featured' : undefined}>
             {a.img ? (
               <button type="button" class="zoom" data-full={a.full} data-title={a.title} data-medium={a.medium}>
                 <Picture src={a.img} widths={[320, 480, 640]} sizes="(min-width: 60rem) 22rem, (min-width: 32rem) 45vw, 90vw" formats={['avif', 'webp']} alt={a.alt || a.title} loading="lazy" />
@@ -163,6 +163,23 @@ const person = {
     </section>
   </main>
   <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+  <script is:inline>
+    (function () {
+      var g = document.querySelector('.gallery');
+      if (!g || !('ResizeObserver' in window)) return;
+      var rowH = 8, gap = 24;
+      function place() {
+        Array.prototype.forEach.call(g.children, function (f) {
+          var h = f.getBoundingClientRect().height;
+          f.style.setProperty('--span', Math.ceil((h + gap) / rowH));
+        });
+      }
+      var ro = new ResizeObserver(place);
+      Array.prototype.forEach.call(g.children, function (f) { ro.observe(f); });
+      window.addEventListener('resize', place);
+      place();
+    })();
+  </script>
   <script is:inline>
     (function () {
       var dlg = document.getElementById('lightbox');
