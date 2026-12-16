@@ -9,24 +9,6 @@
     "cleanUrls": true,
     "headers": [
       {
-        "source": "/playbook",
-        "headers": [
-          {
-            "key": "X-Robots-Tag",
-            "value": "noindex, nofollow"
-          }
-        ]
-      },
-      {
-        "source": "/playbook/**",
-        "headers": [
-          {
-            "key": "X-Robots-Tag",
-            "value": "noindex, nofollow"
-          }
-        ]
-      },
-      {
         "source": "/money",
         "headers": [
           {

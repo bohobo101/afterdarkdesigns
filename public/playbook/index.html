@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>After Dark Designs kit playbook</title>
+<title>AfterDarkDesigns Playbook (Kit &amp; Caboodle) · After Dark Designs</title>
+<link rel="canonical" href="https://afterdarkdesigns.co.uk/playbook">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="claude:search" content="A single-page style guide and rulebook for a set of small web apps. It shows colours with contrast ratios, type, spacing, buttons, forms, messages, progress, links, Ko-fi and screenshot-tour components as live demos, plus words, tone of voice and do's and don'ts. Also called a design system, styleguide or brand guidelines page.">
-<meta name="description" content="Private style guide, rules and tone of voice for every After Dark Designs app.">
+<meta name="description" content="AfterDarkDesigns Playbook (Kit &amp; Caboodle): the colours, type, buttons, forms, messages, Ko-fi and tone of voice shared by the After Dark Designs apps.">
 <style>
 @font-face{font-family:"Lexend";font-weight:400;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Lexend";font-weight:600 700;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-700-normal.woff2) format("woff2")}
@@ -227,9 +226,9 @@ footer.page{padding:32px 0 96px}
 <a class="skip" href="#main">Skip to the playbook</a>
 <header class="top">
   <div class="wrap">
-    <p><strong>After Dark Designs</strong> · private page</p>
-    <h1>The kit playbook</h1>
-    <p>One page for how every app looks, behaves and sounds: foundations, words, components, patterns, live demos, and do's and don'ts. Built from PLAYBOOK.md in the add-pwa-kit repo (chaptered version, decisions up to 10 December 2026).</p>
+    <p><a href="/apps">After Dark Designs apps</a></p>
+    <h1>AfterDarkDesigns Playbook (Kit &amp; Caboodle)</h1>
+    <p>One page for how every app looks, behaves and sounds: foundations, words, components, patterns, live demos, and do's and don'ts. It shows how the apps are designed and written, so they feel like one family.</p>
     <p>Every demo on this page is real and usable. Try them with a mouse, a keyboard and a screen reader.</p>
   </div>
 </header>
@@ -239,7 +238,6 @@ footer.page{padding:32px 0 96px}
     <h2 id="toc-h">Contents</h2>
     <ol>
       <li><a href="#start">How to read this page</a></li>
-      <li><a href="#working">Working with B3x</a></li>
       <li><a href="#sources">Principles and sources</a></li>
       <li><a href="#a11y">Accessibility baseline</a></li>
       <li><a href="#type">Type</a></li>
@@ -261,8 +259,6 @@ footer.page{padding:32px 0 96px}
       <li><a href="#patterns">Patterns</a></li>
       <li><a href="#privacy">Analytics and privacy</a></li>
       <li><a href="#dd">Do's and don'ts</a></li>
-      <li><a href="#check">Checklists</a></li>
-      <li><a href="#source">Where the rules live</a></li>
     </ol>
   </div>
 </nav>
@@ -281,34 +277,10 @@ footer.page{padding:32px 0 96px}
       <li><span class="tag">PICK</span> the apps disagreed, so a default was proposed.</li>
     </ul>
     <p>The kit fixes <em>structure</em>. Each app keeps its own colour palette, ornaments and wording. The colours shown here are the kit's defaults.</p>
-    <p>All example wording on this page is quoted from the playbook. Where the playbook has no example yet, the page says "[copy from B3x]", because Claude does not write app copy.</p>
+    <p>Example wording on this page is taken from the playbook.</p>
   </div>
   <nav class="pager" aria-label="Move from How to read this page to another section">
     <span></span>
-    <a class="kit-btn kit-primary pager-next" href="#working" rel="next">Next: Working with B3x<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
-  </nav>
-</section>
-
-<section class="block" id="working" aria-labelledby="working-h">
-  <h2 id="working-h">Working with B3x</h2>
-  <div class="prose">
-    <p>Playbook chapter 1. These apply in every app and every chat.</p>
-    <ul>
-      <li>Usage-limited plan: short replies, work in batches, and say when a fresh chat would save effort.</li>
-      <li>Use the lowest model that can do the job: Haiku for small edits, Sonnet for most building, Opus only when stuck.</li>
-      <li>Every question comes with quick-reply buttons. Say what B3x needs to do in one short list, or "nothing yet".</li>
-      <li>Every manual step is explained for a beginner: what is being done, why, then numbered steps with one action each, using the exact button and menu names, then what success looks like.</li>
-      <li>One branch and one draft pull request per change. Merge only when told "merge". Never publish or deploy without asking.</li>
-      <li>Show phone (390px) and desktop (1280px) screenshots in the thread with every pull request that changes what people see. B3x cannot open preview links.</li>
-      <li>All app and playbook copy is in B3x's tone of voice. Claude asks B3x for any example or real copy and does not write it.</li>
-      <li>When a site will not load for Claude, offer a /bp prompt for Claude in Chrome straight away.</li>
-      <li>afterdarkdesigns.co.uk is called "afterd".</li>
-      <li>Alt text for real images, and privacy pages written by Claude, are drafts until B3x approves them.</li>
-      <li>Say "B3x" and "Claude" instead of "I" and "you", so it is always clear who does what.</li>
-    </ul>
-  </div>
-  <nav class="pager" aria-label="Move from Working with B3x to another section">
-    <a class="kit-btn pager-back" href="#start" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: How to read this page</a>
     <a class="kit-btn kit-primary pager-next" href="#sources" rel="next">Next: Principles and sources<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
   </nav>
 </section>
@@ -316,15 +288,15 @@ footer.page{padding:32px 0 96px}
 <section class="block" id="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Principles and sources</h2>
   <div class="prose">
-    <p>Playbook chapter 2. Borrow proven patterns instead of inventing them, then apply the kit's own tokens. Where sources disagree, accessibility (WCAG 2.2 AAA) wins, then B3x's decisions.</p>
+    <p>Borrow proven patterns instead of inventing them, then apply the kit's own tokens. Where sources disagree, accessibility (WCAG 2.2 AAA) wins, then Becks's decisions.</p>
   </div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Which design system to follow, scrolls sideways on small screens">
     <table>
       <caption class="kit-sr-only">Which design system to follow when the kit has no rule</caption>
       <thead><tr><th scope="col">System</th><th scope="col">Why</th><th scope="col">Wins on</th></tr></thead>
       <tbody>
-        <tr><th scope="row">GOV.UK</th><td>Closest to B3x's values: plain words, access for everyone, no tricks, one thing per screen</td><td>Structure, forms, errors, accessibility</td></tr>
-        <tr><th scope="row">Atlassian</th><td>Closest to B3x's tone: practical, warm, with a wink at good moments</td><td>Tone by moment, token naming</td></tr>
+        <tr><th scope="row">GOV.UK</th><td>Closest to Becks's values: plain words, access for everyone, no tricks, one thing per screen</td><td>Structure, forms, errors, accessibility</td></tr>
+        <tr><th scope="row">Atlassian</th><td>Closest to Becks's tone: practical, warm, with a wink at good moments</td><td>Tone by moment, token naming</td></tr>
         <tr><th scope="row">Skyscanner Backpack</th><td>Clear, tested component rules</td><td>Buttons, motion, shadows, label length</td></tr>
         <tr><th scope="row">IBM Carbon</th><td>Thorough guidance on messages</td><td>Notifications, empty states</td></tr>
         <tr><th scope="row">Airbnb</th><td>Simple, friendly cards</td><td>Cards only</td></tr>
@@ -337,7 +309,7 @@ footer.page{padding:32px 0 96px}
     <p>One main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.</p>
   </div>
   <nav class="pager" aria-label="Move from Principles and sources to another section">
-    <a class="kit-btn pager-back" href="#working" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Working with B3x</a>
+    <a class="kit-btn pager-back" href="#start" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: How to read this page</a>
     <a class="kit-btn kit-primary pager-next" href="#a11y" rel="next">Next: Accessibility baseline<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
   </nav>
 </section>
@@ -539,7 +511,7 @@ footer.page{padding:32px 0 96px}
         <tr><th scope="row">Ko-fi</th><td>Treat Becks to a cup of tea</td><td>Treat me to a cup of tea, or Buy me a cuppa</td></tr>
         <tr><th scope="row">Feedback</th><td>Tell us all about it and we will try to squish it</td><td>Tell me all about it and I'll squish it</td></tr>
         <tr><th scope="row">Near miss</th><td>Kindness, and the real score</td><td>So close (unless within 20 points)</td></tr>
-        <tr><th scope="row">Update ready</th><td>A new version of &lt;App&gt; is ready. Update now</td><td>[copy from B3x]</td></tr>
+        <tr><th scope="row">Update ready</th><td>A new version of &lt;App&gt; is ready. Update now</td><td>Not yet written</td></tr>
       </tbody>
     </table>
   </div>
@@ -557,7 +529,7 @@ footer.page{padding:32px 0 96px}
       <li>One primary button per screen. Cancel, Reset, Clear and Preview are links, not buttons.</li>
       <li>Styles: primary, secondary, link and destructive. Default and large sizes. 8px radius on every size and style.</li>
       <li><strong>No greyed-out buttons anywhere:</strong> hide a button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress.</li>
-      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are B3x's exception.</li>
+      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are Becks's exception.</li>
       <li>A delete needs a confirmation step: type "delete" to confirm.</li>
       <li>Arrows only for Back and Next, or when the button leaves for another site.</li>
       <li>Toggles keep a constant label and carry state in <code>aria-pressed</code>. A button never sits inside a link.</li>
@@ -680,7 +652,7 @@ footer.page{padding:32px 0 96px}
       <li>Critical messages never clear on a timer. A dismissible banner never holds anything needed to finish a task. No links in a banner's default state.</li>
       <li>Every message says what happened and what to do next. Dismissed notices stay hidden on that device.</li>
     </ul>
-    <p>Banner wording: [copy from B3x].</p>
+    <p>Banner wording: Not yet written.</p>
   </div>
   <nav class="pager" aria-label="Move from Banners and notifications to another section">
     <a class="kit-btn pager-back" href="#messages" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Failure and success messages</a>
@@ -844,7 +816,7 @@ footer.page{padding:32px 0 96px}
       <li>Always a path forward, so nobody reaches a dead end. Never a joke at an error.</li>
       <li>Hide empty secondary sections until they have content. Use an empty state only where the main task would otherwise be blank.</li>
     </ul>
-    <p>Empty state wording: [copy from B3x].</p>
+    <p>Empty state wording: Not yet written.</p>
   </div>
   <nav class="pager" aria-label="Move from Empty states to another section">
     <a class="kit-btn pager-back" href="#tour" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Screenshot tour</a>
@@ -920,7 +892,7 @@ footer.page{padding:32px 0 96px}
       <li>Google Analytics is no longer used. Any app that adds a cookie must add a consent banner first.</li>
       <li>Say the analytics is cookieless and stores nothing on the device. Do not say "anonymous" unless it is true of the whole app.</li>
       <li>Every app has a privacy page: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with the ICO link), changes, and a "Last updated" date.</li>
-      <li>Process on the device where possible. Firestore rules deny by default. Never commit the admin email.</li>
+      <li>Process on the device where possible. Firestore rules deny by default.</li>
     </ul>
   </div>
   <nav class="pager" aria-label="Move from Analytics and privacy to another section">
@@ -964,7 +936,7 @@ footer.page{padding:32px 0 96px}
       <li>Say what is wrong and what to do next.</li>
       <li>Add the error code in brackets.</li>
       <li>Name Becks when the developer is meant.</li>
-      <li>Get example copy from B3x.</li>
+      <li>Get example copy from Becks.</li>
       <li>Praise real wins only.</li>
     </ul></div>
     <div class="dont"><h3>Words</h3><ul>
@@ -989,48 +961,12 @@ footer.page{padding:32px 0 96px}
   </div>
   <nav class="pager" aria-label="Move from Do's and don'ts to another section">
     <a class="kit-btn pager-back" href="#privacy" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Analytics and privacy</a>
-    <a class="kit-btn kit-primary pager-next" href="#check" rel="next">Next: Checklists<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
-  </nav>
-</section>
-
-<section class="block" id="check" aria-labelledby="check-h">
-  <h2 id="check-h">Checklists</h2>
-  <div class="prose">
-    <p>Playbook chapter 9 and 7.6.</p>
-    <h3 style="margin-top:0">Before a pull request is ready</h3>
-    <ol>
-      <li>Phone and desktop screenshots in the thread.</li>
-      <li>axe-core with the AAA tags at 390px and a wide screen, including modal, fold and signed-in states.</li>
-      <li>Keyboard only, 320px wide, 200% and 400% zoom without sideways scroll.</li>
-      <li>Reduced motion, forced colours, and AAA focus appearance.</li>
-      <li>Search the text for "me", "my" and "I".</li>
-      <li>Any new copy came from B3x, or is marked "[copy from B3x]".</li>
-      <li>No greyed-out buttons, and one primary button per screen.</li>
-    </ol>
-  </div>
-  <nav class="pager" aria-label="Move from Checklists to another section">
-    <a class="kit-btn pager-back" href="#dd" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Do's and don'ts</a>
-    <a class="kit-btn kit-primary pager-next" href="#source" rel="next">Next: Where the rules live<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
-  </nav>
-</section>
-
-<section class="block" id="source" aria-labelledby="source-h">
-  <h2 id="source-h">Where the rules live</h2>
-  <div class="prose">
-    <ul>
-      <li><code>PLAYBOOK.md</code> in bohobo101/add-pwa-kit: the full rules, the decisions log (Appendix A) and old section numbers (Appendix D).</li>
-      <li><code>components/kit.css</code>: the tokens and styles shown here.</li>
-      <li><code>CLAUDE.md</code>: the short rules every app points to.</li>
-    </ul>
-  </div>
-  <nav class="pager" aria-label="Move from Where the rules live to another section">
-    <a class="kit-btn pager-back" href="#check" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Checklists</a>
   </nav>
 </section>
 
 </div>
 </main>
-<footer class="page"><div class="wrap"><p>Private page. Not for search engines. Playbook decisions up to 10 December 2026.</p></div></footer>
+<footer class="page"><div class="wrap"><p>AfterDarkDesigns Playbook. Decisions up to 10 December 2026.</p></div></footer>
 
 <script>
 (function(){
