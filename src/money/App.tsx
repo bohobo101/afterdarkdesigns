@@ -112,8 +112,8 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
             <summary>{copy.chartTable}</summary>
             <div className="scroll" tabIndex={0} role="region" aria-label="Net worth by date">
               <table>
-                <thead><tr><th scope="col">Date</th><th scope="col" className="num">Net worth</th></tr></thead>
-                <tbody>{[...s].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+                <thead><tr><th scope="col" className="num">Date</th><th scope="col" className="num">Net worth</th></tr></thead>
+                <tbody>{[...s].reverse().map((x) => <tr key={x.d}><td className="num">{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
               </table>
             </div>
           </details>
@@ -277,8 +277,8 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
         <summary>All balances ({a.points.length})</summary>
         <div className="scroll" tabIndex={0} role="region" aria-label="Balances by date">
           <table>
-            <thead><tr><th scope="col">Date</th><th scope="col" className="num">Balance</th></tr></thead>
-            <tbody>{[...a.points].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+            <thead><tr><th scope="col" className="num">Date</th><th scope="col" className="num">Balance</th></tr></thead>
+            <tbody>{[...a.points].reverse().map((x) => <tr key={x.d}><td className="num">{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
           </table>
         </div>
       </details>

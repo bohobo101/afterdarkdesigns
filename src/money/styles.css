@@ -46,6 +46,8 @@ main > section { margin-bottom: 48px; }
 .hero .chart .grid { stroke: #9cc3ff; }
 
 table { border-collapse: collapse; width: 100%; max-width: 40rem; }
+/* Striped rows (PLAYBOOK 5.16): every second row is the app's own tint, never grey. */
+tbody tr:nth-child(even) { background: var(--kit-tint); }
 th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid currentColor; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .scroll { overflow-x: auto; max-height: 24rem; overflow-y: auto; }
