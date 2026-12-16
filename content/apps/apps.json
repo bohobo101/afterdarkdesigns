@@ -169,11 +169,22 @@
       "note": "For massage learners and yoga teachers."
     },
     {
-      "title": "PWA playbook",
-      "summary": "",
-      "featuresTitle": "",
-      "features": [],
-      "links": [],
+      "title": "AfterDarkDesigns Playbook (Kit & Caboodle)",
+      "summary": "The playbook sets out how the After Dark Designs apps look, behave and read, so they feel like one family. It covers colours, type, buttons, forms, messages, progress, Ko-fi and tone of voice, with live demos to try.",
+      "featuresTitle": "What is inside",
+      "features": [
+        "Colours with contrast ratios, type and spacing",
+        "Buttons, forms, messages and progress",
+        "Ko-fi and screenshot tour components",
+        "Words and tone of voice",
+        "Live demos you can try with a mouse, keyboard or screen reader"
+      ],
+      "links": [
+        {
+          "label": "Open the playbook",
+          "url": "/playbook"
+        }
+      ],
       "images": [
         {
           "file": "playbook-sources.png",
@@ -195,7 +206,8 @@
           "file": "playbook-kofi.png",
           "alt": "Desktop screen of the playbook section on the Ko-fi link and card."
         }
-      ]
+      ],
+      "note": "Written for the apps and for anyone building something similar."
     }
   ]
 }
