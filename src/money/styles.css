@@ -97,6 +97,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .ticker { font-weight: 400; white-space: nowrap; }
 .fund-meta { grid-column: 1 / -1; }
 .holdings { margin: 32px 0; }
+.when .close { display: block; font-size: 1rem; }
+.updated { color: var(--kit-text, inherit); }
 .holdings td .kit-link-btn { min-height: 44px; }
 .holdings-wrap table { max-width: none; }
 @media (max-width: 600px) {

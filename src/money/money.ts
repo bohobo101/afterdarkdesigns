@@ -1,9 +1,15 @@
 /** Accounts, balances and totals. Money is held in pence (whole numbers) so sums never drift. */
 export type Kind = 'invest' | 'cash' | 'savings' | 'property';
 export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: pence
-export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
+/**
+ * A fund. p and gain in pence.
+ * updatedAt: date (yyyy-mm-dd) the figure was last changed, by hand, by import or by the weekly price check.
+ * priceAt: date of the market close the price comes from, set only when the value came from a market price.
+ */
+export type Holding = { ticker: string; name: string; p: number; gain?: number; updatedAt?: string; priceAt?: string };
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
-export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number }; // paidIn: pence, net of withdrawals
+/** paidIn: pence, net of withdrawals. updatedAt: date (yyyy-mm-dd) any figure in the account was last changed; missing on older data. */
+export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number; updatedAt?: string };
 export type Line = { id: string; name: string; p: number }; // pence per month
 export type Monthly = { income: Line[]; bills: Line[] };
 /**
@@ -52,6 +58,9 @@ const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' 
 export const fmt = (p: number) => gbp.format(p / 100);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtMonth = (m: string) => { const [y, mm] = m.split('-').map(Number); return `${MONTHS[mm - 1]} ${y}`; };
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** Like fmtDate with the weekday first, such as Fri 18 Dec 2026. */
+export const fmtDay = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${DAYS[new Date(y, m - 1, dd).getDay()]} ${dd} ${MONTHS[m - 1]} ${y}`; };
 export const fmtDate = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 
 /** Adds or replaces points by date, kept in date order. */
@@ -60,6 +69,12 @@ export function mergePoints(old: Point[], add: Point[]): Point[] {
   for (const x of add) m.set(x.d, x.p);
   return [...m].map(([d, p]) => ({ d, p })).sort((a, b) => a.d.localeCompare(b.d));
 }
+
+const isDay = (d: unknown) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const laterDate = (a?: string, b?: string) => (!a ? b : !b ? a : a > b ? a : b);
+
+/** Marks an account as changed today. */
+export const touch = (a: Account, d = today()): Account => ({ ...a, updatedAt: d });
 
 export const latest = (a: Account): Point | undefined => a.points[a.points.length - 1];
 
@@ -99,7 +114,10 @@ export function mergeBackup(cur: Data, add: Data): Data {
   for (const b of add.accounts) {
     const i = out.findIndex((a) => a.id === b.id);
     if (i < 0) out.push(b);
-    else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points), ...(b.holdings ? { holdings: b.holdings } : {}), ...(b.paidIn !== undefined ? { paidIn: b.paidIn } : {}) };
+    else {
+      const up = laterDate(out[i].updatedAt, b.updatedAt);
+      out[i] = { ...out[i], points: mergePoints(out[i].points, b.points), ...(b.holdings ? { holdings: b.holdings } : {}), ...(b.paidIn !== undefined ? { paidIn: b.paidIn } : {}), ...(up ? { updatedAt: up } : {}) };
+    }
   }
   const res: Data = { v: 1, accounts: out };
   const m = cur.monthly ?? add.monthly;
@@ -126,7 +144,8 @@ export function isData(x: unknown): x is Data {
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
     && (a.holdings === undefined || isHoldings(a.holdings))
-    && (a.paidIn === undefined || Number.isInteger(a.paidIn)))
+    && (a.paidIn === undefined || Number.isInteger(a.paidIn))
+    && (a.updatedAt === undefined || isDay(a.updatedAt)))
     && (d.monthly === undefined || isMonthly(d.monthly))
     && (d.spending === undefined || isSpending(d.spending))
     && (d.prefs === undefined || isPrefs(d.prefs));
@@ -144,7 +163,8 @@ export function isHoldings(h: unknown): h is Holdings {
   const x = h as Holdings;
   return !!x && typeof x.d === 'string' && Number.isInteger(x.cash) && Array.isArray(x.items)
     && x.items.every((i) => typeof i.ticker === 'string' && typeof i.name === 'string' && Number.isInteger(i.p)
-      && (i.gain === undefined || Number.isInteger(i.gain)));
+      && (i.gain === undefined || Number.isInteger(i.gain))
+      && (i.updatedAt === undefined || isDay(i.updatedAt)) && (i.priceAt === undefined || isDay(i.priceAt)));
 }
 
 /** Adds or replaces a holding by ticker, largest first. */

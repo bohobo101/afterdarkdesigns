@@ -11,7 +11,7 @@ import { fmt0 } from './vizTokens';
 import { extract, guess, parseMoney, type Guess } from './csv';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
+  today, total, touch, fmtDay, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' };
@@ -25,6 +25,7 @@ const parse = (h: string): Route => {
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
+const updatedText = (d?: string) => (d ? `${copy.lastUpdated} ${fmtDate(d)}` : copy.notRecorded);
 
 export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
   const [route, setRoute] = useState<Route>(() => parse(location.hash));
@@ -44,7 +45,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   }, [route]);
 
   const update = (d: Data) => { void onSave(d).then((ok) => setSaveError(!ok)); };
-  const setAccount = (a: Account) => update({ ...data, accounts: data.accounts.map((x) => (x.id === a.id ? a : x)) });
+  const setAccount = (a: Account) => update({ ...data, accounts: data.accounts.map((x) => (x.id === a.id ? touch(a) : x)) });
   const acc = 'id' in route ? data.accounts.find((a) => a.id === route.id) : undefined;
 
   let title = copy.overviewTitle, body: ReactNode;
@@ -154,7 +155,7 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
               <a href={`#account-${a.id}`} className="acc-name">{a.name}</a>
               <span>{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</span>
               <span className="acc-val">{fmt(latest(a)?.p ?? 0)}</span>
-              {latest(a) && <span>Updated {fmtDate(latest(a)!.d)}</span>}
+              <span className="updated">{updatedText(a.updatedAt)}</span>
             </li>
           ))}
         </ul>
@@ -203,7 +204,7 @@ function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
     if (p === null) er.balance = 'Enter the balance in pounds, like 1250.50';
     setErrs(er);
     if (Object.keys(er).length) return;
-    onAdd({ id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }] });
+    onAdd({ id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }], updatedAt: today() });
   };
   return (
     <form onSubmit={submit} noValidate>
@@ -255,7 +256,7 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
     <>
       <p className="lead">{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</p>
       <p className="big">{fmt(cur?.p ?? 0)}</p>
-      {cur && <p>Updated {fmtDate(cur.d)}</p>}
+      <p className="updated">{cur && <>{copy.balanceFrom} {fmtDate(cur.d)}. </>}{updatedText(a.updatedAt)}</p>
       {done && <Msg kind="success">{done}</Msg>}
 
       <form onSubmit={submit} noValidate className="kit-card">
@@ -456,7 +457,7 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
     if (gain === null) er.fgain = 'Enter the gain in pounds, like 120 or -45.50, or leave it empty';
     setErrs(er);
     if (Object.keys(er).length) { setDone(''); return; }
-    save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}) }, today()));
+    save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}), updatedAt: today() }, today()));
     setDone(`${name || ticker} saved at ${fmt(p!)}`);
     e.currentTarget.reset();
   };
@@ -470,10 +471,11 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
       {h && h.items.length > 0 ? (
         <>
           <p>As of {fmtDate(h.d)}. Funds and cash add up to {fmt(sum)}.</p>
+          <p className="kit-hint">{copy.updatedHint}</p>
           <div className="panel"><SegBar label={`${a.name} holdings`} legend={false} parts={hparts} /></div>
           <div className="holdings-wrap">
             <table className="stack">
-              <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
+              <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col">{copy.updatedCol}</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
               <tbody>
                 {h.items.map((i) => (
                   <tr key={i.ticker}>
@@ -481,10 +483,11 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
                     <td data-l="Value" className="num">{fmt(i.p)}</td>
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
+                    <td data-l={copy.updatedCol} className="when"><span>{i.updatedAt ? fmtDate(i.updatedAt) : 'Not recorded'}{i.priceAt && <span className="close">{copy.marketClose} {fmtDay(i.priceAt)}</span>}</span></td>
                     <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${fundLabel(i.ticker, i.name)} removed`); }}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
                   </tr>
                 ))}
-                <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
+                <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /><td /></tr>
               </tbody>
             </table>
           </div>
