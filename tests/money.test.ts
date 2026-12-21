@@ -134,3 +134,20 @@ describe('profits', () => {
     expect(out.holdings?.cash).toBe(1);
   });
 });
+
+import { touch } from '../src/money/money';
+describe('last updated', () => {
+  const a: Account = { id: 'a', name: 'A', kind: 'savings', provider: '', points: [{ d: '2026-12-01', p: 1 }] };
+  it('stamps an account and keeps the later date on restore', () => {
+    expect(touch(a, '2026-12-21').updatedAt).toBe('2026-12-21');
+    const m = mergeBackup({ v: 1, accounts: [{ ...a, updatedAt: '2026-12-21' }] }, { v: 1, accounts: [{ ...a, updatedAt: '2026-12-12' }] });
+    expect(m.accounts[0].updatedAt).toBe('2026-12-21');
+    expect(mergeBackup({ v: 1, accounts: [a] }, { v: 1, accounts: [{ ...a, updatedAt: '2026-12-12' }] }).accounts[0].updatedAt).toBe('2026-12-12');
+  });
+  it('accepts dates on accounts and holdings, and rejects bad ones', () => {
+    const h = { d: '2026-12-21', cash: 0, items: [{ ticker: 'X', name: 'X', p: 1, updatedAt: '2026-12-21', priceAt: '2026-12-18' }] };
+    expect(isData({ v: 1, accounts: [{ ...a, updatedAt: '2026-12-21', holdings: h }] })).toBe(true);
+    expect(isData({ v: 1, accounts: [{ ...a, updatedAt: 'yesterday' }] })).toBe(false);
+    expect(isData({ v: 1, accounts: [{ ...a, holdings: { ...h, items: [{ ...h.items[0], priceAt: 18 }] } }] })).toBe(false);
+  });
+});
