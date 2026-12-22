@@ -4,6 +4,8 @@ import { Markets } from './Markets';
 import { mcopy } from './market-copy';
 import { Insights } from './Insights';
 import { icopy } from './insights-copy';
+import { Plan } from './Plan';
+import { pcopy } from './plan-copy';
 import { fundLabel, fundName } from './funds';
 import { Chart } from './Chart';
 import { CompareRows, GAIN, Gains, LOSS, OTHER, SegBar, Source, Swatch, Takeaway, colourParts } from './Viz';
@@ -14,7 +16,7 @@ import {
   today, total, touch, fmtDay, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'plan' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
@@ -22,6 +24,7 @@ const parse = (h: string): Route => {
   if (h === '#backup') return { view: 'backup' };
   if (h === '#markets') return { view: 'markets' };
   if (h === '#insights') return { view: 'insights' };
+  if (h === '#plan') return { view: 'plan' };
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
@@ -52,6 +55,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
+  else if (route.view === 'plan') { title = pcopy.title; body = <Plan data={data} onPlan={(p) => update({ ...data, plan: p })} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
@@ -137,6 +141,7 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
       </section>
 
       <p className="kit-card mk-link"><a href="#insights" className="acc-name">{icopy.link}</a><br />{icopy.linkHint}</p>
+      <p className="kit-card mk-link"><a href="#plan" className="acc-name">{pcopy.link}</a><br />{pcopy.linkHint}</p>
 
       <MonthlyPanel m={monthly ?? { income: [], bills: [] }} card={spendAverage(spending)} onChange={onMonthly} />
 

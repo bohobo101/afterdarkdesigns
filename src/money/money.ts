@@ -23,7 +23,22 @@ export type Spend = { d: string; name: string; p: number; cat: string; oneOff?: 
  * cashMonths: months of outgoings to keep as a cash safety net. isaUsed: pence paid into ISAs this tax year.
  */
 export type Prefs = { keep?: string[]; hidden?: string[]; cashMonths?: number; isaUsed?: number };
-export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs };
+/**
+ * A plan line, in pence. acc links it to one of the accounts, so the plan can check the balance.
+ * loan marks money borrowed for the purchase, to be paid back from the sale.
+ */
+export type PlanLine = { id: string; name: string; p: number; acc?: string; loan?: boolean };
+/** A home purchase: price, extra costs, where the money comes from, and an optional sale of the current home. */
+export type House = { price: number; buyBy?: string; costs: PlanLine[]; from: PlanLine[]; sell?: { p: number; by?: string } };
+/** A to-do. pri: 1 do first, 2 next, 3 when you can (missing counts as 3). */
+export type Task = { id: string; d: string; text: string; done?: boolean; pri?: 1 | 2 | 3 };
+/** A money-saving tip written for this person, kept private with the figures. */
+export type Tip = { id: string; title: string; body: string };
+/** Private plans, kept with the figures and never in the repo. */
+/** A date to be reminded of, such as an energy deal ending. Shown with the key dates, not on the to-do list. */
+export type KeyDate = { id: string; d: string; text: string };
+export type Plan = { house?: House; tasks?: Task[]; tips?: Tip[]; dates?: KeyDate[] };
+export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs; plan?: Plan };
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -126,7 +141,26 @@ export function mergeBackup(cur: Data, add: Data): Data {
   if (sp.length) res.spending = sp;
   const pr = mergePrefs(cur.prefs, add.prefs);
   if (pr) res.prefs = pr;
+  const pl = mergePlan(cur.plan, add.plan);
+  if (pl) res.plan = pl;
   return res;
+}
+
+/** Keeps the current house plan if there is one, and adds tasks from the backup that are not already there. */
+export function mergePlan(cur?: Plan, add?: Plan): Plan | undefined {
+  if (!cur && !add) return undefined;
+  const out: Plan = {};
+  const house = cur?.house ?? add?.house;
+  if (house) out.house = house;
+  const tasks = [...(cur?.tasks ?? [])];
+  for (const t of add?.tasks ?? []) if (!tasks.some((x) => x.id === t.id)) tasks.push(t);
+  if (tasks.length) out.tasks = tasks.sort((a, b) => a.d.localeCompare(b.d));
+  const tips = cur?.tips?.length ? cur.tips : add?.tips;
+  if (tips?.length) out.tips = tips;
+  const dates = [...(cur?.dates ?? [])];
+  for (const x of add?.dates ?? []) if (!dates.some((y) => y.id === x.id)) dates.push(x);
+  if (dates.length) out.dates = dates.sort((a, b) => a.d.localeCompare(b.d));
+  return out;
 }
 
 /** Keeps the current settings, adds any keep or hidden entries from the backup, and fills settings not yet set. */
@@ -148,8 +182,25 @@ export function isData(x: unknown): x is Data {
     && (a.updatedAt === undefined || isDay(a.updatedAt)))
     && (d.monthly === undefined || isMonthly(d.monthly))
     && (d.spending === undefined || isSpending(d.spending))
-    && (d.prefs === undefined || isPrefs(d.prefs));
+    && (d.prefs === undefined || isPrefs(d.prefs))
+    && (d.plan === undefined || isPlan(d.plan));
 }
+
+const isDate = (d: unknown) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const isPlanLines = (l: unknown) => Array.isArray(l) && l.every((x: PlanLine) => typeof x.id === 'string' && typeof x.name === 'string'
+  && Number.isInteger(x.p) && (x.acc === undefined || typeof x.acc === 'string') && (x.loan === undefined || typeof x.loan === 'boolean'));
+export const isPlan = (x: unknown): x is Plan => {
+  const p = x as Plan;
+  if (!p || typeof p !== 'object') return false;
+  const h = p.house;
+  const okHouse = h === undefined || (Number.isInteger(h.price) && (h.buyBy === undefined || isDate(h.buyBy)) && isPlanLines(h.costs) && isPlanLines(h.from)
+    && (h.sell === undefined || (Number.isInteger(h.sell.p) && (h.sell.by === undefined || isDate(h.sell.by)))));
+  const okTasks = p.tasks === undefined || (Array.isArray(p.tasks) && p.tasks.every((t) => typeof t.id === 'string' && isDate(t.d)
+    && typeof t.text === 'string' && (t.done === undefined || typeof t.done === 'boolean') && (t.pri === undefined || [1, 2, 3].includes(t.pri))));
+  const okTips = p.tips === undefined || (Array.isArray(p.tips) && p.tips.every((t) => typeof t.id === 'string' && typeof t.title === 'string' && typeof t.body === 'string'));
+  const okDates = p.dates === undefined || (Array.isArray(p.dates) && p.dates.every((x) => typeof x.id === 'string' && isDate(x.d) && typeof x.text === 'string'));
+  return okHouse && okTasks && okTips && okDates;
+};
 
 const isStrings = (l: unknown) => Array.isArray(l) && l.every((x) => typeof x === 'string');
 export const isPrefs = (x: unknown): x is Prefs => {
