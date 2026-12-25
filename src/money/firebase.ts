@@ -4,7 +4,7 @@
  * firestore.rules lets only the owner's Google account read or write it.
  */
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { GoogleAuthProvider, getAuth, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { doc, getFirestore, onSnapshot, setDoc } from 'firebase/firestore';
 import { isData, type Data } from './money';
 
@@ -18,6 +18,17 @@ export async function watchUser(cb: (u: User | null) => void) {
   return onAuthStateChanged(getAuth(await getApp()), cb);
 }
 export async function signIn() { await signInWithPopup(getAuth(await getApp()), new GoogleAuthProvider()); }
+/** Asks Google for read-only Drive access, for the Review page. The token is not stored. */
+export async function driveToken(): Promise<string> {
+  const user = getAuth(await getApp()).currentUser;
+  if (!user) throw new Error('signed-out');
+  const provider = new GoogleAuthProvider();
+  provider.addScope('https://www.googleapis.com/auth/drive.readonly');
+  provider.setCustomParameters({ login_hint: user.email ?? '' });
+  const token = GoogleAuthProvider.credentialFromResult(await reauthenticateWithPopup(user, provider))?.accessToken;
+  if (!token) throw new Error('no-token');
+  return token;
+}
 export async function signOutNow() { await signOut(getAuth(await getApp())); }
 
 const ref = async (uid: string) => doc(getFirestore(await getApp()), 'users', uid, 'finance', 'data');
