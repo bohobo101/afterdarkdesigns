@@ -5,6 +5,8 @@ import { mcopy } from './market-copy';
 import { Insights } from './Insights';
 import { icopy } from './insights-copy';
 import { fundLabel, fundName } from './funds';
+import { Review } from './Review';
+import { rcopy } from './review-copy';
 import { Chart } from './Chart';
 import { CompareRows, GAIN, Gains, LOSS, OTHER, SegBar, Source, Swatch, Takeaway, colourParts } from './Viz';
 import { fmt0 } from './vizTokens';
@@ -14,7 +16,7 @@ import {
   today, total, touch, fmtDay, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'review' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
@@ -22,12 +24,13 @@ const parse = (h: string): Route => {
   if (h === '#backup') return { view: 'backup' };
   if (h === '#markets') return { view: 'markets' };
   if (h === '#insights') return { view: 'insights' };
+  if (h === '#review') return { view: 'review' };
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
 const updatedText = (d?: string) => (d ? `${copy.lastUpdated} ${fmtDate(d)}` : copy.notRecorded);
 
-export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
+export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
   const [route, setRoute] = useState<Route>(() => parse(location.hash));
   const [saveError, setSaveError] = useState(false);
   const h1 = useRef<HTMLHeadingElement>(null);
@@ -52,6 +55,7 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
   if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
+  else if (route.view === 'review') { title = rcopy.title; body = <Review uid={uid} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
   else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
   else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
@@ -103,6 +107,8 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
   const pos = split.reduce((x, k) => x + Math.max(0, k.p), 0) || 1;
   return (
     <>
+      <p className="kit-card mk-link"><a href="#review" className="acc-name">{rcopy.link}</a><br />{rcopy.linkHint}</p>
+
       <section className="hero" aria-labelledby="nw">
         <h2 id="nw" className="label">{copy.netWorth}</h2>
         <p className="big">{fmt(net)}</p>

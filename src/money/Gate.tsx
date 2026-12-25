@@ -40,7 +40,7 @@ export default function Gate() {
   };
 
   if (st.s === 'ready' && user) {
-    return <App data={st.data} who={user.email ?? ''} onSignOut={() => void signOutNow()}
+    return <App data={st.data} who={user.email ?? ''} uid={user.uid} onSignOut={() => void signOutNow()}
       onSave={async (d) => { setSt({ s: 'ready', data: d }); return saveData(user.uid, d); }} />;
   }
   return (
