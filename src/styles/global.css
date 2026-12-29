@@ -12,7 +12,7 @@ body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-skip-ink:auto}a:hover{color:var(--bone);text-decoration-thickness:3px}
 .btn{background-image:none;padding-bottom:.8rem;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
 em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--bone);color:var(--ink);padding:.75rem 1rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--bone);color:var(--ink);padding:.75rem 1rem;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
 .nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:nowrap;height:var(--nav-h);padding:0 clamp(1rem,5vw,4rem);background:var(--ink);border-bottom:1px solid var(--line)}
 .mark{flex:none;font:400 1.5rem var(--display);display:inline-flex;align-items:center;min-height:44px;color:var(--bone);text-decoration:none;letter-spacing:.04em}
 .nav nav{display:flex;gap:.4rem 1rem;flex-wrap:nowrap;min-width:0;overflow-x:auto;padding:6px 6px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}.nav nav a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;color:var(--ash);font-size:1rem;letter-spacing:.03em;}
