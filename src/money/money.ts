@@ -134,7 +134,7 @@ export function change30(accounts: Account[], now = today()): { p: number; leftO
 }
 
 /** When an account was last changed: its own date, or its latest balance on older data. */
-const stampOf = (a: Account) => a.updatedAt ?? latest(a)?.d ?? '';
+export const lastChanged = (a: Account) => a.updatedAt ?? latest(a)?.d ?? '';
 
 /**
  * Merges a backup into the current data without deleting anything. Where both have a figure, the newer one is kept,
@@ -145,7 +145,7 @@ export function mergeBackup(cur: Data, add: Data): Data {
   for (const b of add.accounts) {
     const i = out.findIndex((a) => a.id === b.id);
     if (i < 0) { out.push(b); continue; }
-    const a = out[i], newer = stampOf(b) >= stampOf(a), up = laterDate(a.updatedAt, b.updatedAt);
+    const a = out[i], newer = lastChanged(b) >= lastChanged(a), up = laterDate(a.updatedAt, b.updatedAt);
     const next: Account = { ...a, points: newer ? mergePoints(a.points, b.points) : mergePoints(b.points, a.points) };
     // Details changed by hand carry their own date, so the weekly price update never undoes a rename.
     const details = a.detailsAt || b.detailsAt ? (b.detailsAt ?? '') >= (a.detailsAt ?? '') : newer;
@@ -187,7 +187,7 @@ export function mergePlan(cur?: Plan, add?: Plan): Plan | undefined {
 /** Monthly figures changed in the app carry a date. Without one on either side, the newest account date decides. */
 function newerMonthly(cur: Data, add: Data): Monthly | undefined {
   if (!cur.monthly || !add.monthly) return cur.monthly ?? add.monthly;
-  const newest = (d: Data) => d.accounts.map(stampOf).sort().pop() ?? '';
+  const newest = (d: Data) => d.accounts.map(lastChanged).sort().pop() ?? '';
   const dated = cur.monthly.updatedAt || add.monthly.updatedAt;
   const takeFile = dated ? (add.monthly.updatedAt ?? '') >= (cur.monthly.updatedAt ?? '') : newest(add) >= newest(cur);
   return takeFile ? add.monthly : cur.monthly;
