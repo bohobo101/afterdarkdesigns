@@ -16,7 +16,7 @@ import { ErrorSummary, Field, describedBy, type Errs } from './form';
 import { Spending } from './Spending';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, touch, fmtDay, paidIn, spendAverage, type Account, type Change, type Data, type Holding, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
+  lastChanged, today, total, touch, fmtDay, paidIn, spendAverage, type Account, type Change, type Data, type Holding, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
 type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'review' } | { view: 'profit' } | { view: 'spending' };
@@ -153,7 +153,7 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
             <li key={a.id}>
               <a href={`#account-${a.id}`} className="acc-name">{a.name}</a>
               <span className="acc-val">{fmt(latest(a)?.p ?? 0)}</span>
-              <span className="updated">{kindLabel(a.kind)}. {updatedText(a.updatedAt)}</span>
+              <span className="updated">{kindLabel(a.kind)}. {updatedText(lastChanged(a))}</span>
             </li>
           ))}
         </ul>
@@ -255,7 +255,7 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: Change<A
     <>
       <p className="lead">{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</p>
       <p className="big">{fmt(cur?.p ?? 0)}</p>
-      <p className="updated">{cur && <>{copy.balanceFrom} {fmtDate(cur.d)}. </>}{updatedText(a.updatedAt)}</p>
+      <p className="updated">{cur && <>{copy.balanceFrom} {fmtDate(cur.d)}. </>}{updatedText(lastChanged(a))}</p>
       <form onSubmit={submit} noValidate className="kit-card">
         <h2>Update balance</h2>
         <Field id="value" label="New balance, in pounds" hint={copy.balanceHint} error={err}>
@@ -554,7 +554,7 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: Change<Account> 
                     <td data-l="Value" className="num">{fmt(i.p)}</td>
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
-                    <td data-l={copy.updatedCol} className="when"><span>{i.updatedAt ? fmtDate(i.updatedAt) : 'Not recorded'}{i.priceAt && <span className="close">{copy.marketClose} {fmtDay(i.priceAt)}</span>}</span></td>
+                    <td data-l={copy.updatedCol} className="when"><span>{fmtDate(i.updatedAt ?? h.d)}{i.priceAt && <span className="close">{copy.marketClose} {fmtDay(i.priceAt)}</span>}</span></td>
                     <td data-l=""><button type="button" className="kit-link-btn" onClick={() => remove(i)}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
                   </tr>
                 ))}

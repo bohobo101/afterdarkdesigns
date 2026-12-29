@@ -224,3 +224,13 @@ describe('correcting figures', () => {
     expect([r.name, r.paidIn, r.points.length]).toEqual(['My name', 5, 2]);
   });
 });
+
+import { lastChanged } from '../src/money/money';
+describe('last updated on older data', () => {
+  const a: Account = { id: 'a', name: 'A', kind: 'savings', provider: '', points: [{ d: '2026-12-01', p: 1 }, { d: '2026-12-12', p: 2 }] };
+  it('falls back to the date of the latest balance', () => {
+    expect(lastChanged(a)).toBe('2026-12-12');
+    expect(lastChanged({ ...a, updatedAt: '2026-12-21' })).toBe('2026-12-21');
+    expect(lastChanged({ ...a, points: [] })).toBe('');
+  });
+});
