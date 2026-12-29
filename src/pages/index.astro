@@ -79,7 +79,7 @@ const person = {
       <h2><span aria-hidden="true">I.</span> UX, Service &amp; Content Design</h2>
       {home.uxIntro && <p class="intro">{home.uxIntro}</p>}
       {home.uxResearch && <p class="intro">{home.uxResearch}</p>}
-      <p class="intro"><a href="/portfolio">Portfolio (password required)</a></p>
+      <p class="intro"><a class="portfolio-link" href="/portfolio">Portfolio</a> <span class="portfolio-note">Password needed.</span></p>
       <div class="grid">
         {ux.map((p) => (
           <article class="card">

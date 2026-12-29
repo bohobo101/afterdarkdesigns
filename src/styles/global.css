@@ -103,3 +103,6 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 
 /* Home: Sports Massage intro spacing */
 .sm-home{margin-top:3.5rem}.sm-home h3{margin:0 0 .6rem}.sm-home p{margin:0 0 1.5rem}.sm-home img{display:block;max-width:14rem;height:auto}
+
+/* Portfolio link: a 44px target, with the password note beside it (29 Dec, Nielsen check). */
+.portfolio-link{display:inline-flex;align-items:center;min-height:44px}
