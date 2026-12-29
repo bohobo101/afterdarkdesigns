@@ -25,7 +25,7 @@ export function parseCsv(text: string): string[][] {
 
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const pad = (n: number) => String(n).padStart(2, '0');
-const ok = (y: number, m: number, d: number) => m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${y}-${pad(m)}-${pad(d)}` : null;
+const ok = (y: number, m: number, d: number) => m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y, m, 0)).getUTCDate() ? `${y}-${pad(m)}-${pad(d)}` : null;
 
 /** UK date formats first: 31/12/2026, 31-12-26, 2026-12-31, 31 Dec 2026. Any time after the date is ignored. */
 export function parseDate(s: string): string | null {
@@ -39,20 +39,21 @@ export function parseDate(s: string): string | null {
   return null;
 }
 
-/** "£1,234.56", "-12", "(12.00)" and "1234.5 GBP" all read as pence. */
+/** "£1,234.56", "-12", "(12.00)" and "1234.5 GBP" all read as pence. Anything with other words or letters is refused, not guessed at. */
 export function parseMoney(s: string): number | null {
-  let v = s.trim();
-  if (!v) return null;
-  const neg = /^\(.*\)$/.test(v) || v.includes('-');
-  v = v.replace(/[^\d.]/g, '');
-  if (!/^\d*\.?\d+$/.test(v)) return null;
-  const p = Math.round(parseFloat(v) * 100);
-  return neg ? -p : p;
+  const v = s.trim().replace(/gbp|[£\s]/gi, '').replace(/[\u2212\u2013]/g, '-');
+  const m = v.match(/^(\(?)([-+]?)(\d[\d,]*(?:\.\d*)?|\.\d+)(-?)(\)?)$/);
+  if (!m || !!m[1] !== !!m[5]) return null;
+  const p = Math.round(parseFloat(m[3].replace(/,/g, '')) * 100);
+  return m[1] || m[2] === '-' || m[4] ? -p : p;
 }
 
 export type Guess = { header: string[]; rows: string[][]; dateCol: number; valueCol: number };
 
-/** Finds the header row and guesses which columns hold the date and the balance. */
+/**
+ * Finds the header row and guesses which columns hold the date and the balance. It never guesses a payments column
+ * such as "Amount", because that would save each payment as if it were the whole balance.
+ */
 export function guess(text: string): Guess | null {
   const all = parseCsv(text);
   if (all.length < 2) return null;
@@ -64,16 +65,19 @@ export function guess(text: string): Guess | null {
   if (dateCol < 0) dateCol = find(/time/i);
   let valueCol = find(/balance/i);
   if (valueCol < 0) valueCol = find(/value|total/i);
-  if (valueCol < 0) valueCol = find(/amount/i);
   return { header, rows, dateCol, valueCol };
 }
 
-/** One balance per day. Files can be newest first or oldest first; the latest row of each day wins. */
-export function extract(g: Guess, dateCol: number, valueCol: number): Point[] {
+/**
+ * One balance per day. Files can be newest first or oldest first; the latest row of each day wins.
+ * skipped counts rows left out because the date or balance could not be read, or the date is after max.
+ */
+export function readRows(g: Guess, dateCol: number, valueCol: number, max = '9999-12-31'): { points: Point[]; skipped: number } {
   const got = g.rows.map((r) => ({ d: parseDate(r[dateCol] ?? ''), p: parseMoney(r[valueCol] ?? '') }))
-    .filter((x): x is Point => x.d !== null && x.p !== null);
+    .filter((x): x is Point => x.d !== null && x.p !== null && x.d <= max);
+  const skipped = g.rows.length - got.length;
   if (got.length && got[0].d > got[got.length - 1].d) got.reverse();
   const m = new Map<string, number>();
   for (const x of got) m.set(x.d, x.p);
-  return [...m].map(([d, p]) => ({ d, p })).sort((a, b) => a.d.localeCompare(b.d));
+  return { points: [...m].map(([d, p]) => ({ d, p })).sort((a, b) => a.d.localeCompare(b.d)), skipped };
 }

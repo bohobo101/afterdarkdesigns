@@ -19,7 +19,7 @@ export const mcopy = {
   noData: 'Market prices are not available right now. They are fetched each night, so check back tomorrow.',
   noMix: 'Add the funds in your investment accounts, with their values, to see how your mix is doing.',
   mixTitle: 'Your mix',
-  mixBody: 'How the funds you hold today would have done, weighted by what each one is worth now. It is not the same as your own return, which depends on when you paid in.',
+  mixBody: 'How the funds you own now have done. Your own result depends on when you paid in.',
   breakdownTitle: 'Changes over time',
   grainLegend: 'Show changes by',
   grains: { week: 'Week', month: 'Month', year: 'Year' } as const,

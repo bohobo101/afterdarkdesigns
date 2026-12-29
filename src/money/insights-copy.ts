@@ -29,8 +29,8 @@ export const icopy = {
   keepNone: 'Nothing on the list yet.',
   keepRemove: (k: string) => `Remove ${k}`,
   keepErr: 'Enter a name or spending type',
-  cashMonthsLabel: 'Safety net, in months of outgoings',
-  cashMonthsHint: 'How many months of bills and card spending you like to keep in cash. Leave empty to use 6.',
+  cashMonthsLabel: 'How many months of spending do you want to keep as cash?',
+  cashMonthsHint: 'Spending means your bills and card payments. Leave empty to use 6.',
   cashMonthsErr: 'Enter a number of months, like 6',
   isaUsedLabel: 'Paid into ISAs this tax year, in pounds',
   isaUsedHint: 'The tax year runs from 6 April to 5 April. Leave empty if you are not sure.',
@@ -46,7 +46,7 @@ export const icopy = {
   fIncome: 'Income a month', fBills: 'Bills a month', fCard: 'Card spending a month (average)', fLeft: 'Left over a month',
   fThisMonth: 'Last full month', fUsual: (n: number) => `Usual (average of ${n} ${n === 1 ? 'month' : 'months'} before)`,
   fOutgoings: 'Outgoings a month (bills and card)', fNet: (n: number) => `Safety net (${n} months)`, fSpare: 'Beyond the safety net',
-  fOutside: 'Value outside an ISA', fOutsideGains: 'Gains on those funds, from your holdings', fIsaLeft: (y: string) => `ISA allowance left for ${y}`,
+  fOutside: 'Value outside an ISA', fOutsideGains: 'Gains on those funds', fIsaLeft: (y: string) => `ISA allowance left for ${y}`,
   notSet: 'Not set', fYourUs: 'Your investments in US companies', fWorldUs: 'A whole world fund', noUs: 'No US companies',
   fIdle: 'Cash not invested',
 
@@ -73,7 +73,7 @@ export const icopy = {
   trendTitle: 'Higher than usual',
   trendHeadline: (cat: string, up: string) => `${cat} was ${up} higher than usual last month.`,
   trendRule: 'Last full month against the average of the full months before it. Shown when it is up by at least a quarter and at least £20.',
-  trendTip: (cat: string) => `Check whether the extra ${cat} was a one-off. If it was, mark it as one-off so your averages stay true.`,
+  trendTip: (cat: string) => `Check whether the extra ${cat} was a one-off. If it was, mark it as one-off on the Card spending page, so your averages stay true.`,
 
   // One-offs
   onesTitle: 'One-off costs',
@@ -84,7 +84,7 @@ export const icopy = {
   cashTitle: 'Cash and your safety net',
   cashHeadline: (cash: string, len: string) => `You have ${cash} in cash and savings, enough for about ${len} of outgoings.`,
   cashRule: (n: number) => `Current accounts and savings, against ${n} months of bills and average card spending.`,
-  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so it could earn more in a cash ISA or a better savings rate, or be invested.`,
+  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so it could earn more at a better savings rate, or be invested.`,
   cashGuess: 'This uses a safety net of 6 months. You can change it in your settings below.',
 
   // Gains

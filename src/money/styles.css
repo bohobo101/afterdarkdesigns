@@ -51,7 +51,8 @@ tbody tr:nth-child(even) { background: var(--kit-tint); }
 .hero tbody tr:nth-child(even) { background: #1b3463; } /* white text on it is 12:1 */
 th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid currentColor; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-.scroll { overflow-x: auto; max-height: 24rem; overflow-y: auto; }
+/* position: relative keeps screen-reader-only text inside the box, so a wide table never widens the page */
+.scroll { position: relative; overflow-x: auto; max-height: 24rem; overflow-y: auto; }
 
 .bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; background: var(--kit-bg); border-radius: var(--kit-radius); padding: 24px; }
 .bars li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
@@ -60,10 +61,18 @@ th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid cur
 .bar { grid-column: 1 / -1; display: block; height: 16px; border-radius: 8px; min-width: 4px; }
 .bar-invest { background: var(--invest); } .bar-cash { background: var(--cash); } .bar-savings { background: var(--savings); }
 
-.accounts { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-.accounts .kit-card { margin: 0; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 1px 3px rgba(10, 31, 68, .15); }
+.accounts, .more, .pays { list-style: none; padding: 0 24px; margin: 0 0 24px; background: var(--kit-bg); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); }
+.accounts li, .more li, .pays li { padding: 12px 0; border-top: 1px solid var(--kit-line); }
+.accounts li:first-child, .more li:first-child, .pays li:first-child { border-top: 0; }
+.accounts li, .pays li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; }
+.accounts .updated, .pays .updated, .pay-act { grid-column: 1 / -1; }
+.more li { display: grid; }
+.more .acc-name { justify-self: start; }
+.pay-name { font-weight: 600; overflow-wrap: anywhere; }
+.pay-act { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin-top: 8px; }
+.pay-act .kit-field { margin: 0; }
 .acc-name { font-family: var(--kit-display); font-size: var(--kit-fs-h3); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
-.acc-val { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.acc-val { font-size: 1.25rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .empty { max-width: 40rem; }
 
 form.kit-card, main > form { max-width: 40rem; }
@@ -205,3 +214,11 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .chart .end-label { fill: currentColor; font: 700 1rem var(--kit-body); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--kit-bg); stroke-width: 4px; }
 .hero .chart .end-label { stroke: var(--navy); }
 .chart .line { stroke-width: 3; }
+
+/* Targets (PLAYBOOK 3.1): buttons 48px, other links that stand alone 44px */
+.kit-btn { min-height: 48px; }
+.tap, .kit-footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.kit-footer p a { justify-content: center; }
+.gap.kit-btn { margin-top: 16px; }
+.kit-warning { padding-top: 4px; padding-bottom: 4px; }
+main > .kit-expandable { margin-bottom: 32px; }

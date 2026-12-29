@@ -8,8 +8,8 @@ export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: 
  */
 export type Holding = { ticker: string; name: string; p: number; gain?: number; updatedAt?: string; priceAt?: string };
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
-/** paidIn: pence, net of withdrawals. updatedAt: date (yyyy-mm-dd) any figure in the account was last changed; missing on older data. */
-export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number; updatedAt?: string };
+/** paidIn: pence, net of withdrawals. updatedAt: date (yyyy-mm-dd) any figure in the account was last changed; missing on older data. detailsAt: date the name, type, provider or paidIn was last changed by hand. */
+export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number; updatedAt?: string; detailsAt?: string };
 export type Line = { id: string; name: string; p: number }; // pence per month
 /** updatedAt: date (yyyy-mm-dd) last changed in the app; missing on older data. */
 export type Monthly = { income: Line[]; bills: Line[]; updatedAt?: string };
@@ -25,6 +25,9 @@ export type Spend = { d: string; name: string; p: number; cat: string; oneOff?: 
  */
 export type Prefs = { keep?: string[]; hidden?: string[]; cashMonths?: number; isaUsed?: number };
 export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs };
+
+/** Saves a change worked out from the newest figures. Resolves to true once the save is confirmed. */
+export type Change<T> = (f: (current: T) => T) => Promise<boolean>;
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -129,9 +132,11 @@ export function mergeBackup(cur: Data, add: Data): Data {
     if (i < 0) { out.push(b); continue; }
     const a = out[i], newer = stampOf(b) >= stampOf(a), up = laterDate(a.updatedAt, b.updatedAt);
     const next: Account = { ...a, points: newer ? mergePoints(a.points, b.points) : mergePoints(b.points, a.points) };
-    if (newer) { next.name = b.name; next.kind = b.kind; next.provider = b.provider; }
+    // Details changed by hand carry their own date, so the weekly price update never undoes a rename.
+    const details = a.detailsAt || b.detailsAt ? (b.detailsAt ?? '') >= (a.detailsAt ?? '') : newer;
+    if (details) { next.name = b.name; next.kind = b.kind; next.provider = b.provider; if (b.detailsAt) next.detailsAt = b.detailsAt; }
     if (b.holdings && (!a.holdings || b.holdings.d >= a.holdings.d)) next.holdings = b.holdings;
-    if (b.paidIn !== undefined && (newer || a.paidIn === undefined)) next.paidIn = b.paidIn;
+    if (b.paidIn !== undefined && (details || (a.paidIn === undefined && !a.detailsAt))) next.paidIn = b.paidIn;
     if (up) next.updatedAt = up;
     out[i] = next;
   }
@@ -176,7 +181,7 @@ export function isData(x: unknown): x is Data {
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
     && (a.holdings === undefined || isHoldings(a.holdings))
     && (a.paidIn === undefined || Number.isInteger(a.paidIn))
-    && (a.updatedAt === undefined || isDay(a.updatedAt)))
+    && (a.updatedAt === undefined || isDay(a.updatedAt)) && (a.detailsAt === undefined || isDay(a.detailsAt)))
     && (d.monthly === undefined || isMonthly(d.monthly))
     && (d.spending === undefined || isSpending(d.spending))
     && (d.prefs === undefined || isPrefs(d.prefs));
@@ -232,6 +237,19 @@ export function mergeSpending(old: Spend[], add: Spend[]): Spend[] {
   const out = [...old];
   for (const x of add) { const n = have.get(key(x)) ?? 0; if (n > 0) have.set(key(x), n - 1); else out.push(x); }
   return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+
+export type CountsAs = 'everyday' | 'oneOff' | 'yearly';
+export const countsAs = (x: Spend): CountsAs => (x.oneOff ? 'oneOff' : x.yearly ? 'yearly' : 'everyday');
+export function setCountsAs(x: Spend, k: CountsAs): Spend {
+  const { oneOff: _o, yearly: _y, ...rest } = x;
+  return k === 'everyday' ? rest : { ...rest, [k]: true };
+}
+export const addSpend = (l: Spend[], x: Spend) => [...l, x].sort((a, b) => a.d.localeCompare(b.d));
+/** Swaps one payment for another, or removes it when next is null. Only the first match changes, so real repeats stay. */
+export function replaceSpend(l: Spend[], old: Spend, next: Spend | null): Spend[] {
+  const i = l.findIndex((x) => x.d === old.d && x.name === old.name && x.p === old.p && x.cat === old.cat && countsAs(x) === countsAs(old));
+  return i < 0 ? l : [...l.slice(0, i), ...(next ? [next] : []), ...l.slice(i + 1)];
 }
 
 /** Spending per calendar month (yyyy-mm), each split by category, oldest first. One-offs are included. */

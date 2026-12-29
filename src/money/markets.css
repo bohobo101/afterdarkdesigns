@@ -31,7 +31,7 @@
 .mk-fund[open] { padding-bottom: 16px; }
 .mk-fund .panel { padding: 0; }
 .mk-news { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 16px; }
-.mk-news a { display: block; font-weight: 600; }
+.mk-news a { display: block; font-weight: 600; min-height: 44px; padding: 8px 0; }
 .mk-meta, .mk-small { font-size: 1rem; }
 @media (forced-colors: active) {
   .mk-chart path { forced-color-adjust: none; }
