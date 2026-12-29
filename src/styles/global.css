@@ -1,7 +1,12 @@
+/* Fonts are served from this site, not Google, so visitors' IP addresses are not sent to Google. */
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/600.css';
 :root{--nav-h:5rem;--ink:#0a1226;--ink2:#111b35;--bone:#e9e3d6;--ash:#bdb6aa;--accent:#d0b377;--line:#243055;--edge:#7f8aa6;
 --display:'Cormorant Garamond',Garamond,Georgia,serif;--body:'Montserrat',Verdana,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + .5rem);background:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:300 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
+body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:400 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
 .card p,.entry p,.narrow p,.feature p{max-width:65ch;margin-bottom:1.2em}
 /* Link underline (PLAYBOOK section 7): drawn as a 1px background line under 0.2em padding, so it clears descenders (g, j, p, q, y). */
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-skip-ink:auto}a:hover{color:var(--bone);text-decoration-thickness:3px}
@@ -94,7 +99,7 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .pf-shot{max-width:28rem}
 
 .menubtn{display:none;align-items:center;gap:.6rem;min-height:48px;padding:0 1rem;border:2px solid var(--accent);border-radius:.4rem;background:transparent;color:var(--bone);font:400 1.1rem var(--body,inherit);cursor:pointer}.menubtn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.5}.menubtn .cross{display:none}.menubtn[aria-expanded=true] .bars{display:none}.menubtn[aria-expanded=true] .cross{display:inline}
-@media (max-width:40rem){.js .menubtn{display:inline-flex}.js .nav nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;overflow:visible;background:var(--ink);border-bottom:1px solid var(--line);padding:.5rem clamp(1rem,5vw,4rem) 1rem}.js .nav nav.open{display:flex}.js .nav nav a{min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}}
+@media (max-width:60rem){.js .menubtn{display:inline-flex}.js .nav nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;overflow:visible;background:var(--ink);border-bottom:1px solid var(--line);padding:.5rem clamp(1rem,5vw,4rem) 1rem}.js .nav nav.open{display:flex}.js .nav nav a{min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}}
 
 /* Home: Sports Massage intro spacing */
 .sm-home{margin-top:3.5rem}.sm-home h3{margin:0 0 .6rem}.sm-home p{margin:0 0 1.5rem}.sm-home img{display:block;max-width:14rem;height:auto}

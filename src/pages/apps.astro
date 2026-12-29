@@ -41,9 +41,6 @@ const extAttrs = (url) => (isExt(url) ? { target: '_blank', rel: 'noopener noref
   <script src="/nav.js" defer></script>
   <script src="/analytics.js" data-token="8781240a42f74934b0736c5c8c60b366" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300..600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -187,12 +184,16 @@ const extAttrs = (url) => (isExt(url) ? { target: '_blank', rel: 'noopener noref
       });
     });
 
+    // Collapsed features are hidden from keyboard and screen reader users too (inert), so no focus lands on invisible links.
     document.querySelectorAll('[data-features]').forEach((wrap) => {
       const btn = wrap.querySelector('.features-toggle');
+      const body = wrap.querySelector('.features-body');
+      body.inert = true;
       btn.addEventListener('click', () => {
         const open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', String(open));
         wrap.dataset.open = String(open);
+        body.inert = !open;
       });
     });
   </script>
@@ -204,8 +205,9 @@ const extAttrs = (url) => (isExt(url) ? { target: '_blank', rel: 'noopener noref
     .card { background: var(--ink); }
     .card .features { margin: 1.6rem 0 0.6rem; }
     .card .features h3 { margin: 0 0 0.6rem; }
-    .card .features-body { position: relative; max-height: 9rem; overflow: hidden; }
-    .card .features-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5rem; background: linear-gradient(to bottom, rgba(17, 27, 53, 0), var(--ink2)); pointer-events: none; }
+    /* Collapsing only happens with JavaScript, so without it every feature stays visible. */
+    .js .card .features-body { position: relative; max-height: 9rem; overflow: hidden; }
+    .js .card .features-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5rem; background: linear-gradient(to bottom, rgba(17, 27, 53, 0), var(--ink2)); pointer-events: none; }
     .card .features[data-open="true"] .features-body { max-height: none; overflow: visible; }
     .card .features[data-open="true"] .features-body::after { display: none; }
     .card .features-body ul { margin: 0; }

@@ -2,7 +2,7 @@
   "apps": [
     {
       "title": "Learn Mauritian Creole",
-      "summary": "Learn Mauritian Creole is an installable web app (PWA) for adults learning to speak Mauritian Creole (Kreol Morisien). It is built with Next.js, TypeScript and Tailwind CSS, and packaged as an Android app with Capacitor.",
+      "summary": "Learn Mauritian Creole is a web app you can save to your phone for adults learning to speak Mauritian Creole (Kreol Morisien). It works in your browser and will soon be available on Google Play.",
       "featuresTitle": "Key features",
       "features": [
         "18 levels across 5 stages, with lesson content held as JSON rather than hard-coded",
@@ -84,7 +84,7 @@
     },
     {
       "title": "Cello Positions",
-      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and uses cookieless Cloudflare Web Analytics, so there is no cookie bar.",
+      "summary": "Cello Positions is a free web app that teaches cello positions, one string at a time. It is hosted on Firebase and does not use cookies.",
       "featuresTitle": "Key features",
       "features": [
         "Play-along: the cello part plays with the score, with its own volume, and the current note is highlighted.",
@@ -133,7 +133,7 @@
       "featuresTitle": "Key features",
       "features": [
         "Lessons with a short quiz at the end of each one. A failed quiz sends the learner back to revise and try again.",
-        "Spaced repetition using the FSRS algorithm: questions missed come back sooner, so recall is tested just before it fades.",
+        "Questions you miss come back sooner, so you are tested just before you forget.",
         "Muscle cards to learn the anatomy of each muscle group.",
         "Memory aids written for each topic, to help recall under pressure.",
         "Favourites, to save the cards and lessons worth revisiting."
@@ -159,7 +159,7 @@
         },
         {
           "file": "sports-massage-review.png",
-          "alt": "Phone screen of the Practise page, with the review queue."
+          "alt": "Phone screen of the Practice page, with the review queue."
         },
         {
           "file": "sports-massage-settings.png",
