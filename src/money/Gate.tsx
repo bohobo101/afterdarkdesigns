@@ -3,11 +3,12 @@ import type { User } from 'firebase/auth';
 import { App } from './App';
 import { copy } from './copy';
 import { saveData, signIn, signOutNow, watchData, watchUser } from './firebase';
+import type { LoadError } from './firebase';
 import type { Data } from './money';
 import './kit.css';
 import './styles.css';
 
-type State = { s: 'loading' } | { s: 'out' } | { s: 'denied' } | { s: 'failed' } | { s: 'ready'; data: Data };
+type State = { s: 'loading' } | { s: 'out' } | { s: LoadError } | { s: 'ready'; data: Data };
 
 /** Sign-in gate for the money page. Only the owner's Google account can read the figures (firestore.rules). */
 export default function Gate() {
@@ -26,10 +27,10 @@ export default function Gate() {
 
   useEffect(() => {
     if (!user) return;
-    let off: (() => void) | undefined;
+    let off: (() => void) | undefined, gone = false;
     setSt({ s: 'loading' });
-    watchData(user.uid, (d, e) => setSt(d ? { s: 'ready', data: d } : { s: e ?? 'failed' })).then((f) => { off = f; });
-    return () => off?.();
+    watchData(user.uid, (d, e) => setSt(d ? { s: 'ready', data: d } : { s: e ?? 'failed' })).then((f) => { if (gone) f(); else off = f; }).catch(() => setSt({ s: 'failed' }));
+    return () => { gone = true; off?.(); };
   }, [user]);
 
   const go = async () => {
@@ -63,10 +64,11 @@ export default function Gate() {
             <button type="button" className="kit-btn kit-primary" onClick={() => void signOutNow()}>Sign out</button>
           </section>
         )}
-        {st.s === 'failed' && (
-          <section className="kit-card empty">
-            <h1>Something went wrong</h1>
-            <p>{copy.loadFailed}</p>
+        {(st.s === 'failed' || st.s === 'offline' || st.s === 'unreadable') && (
+          <section className="kit-card empty" role="alert">
+            <h1>{st.s === 'offline' ? copy.offlineTitle : copy.loadFailedTitle}</h1>
+            <p>{st.s === 'offline' ? copy.offlineBody : st.s === 'unreadable' ? copy.unreadable : copy.loadFailed}</p>
+            <button type="button" className="kit-btn kit-primary" onClick={() => location.reload()}>Try again</button>
           </section>
         )}
       </main>

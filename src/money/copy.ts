@@ -2,6 +2,7 @@
  * Every sentence people read, in one place, so B3x can replace them (PLAYBOOK sections 1 and 4.4).
  * Written by Claude in the playbook's tone of voice. B3x can change any line here.
  */
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 export const copy = {
   appName: 'Finance dashboard',
   overviewTitle: 'Money overview',
@@ -15,7 +16,9 @@ export const copy = {
   seeFigures: 'See your dashboard',
   netWorth: 'Net worth',
   change30: 'In the last 30 days',
-  noChange: 'Add balances over time to see how it changes',
+  noChange: 'You’ll see the change here once you have 30 days of balances',
+  changeLeftOut: (names: string[]) => `This leaves out ${names.length > 3 ? `${names.length} accounts` : list(names)}, added since then.`,
+  chartAdded: (names: string[]) => `The line also goes up when you add an account. Added after the first date: ${list(names)}.`,
   chartTitle: 'Net worth over time',
   chartTable: 'Show the figures as a table',
   splitTitle: 'Where it is',
@@ -28,11 +31,13 @@ export const copy = {
   importNone: 'No dates and balances were found. Check the columns below, or try another file',
   backupTitle: 'Back up or restore',
   backupBody: 'Everything is saved to your Google account, so it shows on any device you sign in on. Download a backup now and then to keep your own copy.',
-  restoreDone: 'All loaded, and looking good. Your figures are saved to your Google sign-in, so they will be here next time',
-  restoreHint: 'Accounts in the backup are added. Accounts you already have keep their balances, and pick up any new ones from the backup.',
+  restoreDone: 'All loaded, and looking good. Your figures are saved to your Google sign-in, so they’ll be here next time.',
+  restorePlan: 'This file also has a house plan and to-dos. This page can’t show or save them yet, so keep the file safe.',
+  restoreHint: 'New accounts and card payments in the file are added. If a figure is in both places, the newer one is kept. Nothing you have now is deleted.',
   restoreBad: 'That file is not a backup from this app. Choose a file that ends in .json',
   deleteWarn: 'This deletes the account and all its balances from this device. It cannot be undone',
-  saveFailed: 'That change was not saved. Check your connection, then try again',
+  saveFailed: 'That change wasn’t saved. Check your connection, then try again.',
+  saveWaiting: 'You may be offline. Keep this page open, and it’ll save when you’re back online.',
   monthlyTitle: 'Each month',
   monthlyEmpty: 'Pop in your regular income and bills, and you will see what is left over each month.',
   spendTitle: 'Card spending by month',
@@ -60,5 +65,9 @@ export const copy = {
   signInTitle: 'Sign in to see your finances',
   signInBody: 'This page is private, so sign in with Google to see your figures.',
   notAllowed: 'This page is private to its owner. Sign out and sign in with the right Google account.',
-  loadFailed: 'Your figures did not load. Check your connection, then reload the page',
+  loadFailedTitle: 'Your figures didn’t load',
+  loadFailed: 'Nothing has been changed. Check your connection, then try again.',
+  offlineTitle: 'You’re offline',
+  offlineBody: 'Your saved figures are safe, but they can’t load without a connection. This page will show them when you’re back online.',
+  unreadable: 'Your saved figures are still there, but this page can’t read them. Nothing has been changed. Please don’t load a file until this is fixed.',
 };

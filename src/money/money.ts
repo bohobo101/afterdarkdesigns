@@ -11,7 +11,8 @@ export type Holdings = { d: string; cash: number; contributions?: number; items:
 /** paidIn: pence, net of withdrawals. updatedAt: date (yyyy-mm-dd) any figure in the account was last changed; missing on older data. */
 export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number; updatedAt?: string };
 export type Line = { id: string; name: string; p: number }; // pence per month
-export type Monthly = { income: Line[]; bills: Line[] };
+/** updatedAt: date (yyyy-mm-dd) last changed in the app; missing on older data. */
+export type Monthly = { income: Line[]; bills: Line[]; updatedAt?: string };
 /**
  * A card payment. p in pence: positive is spending, negative is a refund.
  * oneOff leaves it out of the monthly average; yearly counts a twelfth of it each month instead.
@@ -97,36 +98,66 @@ export function byKind(accounts: Account[]) {
   return KINDS.map((k) => ({ ...k, p: total(accounts.filter((a) => a.kind === k.id)) })).filter((k) => k.p !== 0);
 }
 
-/** Change against the net worth 30 days before the latest date, or null if there is no history that far back. */
-export function change30(s: Point[]): number | null {
-  if (s.length < 2) return null;
-  const last = s[s.length - 1];
-  const [y, m, d] = last.d.split('-').map(Number);
-  const back = new Date(y, m - 1, d - 30);
-  const cut = `${back.getFullYear()}-${String(back.getMonth() + 1).padStart(2, '0')}-${String(back.getDate()).padStart(2, '0')}`;
-  const before = s.filter((x) => x.d <= cut);
-  return before.length ? last.p - before[before.length - 1].p : null;
+/** A date (yyyy-mm-dd) some days before another. */
+export function daysBefore(d: string, n: number): string {
+  const [y, m, dd] = d.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, dd - n));
+  return t.toISOString().slice(0, 10);
 }
 
-/** Merges a backup into the current data. Accounts with the same id have their balances merged; nothing is lost. */
+/**
+ * Change over the 30 days up to now, or null if no account goes back that far. Accounts first recorded since then are
+ * left out and named, because adding an account is not the same as gaining money.
+ */
+export function change30(accounts: Account[], now = today()): { p: number; leftOut: string[] } | null {
+  const cut = daysBefore(now, 30), has = accounts.filter((a) => a.points.length);
+  const old = has.filter((a) => a.points[0].d <= cut);
+  if (!old.length) return null;
+  return { p: old.reduce((s, a) => s + valueOn(a, now) - valueOn(a, cut), 0), leftOut: has.filter((a) => a.points[0].d > cut).map((a) => a.name) };
+}
+
+/** When an account was last changed: its own date, or its latest balance on older data. */
+const stampOf = (a: Account) => a.updatedAt ?? latest(a)?.d ?? '';
+
+/**
+ * Merges a backup into the current data without deleting anything. Where both have a figure, the newer one is kept,
+ * so loading an old file never replaces newer figures. On equal dates the file wins, because it was just chosen.
+ */
 export function mergeBackup(cur: Data, add: Data): Data {
   const out = cur.accounts.map((a) => ({ ...a }));
   for (const b of add.accounts) {
     const i = out.findIndex((a) => a.id === b.id);
-    if (i < 0) out.push(b);
-    else {
-      const up = laterDate(out[i].updatedAt, b.updatedAt);
-      out[i] = { ...out[i], points: mergePoints(out[i].points, b.points), ...(b.holdings ? { holdings: b.holdings } : {}), ...(b.paidIn !== undefined ? { paidIn: b.paidIn } : {}), ...(up ? { updatedAt: up } : {}) };
-    }
+    if (i < 0) { out.push(b); continue; }
+    const a = out[i], newer = stampOf(b) >= stampOf(a), up = laterDate(a.updatedAt, b.updatedAt);
+    const next: Account = { ...a, points: newer ? mergePoints(a.points, b.points) : mergePoints(b.points, a.points) };
+    if (newer) { next.name = b.name; next.kind = b.kind; next.provider = b.provider; }
+    if (b.holdings && (!a.holdings || b.holdings.d >= a.holdings.d)) next.holdings = b.holdings;
+    if (b.paidIn !== undefined && (newer || a.paidIn === undefined)) next.paidIn = b.paidIn;
+    if (up) next.updatedAt = up;
+    out[i] = next;
   }
   const res: Data = { v: 1, accounts: out };
-  const m = cur.monthly ?? add.monthly;
+  const m = newerMonthly(cur, add);
   if (m) res.monthly = m;
   const sp = mergeSpending(cur.spending ?? [], add.spending ?? []);
   if (sp.length) res.spending = sp;
   const pr = mergePrefs(cur.prefs, add.prefs);
   if (pr) res.prefs = pr;
   return res;
+}
+
+/** Monthly figures changed in the app carry a date. Without one on either side, the newest account date decides. */
+function newerMonthly(cur: Data, add: Data): Monthly | undefined {
+  if (!cur.monthly || !add.monthly) return cur.monthly ?? add.monthly;
+  const newest = (d: Data) => d.accounts.map(stampOf).sort().pop() ?? '';
+  const dated = cur.monthly.updatedAt || add.monthly.updatedAt;
+  const takeFile = dated ? (add.monthly.updatedAt ?? '') >= (cur.monthly.updatedAt ?? '') : newest(add) >= newest(cur);
+  return takeFile ? add.monthly : cur.monthly;
+}
+
+/** What to show for the saved document. "Nothing saved" counts only when the server has said so. */
+export function readSaved(raw: unknown, fromServer: boolean): { data: Data | null; err?: 'offline' | 'unreadable' } {
+  if (raw === undefined) return fromServer ? { data: empty() } : { data: null, err: 'offline' };
+  return isData(raw) ? { data: raw } : { data: null, err: 'unreadable' };
 }
 
 /** Keeps the current settings, adds any keep or hidden entries from the backup, and fills settings not yet set. */
@@ -185,7 +216,8 @@ export function allHoldings(accounts: Account[]) {
 }
 
 const isLines = (l: unknown) => Array.isArray(l) && l.every((x: Line) => typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.p));
-export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills);
+export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills)
+  && ((m as Monthly).updatedAt === undefined || isDay((m as Monthly).updatedAt));
 export const sumLines = (l: Line[]) => l.reduce((s, x) => s + x.p, 0);
 
 export const isSpending = (l: unknown): l is Spend[] => Array.isArray(l) && l.every((x: Spend) =>

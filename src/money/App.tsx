@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Msg, SaveNote, useSave } from './save';
 import { copy } from './copy';
 import { Markets } from './Markets';
 import { mcopy } from './market-copy';
@@ -32,34 +33,41 @@ const updatedText = (d?: string) => (d ? `${copy.lastUpdated} ${fmtDate(d)}` : c
 
 export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
   const [route, setRoute] = useState<Route>(() => parse(location.hash));
-  const [saveError, setSaveError] = useState(false);
+  const pending = useRef(0);
+  const del = useSave();
   const h1 = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
   useEffect(() => {
-    const on = () => setRoute(parse(location.hash));
+    const on = () => { const r = parse(location.hash); setRoute(r); if (r.view !== 'home') del.setNote(null); };
     addEventListener('hashchange', on);
     return () => removeEventListener('hashchange', on);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     h1.current?.focus();
     scrollTo(0, 0);
   }, [route]);
 
-  const update = (d: Data) => { void onSave(d).then((ok) => setSaveError(!ok)); };
+  // Closing the page would lose a save that is still waiting for a connection, so the browser asks first.
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => { if (pending.current) e.preventDefault(); };
+    addEventListener('beforeunload', warn);
+    return () => removeEventListener('beforeunload', warn);
+  }, []);
+  const update = async (d: Data) => { pending.current++; try { return await onSave(d); } finally { pending.current--; } };
   const setAccount = (a: Account) => update({ ...data, accounts: data.accounts.map((x) => (x.id === a.id ? touch(a) : x)) });
   const acc = 'id' in route ? data.accounts.find((a) => a.id === route.id) : undefined;
 
   let title = copy.overviewTitle, body: ReactNode;
-  if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
+  if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => update({ ...data, accounts: [...data.accounts, a] })} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
   else if (route.view === 'review') { title = rcopy.title; body = <Review uid={uid} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
-  else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
-  else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
-  else body = <Overview accounts={data.accounts} monthly={data.monthly} spending={data.spending ?? []} onMonthly={(m) => update({ ...data, monthly: m })} />;
+  else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => void del.run(() => update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }), `${acc.name} deleted`).then((ok) => { if (ok) go(''); })} />; }
+  else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => setAccount({ ...acc, points: mergePoints(acc.points, pts) })} />; }
+  else body = <Overview accounts={data.accounts} monthly={data.monthly} spending={data.spending ?? []} onMonthly={(m) => update({ ...data, monthly: { ...m, updatedAt: today() } })} />;
 
   useEffect(() => { document.title = route.view === 'home' ? copy.appName : `${title}: ${copy.appName}`; }, [title, route.view]);
 
@@ -73,7 +81,7 @@ export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: 
       <main id="main">
         {route.view !== 'home' && <p><a href={acc && route.view === 'import' ? `#account-${acc.id}` : '#'} className="back">Back</a></p>}
         <h1 ref={h1} tabIndex={-1}>{title}</h1>
-        {saveError && <Msg kind="error">{copy.saveFailed}</Msg>}
+        <SaveNote note={del.note} />
         {body}
       </main>
       <footer className="kit-footer">
@@ -84,15 +92,7 @@ export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: 
   );
 }
 
-function Msg({ kind, children }: { kind: 'error' | 'success'; children: ReactNode }) {
-  return (
-    <div className={`kit-message kit-message-${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
-      <p><strong>{kind === 'error' ? 'Problem: ' : 'Done: '}</strong>{children}</p>
-    </div>
-  );
-}
-
-function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Account[]; monthly?: Monthly; spending: Spend[]; onMonthly: (m: Monthly) => void }) {
+function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Account[]; monthly?: Monthly; spending: Spend[]; onMonthly: (m: Monthly) => Promise<boolean> }) {
   if (!accounts.length) {
     return (
       <section className="kit-card empty">
@@ -103,7 +103,8 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
       </section>
     );
   }
-  const s = series(accounts), net = total(accounts), ch = change30(s), split = byKind(accounts);
+  const s = series(accounts), net = total(accounts), ch = change30(accounts), split = byKind(accounts);
+  const added = accounts.filter((a) => a.points.length > 0 && a.points[0].d > s[0].d).map((a) => a.name);
   const pos = split.reduce((x, k) => x + Math.max(0, k.p), 0) || 1;
   return (
     <>
@@ -112,8 +113,9 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
       <section className="hero" aria-labelledby="nw">
         <h2 id="nw" className="label">{copy.netWorth}</h2>
         <p className="big">{fmt(net)}</p>
-        <p>{ch === null ? copy.noChange : `${copy.change30}: ${ch >= 0 ? 'up' : 'down'} ${fmt(Math.abs(ch))}`}</p>
+        <p>{ch === null ? copy.noChange : `${copy.change30}: ${ch.p === 0 ? 'no change' : `${ch.p > 0 ? 'up' : 'down'} ${fmt(Math.abs(ch.p))}`}`}{ch && ch.leftOut.length > 0 && `. ${copy.changeLeftOut(ch.leftOut)}`}</p>
         <Chart points={s} label={copy.chartTitle} />
+        {s.length > 1 && added.length > 0 && <p>{copy.chartAdded(added)}</p>}
         {s.length > 1 && (
           <details className="kit-expandable">
             <summary>{copy.chartTable}</summary>
@@ -197,7 +199,8 @@ function ErrorSummary({ errs }: { errs: Errs }) {
   );
 }
 
-function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
+function AddAccount({ onAdd }: { onAdd: (a: Account) => Promise<boolean> }) {
+  const { note, run } = useSave();
   const [errs, setErrs] = useState<Errs>({});
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -210,7 +213,8 @@ function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
     if (p === null) er.balance = 'Enter the balance in pounds, like 1250.50';
     setErrs(er);
     if (Object.keys(er).length) return;
-    onAdd({ id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }], updatedAt: today() });
+    const a: Account = { id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }], updatedAt: today() };
+    void run(() => onAdd(a), `${name} added`).then((ok) => { if (ok) go(''); });
   };
   return (
     <form onSubmit={submit} noValidate>
@@ -238,13 +242,14 @@ function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
         <button className="kit-btn kit-primary" type="submit">Add account</button>
         <a className="kit-link-btn cancel" href="#">Cancel</a>
       </div>
+      <div className="gap"><SaveNote note={note} /></div>
     </form>
   );
 }
 
-function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Account) => void; onDelete: () => void }) {
+function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Account) => Promise<boolean>; onDelete: () => void }) {
   const [err, setErr] = useState('');
-  const [done, setDone] = useState('');
+  const { note, setNote, run } = useSave();
   const [confirm, setConfirm] = useState('');
   const [delErr, setDelErr] = useState('');
   const cur = latest(a);
@@ -252,19 +257,16 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const p = parseMoney(String(f.get('value') ?? '')), d = String(f.get('when') || today());
-    if (p === null) { setErr('Enter the balance in pounds, like 1250.50'); setDone(''); return; }
+    if (p === null) { setErr('Enter the balance in pounds, like 1250.50'); setNote(null); return; }
     setErr('');
-    onChange({ ...a, points: mergePoints(a.points, [{ d, p }]) });
-    setDone(`Balance of ${fmt(p)} saved for ${fmtDate(d)}`);
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    void run(() => onChange({ ...a, points: mergePoints(a.points, [{ d, p }]) }), `Balance of ${fmt(p)} saved for ${fmtDate(d)}`).then((ok) => { if (ok) form.reset(); });
   };
   return (
     <>
       <p className="lead">{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</p>
       <p className="big">{fmt(cur?.p ?? 0)}</p>
       <p className="updated">{cur && <>{copy.balanceFrom} {fmtDate(cur.d)}. </>}{updatedText(a.updatedAt)}</p>
-      {done && <Msg kind="success">{done}</Msg>}
-
       <form onSubmit={submit} noValidate className="kit-card">
         <h2>Update balance</h2>
         <Field id="value" label="New balance, in pounds" hint={copy.balanceHint} error={err}>
@@ -274,6 +276,7 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
           <input id="when" name="when" type="date" defaultValue={today()} max={today()} className="short" aria-describedby="when-hint" />
         </Field>
         <button className="kit-btn kit-primary" type="submit">Save balance</button>
+        <div className="gap"><SaveNote note={note} /></div>
         <p className="gap"><a href={`#import-${a.id}`}>Import balances from a file</a></p>
       </form>
 
@@ -306,7 +309,8 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
   );
 }
 
-function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: number }[]) => void }) {
+function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: number }[]) => Promise<boolean> }) {
+  const { note, run } = useSave();
   const [g, setG] = useState<Guess | null>(null);
   const [cols, setCols] = useState<[number, number]>([-1, -1]);
   const [err, setErr] = useState('');
@@ -330,22 +334,23 @@ function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: num
       <p className="lead">{copy.importBody}</p>
       <p>Adding to <strong>{a.name}</strong>. Balances on the same date are replaced.</p>
       <Field id="file" label="CSV file" error={err}>
-        <input id="file" type="file" accept=".csv,text/csv" onChange={(e) => void pick(e.target.files?.[0])} aria-describedby={err ? 'file-err' : undefined} />
+        <input id="file" type="file" accept=".csv,text/csv" onChange={(e) => void pick(e.target.files?.[0])} onClick={(e) => { e.currentTarget.value = ''; }} aria-describedby={err ? 'file-err' : undefined} />
       </Field>
       {sel(0, 'Column with the date')}
       {sel(1, 'Column with the balance')}
       {g && (pts.length
         ? <>
             <p>Found {pts.length} {pts.length === 1 ? 'balance' : 'balances'}, from {fmtDate(pts[0].d)} ({fmt(pts[0].p)}) to {fmtDate(pts[pts.length - 1].d)} ({fmt(pts[pts.length - 1].p)})</p>
-            <button className="kit-btn kit-primary" type="button" onClick={() => onImport(pts)}>Import {pts.length} {pts.length === 1 ? 'balance' : 'balances'}</button>
+            <button className="kit-btn kit-primary" type="button" onClick={() => void run(() => onImport(pts), 'Balances saved').then((ok) => { if (ok) go(`account-${a.id}`); })}>Import {pts.length} {pts.length === 1 ? 'balance' : 'balances'}</button>
+            <div className="gap"><SaveNote note={note} /></div>
           </>
         : <Msg kind="error">{copy.importNone}</Msg>)}
     </>
   );
 }
 
-function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void }) {
-  const [msg, setMsg] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => Promise<boolean> }) {
+  const { note: msg, setNote: setMsg, run } = useSave();
   const download = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
     const link = document.createElement('a');
@@ -354,11 +359,11 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
   };
   const restore = async (file?: File) => {
     if (!file) return;
-    try {
-      const d = JSON.parse(await file.text());
-      if (!isData(d)) throw new Error();
-      onRestore(d); setMsg({ kind: 'success', text: copy.restoreDone });
-    } catch { setMsg({ kind: 'error', text: copy.restoreBad }); }
+    let d: unknown;
+    try { d = JSON.parse(await file.text()); } catch { d = null; }
+    if (!isData(d)) { setMsg({ kind: 'error', text: copy.restoreBad }); return; }
+    const good = d;
+    await run(() => onRestore(good), 'plan' in good ? `${copy.restoreDone} ${copy.restorePlan}` : copy.restoreDone);
   };
   return (
     <>
@@ -369,7 +374,7 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
       <h2>{data.accounts.length ? 'Restore' : copy.loadTitle}</h2>
       <p>{data.accounts.length ? copy.restoreHint : copy.loadHint}</p>
       <Field id="restore" label="Backup file">
-        <input id="restore" type="file" accept=".json,application/json" onChange={(e) => void restore(e.target.files?.[0])} />
+        <input id="restore" type="file" accept=".json,application/json" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ''; }} />
       </Field>
     </>
   );
@@ -447,10 +452,10 @@ function Funds({ accounts }: { accounts: Account[] }) {
   );
 }
 
-function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => void }) {
+function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => Promise<boolean> }) {
   const h = a.holdings;
   const [errs, setErrs] = useState<Errs>({});
-  const [done, setDone] = useState('');
+  const { note, setNote, run } = useSave();
   const save = (holdings: Holdings) => onChange({ ...a, holdings });
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -462,10 +467,9 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
     if (p === null) er.fvalue = 'Enter the value in pounds, like 1250.50';
     if (gain === null) er.fgain = 'Enter the gain in pounds, like 120 or -45.50, or leave it empty';
     setErrs(er);
-    if (Object.keys(er).length) { setDone(''); return; }
-    save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}), updatedAt: today() }, today()));
-    setDone(`${name || ticker} saved at ${fmt(p!)}`);
-    e.currentTarget.reset();
+    if (Object.keys(er).length) { setNote(null); return; }
+    const form = e.currentTarget;
+    void run(() => save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}), updatedAt: today() }, today())), `${name || ticker} saved at ${fmt(p!)}`).then((ok) => { if (ok) form.reset(); });
   };
   const sum = (h?.items ?? []).reduce((x, i) => x + i.p, 0) + (h?.cash ?? 0);
   const order = (h?.items ?? []).map((i) => i.ticker).sort();
@@ -490,7 +494,7 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
                     <td data-l={copy.updatedCol} className="when"><span>{i.updatedAt ? fmtDate(i.updatedAt) : 'Not recorded'}{i.priceAt && <span className="close">{copy.marketClose} {fmtDay(i.priceAt)}</span>}</span></td>
-                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${fundLabel(i.ticker, i.name)} removed`); }}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
+                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => void run(() => save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }), `${fundLabel(i.ticker, i.name)} removed`)}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
                   </tr>
                 ))}
                 <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /><td /></tr>
@@ -500,7 +504,7 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
           {h.contributions !== undefined && <p>Paid in: {fmt(h.contributions)}</p>}
         </>
       ) : <p>{copy.holdingsEmpty}</p>}
-      {done && <Msg kind="success">{done}</Msg>}
+      <SaveNote note={note} />
       <details className="kit-expandable">
         <summary>Add or update a fund</summary>
         <form onSubmit={submit} noValidate>
@@ -525,9 +529,9 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
   );
 }
 
-function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChange: (m: Monthly) => void }) {
+function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChange: (m: Monthly) => Promise<boolean> }) {
   const [errs, setErrs] = useState<Errs>({});
-  const [done, setDone] = useState('');
+  const { note, setNote, run } = useSave();
   const inc = sumLines(m.income), out = sumLines(m.bills), left = inc - out - card;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -538,12 +542,11 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
     if (!name) er.lname = 'Enter a name, like Rent or Bills';
     if (p === null || p < 0) er.lamount = 'Enter the amount each month in pounds, like 600';
     setErrs(er);
-    if (Object.keys(er).length) { setDone(''); return; }
-    onChange({ ...m, [type!]: [...m[type!], { id: newId(), name, p: p! }] });
-    setDone(`${name} saved at ${fmt(p!)} a month`);
-    e.currentTarget.reset();
+    if (Object.keys(er).length) { setNote(null); return; }
+    const form = e.currentTarget;
+    void run(() => onChange({ ...m, [type!]: [...m[type!], { id: newId(), name, p: p! }] }), `${name} saved at ${fmt(p!)} a month`).then((ok) => { if (ok) form.reset(); });
   };
-  const remove = (type: 'income' | 'bills', l: Line) => { onChange({ ...m, [type]: m[type].filter((x) => x.id !== l.id) }); setDone(`${l.name} removed`); };
+  const remove = (type: 'income' | 'bills', l: Line) => void run(() => onChange({ ...m, [type]: m[type].filter((x) => x.id !== l.id) }), `${l.name} removed`);
   const list = (type: 'income' | 'bills', title: string) => m[type].length > 0 && (
     <div>
       <h3>{title}</h3>
@@ -587,7 +590,7 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
           <li><span>Left over</span><strong>{left < 0 ? `minus ${fmt(-left)}` : fmt(left)}</strong></li>
         </ul>
       ) : <p>{copy.monthlyEmpty}</p>}
-      {done && <Msg kind="success">{done}</Msg>}
+      <SaveNote note={note} />
       <details className="kit-expandable">
         <summary>{has ? 'Change monthly figures' : 'Add monthly figures'}</summary>
         <div className="month-lists">{list('income', 'Money in')}{list('bills', 'Bills')}</div>

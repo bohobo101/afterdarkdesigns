@@ -31,8 +31,15 @@ describe('money', () => {
     expect(series([a, b])).toEqual([{ d: '2026-01-01', p: 100 }, { d: '2026-02-01', p: 1100 }, { d: '2026-03-01', p: 1300 }]);
   });
   it('compares with 30 days earlier', () => {
-    expect(change30(series([a, b]))).toBe(1200);
-    expect(change30([{ d: '2026-01-01', p: 1 }])).toBeNull();
+    expect(change30([a], '2026-03-01')).toEqual({ p: 200, leftOut: [] });
+    expect(change30([a], '2026-01-10')).toBeNull();
+    expect(change30([], '2026-03-01')).toBeNull();
+  });
+  it('does not count a newly added account as growth, and names it', () => {
+    expect(change30([a, { ...b, points: [{ d: '2026-02-20', p: 5000 }] }], '2026-03-01')).toEqual({ p: 200, leftOut: ['B'] });
+  });
+  it('reports no change, not old growth, when nothing was recorded lately', () => {
+    expect(change30([a], '2026-06-01')).toEqual({ p: 0, leftOut: [] });
   });
   it('merges a backup without losing anything', () => {
     const m = mergeBackup({ v: 1, accounts: [a] }, { v: 1, accounts: [{ ...a, points: [{ d: '2026-04-01', p: 5 }] }, b] });
@@ -149,5 +156,36 @@ describe('last updated', () => {
     expect(isData({ v: 1, accounts: [{ ...a, updatedAt: '2026-12-21', holdings: h }] })).toBe(true);
     expect(isData({ v: 1, accounts: [{ ...a, updatedAt: 'yesterday' }] })).toBe(false);
     expect(isData({ v: 1, accounts: [{ ...a, holdings: { ...h, items: [{ ...h.items[0], priceAt: 18 }] } }] })).toBe(false);
+  });
+});
+
+import { readSaved } from '../src/money/money';
+describe('reading saved figures', () => {
+  it('shows an empty page only when the server says nothing is saved', () => {
+    expect(readSaved(undefined, true)).toEqual({ data: { v: 1, accounts: [] } });
+    expect(readSaved(undefined, false)).toEqual({ data: null, err: 'offline' });
+  });
+  it('never treats figures it cannot read as empty', () => {
+    expect(readSaved({ v: 2, accounts: [] }, true)).toEqual({ data: null, err: 'unreadable' });
+  });
+});
+
+describe('restoring an older or newer file', () => {
+  const h = (d: string, p: number) => ({ d, cash: 0, items: [{ ticker: 'X', name: 'X', p }] });
+  const acc = (d: string, p: number, name: string): Account => ({ id: 'a', name, kind: 'invest', provider: '', points: [{ d: '2026-12-01', p }], holdings: h(d, p), paidIn: p, updatedAt: d });
+  const m = (p: number, updatedAt?: string) => ({ income: [{ id: 'i', name: 'Pay', p }], bills: [], ...(updatedAt ? { updatedAt } : {}) });
+  it('keeps newer figures when the file is older', () => {
+    const r = mergeBackup({ v: 1, accounts: [acc('2026-12-20', 200, 'New name')], monthly: m(2) }, { v: 1, accounts: [acc('2026-12-10', 100, 'Old name')], monthly: m(1) });
+    expect(r.accounts[0]).toEqual(acc('2026-12-20', 200, 'New name'));
+    expect(r.monthly).toEqual(m(2));
+  });
+  it('takes names, holdings, balances and monthly figures from a newer file', () => {
+    const r = mergeBackup({ v: 1, accounts: [acc('2026-12-10', 100, 'Old name')], monthly: m(1) }, { v: 1, accounts: [acc('2026-12-20', 200, 'New name')], monthly: m(2) });
+    expect(r.accounts[0]).toEqual(acc('2026-12-20', 200, 'New name'));
+    expect(r.monthly).toEqual(m(2));
+  });
+  it('keeps monthly figures changed in the app over an undated file', () => {
+    const r = mergeBackup({ v: 1, accounts: [], monthly: m(1, '2026-12-20') }, { v: 1, accounts: [acc('2026-12-28', 1, 'A')], monthly: m(2) });
+    expect(r.monthly).toEqual(m(1, '2026-12-20'));
   });
 });

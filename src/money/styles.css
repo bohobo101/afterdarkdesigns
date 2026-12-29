@@ -48,6 +48,7 @@ main > section { margin-bottom: 48px; }
 table { border-collapse: collapse; width: 100%; max-width: 40rem; }
 /* Striped rows (PLAYBOOK 5.16): every second row is the app's own tint, never grey. */
 tbody tr:nth-child(even) { background: var(--kit-tint); }
+.hero tbody tr:nth-child(even) { background: #1b3463; } /* white text on it is 12:1 */
 th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid currentColor; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .scroll { overflow-x: auto; max-height: 24rem; overflow-y: auto; }
@@ -80,6 +81,7 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .kit-warning p { margin-top: 8px; }
 .kit-expandable summary { font-size: var(--kit-fs-h3); }
 .kit-message { background: var(--kit-bg); }
+.kit-message-waiting { border-style: dashed; }
 
 .kit-footer { max-width: 1100px; margin: 0 auto; }
 .kit-footer p { margin: 0 auto 8px; }
