@@ -1,11 +1,18 @@
 /** Accounts, balances and totals. Money is held in pence (whole numbers) so sums never drift. */
 export type Kind = 'invest' | 'cash' | 'savings' | 'property';
 export type Point = { d: string; p: number }; // d: yyyy-mm-dd (local date), p: pence
-export type Holding = { ticker: string; name: string; p: number; gain?: number }; // p and gain in pence
+/**
+ * A fund. p and gain in pence.
+ * updatedAt: date (yyyy-mm-dd) the figure was last changed, by hand, by import or by the weekly price check.
+ * priceAt: date of the market close the price comes from, set only when the value came from a market price.
+ */
+export type Holding = { ticker: string; name: string; p: number; gain?: number; updatedAt?: string; priceAt?: string };
 export type Holdings = { d: string; cash: number; contributions?: number; items: Holding[] };
-export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number }; // paidIn: pence, net of withdrawals
+/** paidIn: pence, net of withdrawals. updatedAt: date (yyyy-mm-dd) any figure in the account was last changed; missing on older data. detailsAt: date the name, type, provider or paidIn was last changed by hand. */
+export type Account = { id: string; name: string; kind: Kind; provider: string; points: Point[]; holdings?: Holdings; paidIn?: number; updatedAt?: string; detailsAt?: string };
 export type Line = { id: string; name: string; p: number }; // pence per month
-export type Monthly = { income: Line[]; bills: Line[] };
+/** updatedAt: date (yyyy-mm-dd) last changed in the app; missing on older data. */
+export type Monthly = { income: Line[]; bills: Line[]; updatedAt?: string };
 /**
  * A card payment. p in pence: positive is spending, negative is a refund.
  * oneOff leaves it out of the monthly average; yearly counts a twelfth of it each month instead.
@@ -33,6 +40,9 @@ export type Tip = { id: string; title: string; body: string };
 export type KeyDate = { id: string; d: string; text: string };
 export type Plan = { house?: House; tasks?: Task[]; tips?: Tip[]; dates?: KeyDate[] };
 export type Data = { v: 1; accounts: Account[]; monthly?: Monthly; spending?: Spend[]; prefs?: Prefs; plan?: Plan };
+
+/** Saves a change worked out from the newest figures. Resolves to true once the save is confirmed. */
+export type Change<T> = (f: (current: T) => T) => Promise<boolean>;
 
 export const KINDS: { id: Kind; label: string }[] = [
   { id: 'invest', label: 'Investments' },
@@ -67,6 +77,9 @@ const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' 
 export const fmt = (p: number) => gbp.format(p / 100);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtMonth = (m: string) => { const [y, mm] = m.split('-').map(Number); return `${MONTHS[mm - 1]} ${y}`; };
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** Like fmtDate with the weekday first, such as Fri 18 Dec 2026. */
+export const fmtDay = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${DAYS[new Date(y, m - 1, dd).getDay()]} ${dd} ${MONTHS[m - 1]} ${y}`; };
 export const fmtDate = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 
 /** Adds or replaces points by date, kept in date order. */
@@ -75,6 +88,12 @@ export function mergePoints(old: Point[], add: Point[]): Point[] {
   for (const x of add) m.set(x.d, x.p);
   return [...m].map(([d, p]) => ({ d, p })).sort((a, b) => a.d.localeCompare(b.d));
 }
+
+const isDay = (d: unknown) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const laterDate = (a?: string, b?: string) => (!a ? b : !b ? a : a > b ? a : b);
+
+/** Marks an account as changed today. */
+export const touch = (a: Account, d = today()): Account => ({ ...a, updatedAt: d });
 
 export const latest = (a: Account): Point | undefined => a.points[a.points.length - 1];
 
@@ -97,27 +116,47 @@ export function byKind(accounts: Account[]) {
   return KINDS.map((k) => ({ ...k, p: total(accounts.filter((a) => a.kind === k.id)) })).filter((k) => k.p !== 0);
 }
 
-/** Change against the net worth 30 days before the latest date, or null if there is no history that far back. */
-export function change30(s: Point[]): number | null {
-  if (s.length < 2) return null;
-  const last = s[s.length - 1];
-  const [y, m, d] = last.d.split('-').map(Number);
-  const back = new Date(y, m - 1, d - 30);
-  const cut = `${back.getFullYear()}-${String(back.getMonth() + 1).padStart(2, '0')}-${String(back.getDate()).padStart(2, '0')}`;
-  const before = s.filter((x) => x.d <= cut);
-  return before.length ? last.p - before[before.length - 1].p : null;
+/** A date (yyyy-mm-dd) some days before another. */
+export function daysBefore(d: string, n: number): string {
+  const [y, m, dd] = d.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, dd - n));
+  return t.toISOString().slice(0, 10);
 }
 
-/** Merges a backup into the current data. Accounts with the same id have their balances merged; nothing is lost. */
+/**
+ * Change over the 30 days up to now, or null if no account goes back that far. Accounts first recorded since then are
+ * left out and named, because adding an account is not the same as gaining money.
+ */
+export function change30(accounts: Account[], now = today()): { p: number; leftOut: string[] } | null {
+  const cut = daysBefore(now, 30), has = accounts.filter((a) => a.points.length);
+  const old = has.filter((a) => a.points[0].d <= cut);
+  if (!old.length) return null;
+  return { p: old.reduce((s, a) => s + valueOn(a, now) - valueOn(a, cut), 0), leftOut: has.filter((a) => a.points[0].d > cut).map((a) => a.name) };
+}
+
+/** When an account was last changed: its own date, or its latest balance on older data. */
+const stampOf = (a: Account) => a.updatedAt ?? latest(a)?.d ?? '';
+
+/**
+ * Merges a backup into the current data without deleting anything. Where both have a figure, the newer one is kept,
+ * so loading an old file never replaces newer figures. On equal dates the file wins, because it was just chosen.
+ */
 export function mergeBackup(cur: Data, add: Data): Data {
   const out = cur.accounts.map((a) => ({ ...a }));
   for (const b of add.accounts) {
     const i = out.findIndex((a) => a.id === b.id);
-    if (i < 0) out.push(b);
-    else out[i] = { ...out[i], points: mergePoints(out[i].points, b.points), ...(b.holdings ? { holdings: b.holdings } : {}), ...(b.paidIn !== undefined ? { paidIn: b.paidIn } : {}) };
+    if (i < 0) { out.push(b); continue; }
+    const a = out[i], newer = stampOf(b) >= stampOf(a), up = laterDate(a.updatedAt, b.updatedAt);
+    const next: Account = { ...a, points: newer ? mergePoints(a.points, b.points) : mergePoints(b.points, a.points) };
+    // Details changed by hand carry their own date, so the weekly price update never undoes a rename.
+    const details = a.detailsAt || b.detailsAt ? (b.detailsAt ?? '') >= (a.detailsAt ?? '') : newer;
+    if (details) { next.name = b.name; next.kind = b.kind; next.provider = b.provider; if (b.detailsAt) next.detailsAt = b.detailsAt; }
+    if (b.holdings && (!a.holdings || b.holdings.d >= a.holdings.d)) next.holdings = b.holdings;
+    if (b.paidIn !== undefined && (details || (a.paidIn === undefined && !a.detailsAt))) next.paidIn = b.paidIn;
+    if (up) next.updatedAt = up;
+    out[i] = next;
   }
   const res: Data = { v: 1, accounts: out };
-  const m = cur.monthly ?? add.monthly;
+  const m = newerMonthly(cur, add);
   if (m) res.monthly = m;
   const sp = mergeSpending(cur.spending ?? [], add.spending ?? []);
   if (sp.length) res.spending = sp;
@@ -145,6 +184,21 @@ export function mergePlan(cur?: Plan, add?: Plan): Plan | undefined {
   return out;
 }
 
+/** Monthly figures changed in the app carry a date. Without one on either side, the newest account date decides. */
+function newerMonthly(cur: Data, add: Data): Monthly | undefined {
+  if (!cur.monthly || !add.monthly) return cur.monthly ?? add.monthly;
+  const newest = (d: Data) => d.accounts.map(stampOf).sort().pop() ?? '';
+  const dated = cur.monthly.updatedAt || add.monthly.updatedAt;
+  const takeFile = dated ? (add.monthly.updatedAt ?? '') >= (cur.monthly.updatedAt ?? '') : newest(add) >= newest(cur);
+  return takeFile ? add.monthly : cur.monthly;
+}
+
+/** What to show for the saved document. "Nothing saved" counts only when the server has said so. */
+export function readSaved(raw: unknown, fromServer: boolean): { data: Data | null; err?: 'offline' | 'unreadable' } {
+  if (raw === undefined) return fromServer ? { data: empty() } : { data: null, err: 'offline' };
+  return isData(raw) ? { data: raw } : { data: null, err: 'unreadable' };
+}
+
 /** Keeps the current settings, adds any keep or hidden entries from the backup, and fills settings not yet set. */
 export function mergePrefs(cur?: Prefs, add?: Prefs): Prefs | undefined {
   if (!cur && !add) return undefined;
@@ -160,7 +214,8 @@ export function isData(x: unknown): x is Data {
     typeof a.id === 'string' && typeof a.name === 'string' && KINDS.some((k) => k.id === a.kind) && Array.isArray(a.points)
     && a.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.d) && Number.isInteger(p.p))
     && (a.holdings === undefined || isHoldings(a.holdings))
-    && (a.paidIn === undefined || Number.isInteger(a.paidIn)))
+    && (a.paidIn === undefined || Number.isInteger(a.paidIn))
+    && (a.updatedAt === undefined || isDay(a.updatedAt)) && (a.detailsAt === undefined || isDay(a.detailsAt)))
     && (d.monthly === undefined || isMonthly(d.monthly))
     && (d.spending === undefined || isSpending(d.spending))
     && (d.prefs === undefined || isPrefs(d.prefs))
@@ -195,7 +250,8 @@ export function isHoldings(h: unknown): h is Holdings {
   const x = h as Holdings;
   return !!x && typeof x.d === 'string' && Number.isInteger(x.cash) && Array.isArray(x.items)
     && x.items.every((i) => typeof i.ticker === 'string' && typeof i.name === 'string' && Number.isInteger(i.p)
-      && (i.gain === undefined || Number.isInteger(i.gain)));
+      && (i.gain === undefined || Number.isInteger(i.gain))
+      && (i.updatedAt === undefined || isDay(i.updatedAt)) && (i.priceAt === undefined || isDay(i.priceAt)));
 }
 
 /** Adds or replaces a holding by ticker, largest first. */
@@ -216,7 +272,8 @@ export function allHoldings(accounts: Account[]) {
 }
 
 const isLines = (l: unknown) => Array.isArray(l) && l.every((x: Line) => typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.p));
-export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills);
+export const isMonthly = (m: unknown): m is Monthly => !!m && isLines((m as Monthly).income) && isLines((m as Monthly).bills)
+  && ((m as Monthly).updatedAt === undefined || isDay((m as Monthly).updatedAt));
 export const sumLines = (l: Line[]) => l.reduce((s, x) => s + x.p, 0);
 
 export const isSpending = (l: unknown): l is Spend[] => Array.isArray(l) && l.every((x: Spend) =>
@@ -231,6 +288,19 @@ export function mergeSpending(old: Spend[], add: Spend[]): Spend[] {
   const out = [...old];
   for (const x of add) { const n = have.get(key(x)) ?? 0; if (n > 0) have.set(key(x), n - 1); else out.push(x); }
   return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+
+export type CountsAs = 'everyday' | 'oneOff' | 'yearly';
+export const countsAs = (x: Spend): CountsAs => (x.oneOff ? 'oneOff' : x.yearly ? 'yearly' : 'everyday');
+export function setCountsAs(x: Spend, k: CountsAs): Spend {
+  const { oneOff: _o, yearly: _y, ...rest } = x;
+  return k === 'everyday' ? rest : { ...rest, [k]: true };
+}
+export const addSpend = (l: Spend[], x: Spend) => [...l, x].sort((a, b) => a.d.localeCompare(b.d));
+/** Swaps one payment for another, or removes it when next is null. Only the first match changes, so real repeats stay. */
+export function replaceSpend(l: Spend[], old: Spend, next: Spend | null): Spend[] {
+  const i = l.findIndex((x) => x.d === old.d && x.name === old.name && x.p === old.p && x.cat === old.cat && countsAs(x) === countsAs(old));
+  return i < 0 ? l : [...l.slice(0, i), ...(next ? [next] : []), ...l.slice(i + 1)];
 }
 
 /** Spending per calendar month (yyyy-mm), each split by category, oldest first. One-offs are included. */

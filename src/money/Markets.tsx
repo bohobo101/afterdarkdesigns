@@ -6,6 +6,7 @@ import {
 } from './market';
 import { allHoldings, fmtDate, type Account } from './money';
 import { fundLabel, fundName } from './funds';
+import { ExtLink } from './form';
 import { Forecasts } from './Forecasts';
 import './chart-style.css';
 import './markets.css';
@@ -312,7 +313,7 @@ function FundDetail({ i, source }: { i: Instrument; source: string }) {
         <ul className="mk-news">
           {i.news.map((n) => (
             <li key={n.url}>
-              <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}<span className="kit-sr-only"> (opens in a new tab)</span></a>
+              <ExtLink href={n.url}>{n.title}</ExtLink>
               <span className="mk-meta">{n.source}{n.source && ', '}{fmtDate(n.d)}</span>
             </li>
           ))}

@@ -10,7 +10,7 @@ export const icopy = {
   notAdvice: 'This is not financial advice. For decisions about tax or investing, check with your provider or a regulated adviser.',
   summaryTitle: 'This month in short',
   areas: { saving: 'Money in and out', spending: 'Spending', investing: 'Investing' } as const,
-  empty: 'Load your saved figures to see insights here.',
+  empty: 'Once your figures are loaded, ideas based on them will show up here.',
   rulePrefix: 'How this is worked out: ',
   tipPrefix: 'Suggestion: ',
   estimatePrefix: 'Estimate: ',
@@ -29,20 +29,24 @@ export const icopy = {
   keepNone: 'Nothing on the list yet.',
   keepRemove: (k: string) => `Remove ${k}`,
   keepErr: 'Enter a name or spending type',
-  cashMonthsLabel: 'Safety net, in months of outgoings',
-  cashMonthsHint: 'How many months of bills and card spending you like to keep in cash. Leave empty to use 6.',
+  cashMonthsLabel: 'How many months of spending do you want to keep as cash?',
+  cashMonthsHint: 'Spending means your bills and card payments. Leave empty to use 6.',
   cashMonthsErr: 'Enter a number of months, like 6',
   isaUsedLabel: 'Paid into ISAs this tax year, in pounds',
   isaUsedHint: 'The tax year runs from 6 April to 5 April. Leave empty if you are not sure.',
   isaUsedErr: 'Enter an amount in pounds, like 5000',
   saveSettings: 'Save settings',
   saved: 'Settings saved',
+  hideDone: (t: string) => `"${t}" is hidden`,
+  unhideDone: 'Hidden suggestions are back',
+  keepAdded: (k: string) => `${k} is on the list`,
+  keepRemoved: (k: string) => `${k} is off the list`,
 
   // Facts
   fIncome: 'Income a month', fBills: 'Bills a month', fCard: 'Card spending a month (average)', fLeft: 'Left over a month',
   fThisMonth: 'Last full month', fUsual: (n: number) => `Usual (average of ${n} ${n === 1 ? 'month' : 'months'} before)`,
   fOutgoings: 'Outgoings a month (bills and card)', fNet: (n: number) => `Safety net (${n} months)`, fSpare: 'Beyond the safety net',
-  fOutside: 'Value outside an ISA', fOutsideGains: 'Gains on those funds, from your holdings', fIsaLeft: (y: string) => `ISA allowance left for ${y}`,
+  fOutside: 'Value outside an ISA', fOutsideGains: 'Gains on those funds', fIsaLeft: (y: string) => `ISA allowance left for ${y}`,
   notSet: 'Not set', fYourUs: 'Your investments in US companies', fWorldUs: 'A whole world fund', noUs: 'No US companies',
   fIdle: 'Cash not invested',
 
@@ -69,7 +73,7 @@ export const icopy = {
   trendTitle: 'Higher than usual',
   trendHeadline: (cat: string, up: string) => `${cat} was ${up} higher than usual last month.`,
   trendRule: 'Last full month against the average of the full months before it. Shown when it is up by at least a quarter and at least £20.',
-  trendTip: (cat: string) => `Check whether the extra ${cat} was a one-off. If it was, mark it as one-off so your averages stay true.`,
+  trendTip: (cat: string) => `Check whether the extra ${cat} was a one-off. If it was, mark it as one-off on the Card spending page, so your averages stay true.`,
 
   // One-offs
   onesTitle: 'One-off costs',
@@ -80,14 +84,14 @@ export const icopy = {
   cashTitle: 'Cash and your safety net',
   cashHeadline: (cash: string, len: string) => `You have ${cash} in cash and savings, enough for about ${len} of outgoings.`,
   cashRule: (n: number) => `Current accounts and savings, against ${n} months of bills and average card spending.`,
-  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so it could earn more in a cash ISA or a better savings rate, or be invested.`,
+  cashTip: (spare: string) => `About ${spare} is beyond your safety net. Cash slowly loses ground to rising prices, so it could earn more at a better savings rate, or be invested.`,
   cashGuess: 'This uses a safety net of 6 months. You can change it in your settings below.',
 
   // Gains
   gainsTitle: 'Gains against what you paid in',
-  gainsHeadline: (g: string, inn: string) => `Your investments are ${g} up on the ${inn} you paid in.`,
-  gainsRule: 'Value today less the total you have paid in, from your holdings.',
-  gainFact: (inn: string, v: string, g: string, p: string) => `Paid in ${inn}, worth ${v}, up ${g} (${p})`,
+  gainsHeadline: (g: string, inn: string, up: boolean) => `Your investments are ${g} ${up ? 'up' : 'down'} on the ${inn} you paid in.`,
+  gainsRule: 'Value today less the total you have paid in, for every fund you have ever held.',
+  gainFact: (inn: string, v: string, g: string, p: string, up: boolean) => `Paid in ${inn}, worth ${v}, ${up ? 'up' : 'down'} ${g} (${p})`,
 
   // ISA
   isaTitle: 'Money outside your ISA',

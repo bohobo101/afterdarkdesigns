@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Msg, SaveNote, useSave } from './save';
 import { copy } from './copy';
 import { Markets } from './Markets';
 import { mcopy } from './market-copy';
@@ -7,16 +8,20 @@ import { icopy } from './insights-copy';
 import { Plan } from './Plan';
 import { pcopy } from './plan-copy';
 import { fundLabel, fundName } from './funds';
+import { Review } from './Review';
+import { rcopy } from './review-copy';
 import { Chart } from './Chart';
 import { CompareRows, GAIN, Gains, LOSS, OTHER, SegBar, Source, Swatch, Takeaway, colourParts } from './Viz';
 import { fmt0 } from './vizTokens';
-import { extract, guess, parseMoney, type Guess } from './csv';
+import { guess, parseMoney, readRows, type Guess } from './csv';
+import { ErrorSummary, Field, describedBy, type Errs } from './form';
+import { Spending } from './Spending';
 import {
   KINDS, allHoldings, sumLines, byKind, change30, setHolding, fmt, fmtDate, isData, kindLabel, latest, mergeBackup, mergePoints, newId, series,
-  today, total, fmtMonth, spendAverage, spendByMonth, spendCats, type Account, type Data, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
+  today, total, touch, fmtDay, paidIn, spendAverage, type Account, type Change, type Data, type Holding, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'plan' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'review' } | { view: 'plan' } | { view: 'profit' } | { view: 'spending' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
@@ -25,40 +30,58 @@ const parse = (h: string): Route => {
   if (h === '#markets') return { view: 'markets' };
   if (h === '#insights') return { view: 'insights' };
   if (h === '#plan') return { view: 'plan' };
+  if (h === '#profit') return { view: 'profit' };
+  if (h === '#spending') return { view: 'spending' };
+  if (h === '#review') return { view: 'review' };
   return { view: 'home' };
 };
 const go = (h: string) => { location.hash = h; };
+const updatedText = (d?: string) => (d ? `${copy.lastUpdated} ${fmtDate(d)}` : copy.notRecorded);
 
-export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
+export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: Data; onSave: (d: Data) => Promise<boolean>; who: string; onSignOut: () => void }) {
   const [route, setRoute] = useState<Route>(() => parse(location.hash));
-  const [saveError, setSaveError] = useState(false);
+  const pending = useRef(0);
+  const del = useSave();
   const h1 = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
   useEffect(() => {
-    const on = () => setRoute(parse(location.hash));
+    const on = () => { const r = parse(location.hash); setRoute(r); if (r.view !== 'home') del.setNote(null); };
     addEventListener('hashchange', on);
     return () => removeEventListener('hashchange', on);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     h1.current?.focus();
     scrollTo(0, 0);
   }, [route]);
 
-  const update = (d: Data) => { void onSave(d).then((ok) => setSaveError(!ok)); };
-  const setAccount = (a: Account) => update({ ...data, accounts: data.accounts.map((x) => (x.id === a.id ? a : x)) });
+  // Closing the page would lose a save that is still waiting for a connection, so the browser asks first.
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => { if (pending.current) e.preventDefault(); };
+    addEventListener('beforeunload', warn);
+    return () => removeEventListener('beforeunload', warn);
+  }, []);
+  const update = async (d: Data) => { pending.current++; try { return await onSave(d); } finally { pending.current--; } };
+  // Changes are worked out from the newest figures, so an Undo pressed later never brings back other old figures.
+  const now = useRef(data);
+  now.current = data;
+  const change = (f: (d: Data) => Data) => update(f(now.current));
+  const setAccount = (id: string): Change<Account> => (f) => change((d) => ({ ...d, accounts: d.accounts.map((x) => (x.id === id ? touch(f(x)) : x)) }));
   const acc = 'id' in route ? data.accounts.find((a) => a.id === route.id) : undefined;
 
   let title = copy.overviewTitle, body: ReactNode;
-  if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => { update({ ...data, accounts: [...data.accounts, a] }); go(''); }} />; }
+  if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => update({ ...data, accounts: [...data.accounts, a] })} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
-  else if (route.view === 'plan') { title = pcopy.title; body = <Plan data={data} onPlan={(p) => update({ ...data, plan: p })} />; }
+  else if (route.view === 'plan') { title = pcopy.title; body = <Plan data={data} onPlan={(f) => change((d) => ({ ...d, plan: f(d.plan ?? {}) }))} />; }
+  else if (route.view === 'profit') { title = copy.profitLink; body = <><ProfitPanel accounts={data.accounts} /><Funds accounts={data.accounts} /></>; }
+  else if (route.view === 'spending') { title = copy.spendLink; body = <Spending sp={data.spending ?? []} onChange={(f) => change((d) => ({ ...d, spending: f(d.spending ?? []) }))} />; }
+  else if (route.view === 'review') { title = rcopy.title; body = <Review uid={uid} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
-  else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} onChange={setAccount} onDelete={() => { update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }); go(''); }} />; }
-  else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => { setAccount({ ...acc, points: mergePoints(acc.points, pts) }); go(`account-${acc.id}`); }} />; }
-  else body = <Overview accounts={data.accounts} monthly={data.monthly} spending={data.spending ?? []} onMonthly={(m) => update({ ...data, monthly: m })} />;
+  else if (acc && route.view === 'account') { title = acc.name; body = <AccountView a={acc} key={acc.id} onChange={setAccount(acc.id)} onDelete={() => void del.run(() => update({ ...data, accounts: data.accounts.filter((x) => x.id !== acc.id) }), `${acc.name} deleted`).then((ok) => { if (ok) go(''); })} />; }
+  else if (acc && route.view === 'import') { title = copy.importTitle; body = <Import a={acc} onImport={(pts) => setAccount(acc.id)((x) => ({ ...x, points: mergePoints(x.points, pts) }))} />; }
+  else body = <Overview accounts={data.accounts} monthly={data.monthly} spending={data.spending ?? []} onMonthly={(f) => change((d) => ({ ...d, monthly: { ...f(d.monthly ?? { income: [], bills: [] }), updatedAt: today() } }))} />;
 
   useEffect(() => { document.title = route.view === 'home' ? copy.appName : `${title}: ${copy.appName}`; }, [title, route.view]);
 
@@ -70,132 +93,104 @@ export function App({ data, onSave, who, onSignOut }: { data: Data; onSave: (d: 
         <span className="who">Signed in as {who} <button type="button" className="kit-link-btn signout" onClick={onSignOut}>Sign out</button></span>
       </header>
       <main id="main">
-        {route.view !== 'home' && <p><a href={acc && route.view === 'import' ? `#account-${acc.id}` : '#'} className="back">Back</a></p>}
+        {route.view !== 'home' && <p><a href={acc && route.view === 'import' ? `#account-${acc.id}` : '#'} className="back tap">Back</a></p>}
         <h1 ref={h1} tabIndex={-1}>{title}</h1>
-        {saveError && <Msg kind="error">{copy.saveFailed}</Msg>}
+        <SaveNote note={del.note} />
         {body}
       </main>
       <footer className="kit-footer">
         <p>{copy.privacy}</p>
         <p><a href="#backup">{copy.backupTitle}</a></p>
+        <p><a href="/privacy">Privacy</a></p>
       </footer>
     </>
   );
 }
 
-function Msg({ kind, children }: { kind: 'error' | 'success'; children: ReactNode }) {
-  return (
-    <div className={`kit-message kit-message-${kind}`} role={kind === 'error' ? 'alert' : 'status'}>
-      <p><strong>{kind === 'error' ? 'Problem: ' : 'Done: '}</strong>{children}</p>
-    </div>
-  );
-}
-
-function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Account[]; monthly?: Monthly; spending: Spend[]; onMonthly: (m: Monthly) => void }) {
+function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Account[]; monthly?: Monthly; spending: Spend[]; onMonthly: Change<Monthly> }) {
   if (!accounts.length) {
     return (
       <section className="kit-card empty">
         <h2>{copy.emptyTitle}</h2>
         <p>{copy.emptyBody}</p>
         <a className="kit-btn kit-primary" href="#backup">{copy.emptyAction}</a>
-        <p><a href="#add">{copy.emptyAlt}</a></p>
+        <p><a className="tap" href="#add">{copy.emptyAlt}</a></p>
       </section>
     );
   }
-  const s = series(accounts), net = total(accounts), ch = change30(s), split = byKind(accounts);
+  const s = series(accounts), net = total(accounts), ch = change30(accounts), split = byKind(accounts);
+  const added = accounts.filter((a) => a.points.length > 0 && a.points[0].d > s[0].d).map((a) => a.name);
+  const made = profits(accounts), gain = made.reduce((x, r) => x + r.profit, 0);
+  const more = [
+    ...(made.length || allHoldings(accounts).length ? [{ href: '#profit', link: copy.profitLink, hint: made.length ? copy.profitHeadline(fmt0(Math.abs(gain)), gain >= 0) : copy.fundsHint }] : []),
+    ...(accounts.some((a) => a.kind === 'invest') ? [{ href: '#markets', link: mcopy.link, hint: mcopy.linkHint }] : []),
+    { href: '#spending', link: copy.spendLink, hint: copy.spendLinkHint },
+    { href: '#plan', link: pcopy.link, hint: pcopy.linkHint },
+    { href: '#insights', link: icopy.link, hint: icopy.linkHint },
+    { href: '#review', link: rcopy.link, hint: rcopy.linkHint },
+  ];
   const pos = split.reduce((x, k) => x + Math.max(0, k.p), 0) || 1;
   return (
     <>
       <section className="hero" aria-labelledby="nw">
         <h2 id="nw" className="label">{copy.netWorth}</h2>
         <p className="big">{fmt(net)}</p>
-        <p>{ch === null ? copy.noChange : `${copy.change30}: ${ch >= 0 ? 'up' : 'down'} ${fmt(Math.abs(ch))}`}</p>
+        <p>{ch === null ? copy.noChange : `${copy.change30}: ${ch.p === 0 ? 'no change' : `${ch.p > 0 ? 'up' : 'down'} ${fmt(Math.abs(ch.p))}`}`}{ch && ch.leftOut.length > 0 && `. ${copy.changeLeftOut(ch.leftOut)}`}</p>
         <Chart points={s} label={copy.chartTitle} />
+        {s.length > 1 && added.length > 0 && <p>{copy.chartAdded(added)}</p>}
         {s.length > 1 && (
           <details className="kit-expandable">
             <summary>{copy.chartTable}</summary>
             <div className="scroll" tabIndex={0} role="region" aria-label="Net worth by date">
               <table>
-                <thead><tr><th scope="col">Date</th><th scope="col" className="num">Net worth</th></tr></thead>
-                <tbody>{[...s].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+                <thead><tr><th scope="col" className="num">Date</th><th scope="col" className="num">Net worth</th></tr></thead>
+                <tbody>{[...s].reverse().map((x) => <tr key={x.d}><td className="num">{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
               </table>
             </div>
           </details>
         )}
       </section>
 
-      <ProfitPanel accounts={accounts} />
-
-      <section aria-labelledby="split">
-        <h2 id="split">{copy.splitTitle}</h2>
-        <div className="panel">
-          {(() => {
-            const top = [...accounts].sort((a, b) => (latest(b)?.p ?? 0) - (latest(a)?.p ?? 0))[0];
-            const tot = accounts.reduce((x, a) => x + Math.max(0, latest(a)?.p ?? 0), 0) || 1;
-            return <Takeaway title={`${top.name} holds ${Math.round(((latest(top)?.p ?? 0) / tot) * 100)}% of everything you have`} sub="Share of your net worth by account, £" />;
-          })()}
-          <SegBar label="Net worth by account" parts={colourParts(accounts.map((a) => a.id), accounts.map((a) => ({ key: a.id, label: a.name, value: Math.max(0, latest(a)?.p ?? 0) })).sort((a, b) => b.value - a.value))} />
-          <p className="kinds">{split.map((k) => `${k.label} ${fmt(k.p)} (${Math.round((k.p / pos) * 100)}%)`).join(', ')}</p>
-        </div>
-      </section>
-
-      <p className="kit-card mk-link"><a href="#insights" className="acc-name">{icopy.link}</a><br />{icopy.linkHint}</p>
-      <p className="kit-card mk-link"><a href="#plan" className="acc-name">{pcopy.link}</a><br />{pcopy.linkHint}</p>
-
-      <MonthlyPanel m={monthly ?? { income: [], bills: [] }} card={spendAverage(spending)} onChange={onMonthly} />
-
-      {spending.length > 0 && <SpendingPanel sp={spending} />}
-
-      <Funds accounts={accounts} />
-      {accounts.some((a) => a.kind === 'invest') && (
-        <p className="kit-card mk-link"><a href="#markets" className="acc-name">{mcopy.link}</a><br />{mcopy.linkHint}</p>
-      )}
-
       <section aria-labelledby="accs">
         <h2 id="accs">{copy.accountsTitle}</h2>
         <ul className="accounts">
           {[...accounts].sort((a, b) => (latest(b)?.p ?? 0) - (latest(a)?.p ?? 0)).map((a) => (
-            <li key={a.id} className="kit-card">
+            <li key={a.id}>
               <a href={`#account-${a.id}`} className="acc-name">{a.name}</a>
-              <span>{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</span>
               <span className="acc-val">{fmt(latest(a)?.p ?? 0)}</span>
-              {latest(a) && <span>Updated {fmtDate(latest(a)!.d)}</span>}
+              <span className="updated">{kindLabel(a.kind)}. {updatedText(a.updatedAt)}</span>
             </li>
           ))}
         </ul>
         <a className="kit-btn kit-primary" href="#add">Add account</a>
+        <details className="kit-expandable">
+          <summary>{copy.splitTitle}</summary>
+          <div className="panel">
+            {(() => {
+              const top = [...accounts].sort((a, b) => (latest(b)?.p ?? 0) - (latest(a)?.p ?? 0))[0];
+              const tot = accounts.reduce((x, a) => x + Math.max(0, latest(a)?.p ?? 0), 0) || 1;
+              return <Takeaway title={`${top.name} holds ${Math.round(((latest(top)?.p ?? 0) / tot) * 100)}% of everything you have`} sub="Share of your net worth by account, £" />;
+            })()}
+            <SegBar label="Net worth by account" parts={colourParts(accounts.map((a) => a.id), accounts.map((a) => ({ key: a.id, label: a.name, value: Math.max(0, latest(a)?.p ?? 0) })).sort((a, b) => b.value - a.value))} />
+            <p className="kinds">{split.map((k) => `${k.label} ${fmt(k.p)} (${Math.round((k.p / pos) * 100)}%)`).join(', ')}</p>
+          </div>
+        </details>
+      </section>
+
+      <MonthlyPanel m={monthly ?? { income: [], bills: [] }} card={spendAverage(spending)} onChange={onMonthly} />
+
+      <section aria-labelledby="more">
+        <h2 id="more">{copy.moreTitle}</h2>
+        <ul className="more">
+          {more.map((x) => <li key={x.href}><a href={x.href} className="acc-name">{x.link}</a><span>{x.hint}</span></li>)}
+        </ul>
       </section>
     </>
   );
 }
 
-function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
-  return (
-    <div className="kit-field">
-      <label htmlFor={id}>{label}</label>
-      {hint && <p className="kit-hint" id={`${id}-hint`}>{hint}</p>}
-      {error && <p className="kit-error" id={`${id}-err`}><span className="kit-sr-only">Error: </span>{error}</p>}
-      {children}
-    </div>
-  );
-}
-const describedBy = (id: string, hint: boolean, err?: string) => [hint && `${id}-hint`, err && `${id}-err`].filter(Boolean).join(' ') || undefined;
-
-type Errs = Record<string, string>;
-function ErrorSummary({ errs }: { errs: Errs }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const keys = Object.keys(errs);
-  useEffect(() => { if (keys.length) ref.current?.focus(); }, [errs]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!keys.length) return null;
-  return (
-    <div className="kit-error-summary" tabIndex={-1} ref={ref} role="alert">
-      <h2>There is a problem</h2>
-      <ul>{keys.map((k) => <li key={k}><a href={`#${k}`} onClick={(e) => { e.preventDefault(); document.getElementById(k)?.focus(); }}>{errs[k]}</a></li>)}</ul>
-    </div>
-  );
-}
-
-function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
+function AddAccount({ onAdd }: { onAdd: (a: Account) => Promise<boolean> }) {
+  const { note, run } = useSave();
   const [errs, setErrs] = useState<Errs>({});
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -208,7 +203,8 @@ function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
     if (p === null) er.balance = 'Enter the balance in pounds, like 1250.50';
     setErrs(er);
     if (Object.keys(er).length) return;
-    onAdd({ id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }] });
+    const a: Account = { id: newId(), name, kind: kind!, provider: String(f.get('provider') ?? '').trim(), points: [{ d, p: p! }], updatedAt: today() };
+    void run(() => onAdd(a), `${name} added`).then((ok) => { if (ok) go(''); });
   };
   return (
     <form onSubmit={submit} noValidate>
@@ -236,13 +232,16 @@ function AddAccount({ onAdd }: { onAdd: (a: Account) => void }) {
         <button className="kit-btn kit-primary" type="submit">Add account</button>
         <a className="kit-link-btn cancel" href="#">Cancel</a>
       </div>
+      <div className="gap"><SaveNote note={note} /></div>
     </form>
   );
 }
 
-function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Account) => void; onDelete: () => void }) {
+function AccountView({ a, onChange, onDelete }: { a: Account; onChange: Change<Account>; onDelete: () => void }) {
   const [err, setErr] = useState('');
-  const [done, setDone] = useState('');
+  const [dateErr, setDateErr] = useState('');
+  const { note, setNote, run } = useSave();
+  const past = useSave();
   const [confirm, setConfirm] = useState('');
   const [delErr, setDelErr] = useState('');
   const cur = latest(a);
@@ -250,29 +249,29 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const p = parseMoney(String(f.get('value') ?? '')), d = String(f.get('when') || today());
-    if (p === null) { setErr('Enter the balance in pounds, like 1250.50'); setDone(''); return; }
-    setErr('');
-    onChange({ ...a, points: mergePoints(a.points, [{ d, p }]) });
-    setDone(`Balance of ${fmt(p)} saved for ${fmtDate(d)}`);
-    e.currentTarget.reset();
+    const late = d > today() ? copy.futureDate : '';
+    setDateErr(late);
+    setErr(p === null ? 'Enter the balance in pounds, like 1250.50' : '');
+    if (p === null || late) { setNote(null); document.getElementById(p === null ? 'value' : 'when')?.focus(); return; }
+    const form = e.currentTarget;
+    void run(() => onChange((x) => ({ ...x, points: mergePoints(x.points, [{ d, p }]) })), `Balance of ${fmt(p)} saved for ${fmtDate(d)}`).then((ok) => { if (ok) form.reset(); });
   };
   return (
     <>
       <p className="lead">{kindLabel(a.kind)}{a.provider && `, ${a.provider}`}</p>
       <p className="big">{fmt(cur?.p ?? 0)}</p>
-      {cur && <p>Updated {fmtDate(cur.d)}</p>}
-      {done && <Msg kind="success">{done}</Msg>}
-
+      <p className="updated">{cur && <>{copy.balanceFrom} {fmtDate(cur.d)}. </>}{updatedText(a.updatedAt)}</p>
       <form onSubmit={submit} noValidate className="kit-card">
         <h2>Update balance</h2>
         <Field id="value" label="New balance, in pounds" hint={copy.balanceHint} error={err}>
           <input id="value" name="value" inputMode="decimal" className="short" aria-describedby={describedBy('value', true, err)} aria-invalid={!!err} />
         </Field>
-        <Field id="when" label="Date of this balance" hint="Leave as today unless it is an older figure">
-          <input id="when" name="when" type="date" defaultValue={today()} max={today()} className="short" aria-describedby="when-hint" />
+        <Field id="when" label="Date of this balance" hint="Leave as today unless it is an older figure" error={dateErr}>
+          <input id="when" name="when" type="date" defaultValue={today()} max={today()} className="short" aria-describedby={describedBy('when', true, dateErr)} aria-invalid={!!dateErr} />
         </Field>
         <button className="kit-btn kit-primary" type="submit">Save balance</button>
-        <p className="gap"><a href={`#import-${a.id}`}>Import balances from a file</a></p>
+        <div className="gap"><SaveNote note={note} /></div>
+        <p className="gap"><a className="tap" href={`#import-${a.id}`}>Import balances from a file</a></p>
       </form>
 
       {(a.kind === 'invest' || a.holdings) && <HoldingsPanel a={a} onChange={onChange} />}
@@ -280,13 +279,23 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
       {a.points.length > 1 && <Chart points={a.points} label={`${a.name} over time`} />}
       <details className="kit-expandable">
         <summary>All balances ({a.points.length})</summary>
+        <p>{copy.balancesHint}</p>
+        <SaveNote note={past.note} />
         <div className="scroll" tabIndex={0} role="region" aria-label="Balances by date">
           <table>
-            <thead><tr><th scope="col">Date</th><th scope="col" className="num">Balance</th></tr></thead>
-            <tbody>{[...a.points].reverse().map((x) => <tr key={x.d}><td>{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+            <thead><tr><th scope="col" className="num">Date</th><th scope="col" className="num">Balance</th>{a.points.length > 1 && <th scope="col"><span className="kit-sr-only">Action</span></th>}</tr></thead>
+            <tbody>{[...a.points].reverse().map((x) => (
+              <tr key={x.d}><td className="num">{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td>
+                {a.points.length > 1 && <td><button type="button" className="kit-link-btn" onClick={() => void past.run(
+                  () => onChange((y) => ({ ...y, points: y.points.filter((z) => z.d !== x.d) })), `Balance for ${fmtDate(x.d)} removed`,
+                  () => onChange((y) => ({ ...y, points: mergePoints([x], y.points) })))}>Remove<span className="kit-sr-only"> balance for {fmtDate(x.d)}</span></button></td>}
+              </tr>
+            ))}</tbody>
           </table>
         </div>
       </details>
+
+      <EditDetails a={a} onChange={onChange} />
 
       <details className="kit-expandable">
         <summary>Delete this account</summary>
@@ -304,7 +313,58 @@ function AccountView({ a, onChange, onDelete }: { a: Account; onChange: (a: Acco
   );
 }
 
-function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: number }[]) => void }) {
+/** Name, type, provider and, for investments, the amount paid in. */
+function EditDetails({ a, onChange }: { a: Account; onChange: Change<Account> }) {
+  const [errs, setErrs] = useState<Errs>({});
+  const { note, setNote, run } = useSave();
+  const paid = paidIn(a);
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const name = String(f.get('ename') ?? '').trim(), kind = f.get('ekind') as Kind, provider = String(f.get('eprovider') ?? '').trim();
+    const ps = String(f.get('epaid') ?? '').trim(), pi = ps ? parseMoney(ps) : undefined;
+    const er: Errs = {};
+    if (!name) er.ename = 'Enter a name for the account';
+    if (pi === null || (pi !== undefined && pi < 0)) er.epaid = 'Enter the amount in pounds, like 5000, or leave it empty';
+    setErrs(er);
+    if (Object.keys(er).length) { setNote(null); return; }
+    void run(() => onChange((x) => {
+      const y: Account = { ...x, name, kind, provider, detailsAt: today() };
+      if (a.kind !== 'invest') return y;
+      delete y.paidIn;
+      if (pi !== undefined && pi !== null) y.paidIn = pi;
+      else if (y.holdings) { y.holdings = { ...y.holdings }; delete y.holdings.contributions; }
+      return y;
+    }), 'Account details saved');
+  };
+  return (
+    <details className="kit-expandable">
+      <summary>{copy.editTitle}</summary>
+      <form onSubmit={submit} noValidate>
+        <ErrorSummary errs={errs} />
+        <Field id="ename" label="Account name" error={errs.ename}>
+          <input id="ename" name="ename" defaultValue={a.name} autoComplete="off" aria-describedby={describedBy('ename', false, errs.ename)} aria-invalid={!!errs.ename} />
+        </Field>
+        <Field id="ekind" label="Type of account">
+          <select id="ekind" name="ekind" defaultValue={a.kind}>{KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select>
+        </Field>
+        <Field id="eprovider" label="Provider (optional)">
+          <input id="eprovider" name="eprovider" defaultValue={a.provider} autoComplete="off" />
+        </Field>
+        {a.kind === 'invest' && (
+          <Field id="epaid" label="Total you have paid in, in pounds (optional)" hint={copy.paidHint} error={errs.epaid}>
+            <input id="epaid" name="epaid" inputMode="decimal" className="short" defaultValue={paid === undefined ? '' : (paid / 100).toFixed(2)} aria-describedby={describedBy('epaid', true, errs.epaid)} aria-invalid={!!errs.epaid} />
+          </Field>
+        )}
+        <button className="kit-btn" type="submit">Save details</button>
+        <div className="gap"><SaveNote note={note} /></div>
+      </form>
+    </details>
+  );
+}
+
+function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: number }[]) => Promise<boolean> }) {
+  const { note, run } = useSave();
   const [g, setG] = useState<Guess | null>(null);
   const [cols, setCols] = useState<[number, number]>([-1, -1]);
   const [err, setErr] = useState('');
@@ -314,7 +374,8 @@ function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: num
     if (!r) { setG(null); setErr(copy.importNone); return; }
     setErr(''); setG(r); setCols([r.dateCol, r.valueCol]);
   };
-  const pts = g && cols[0] >= 0 && cols[1] >= 0 ? extract(g, cols[0], cols[1]) : [];
+  const { points: pts, skipped } = g && cols[0] >= 0 && cols[1] >= 0 ? readRows(g, cols[0], cols[1], today()) : { points: [], skipped: 0 };
+  const chosen = cols[0] >= 0 && cols[1] >= 0;
   const sel = (i: 0 | 1, label: string) => g && (
     <Field id={`col${i}`} label={label}>
       <select id={`col${i}`} value={cols[i]} onChange={(e) => setCols((c) => (i ? [c[0], +e.target.value] : [+e.target.value, c[1]]))}>
@@ -328,22 +389,29 @@ function Import({ a, onImport }: { a: Account; onImport: (p: { d: string; p: num
       <p className="lead">{copy.importBody}</p>
       <p>Adding to <strong>{a.name}</strong>. Balances on the same date are replaced.</p>
       <Field id="file" label="CSV file" error={err}>
-        <input id="file" type="file" accept=".csv,text/csv" onChange={(e) => void pick(e.target.files?.[0])} aria-describedby={err ? 'file-err' : undefined} />
+        <input id="file" type="file" accept=".csv,text/csv" onChange={(e) => void pick(e.target.files?.[0])} onClick={(e) => { e.currentTarget.value = ''; }} aria-describedby={err ? 'file-err' : undefined} />
       </Field>
+      {g && !chosen && <p><strong>{copy.importPick}</strong></p>}
       {sel(0, 'Column with the date')}
       {sel(1, 'Column with the balance')}
-      {g && (pts.length
+      {g && cols[1] >= 0 && looksLikeAmounts(g.header[cols[1]]) && <p className="kit-warning">{copy.importAmounts}</p>}
+      {g && chosen && (pts.length
         ? <>
-            <p>Found {pts.length} {pts.length === 1 ? 'balance' : 'balances'}, from {fmtDate(pts[0].d)} ({fmt(pts[0].p)}) to {fmtDate(pts[pts.length - 1].d)} ({fmt(pts[pts.length - 1].p)})</p>
-            <button className="kit-btn kit-primary" type="button" onClick={() => onImport(pts)}>Import {pts.length} {pts.length === 1 ? 'balance' : 'balances'}</button>
+            <p>Found {pts.length} {pts.length === 1 ? 'balance' : 'balances'}, from {fmtDate(pts[0].d)} to {fmtDate(pts[pts.length - 1].d)}.{skipped > 0 && ` ${copy.importSkipped(skipped)}`} {copy.importCheck}</p>
+            <table className="gap">
+              <thead><tr><th scope="col" className="num">Date</th><th scope="col" className="num">Balance</th></tr></thead>
+              <tbody>{[...pts].reverse().slice(0, 5).map((x) => <tr key={x.d}><td className="num">{fmtDate(x.d)}</td><td className="num">{fmt(x.p)}</td></tr>)}</tbody>
+            </table>
+            <button className="kit-btn kit-primary gap" type="button" onClick={() => void run(() => onImport(pts), 'Balances saved').then((ok) => { if (ok) go(`account-${a.id}`); })}>Import {pts.length} {pts.length === 1 ? 'balance' : 'balances'}</button>
+            <div className="gap"><SaveNote note={note} /></div>
           </>
         : <Msg kind="error">{copy.importNone}</Msg>)}
     </>
   );
 }
 
-function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void }) {
-  const [msg, setMsg] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => Promise<boolean> }) {
+  const { note: msg, setNote: setMsg, run } = useSave();
   const download = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
     const link = document.createElement('a');
@@ -352,11 +420,11 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
   };
   const restore = async (file?: File) => {
     if (!file) return;
-    try {
-      const d = JSON.parse(await file.text());
-      if (!isData(d)) throw new Error();
-      onRestore(d); setMsg({ kind: 'success', text: copy.restoreDone });
-    } catch { setMsg({ kind: 'error', text: copy.restoreBad }); }
+    let d: unknown;
+    try { d = JSON.parse(await file.text()); } catch { d = null; }
+    if (!isData(d)) { setMsg({ kind: 'error', text: copy.restoreBad }); return; }
+    const good = d;
+    await run(() => onRestore(good), copy.restoreDone);
   };
   return (
     <>
@@ -367,11 +435,14 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => void 
       <h2>{data.accounts.length ? 'Restore' : copy.loadTitle}</h2>
       <p>{data.accounts.length ? copy.restoreHint : copy.loadHint}</p>
       <Field id="restore" label="Backup file">
-        <input id="restore" type="file" accept=".json,application/json" onChange={(e) => void restore(e.target.files?.[0])} />
+        <input id="restore" type="file" accept=".json,application/json" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ''; }} />
       </Field>
     </>
   );
 }
+
+/** True when a column heading sounds like payments going in and out, not the balance afterwards. */
+const looksLikeAmounts = (h = '') => /amount|paid|debit|credit|money (in|out)/i.test(h) && !/balance/i.test(h);
 
 const gainText = (g?: number) => (g === undefined ? '' : `${g >= 0 ? 'up' : 'down'} ${fmt(Math.abs(g))}`);
 
@@ -445,25 +516,26 @@ function Funds({ accounts }: { accounts: Account[] }) {
   );
 }
 
-function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => void }) {
+function HoldingsPanel({ a, onChange }: { a: Account; onChange: Change<Account> }) {
   const h = a.holdings;
   const [errs, setErrs] = useState<Errs>({});
-  const [done, setDone] = useState('');
-  const save = (holdings: Holdings) => onChange({ ...a, holdings });
+  const { note, setNote, run } = useSave();
+  const save = (f: (h: Holdings | undefined) => Holdings) => onChange((x) => ({ ...x, holdings: f(x.holdings) }));
+  const without = (h: Holdings | undefined, t: string): Holdings => ({ d: today(), cash: 0, ...h, items: (h?.items ?? []).filter((x) => x.ticker !== t) });
+  const remove = (i: Holding) => void run(() => save((h) => without(h, i.ticker)), `${fundLabel(i.ticker, i.name)} removed`, () => save((h) => setHolding(h, i, h?.d ?? today())));
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const ticker = String(f.get('ticker') ?? '').trim().toUpperCase(), name = String(f.get('fund') ?? '').trim();
     const p = parseMoney(String(f.get('fvalue') ?? '')), gs = String(f.get('fgain') ?? '').trim(), gain = gs ? parseMoney(gs) : undefined;
     const er: Errs = {};
-    if (!ticker) er.ticker = 'Enter the fund’s ticker, like XMWX';
+    if (!ticker) er.ticker = 'Enter the fund code, like XMWX';
     if (p === null) er.fvalue = 'Enter the value in pounds, like 1250.50';
     if (gain === null) er.fgain = 'Enter the gain in pounds, like 120 or -45.50, or leave it empty';
     setErrs(er);
-    if (Object.keys(er).length) { setDone(''); return; }
-    save(setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}) }, today()));
-    setDone(`${name || ticker} saved at ${fmt(p!)}`);
-    e.currentTarget.reset();
+    if (Object.keys(er).length) { setNote(null); return; }
+    const form = e.currentTarget;
+    void run(() => save((h) => setHolding(h, { ticker, name: name || ticker, p: p!, ...(gain !== undefined ? { gain: gain! } : {}), updatedAt: today() }, today())), `${name || ticker} saved at ${fmt(p!)}`).then((ok) => { if (ok) form.reset(); });
   };
   const sum = (h?.items ?? []).reduce((x, i) => x + i.p, 0) + (h?.cash ?? 0);
   const order = (h?.items ?? []).map((i) => i.ticker).sort();
@@ -475,10 +547,11 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
       {h && h.items.length > 0 ? (
         <>
           <p>As of {fmtDate(h.d)}. Funds and cash add up to {fmt(sum)}.</p>
+          <p className="kit-hint">{copy.updatedHint}</p>
           <div className="panel"><SegBar label={`${a.name} holdings`} legend={false} parts={hparts} /></div>
           <div className="holdings-wrap">
             <table className="stack">
-              <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
+              <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Value</th><th scope="col" className="num">Gain</th><th scope="col" className="num">Share</th><th scope="col">{copy.updatedCol}</th><th scope="col"><span className="kit-sr-only">Action</span></th></tr></thead>
               <tbody>
                 {h.items.map((i) => (
                   <tr key={i.ticker}>
@@ -486,23 +559,24 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
                     <td data-l="Value" className="num">{fmt(i.p)}</td>
                     <td data-l="Gain" className="num">{gainText(i.gain)}</td>
                     <td data-l="Share" className="num">{Math.round((i.p / (sum || 1)) * 100)}%</td>
-                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => { save({ ...h, items: h.items.filter((x) => x.ticker !== i.ticker) }); setDone(`${fundLabel(i.ticker, i.name)} removed`); }}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
+                    <td data-l={copy.updatedCol} className="when"><span>{i.updatedAt ? fmtDate(i.updatedAt) : 'Not recorded'}{i.priceAt && <span className="close">{copy.marketClose} {fmtDay(i.priceAt)}</span>}</span></td>
+                    <td data-l=""><button type="button" className="kit-link-btn" onClick={() => remove(i)}>Remove<span className="kit-sr-only"> {fundLabel(i.ticker, i.name)}</span></button></td>
                   </tr>
                 ))}
-                <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /></tr>
+                <tr><td data-l="Fund" className="fund">{h.cash > 0 && <Swatch color="#6b7280" />}Cash</td><td data-l="Value" className="num">{fmt(h.cash)}</td><td /><td data-l="Share" className="num">{Math.round((h.cash / (sum || 1)) * 100)}%</td><td /><td /></tr>
               </tbody>
             </table>
           </div>
-          {h.contributions !== undefined && <p>Paid in: {fmt(h.contributions)}</p>}
+          {paidIn(a) !== undefined && <p>Paid in: {fmt(paidIn(a)!)}</p>}
         </>
       ) : <p>{copy.holdingsEmpty}</p>}
-      {done && <Msg kind="success">{done}</Msg>}
+      <SaveNote note={note} />
       <details className="kit-expandable">
         <summary>Add or update a fund</summary>
         <form onSubmit={submit} noValidate>
           <ErrorSummary errs={errs} />
-          <p>A fund with the same ticker is replaced.</p>
-          <Field id="ticker" label="Ticker" hint="For example XMWX" error={errs.ticker}>
+          <p>{copy.fundReplace}</p>
+          <Field id="ticker" label="Fund code" hint={copy.fundCodeHint} error={errs.ticker}>
             <input id="ticker" name="ticker" autoComplete="off" className="short" aria-describedby={describedBy('ticker', true, errs.ticker)} aria-invalid={!!errs.ticker} />
           </Field>
           <Field id="fund" label="Fund name (optional)">
@@ -521,9 +595,9 @@ function HoldingsPanel({ a, onChange }: { a: Account; onChange: (a: Account) => 
   );
 }
 
-function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChange: (m: Monthly) => void }) {
+function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChange: Change<Monthly> }) {
   const [errs, setErrs] = useState<Errs>({});
-  const [done, setDone] = useState('');
+  const { note, setNote, run } = useSave();
   const inc = sumLines(m.income), out = sumLines(m.bills), left = inc - out - card;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -534,12 +608,15 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
     if (!name) er.lname = 'Enter a name, like Rent or Bills';
     if (p === null || p < 0) er.lamount = 'Enter the amount each month in pounds, like 600';
     setErrs(er);
-    if (Object.keys(er).length) { setDone(''); return; }
-    onChange({ ...m, [type!]: [...m[type!], { id: newId(), name, p: p! }] });
-    setDone(`${name} saved at ${fmt(p!)} a month`);
-    e.currentTarget.reset();
+    if (Object.keys(er).length) { setNote(null); return; }
+    const form = e.currentTarget;
+    void run(() => onChange((m) => ({ ...m, [type!]: [...m[type!], { id: newId(), name, p: p! }] })), `${name} saved at ${fmt(p!)} a month`).then((ok) => { if (ok) form.reset(); });
   };
-  const remove = (type: 'income' | 'bills', l: Line) => { onChange({ ...m, [type]: m[type].filter((x) => x.id !== l.id) }); setDone(`${l.name} removed`); };
+  const remove = (type: 'income' | 'bills', l: Line) => {
+    const at = m[type].findIndex((x) => x.id === l.id);
+    void run(() => onChange((m) => ({ ...m, [type]: m[type].filter((x) => x.id !== l.id) })), `${l.name} removed`,
+      () => onChange((m) => ({ ...m, [type]: [...m[type].slice(0, at), l, ...m[type].slice(at)] })));
+  };
   const list = (type: 'income' | 'bills', title: string) => m[type].length > 0 && (
     <div>
       <h3>{title}</h3>
@@ -555,7 +632,16 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
   return (
     <section aria-labelledby="month">
       <h2 id="month">{copy.monthlyTitle}</h2>
+      {has ? (
+        <ul className="month-figs">
+          <li><span>Money in</span><strong>{fmt(inc)}</strong></li>
+          <li><span>Bills</span><strong>{fmt(out)}</strong></li>
+          {card > 0 && <li><span>{copy.spendAverage}</span><strong>{fmt(card)}</strong><span className="kit-hint">{copy.spendAverageHint}</span></li>}
+          <li><span>Left over</span><strong>{left < 0 ? `minus ${fmt(-left)}` : fmt(left)}</strong></li>
+        </ul>
+      ) : <p>{copy.monthlyEmpty}</p>}
       {has && (
+        <details className="kit-expandable"><summary>{copy.monthlyChart}</summary>
         <div className="panel">
           <Takeaway title={left >= 0 ? `You keep ${fmt0(left)} a month, ${Math.round((left / (inc || 1)) * 100)}p of every £1 that comes in` : `Bills and card spending are ${fmt0(-left)} a month more than comes in`}
             sub="Money in against bills and average card spending, £ a month" />
@@ -574,16 +660,9 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
             {card > 0 && <li><Swatch color={OTHER} /><span className="legend-name">{copy.spendAverage}</span><span className="legend-val">{fmt(card)}</span></li>}
           </ul>
         </div>
+        </details>
       )}
-      {has ? (
-        <ul className="month-figs">
-          <li><span>Money in</span><strong>{fmt(inc)}</strong></li>
-          <li><span>Bills</span><strong>{fmt(out)}</strong></li>
-          {card > 0 && <li><span>{copy.spendAverage}</span><strong>{fmt(card)}</strong><span className="kit-hint">{copy.spendAverageHint}</span></li>}
-          <li><span>Left over</span><strong>{left < 0 ? `minus ${fmt(-left)}` : fmt(left)}</strong></li>
-        </ul>
-      ) : <p>{copy.monthlyEmpty}</p>}
-      {done && <Msg kind="success">{done}</Msg>}
+      <SaveNote note={note} />
       <details className="kit-expandable">
         <summary>{has ? 'Change monthly figures' : 'Add monthly figures'}</summary>
         <div className="month-lists">{list('income', 'Money in')}{list('bills', 'Bills')}</div>
@@ -604,27 +683,6 @@ function MonthlyPanel({ m, card, onChange }: { m: Monthly; card: number; onChang
           <button className="kit-btn" type="submit">Save figure</button>
         </form>
       </details>
-    </section>
-  );
-}
-
-/** Card spending as one bar per month on a shared scale, split by category with fixed colours. */
-function SpendingPanel({ sp }: { sp: Spend[] }) {
-  const cats = spendCats(sp), months = spendByMonth(sp);
-  const totals = cats.map((cat) => ({ key: cat, label: cat, value: Math.max(0, sp.filter((x) => x.cat === cat).reduce((s, x) => s + x.p, 0)) }));
-  return (
-    <section aria-labelledby="spend">
-      <h2 id="spend">{copy.spendTitle}</h2>
-      <div className="panel">
-        {(() => { const t = [...totals].sort((a, b) => b.value - a.value)[0]; return t
-          ? <Takeaway title={`${t.label} is your biggest card spend, ${fmt0(t.value)} so far`} sub={copy.spendBody} /> : null; })()}
-        <CompareRows rows={months.map((mo) => ({ label: fmtMonth(mo.m), parts: colourParts(cats, mo.cats.map((c) => ({ key: c.cat, label: c.cat, value: c.p }))) }))} />
-        <ul className="legend">
-          {colourParts(cats, totals).map((p) => (
-            <li key={p.key}><Swatch color={p.color} /><span className="legend-name">{p.label}</span><span className="legend-val">{fmt(p.value)}</span></li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

@@ -7,7 +7,7 @@
 .pl-when { display: flex; flex-direction: column; }
 .pl-overdue { border-left: 8px solid var(--kit-error); }
 .pl-check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
-.pl-check input { width: 28px; height: 28px; flex: none; margin: 0; }
+.pl-check input { width: 44px; height: 44px; flex: none; margin: 0; }
 .pl-check label { margin: 0 !important; }
 .pl-edit { margin: 24px 0; }
 .pl-edit summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--kit-accent); text-decoration: underline; font-weight: 600; }

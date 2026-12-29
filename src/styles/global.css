@@ -1,7 +1,12 @@
+/* Fonts are served from this site, not Google, so visitors' IP addresses are not sent to Google. */
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/600.css';
 :root{--nav-h:5rem;--ink:#0a1226;--ink2:#111b35;--bone:#e9e3d6;--ash:#bdb6aa;--accent:#d0b377;--line:#243055;--edge:#7f8aa6;
 --display:'Cormorant Garamond',Garamond,Georgia,serif;--body:'Montserrat',Verdana,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + .5rem);background:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:300 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
+body{margin:0;background:radial-gradient(ellipse 120% 900px at 50% 0,#12203f 0%,var(--ink) 70%) no-repeat,var(--ink);color:var(--bone);font:400 1.15rem/1.8 var(--body);letter-spacing:.02em;word-spacing:.1em}
 .card p,.entry p,.narrow p,.feature p{max-width:65ch;margin-bottom:1.2em}
 /* Link underline (PLAYBOOK section 7): drawn as a 1px background line under 0.2em padding, so it clears descenders (g, j, p, q, y). */
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-skip-ink:auto}a:hover{color:var(--bone);text-decoration-thickness:3px}
@@ -13,7 +18,7 @@ em,i,cite,address,dfn,var{font-style:normal}em,strong{font-weight:600}
 .nav nav{display:flex;gap:.4rem 1rem;flex-wrap:nowrap;min-width:0;overflow-x:auto;padding:6px 6px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}.nav nav a{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;color:var(--ash);font-size:1rem;letter-spacing:.03em;}
 .nav nav a:hover{color:var(--bone);text-decoration-thickness:3px}
 .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem clamp(1.25rem,5vw,4rem)}
-.moon{width:72px;color:var(--bone);opacity:.85;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(233,227,214,.25))}
+.moon{width:120px;height:auto;color:var(--bone);opacity:.85;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(233,227,214,.25))}
 .eyebrow{letter-spacing:.04em;font-size:1rem;color:var(--accent);margin:0}
 h1{font:400 clamp(3rem,9vw,6rem)/1.1 var(--display);margin:.6rem 0 1.2rem}
 .lede{max-width:38rem;font-size:1.4rem;color:var(--ash)}
@@ -33,7 +38,9 @@ h3{font:500 1.8rem/1.3 var(--display);margin:.2rem 0 .6rem}
 .card p,.entry p{margin:0 0 1.2em}
 .list{column-width:24rem;column-gap:1.5rem}
 .entry{break-inside:avoid;margin:0 0 1.5rem}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem;align-items:start}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));grid-auto-rows:8px;column-gap:1.5rem;align-items:start}
+.gallery figure{margin:0;grid-row-end:span var(--span,40);grid-column:auto}
+@media (min-width:40rem){.gallery figure.featured{grid-column:span 2}}
 figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#0e1730}.frame{aspect-ratio:4/5;width:100%;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#0e1730 0 12px,#111b35 12px 24px)}
 .frame{display:grid;place-items:center;color:var(--line);font-size:2rem}
 figcaption{display:flex;flex-direction:column;padding-top:.6rem}figcaption span{color:var(--ash);font-size:1rem}
@@ -92,7 +99,7 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .pf-shot{max-width:28rem}
 
 .menubtn{display:none;align-items:center;gap:.6rem;min-height:48px;padding:0 1rem;border:2px solid var(--accent);border-radius:.4rem;background:transparent;color:var(--bone);font:400 1.1rem var(--body,inherit);cursor:pointer}.menubtn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.5}.menubtn .cross{display:none}.menubtn[aria-expanded=true] .bars{display:none}.menubtn[aria-expanded=true] .cross{display:inline}
-@media (max-width:40rem){.js .menubtn{display:inline-flex}.js .nav nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;overflow:visible;background:var(--ink);border-bottom:1px solid var(--line);padding:.5rem clamp(1rem,5vw,4rem) 1rem}.js .nav nav.open{display:flex}.js .nav nav a{min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}}
+@media (max-width:60rem){.js .menubtn{display:inline-flex}.js .nav nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;overflow:visible;background:var(--ink);border-bottom:1px solid var(--line);padding:.5rem clamp(1rem,5vw,4rem) 1rem}.js .nav nav.open{display:flex}.js .nav nav a{min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}}
 
 /* Home: Sports Massage intro spacing */
 .sm-home{margin-top:3.5rem}.sm-home h3{margin:0 0 .6rem}.sm-home p{margin:0 0 1.5rem}.sm-home img{display:block;max-width:14rem;height:auto}

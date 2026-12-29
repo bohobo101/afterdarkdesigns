@@ -44,6 +44,13 @@ describe('insights', () => {
     expect(get('one-fund-XMWX')).toBeTruthy();
     expect(get('us-share')!.headline).toContain('21%');
   });
+  it('shows the same total profit as the overview, whichever field holds the amount paid in', () => {
+    const data: Data = { ...sample, accounts: sample.accounts.map((a) => (a.id === 'gen' ? { ...a, paidIn: 600000 } : a)) };
+    const g = insights(data, '2026-12-12').find((x) => x.id === 'gains')!;
+    expect(g.facts).toHaveLength(2);
+    expect(g.headline).toContain('£1,000 up');
+    expect(g.facts[1].value).toContain('down');
+  });
   it('matches keep names in part, ignoring case', () => {
     expect(isKept(['audible'], 'Audible yearly')).toBe(true);
     expect(isKept(['Going out'], 'Golden Lion', 'Going out')).toBe(true);

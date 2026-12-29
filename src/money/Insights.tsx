@@ -4,12 +4,14 @@ import { insights, summary, type Area, type Insight } from './insights';
 import { CompareRows, SERIES, Swatch } from './Viz';
 import { fmt, sumLines, spendAverage, today, type Data, type Prefs } from './money';
 import { parseMoney } from './csv';
+import { SaveNote, useSave } from './save';
 import './insights.css';
 
 const AREAS: Area[] = ['saving', 'spending', 'investing'];
 
 /** Insights page (/money#insights): rule-based insights from the saved figures, each with its numbers and an optional suggestion. */
-export function Insights({ data, onPrefs }: { data: Data; onPrefs: (p: Prefs) => void }) {
+export function Insights({ data, onPrefs }: { data: Data; onPrefs: (p: Prefs) => Promise<boolean> }) {
+  const cards = useSave();
   if (!data.accounts.length) return <p className="lead">{c.empty}</p>;
   const prefs = data.prefs ?? {};
   const hidden = new Set(prefs.hidden ?? []);
@@ -37,14 +39,15 @@ export function Insights({ data, onPrefs }: { data: Data; onPrefs: (p: Prefs) =>
             <h2 id={`in-${area}`}>{c.areas[area]}</h2>
             {area === 'saving' && <MoneyBar data={data} />}
             <ul className="in-list">
-              {list.map((i) => <Card key={i.id} i={i} onHide={() => setPrefs({ hidden: [...hidden, i.id] })} />)}
+              {list.map((i) => <Card key={i.id} i={i} onHide={() => void cards.run(() => setPrefs({ hidden: [...hidden, i.id] }), c.hideDone(i.title))} />)}
             </ul>
           </section>
         );
       })}
+      <SaveNote note={cards.note} />
       {!shown.some((i) => i.tip) && <p>{c.noTips}</p>}
       {nHidden > 0 && (
-        <p className="in-hidden">{c.hidden(nHidden)} <button type="button" className="kit-link-btn" onClick={() => setPrefs({ hidden: [] })}>{c.unhide}</button></p>
+        <p className="in-hidden">{c.hidden(nHidden)} <button type="button" className="kit-link-btn" onClick={() => void cards.run(() => setPrefs({ hidden: [] }), c.unhideDone)}>{c.unhide}</button></p>
       )}
       <Settings prefs={prefs} onSave={setPrefs} />
     </>
@@ -103,17 +106,19 @@ function MoneyBar({ data }: { data: Data }) {
   );
 }
 
-function Settings({ prefs, onSave }: { prefs: Prefs; onSave: (p: Prefs) => void }) {
+function Settings({ prefs, onSave }: { prefs: Prefs; onSave: (p: Prefs) => Promise<boolean> }) {
   const [errs, setErrs] = useState<Record<string, string>>({});
-  const [done, setDone] = useState('');
+  const { note, setNote, run } = useSave();
+  const list = useSave();
   const keep = prefs.keep ?? [];
   const add = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const v = String(new FormData(e.currentTarget).get('keep') ?? '').trim();
     if (!v) { setErrs({ keep: c.keepErr }); return; }
     setErrs({});
-    if (!keep.some((k) => k.toLowerCase() === v.toLowerCase())) onSave({ keep: [...keep, v] });
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    if (keep.some((k) => k.toLowerCase() === v.toLowerCase())) { form.reset(); return; }
+    void list.run(() => onSave({ keep: [...keep, v] }), c.keepAdded(v)).then((ok) => { if (ok) form.reset(); });
   };
   const save = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -124,9 +129,8 @@ function Settings({ prefs, onSave }: { prefs: Prefs; onSave: (p: Prefs) => void 
     if (months !== undefined && !(Number.isFinite(months) && months >= 0 && months <= 240)) er.cashMonths = c.cashMonthsErr;
     if (isa === null) er.isaUsed = c.isaUsedErr;
     setErrs(er);
-    if (Object.keys(er).length) { setDone(''); return; }
-    onSave({ cashMonths: months, isaUsed: isa ?? undefined });
-    setDone(c.saved);
+    if (Object.keys(er).length) { setNote(null); return; }
+    void run(() => onSave({ cashMonths: months, isaUsed: isa ?? undefined }), c.saved);
   };
   return (
     <section aria-labelledby="in-set" className="in-settings">
@@ -137,10 +141,11 @@ function Settings({ prefs, onSave }: { prefs: Prefs; onSave: (p: Prefs) => void 
         <ul className="lines">
           {keep.map((k) => (
             <li key={k}><span>{k}</span>
-              <button type="button" className="kit-link-btn" aria-label={c.keepRemove(k)} onClick={() => onSave({ keep: keep.filter((x) => x !== k) })}>Remove</button></li>
+              <button type="button" className="kit-link-btn" aria-label={c.keepRemove(k)} onClick={() => void list.run(() => onSave({ keep: keep.filter((x) => x !== k) }), c.keepRemoved(k))}>Remove</button></li>
           ))}
         </ul>
       ) : <p>{c.keepNone}</p>}
+      <SaveNote note={list.note} />
       <form onSubmit={add} noValidate className="kit-row in-keep">
         <div className="kit-field">
           <label htmlFor="keep">{c.keepLabel}</label>
@@ -152,7 +157,7 @@ function Settings({ prefs, onSave }: { prefs: Prefs; onSave: (p: Prefs) => void 
       </form>
 
       <form onSubmit={save} noValidate className="kit-card">
-        {done && <div className="kit-message kit-message-success" role="status"><p><strong>Done: </strong>{done}</p></div>}
+        <SaveNote note={note} />
         <div className="kit-field">
           <label htmlFor="cashMonths">{c.cashMonthsLabel}</label>
           <p className="kit-hint" id="cm-hint">{c.cashMonthsHint}</p>
