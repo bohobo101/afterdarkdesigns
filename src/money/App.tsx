@@ -5,6 +5,8 @@ import { Markets } from './Markets';
 import { mcopy } from './market-copy';
 import { Insights } from './Insights';
 import { icopy } from './insights-copy';
+import { Plan } from './Plan';
+import { pcopy } from './plan-copy';
 import { fundLabel, fundName } from './funds';
 import { Review } from './Review';
 import { rcopy } from './review-copy';
@@ -19,7 +21,7 @@ import {
   today, total, touch, fmtDay, paidIn, spendAverage, type Account, type Change, type Data, type Holding, type Holdings, type Kind, type Line, type Monthly, type Spend, profits
 } from './money';
 
-type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'review' } | { view: 'profit' } | { view: 'spending' };
+type Route = { view: 'home' } | { view: 'add' } | { view: 'account' | 'import'; id: string } | { view: 'backup' } | { view: 'markets' } | { view: 'insights' } | { view: 'review' } | { view: 'plan' } | { view: 'profit' } | { view: 'spending' };
 const parse = (h: string): Route => {
   const m = h.replace(/^#/, '').match(/^(account|import)-(.+)$/);
   if (m) return { view: m[1] as 'account' | 'import', id: m[2] };
@@ -27,6 +29,7 @@ const parse = (h: string): Route => {
   if (h === '#backup') return { view: 'backup' };
   if (h === '#markets') return { view: 'markets' };
   if (h === '#insights') return { view: 'insights' };
+  if (h === '#plan') return { view: 'plan' };
   if (h === '#profit') return { view: 'profit' };
   if (h === '#spending') return { view: 'spending' };
   if (h === '#review') return { view: 'review' };
@@ -71,6 +74,7 @@ export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: 
   if (route.view === 'add') { title = 'Add an account'; body = <AddAccount onAdd={(a) => update({ ...data, accounts: [...data.accounts, a] })} />; }
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
+  else if (route.view === 'plan') { title = pcopy.title; body = <Plan data={data} onPlan={(f) => change((d) => ({ ...d, plan: f(d.plan ?? {}) }))} />; }
   else if (route.view === 'profit') { title = copy.profitLink; body = <><ProfitPanel accounts={data.accounts} /><Funds accounts={data.accounts} /></>; }
   else if (route.view === 'spending') { title = copy.spendLink; body = <Spending sp={data.spending ?? []} onChange={(f) => change((d) => ({ ...d, spending: f(d.spending ?? []) }))} />; }
   else if (route.view === 'review') { title = rcopy.title; body = <Review uid={uid} />; }
@@ -121,6 +125,7 @@ function Overview({ accounts, monthly, spending, onMonthly }: { accounts: Accoun
     ...(made.length || allHoldings(accounts).length ? [{ href: '#profit', link: copy.profitLink, hint: made.length ? copy.profitHeadline(fmt0(Math.abs(gain)), gain >= 0) : copy.fundsHint }] : []),
     ...(accounts.some((a) => a.kind === 'invest') ? [{ href: '#markets', link: mcopy.link, hint: mcopy.linkHint }] : []),
     { href: '#spending', link: copy.spendLink, hint: copy.spendLinkHint },
+    { href: '#plan', link: pcopy.link, hint: pcopy.linkHint },
     { href: '#insights', link: icopy.link, hint: icopy.linkHint },
     { href: '#review', link: rcopy.link, hint: rcopy.linkHint },
   ];
@@ -419,7 +424,7 @@ function Backup({ data, onRestore }: { data: Data; onRestore: (d: Data) => Promi
     try { d = JSON.parse(await file.text()); } catch { d = null; }
     if (!isData(d)) { setMsg({ kind: 'error', text: copy.restoreBad }); return; }
     const good = d;
-    await run(() => onRestore(good), 'plan' in good ? `${copy.restoreDone} ${copy.restorePlan}` : copy.restoreDone);
+    await run(() => onRestore(good), copy.restoreDone);
   };
   return (
     <>

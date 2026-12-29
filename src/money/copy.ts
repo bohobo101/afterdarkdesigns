@@ -42,7 +42,6 @@ export const copy = {
   backupTitle: 'Back up or restore',
   backupBody: 'Everything is saved to your Google account, so it shows on any device you sign in on. Download a backup now and then to keep your own copy.',
   restoreDone: 'All loaded, and looking good. Your figures are saved to your Google sign-in, so they’ll be here next time.',
-  restorePlan: 'This file also has a house plan and to-dos. This page can’t show or save them yet, so keep the file safe.',
   restoreHint: 'New accounts and card payments in the file are added. If a figure is in both places, the newer one is kept. Nothing you have now is deleted.',
   restoreBad: 'That file is not a backup from this app. Choose a file that ends in .json',
   deleteWarn: 'This deletes the account and its balances everywhere you sign in. You can’t undo it.',
