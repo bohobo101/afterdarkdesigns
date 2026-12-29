@@ -3,5 +3,5 @@ title: The Little Prince
 medium: Acrylics
 image: /art/the-little-prince.jpg
 alt: Acrylic painting of the little boy and fox sitting on the moon from The Little Prince.
-order: 1.5
+order: 2
 ---
