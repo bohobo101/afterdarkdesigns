@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FORECASTS, TRACK, blend, type Forecast } from './forecasts';
 import { fundLabel, fundName } from './funds';
+import { ExtLink } from './form';
 import { fmtDate } from './money';
 import { pct, type Instrument, type Weight } from './market';
 
@@ -37,12 +38,12 @@ export function Forecasts({ funds, ws }: { funds: Instrument[]; ws: Weight[] }) 
         <li>
           <span className="mk-tile-label">Share price targets</span>
           <strong>Hit {Math.round(TRACK.targetsMet * 100)} times in 100</strong>
-          <span>After a year, analysts’ price targets were reached only 38% of the time, and missed by 45% on average. <a href={TRACK.targetsUrl} target="_blank" rel="noopener noreferrer">The study<span className="kit-sr-only"> (opens in a new tab)</span></a></span>
+          <span>After a year, analysts’ price targets were reached only 38% of the time, and missed by 45% on average. <ExtLink href={TRACK.targetsUrl}>The study</ExtLink></span>
         </li>
         <li>
           <span className="mk-tile-label">10-year forecasts</span>
           <strong>Off by about 4% a year</strong>
-          <span>Fund managers’ 10-year share forecasts made in 2013 missed by about 4 percentage points a year. No manager was reliably the most accurate. <a href={TRACK.longrunUrl} target="_blank" rel="noopener noreferrer">The study<span className="kit-sr-only"> (opens in a new tab)</span></a></span>
+          <span>Fund managers’ 10-year share forecasts made in 2013 missed by about 4 percentage points a year. No manager was reliably the most accurate. <ExtLink href={TRACK.longrunUrl}>The study</ExtLink></span>
         </li>
       </ul>
       <p>Because no single forecaster has a better record, this uses the middle forecast of many where it can.</p>
@@ -81,7 +82,7 @@ function Table({ rows, named, head }: { rows: Forecast[]; named: (t: string) => 
           <thead><tr><th scope="col">Fund</th><th scope="col" className="num">Lowest</th><th scope="col" className="num">Middle</th><th scope="col" className="num">Highest</th><th scope="col">Source</th></tr></thead>
           <tbody>{rows.map((f) => (
             <tr key={f.ticker}><td>{fundLabel(f.ticker, named(f.ticker))}</td><td className="num">{pc(f.lo)}</td><td className="num">{pc(f.mid)}</td><td className="num">{pc(f.hi)}</td>
-              <td><a href={f.url} target="_blank" rel="noopener noreferrer">{f.who}, {fmtDate(f.date)}<span className="kit-sr-only"> (opens in a new tab)</span></a></td></tr>
+              <td><ExtLink href={f.url}>{f.who}, {fmtDate(f.date)}</ExtLink></td></tr>
           ))}</tbody>
         </table>
       </div>

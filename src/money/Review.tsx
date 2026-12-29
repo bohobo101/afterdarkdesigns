@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { driveToken } from './firebase';
+import { ExtLink } from './form';
 import { rcopy } from './review-copy';
 import { fetchReview, safeLink, type Review as R, type View } from './review';
 import './review.css';
@@ -54,7 +55,7 @@ function Card({ title, note, show, children }: { title: string; note?: string; s
   return <section className="kit-card"><h2>{title}</h2>{note && <p>{note}</p>}{children}</section>;
 }
 const Text = ({ text, link }: { text: string; link?: string }) =>
-  safeLink(link) ? <a href={safeLink(link)} target="_blank" rel="noopener">{text}</a> : <strong>{text}</strong>;
+  safeLink(link) ? <ExtLink href={safeLink(link)!}>{text}</ExtLink> : <strong>{text}</strong>;
 
 export function Body({ data }: { data: R }) {
   const [view, setView] = useState<View>('week');
@@ -84,7 +85,7 @@ export function Body({ data }: { data: R }) {
       {simple('Wins', 'win')}
       {simple('Losses', 'loss')}
       <Card title="Where to put your time, and how to improve" show={!!b.feedback?.length}><List rows={b.feedback ?? []}>{(f) => <><strong>{f.title}</strong><span>{f.text}</span></>}</List></Card>
-      {w && <Card title="Therapy, Health and DIET" note={`Last written ${day(w.updatedOn)}. ${rcopy.notMedical}`} show>
+      {w && <Card title="Wellbeing" note={`Last written ${day(w.updatedOn)}. ${rcopy.notMedical}`} show>
         {w.areas.map((a) => <div key={a.id}>
           <h3>{a.name}</h3><p>{a.summary}</p>
           {!!a.progress?.length && <><h4>Progress</h4><List rows={a.progress}>{(p) => <><strong>{day(p.date)}</strong><span>{p.text}</span></>}</List></>}
