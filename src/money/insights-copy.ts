@@ -37,6 +37,10 @@ export const icopy = {
   isaUsedErr: 'Enter an amount in pounds, like 5000',
   saveSettings: 'Save settings',
   saved: 'Settings saved',
+  hideDone: (t: string) => `"${t}" is hidden`,
+  unhideDone: 'Hidden suggestions are back',
+  keepAdded: (k: string) => `${k} is on the list`,
+  keepRemoved: (k: string) => `${k} is off the list`,
 
   // Facts
   fIncome: 'Income a month', fBills: 'Bills a month', fCard: 'Card spending a month (average)', fLeft: 'Left over a month',
@@ -85,9 +89,9 @@ export const icopy = {
 
   // Gains
   gainsTitle: 'Gains against what you paid in',
-  gainsHeadline: (g: string, inn: string) => `Your investments are ${g} up on the ${inn} you paid in.`,
-  gainsRule: 'Value today less the total you have paid in, from your holdings.',
-  gainFact: (inn: string, v: string, g: string, p: string) => `Paid in ${inn}, worth ${v}, up ${g} (${p})`,
+  gainsHeadline: (g: string, inn: string, up: boolean) => `Your investments are ${g} ${up ? 'up' : 'down'} on the ${inn} you paid in.`,
+  gainsRule: 'Value today less the total you have paid in, for every fund you have ever held.',
+  gainFact: (inn: string, v: string, g: string, p: string, up: boolean) => `Paid in ${inn}, worth ${v}, ${up ? 'up' : 'down'} ${g} (${p})`,
 
   // ISA
   isaTitle: 'Money outside your ISA',

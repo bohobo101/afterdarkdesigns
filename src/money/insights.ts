@@ -5,7 +5,7 @@
  */
 import { icopy as c } from './insights-copy';
 import { fundLabel, fundName } from './funds';
-import { allHoldings, fmt as fmtP, latest, spendAverage, sumLines, type Account, type Data, type Prefs, type Spend } from './money';
+import { allHoldings, fmt as fmtP, latest, profits, spendAverage, sumLines, type Account, type Data, type Prefs, type Spend } from './money';
 
 export type Fact = { label: string; value: string };
 export type Area = 'spending' | 'saving' | 'investing';
@@ -158,14 +158,11 @@ export function insights(data: Data, now: string): Insight[] {
   const funds = allHoldings(inv), fundTotal = funds.reduce((s, i) => s + i.p, 0);
 
   // 7. Gains against what was paid in
-  const paid = inv.filter((a) => a.holdings?.contributions);
-  if (paid.length) {
-    const facts = paid.map((a) => {
-      const v = latest(a)?.p ?? 0, inn = a.holdings!.contributions!;
-      return { label: a.name, value: c.gainFact(fmt(inn), fmt(v), fmt(v - inn), pct((v - inn) / inn)) };
-    });
-    const v = paid.reduce((s, a) => s + (latest(a)?.p ?? 0), 0), inn = paid.reduce((s, a) => s + a.holdings!.contributions!, 0);
-    out.push({ id: 'gains', area: 'investing', title: c.gainsTitle, headline: c.gainsHeadline(fmt(v - inn), fmt(inn)), facts, rule: c.gainsRule });
+  const made = profits(data.accounts); // the same figures as the profit panel on the overview, so the two always agree
+  if (made.length) {
+    const facts = made.map((r) => ({ label: r.name, value: c.gainFact(fmt(r.paid), fmt(r.value), fmt(Math.abs(r.profit)), pct(Math.abs(r.profit) / (r.paid || 1)), r.profit >= 0) }));
+    const inn = made.reduce((s, r) => s + r.paid, 0), gain = made.reduce((s, r) => s + r.profit, 0);
+    out.push({ id: 'gains', area: 'investing', title: c.gainsTitle, headline: c.gainsHeadline(fmt(Math.abs(gain)), fmt(inn), gain >= 0), facts, rule: c.gainsRule });
   }
 
   // 8. Money outside the ISA
