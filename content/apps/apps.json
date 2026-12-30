@@ -25,24 +25,12 @@
       ],
       "images": [
         {
-          "file": "learn-mauritian-creole-home.png",
-          "alt": "Phone screen of the app showing the Home tab, with a Start here card for Level 1 and a Fact of the day."
+          "file": "mauritiancreole-phone-1.png",
+          "alt": "Phone screen of the Learn Mauritian Creole home page."
         },
         {
-          "file": "learn-mauritian-creole-unit.png",
-          "alt": "Phone screen of a unit in the app, with its vocabulary, grammar note and example sentences."
-        },
-        {
-          "file": "learn-mauritian-creole-progress.png",
-          "alt": "Phone screen of the app’s Progress tab, with the levels and checkpoint results."
-        },
-        {
-          "file": "learn-mauritian-creole-guide.png",
-          "alt": "Phone screen of the app’s Guide tab, with cards for places in Mauritius."
-        },
-        {
-          "file": "learn-mauritian-creole-guide-facts.png",
-          "alt": "Phone screen of the Guide tab showing a place with its cultural facts."
+          "file": "mauritiancreole-desktop-1.png",
+          "alt": "Desktop screen of the Learn Mauritian Creole home page."
         }
       ]
     },
@@ -69,16 +57,12 @@
       ],
       "images": [
         {
-          "file": "shrunken-head-main.png",
-          "alt": "Desktop screen of the main Shrunken Head PDF tool, ready for files."
+          "file": "shrunken-phone-1.png",
+          "alt": "Phone screen of the Shrunken Head PDF home page."
         },
         {
-          "file": "shrunken-head-result.png",
-          "alt": "Desktop screen of a compressed PDF, with a table showing sizes and the total saving."
-        },
-        {
-          "file": "shrunken-head-privacy.png",
-          "alt": "Desktop screen of the Privacy page."
+          "file": "shrunken-desktop-1.png",
+          "alt": "Desktop screen of the Shrunken Head PDF home page."
         }
       ]
     },
@@ -102,28 +86,12 @@
       ],
       "images": [
         {
-          "file": "cello-positions-home.png",
-          "alt": "Desktop screen of the Cello Positions dashboard, showing the practice overview."
+          "file": "cello-phone-1.png",
+          "alt": "Phone screen of the Cello Positions home page."
         },
         {
-          "file": "cello-positions-lesson.png",
-          "alt": "Desktop screen of a first position lesson, with the score and fingering chart."
-        },
-        {
-          "file": "cello-positions-pieces.png",
-          "alt": "Desktop screen of the Pieces page, listing pieces to play."
-        },
-        {
-          "file": "cello-positions-tuner.png",
-          "alt": "Desktop screen of the tuner, with reference tones."
-        },
-        {
-          "file": "cello-positions-music.png",
-          "alt": "Desktop screen of a first position unit, showing the sheet music card with the speed and player controls above the notation."
-        },
-        {
-          "file": "cello-positions-playalong.png",
-          "alt": "Desktop screen of the same unit with playback running, with the current note highlighted on the score."
+          "file": "cello-desktop-1.png",
+          "alt": "Desktop screen of the Cello Positions home page."
         }
       ]
     },
@@ -146,24 +114,12 @@
       ],
       "images": [
         {
-          "file": "sports-massage-home.png",
-          "alt": "Phone screen of the app’s Home tab."
+          "file": "sports-massage-phone-1.png",
+          "alt": "Phone screen of the Sports Massage Anatomy home page."
         },
         {
-          "file": "sports-massage-lessons.png",
-          "alt": "Phone screen of the Lessons list."
-        },
-        {
-          "file": "sports-massage-lesson.png",
-          "alt": "Phone screen of a lesson on the anatomy of a muscle group."
-        },
-        {
-          "file": "sports-massage-review.png",
-          "alt": "Phone screen of the Practice page, with the review queue."
-        },
-        {
-          "file": "sports-massage-settings.png",
-          "alt": "Phone screen of the Settings page."
+          "file": "sports-massage-desktop-1.png",
+          "alt": "Desktop screen of the Sports Massage Anatomy home page."
         }
       ],
       "note": "For massage learners and yoga teachers."
