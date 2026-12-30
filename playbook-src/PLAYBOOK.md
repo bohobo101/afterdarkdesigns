@@ -718,7 +718,9 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - PWA wording: "A new version of <App> is ready. Update now"; "Install app" button; iOS add-to-home-screen hint.
 - Heavy work runs in a Web Worker so the page never freezes.
 - Permissions (microphone, files): when blocked, explain and offer a route to turn it on; notices never rely on colour.
-- Service worker never reloads by itself, checks for a new version when the app is reopened, and never caches Firebase's `/__/` auth pages (template updated).
+- Service worker: pages are fetched from the network first (no HTTP cache), so a new deploy shows at once; built assets are cache first; `/__/` auth pages are never cached (template updated).
+- Updates reach the person without a manual cache clear. A new version waits in the background. When the app starts, a waiting version is applied straight away and the page reloads once, because nothing is in progress at that point. When the app is already open and a version arrives, the 'Update now' banner shows, and the app never reloads under the person's hands. Each time the app comes back to the front, it checks for a new version.
+- Installed apps on Android: clearing the browser's cache does not clear an installed app's stored files. The one-off fix is to uninstall the app and install it again (or clear the site's storage in Chrome: Settings, Site settings, Storage, Clear data).
 - A second tap on Install must not throw an error.
 
 ### 7.5 Page basics
