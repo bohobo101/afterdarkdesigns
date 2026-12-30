@@ -78,12 +78,13 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 .pf-quote{margin:1.5rem 0 0;color:var(--accent);font-size:1.4rem}
 .pf-img{display:block;width:100%;height:auto;margin:0 0 1.5rem;border:0}
 .pf-outcome{color:var(--accent)}
-.gate{max-width:36rem;margin:0 auto;padding:6rem clamp(1.25rem,5vw,3rem)}
+.gate{max-width:36rem;margin:0 auto;padding:3rem clamp(1.25rem,5vw,3rem)}
 .gate h1{font:500 clamp(2.4rem,5vw,3.2rem)/1.2 var(--display);margin:0 0 1.5rem}
 .gate label{display:block;margin:0 0 .5rem}
 .gate input{display:block;width:100%;min-height:48px;padding:.6rem .9rem;margin:0 0 1rem;background:var(--ink2);color:var(--bone);border:1px solid var(--edge);font:inherit}
 .gate button{min-height:48px;padding:.8rem 2rem;background:none;color:var(--accent);border:1px solid var(--accent);font:400 1rem var(--body);cursor:pointer}.gate button:hover{background:var(--accent);color:var(--ink)}
 .gate :focus-visible,.gate input:focus{outline:3px solid var(--accent);outline-offset:3px}
+.gate .pw-row{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem}.gate .pw-row input{flex:1 1 auto;width:auto;min-width:0;margin:0}.gate .pw-toggle{display:inline-flex;align-items:center;gap:.25rem;min-height:44px;padding:.25rem .5rem;background:none;color:var(--accent);border:0;border-radius:8px;font:600 1rem var(--body);cursor:pointer}.gate .pw-toggle:hover{background:none;text-decoration:underline}.gate .pw-toggle svg{width:20px;height:20px;flex:none}.gate .pw-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .gate .show-pw{display:flex;align-items:center;gap:.7rem;min-height:44px;margin:0 0 1rem;cursor:pointer}.gate .show-pw input{display:inline-block;width:1.5rem;height:1.5rem;min-height:0;margin:0;padding:0;accent-color:var(--accent)}
 .gate-status{min-height:1.5em;margin:0 0 .5rem}.gate button:disabled{opacity:1;border-style:dashed;cursor:wait}
 .gate-error{color:var(--bone);border-left:3px solid var(--accent);padding-left:.8rem}
@@ -106,3 +107,38 @@ footer{text-align:left;padding:3rem clamp(1.25rem,5vw,3rem);color:var(--ash);fon
 
 /* Portfolio link: a 44px target, with the password note beside it (29 Dec, Nielsen check). */
 .portfolio-link{display:inline-flex;align-items:center;min-height:44px}
+
+/* Compact rhythm (30 Dec): tighter sections, headings and cards on the 8px grid; text stays 1.125rem+, targets 44px+ */
+body{font-size:1.125rem;line-height:1.6}
+.hero{min-height:70vh;padding:3rem clamp(1.25rem,5vw,4rem)}
+.moon{margin-bottom:1rem}
+h1{margin:.5rem 0 1rem}
+.epigraph{margin:1.5rem 0 0;padding-top:1rem}
+.block{padding-top:4rem;padding-bottom:4rem}
+h2{font-size:clamp(2.25rem,4.5vw,3rem);margin:0 0 1.5rem}
+.card p,.entry p,.narrow p,.feature p,.card p.role{margin-bottom:1em}
+.narrow p:last-child,.card p:last-child,.entry p:last-child{margin-bottom:0}
+.intro{margin:0 0 1rem}.intro+.grid{margin-top:1.5rem}
+.grid{gap:1rem}
+.card,.entry{padding:1.5rem}.entry{margin:0 0 1rem}
+.entry li,.card li,.narrow li{margin:0 0 .5em}
+.card h4,.entry h4,.narrow h4{margin:1.25rem 0 .5rem}
+.logo{margin:0 0 1rem}
+.sm-home{margin-top:2rem}
+footer{padding:2rem clamp(1.25rem,5vw,3rem)}
+@media (max-width:40rem){.block{padding-top:3rem;padding-bottom:3rem}h2{margin-bottom:1rem}.card,.entry{padding:1rem}.hero{min-height:60vh;padding-top:2rem;padding-bottom:2rem}}
+
+/* Compact rhythm, second pass (30 Dec) */
+.hero{min-height:56vh;padding-top:2.5rem;padding-bottom:2.5rem}
+.block{padding-top:3rem;padding-bottom:3rem}
+h2{font-size:clamp(2rem,4vw,2.5rem);line-height:1.15;margin-bottom:1rem}
+h3{font-size:1.625rem;margin:0 0 .5rem}
+.card,.entry{padding:1.25rem}
+.grid{gap:.75rem}.entry{margin-bottom:.75rem}
+.card p,.entry p,.narrow p,.feature p,.card p.role{margin-bottom:.75em}
+.intro{margin-bottom:.75rem}.intro+.grid{margin-top:1rem}
+.epigraph{margin-top:1rem}
+.btn{margin-top:.5rem}
+.sm-home{margin-top:1.5rem}
+footer{padding:1.5rem clamp(1.25rem,5vw,3rem)}
+@media (max-width:40rem){.block{padding-top:2rem;padding-bottom:2rem}h2{margin-bottom:.75rem}.card,.entry{padding:1rem}.hero{min-height:50vh;padding-top:1.5rem;padding-bottom:1.5rem}}

@@ -55,8 +55,10 @@ const gate = `<div class="gate" id="gate">
   <form id="gate-form" method="post" action="#" autocomplete="on">
     <input class="sr-only" type="text" name="username" value="portfolio" autocomplete="username" readonly tabindex="-1" aria-hidden="true" />
     <label for="pw">Password</label>
-    <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" required />
-    <label class="show-pw" for="hide-pw"><input id="hide-pw" type="checkbox" /> Hide password</label>
+    <div class="pw-row">
+      <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gate-msg" required />
+      <button type="button" id="pw-toggle" class="pw-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg><span id="pw-toggle-label">Hide</span></button>
+    </div>
     <p id="gate-msg" class="gate-error" role="alert" hidden></p>
     <p id="gate-status" class="gate-status" role="status"></p>
     <button type="submit" id="gate-btn">View portfolio</button>
@@ -70,7 +72,8 @@ const gate = `<div class="gate" id="gate">
   var f=document.getElementById('gate-form'),msg=document.getElementById('gate-msg');
   var d=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
   var pw=document.getElementById('pw'),btn=document.getElementById('gate-btn'),st=document.getElementById('gate-status');
-  document.getElementById('hide-pw').addEventListener('change',function(e){pw.type=e.target.checked?'password':'text';});
+  var tg=document.getElementById('pw-toggle'),tl=document.getElementById('pw-toggle-label');
+  tg.addEventListener('click',function(){var hide=pw.type!=='password';pw.type=hide?'password':'text';tg.setAttribute('aria-pressed',String(hide));tl.textContent=hide?'Show':'Hide';});
   f.addEventListener('submit',async function(e){
     e.preventDefault();pw.type='password';msg.hidden=true;pw.removeAttribute('aria-invalid');btn.disabled=true;st.textContent='Checking password, please wait.';
     try{
@@ -82,7 +85,7 @@ const gate = `<div class="gate" id="gate">
       g.style.display='none';g.after(out);
       var h=out.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus();}
     }catch(err){
-      st.textContent='';btn.disabled=false;pw.type=document.getElementById('hide-pw').checked?'password':'text';pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
+      st.textContent='';btn.disabled=false;pw.setAttribute('aria-invalid','true');msg.textContent='That password is not right. Please check it and try again.';msg.hidden=false;pw.focus();
     }
   });
 })();
