@@ -28,41 +28,47 @@ describe('returns', () => {
   });
   it('scales each holding by its price and keeps cash flat', () => {
     const t = returns([acc('g', 'General', [['AAA', 11000]], 1000, 6000)], m)!;
-    expect(t.rows).toHaveLength(13);
-    expect(t.rows[0].accounts[0]).toEqual({ p: 1000, r: 12000 / 11000 - 1 });
-    expect(t.rows[1].accounts[0]!.p).toBe(3000);
-    expect(t.rows[12]).toMatchObject({ months: null, total: { p: 6000, r: 1 } });
+    expect(t.rows).toHaveLength(14);
+    expect(t.rows[1].accounts[0]).toEqual({ p: 1000, r: 12000 / 11000 - 1 });
+    expect(t.rows[2].accounts[0]!.p).toBe(3000);
+    expect(t.rows[13]).toMatchObject({ span: 'start', total: { p: 6000, r: 1 } });
     expect(t.to).toBe('2026-06-15');
   });
   it('counts months back from the day the figure was updated, not the market close before it', () => {
     const daily: Row[] = [['2026-05-15', 100], ['2026-05-16', 105], ['2026-06-15', 110]];
     const t = returns([acc('g', 'General', [['AAA', 11000]])], { updated: '', items: [inst('AAA', 'GBp', daily)] })!;
-    expect(t.rows[0].total!.p).toBe(500);
+    expect(t.rows[1].total!.p).toBe(500);
+  });
+  it('starts with the last week, seven days back from the update', () => {
+    const daily: Row[] = [['2026-06-08', 90], ['2026-06-09', 100], ['2026-06-10', 105], ['2026-06-15', 110]];
+    const t = returns([acc('g', 'General', [['AAA', 11000]])], { updated: '', items: [inst('AAA', 'GBp', daily)] })!;
+    expect(t.rows[0]).toMatchObject({ span: 'week', total: { p: 1000 } });
+    expect(t.rows[1].span).toBe(1);
   });
   it('converts dollar prices to pounds at each date', () => {
     // 12 dollars at 1.5 is 8 pounds, and 10 dollars at 1.25 was also 8 pounds: no change.
     const t = returns([acc('u', 'Shares', [['USA', 8000]])], m)!;
-    expect(t.rows[0].accounts[0]!.p).toBe(0);
-    expect(returns([acc('u', 'Shares', [['USA', 8000]])], { ...m, fx: undefined })!.rows[0].total).toBeNull();
+    expect(t.rows[1].accounts[0]!.p).toBe(0);
+    expect(returns([acc('u', 'Shares', [['USA', 8000]])], { ...m, fx: undefined })!.rows[1].total).toBeNull();
   });
   it('adds accounts for the total, with the ISA first', () => {
     const t = returns([acc('g', 'General', [['AAA', 22000]], 0, 10000), acc('i', 'My ISA', [['AAA', 11000]], 0, 10000)], m)!;
     expect(t.accounts.map((a) => a.name)).toEqual(['My ISA', 'General']);
-    expect(t.rows[0].total!.p).toBe(3000);
-    expect(t.rows[0].total!.r).toBeCloseTo(0.1);
-    expect(t.rows[12].total!.p).toBe(13000);
+    expect(t.rows[1].total!.p).toBe(3000);
+    expect(t.rows[1].total!.r).toBeCloseTo(0.1);
+    expect(t.rows[13].total!.p).toBe(13000);
   });
   it('says what is missing instead of guessing', () => {
     const t = returns([acc('g', 'General', [['AAA', 11000], ['ZZZ', 500]]), { ...acc('n', 'Empty', [], 100), holdings: undefined }], m)!;
-    expect(t.rows[0].total).toBeNull();
-    expect(t.rows[5].total).toBeNull();
-    expect(t.rows[12].total).toBeNull(); // paid in is not known
+    expect(t.rows[1].total).toBeNull();
+    expect(t.rows[6].total).toBeNull();
+    expect(t.rows[13].total).toBeNull(); // paid in is not known
     expect(t.noPrice).toContain('ZZZ fund');
     expect(t.leftOut).toEqual(['Empty']);
     expect(returns([], m)).toBeNull();
   });
   it('does not treat a gap in prices as no change', () => {
     const gap: Market = { updated: '', items: [inst('AAA', 'GBp', [['2026-01-02', 100], ['2026-06-15', 110]])] };
-    expect(returns([acc('g', 'General', [['AAA', 11000]])], gap)!.rows[0].total).toBeNull();
+    expect(returns([acc('g', 'General', [['AAA', 11000]])], gap)!.rows[1].total).toBeNull();
   });
 });
