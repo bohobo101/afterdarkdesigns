@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; afterdarkdesigns-market/1.0)' };
 const day = (t) => new Date(t * 1000).toISOString().slice(0, 10);
 
-async function chart(symbol, range, interval) {
+async function chart(symbol, range, interval, shift = 0) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&events=div,split`;
   const r = await fetch(url, { headers: UA });
   if (!r.ok) throw new Error(`${symbol} ${interval}: HTTP ${r.status}`);
@@ -15,7 +15,7 @@ async function chart(symbol, range, interval) {
   if (!res?.timestamp) throw new Error(`${symbol} ${interval}: no data`);
   const q = res.indicators.adjclose?.[0]?.adjclose ?? res.indicators.quote[0].close;
   const out = [];
-  res.timestamp.forEach((t, i) => { if (Number.isFinite(q[i])) out.push([day(t), +q[i].toFixed(4)]); });
+  res.timestamp.forEach((t, i) => { if (Number.isFinite(q[i])) out.push([day(t + shift), +q[i].toFixed(4)]); });
   return { currency: res.meta.currency, rows: out };
 }
 
@@ -53,6 +53,18 @@ async function news(q) {
   throw new Error(`news ${q}: HTTP 429 twice`);
 }
 
+/**
+ * US dollars per pound for two years, to turn dollar prices into pounds. Yahoo stamps each day at midnight in London,
+ * which is 11pm the day before in UTC during summer time, so two hours are added to land on the right date.
+ */
+async function dollars() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await wait(5000);
+    try { return (await chart('GBPUSD=X', '2y', '1d', 7200)).rows; } catch (e) { console.warn(String(e)); }
+  }
+  return undefined;
+}
+
 async function main() {
   const list = JSON.parse(await readFile(new URL('./market-tickers.json', import.meta.url), 'utf8'));
   const items = [];
@@ -66,8 +78,9 @@ async function main() {
     } catch (e) { console.warn(`Skipped ${f.ticker}: ${e}`); }
   }
   if (!items.length) { console.warn('No market data fetched. Leaving it out of this build.'); return; }
+  const fx = await dollars();
   await mkdir('public/money', { recursive: true });
-  await writeFile('public/money/market.json', JSON.stringify({ updated: new Date().toISOString(), items }));
+  await writeFile('public/money/market.json', JSON.stringify({ updated: new Date().toISOString(), items, fx }));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
