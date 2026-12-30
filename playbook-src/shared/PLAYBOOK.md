@@ -239,7 +239,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 | Banners, toasts, update banner | `UpdateBanner.tsx` | 5.5, 5.22 |
 | Progress path and paws | `Progress.tsx` | 5.6 |
 | Expandable text, Show more | `Expandable.tsx`, `ReadMore.tsx` | 5.7, 5.8 |
-| Ko-fi: footer box, tea pill, support section, tip card, link, tip redirect | `Footer.tsx`, `KofiLink.tsx` (the tea pill and links), `SupportSection.tsx`, `SupportCard.tsx`, `TipRedirect.tsx` | 5.10 |
+| Ko-fi: footer box, tea pill, support section, tip card, link, tip redirect | Shared bundle `kofi` (section 7.10): `TipBox.tsx`, `TipPill.tsx`, `SupportSection.tsx`, `SupportCard.tsx`, `KofiLink.tsx`, `TipRedirect.tsx`, `kofi.css`, `lib/kofi.ts` | 5.10 |
 | Screenshot tour | afterd only | 5.11 |
 | Empty, 404, offline | `EmptyState.tsx`, `NotFound.tsx`, `OfflineNotice.tsx` | 5.12, 5.15 |
 | Header, menu, tab bar | `AppHeader.tsx` | 5.13 |
@@ -376,11 +376,12 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 - Credits and small print kept unobtrusive. Plain black and white native `<dialog>` for dull utility pop-ups and confirmations.
 
 ### 5.10 Ko-fi
+- Shared component [KIT]: the Ko-fi pieces are the `kofi` bundle, copied unchanged into each app (section 7.10). On it so far: sports massage and Cello (pilot, 30 Dec 2026). Shrunken and Mauritian Creole still use their own copies. Colours come from the `--kofi-*` tokens at the top of `components/kofi.css`; each app sets its own.
 - Page: ko-fi.com/afterdarkdesigns; links carry `?ref=<placement>` so Ko-fi shows where the click came from. Every link opens in a new tab (section 5.2).
 - Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.
 - Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: `border: 0`; `border-radius: 12px`; top band `linear-gradient(90deg, #8E93EC, #3FB3C9)` at `top / 100% 8px no-repeat`; body `linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)` (pearl to lilac); `box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)`; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.
 - Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): `background: #EFEFEF` with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.
-- Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one outlined button centred in the box. Text is left-aligned; on phones the button is full width. The heading "Boost your good karma by leaving a tip" in dark fuchsia #8E0868, the line "Please help Becks keep this app free for everyone by leaving a tip." and the button "Leave a tip" (opens Ko-fi in a new tab, with ↗). `components/Footer.tsx`; wording in `lib/kofi.ts`. Apps copy `assets/becks.jpg` to `public/images/bex-avatar.jpg` (the name Mauritian Creole uses) and set the photo path with the `photoSrc` prop. Colours are each app's own; the outline and wave use the app's accent.
+- Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one outlined button centred in the box. Text is left-aligned; on phones the button is full width. Component: `components/TipBox.tsx`, which sits above the footer card. The app passes the Becks photo (`assets/becks.jpg`) as `photoSrc`. Colours are each app's own, through the `--kofi-*` tokens.
 - Footer order (B3x, 30 Dec 2026, corrected 30 Dec: the Ko-fi box is above the card, not inside it). Read top to bottom, the Ko-fi box first, then the footer card, with the useful things first and the legal lines last:
   1. The Ko-fi tip box, as its own block ABOVE the footer card, not inside it. Heading, line and button (below).
   2. The footer card: a soft grey card (section 5.2) holding everything below.
@@ -390,17 +391,38 @@ Rule: for one long paragraph or block where the start is useful on its own, show
   6. The iOS hint.
   7. The licence and source lines at the very bottom of the card.
   Never put credits outside the card, never bury Feedback in the middle, and never put the Ko-fi box inside the card. Text is left-aligned; the button sits centred in its own box. The "Footer" heading is a suggestion; B3x approves the wording.
-- Live Ko-fi box wording and link (checked against the shipped apps, 30 Dec 2026). Heading: "Boost your good karma by leaving a tip". Line: "Please help Becks keep this app free for everyone by leaving a tip." Button: "Leave a tip" with ↗ and the hidden text " (opens Ko-fi in a new tab)". The button points at the app's own `/tip/footer` path (section 5.10, click counting), which forwards to https://ko-fi.com/afterdarkdesigns?ref=footer. It opens in a new tab. The wording lives in `lib/kofi.ts` (`WORDING.footerHeading`, `WORDING.footer`, `WORDING.footerLink`).
-- Tea pill (B3x, 30 Dec): decided under the first intro text, not in the header. Header tip dropped. `components/HeaderTip.tsx` is no longer used (delete it in a later kit change); Cello's header pill moves to the intro the next time it is touched. The pill is outlined, in the app's accent colour, 1rem text, with ↗.
+- Every Ko-fi link points at the app's own `/tip/<spot>` page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=<spot> in a new tab.
+- Tip pill (B3x, 30 Dec): under the first intro text, never in the header. `components/TipPill.tsx`: outlined, in the app's accent colour, 1rem text, with ↗. `HeaderTip.tsx` is gone.
 - Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.
-- Static Support section wording (B3x, 10 Dec): "Hey there, I'm Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. ❤" and the button "☕ Treat Becks to a cup of tea". This signed note is the one exception to the rule that "I" means the user: here "I" is Becks, because the note is signed. Everywhere else, say "Becks".
+- Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).
+
+<!-- kofi-wording:start -->
+| Where | Wording |
+|---|---|
+| Tip box heading | Boost your good karma by leaving a tip |
+| Tip box line | Please help Becks keep this app free for everyone by leaving a tip. |
+| Tip box button | Leave a tip |
+| Pill under the intro | Leave a tip |
+| Timed card heading | I hope you’re finding this app useful |
+| Timed card note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs. |
+| Card and Support section button | Treat Becks to a cup of tea |
+| Timed card, first text button | I can’t afford it right now |
+| Timed card, second text button | I’ve already donated |
+| Read out after the first | Message hidden. |
+| Read out after the second | Thank you. You won’t see this message again. |
+| Support section heading | Psst, do you like this app? |
+| Support section note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. |
+| Read out after every link | (opens Ko-fi in a new tab) |
+| Redirect page heading (suggested wording) | Taking you to Ko-fi. |
+| Redirect page button (suggested wording) | Open Ko-fi |
+<!-- kofi-wording:end -->
+
 - Timed ask (inline card, never a pop-up, never steals focus), decided by B3x 10 Dec. Trigger: the 3rd completed action (a lesson, a session, a save) OR 15 minutes of active use in total across visits (page visible, counted by `startActiveTimer()`), whichever comes first. Show it only at a calm moment: the home page or a success screen. Never mid-task, in a quiz, during sign-in, or while an error or notice is open (there is no cookie bar). At most once per visit, at least 14 days between asks, max 5 shows ever, silent for 60 days after a Ko-fi click, never again once the user taps "I've already donated". Every app uses these same rules; no app-specific variants.
-- Card wording: heading "I hope you’re finding this app useful" (B3x, 15 Dec; the static Support section keeps "Psst, do you like this app?"); body (signed, B3x 15 Dec) "Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs. ❤"; buttons "☕ Treat Becks to a cup of tea", "😔 I can't afford it right now" (B3x chose to keep the face), "I've already donated". Icons on the left, text left-aligned. The £3 is the real suggested tip on the Ko-fi page.
-- Wording (B3x, 30 Dec): footer heading and line as above, in `lib/kofi.ts`.
 - Header link states (B3x, 30 Dec): the tea pill and the menu tea link show a clear focus ring (GOV.UK yellow #ffdd00 with an ink underline) and a hover state that is visible without colour alone. Ko-fi never sits in the header bar itself (section 5.13).
 - Feedback appears only in the Menu card and in the footer, never as a header item (section 5.13).
 - Use the same photo of Becks across all apps in the Ko-fi section [KIT].
 - Card buttons (B3x, 9 Dec): "Treat Becks to a cup of tea" is a normal-size blue primary button (full width was too big). "I can't afford it right now" and "I've already donated" are plain underlined links, not buttons (B3x, 15 Dec).
+- Long buttons (B3x, 30 Dec): the label and icon are centred in the button. This is the one exception to the no-centred-text rule (section 3.3).
 - The card takes each app's own colours and fonts, not a shared look (kit PR 15). The Becks photo is round, with the whole head inside the frame.
 - The footer Ko-fi box text is the same size as body text (Mauritian PR 89).
 - Every Ko-fi link (card button, Support section button, footer link) opens in a new tab and carries the visible ↗ icon plus hidden " (opens Ko-fi in a new tab)" text, as in section 5.2.
@@ -808,6 +830,16 @@ Post-deploy test (mandatory before it counts as live):
 6. Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.
 
 Suggestion only, not built (ask B3x before adding it to any app): a step in `deploy.yml` before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.
+
+### 7.10 Shared components: change once, copy everywhere (approved by B3x 30 Dec 2026, Ko-fi pilot)
+- What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. `shared.json` in the kit lists the files, in bundles. Today: `kofi` (section 5.10) and `playbook` (the public playbook page in afterd).
+- Each app has a `kit-shared.json` that names its shared folder and the bundles it wants. The files land in that folder, with a lock file that records what they should be.
+- Never edit a file in the shared folder inside an app. The app's checks run `check-shared.mjs`, which fails when a shared file was changed there.
+- To change a shared piece: 1. change it in the kit and open a draft PR. 2. In each app, on a new branch, run `node scripts/sync.mjs <path to the app>` from the kit. 3. Run the app's own tests, look at phone and desktop, and open a draft PR with screenshots. Each app still goes live only on B3x's Merge.
+- To see which apps are behind: `node scripts/sync.mjs <path to the app> --check`.
+- Differences between apps go in colour tokens, set in the app's own CSS, or in props. If an app needs something a token or prop cannot do, add one in the kit.
+- A shared file imports only from its own bundle, never from the app or from a package other than React. A component with hooks or click handlers starts with `'use client';`, or the Mauritian Creole build (Next) fails. The kit's tests check both.
+- Not shared: colours, fonts, lessons, quizzes, sign-in setup, database rules, and afterd's design.
 
 ## 8. Per-app differences
 App-only rules are tagged [APP] where they sit. Brand look stays with each app (section 3.4). Montserrat in Mauritian Creole and afterd's own fonts are app overrides (section 3.2).

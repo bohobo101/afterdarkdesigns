@@ -21,20 +21,9 @@
 .kit-btn.kit-grey:hover { filter:brightness(.96); }
 .kit-btn.kit-danger { border-color:var(--kit-error); color:var(--kit-error); }
 .kit-link-btn { min-height:44px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
-:where(.kit-btn, .kit-link-btn, .kit-kofi, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+:where(.kit-btn, .kit-link-btn, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
 .kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
-.kit-support { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; padding:16px; }
-.kit-support .kit-row { grid-column:1 / -1; }
-.kit-support-heading { margin:0 0 8px; font-family:var(--kit-display); font-size:var(--kit-fs-h3); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
-.kit-support-photo { width:48px; height:48px; border-radius:50%; object-fit:cover; }
-/* Card button is always filled: ghost buttons draw less attention (PLAYBOOK 5.10). */
-.kit-support .kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
-/* Smaller on phones: 48px photo, tight heading and body, buttons wrap in a row. */
-@media (max-width:599px) { .kit-support { padding:16px; gap:8px 12px; } .kit-support-heading { margin:0 0 4px; font-size:1.125rem; } .kit-support p { margin:0; } .kit-support .kit-row { margin-top:8px; gap:8px; } }
-@media (min-width:600px) { .kit-support-photo { width:64px; height:64px; } }
-.kit-tip-redirect { max-width:30rem; margin:48px auto; padding:0 16px; }
-.kit-support .kit-btn { justify-content:flex-start; text-align:left; }
 .kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
 .kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
 .kit-cookie .kit-btn { min-height:44px; background:transparent; border-color:#fff; color:#fff; }
@@ -51,8 +40,8 @@
 .kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
 .kit-pw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .kit-pw-row input { flex:1 1 12rem; min-width:0; }
-.kit-pw-toggle { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:8px 12px; background:var(--kit-bg); border:2px solid var(--kit-ink); border-radius:8px; color:var(--kit-ink); font:inherit; font-weight:600; cursor:pointer; }
-.kit-pw-toggle svg { width:24px; height:24px; flex:none; }
+.kit-pw-toggle { display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:4px 8px; background:transparent; border:0; border-radius:8px; color:var(--kit-ink); font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
+.kit-pw-toggle svg { width:20px; height:20px; flex:none; }
 .kit-pw-toggle[aria-pressed='true'] { background:var(--kit-tint, #e9eef8); }
 .kit-pw-toggle:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:inset 0 0 0 2px var(--kit-ink); }
 .kit-show-pw, .kit-radio { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
@@ -61,7 +50,6 @@
 @media (prefers-reduced-motion: reduce) { .kit-paw { opacity:1; } * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 @media (forced-colors: active) { .kit-btn { border:2px solid ButtonText; } }
 .kit-ext-icon { display:inline-block; vertical-align:-0.125em; margin-inline-start:0.25em; }
-
 
 /* Expandable text (PLAYBOOK section 5.7). The +/- is decorative; the word state is the open attribute. */
 .kit-expandable { margin:24px 0 8px; }
@@ -112,7 +100,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-readmore-body { line-height:1.5; overflow:hidden; position:relative; }
 .kit-readmore-clamped::after { content:""; position:absolute; inset:auto 0 0 0; height:3em; background:linear-gradient(to bottom, transparent, var(--kit-bg)); pointer-events:none; }
 .kit-readmore .kit-link-btn { display:inline-block; margin-top:8px; }
-/* Ko-fi card: buttons sit in a row that wraps, normal size (PLAYBOOK section 5.10). */
 
 /* Winding path progress (PLAYBOOK section 5.6): the percentage sits large in the top right, and the text keeps clear of it. */
 .kit-progress-path { position:relative; }
@@ -122,29 +109,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-shots li { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .kit-shots img { height:96px; width:auto; border:2px solid var(--kit-line, #b1b4b6); border-radius:8px; }
 .kit-file { left:0; }
-
-/* Footer tip box: compact, line and tea button together (PLAYBOOK 5.10). Teal outline: each app sets --kit-teal. */
-/* Footer tip box (PLAYBOOK 5.10): wavy fuchsia edges top and bottom, a row of hearts, the Becks photo beside the heading and line, then one outlined button centred in the box. Text left-aligned. */
-.kit-footer-tip { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; max-width:40rem; margin:1.5rem auto; padding:28px 16px; text-align:left; }
-.kit-footer-wave { position:absolute; left:0; width:100%; height:14px; fill:#E6549D; pointer-events:none; }
-.kit-footer-wave.top { top:0; }
-.kit-footer-wave.bottom { bottom:0; transform:scaleY(-1); }
-.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; text-align:center; width:100%; padding-left:.35em; }
-.kit-footer-tip-body { display:flex; align-items:center; gap:16px; width:100%; }
-.kit-footer-tip-body > div { display:flex; flex-direction:column; gap:6px; }
-.kit-footer-avatar { width:64px; height:64px; flex:0 0 64px; border-radius:9999px; object-fit:cover; border:2px solid #E6549D; }
-.kit-footer-tip-heading { margin:0; font-size:1.0625rem; font-weight:400; color:#8E0868; }
-.kit-footer-tip p { color:#000; margin:0; font-size:1rem; }
-.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:4px 16px; box-sizing:border-box; font-size:1rem; border-radius:8px; background:#fff; color:#000; border:2px solid #970c64; font-weight:500; text-decoration:none; white-space:nowrap; }
-.kit-footer .kit-footer-tip a.kit-kofi:hover { background:var(--kit-tint); }
-.kit-footer-tip .kit-kofi-label { text-decoration:none; }
-.kit-footer-tip .kit-ext { margin-left:6px; }
-@media (max-width:480px) { .kit-footer .kit-footer-tip a.kit-kofi { width:100%; white-space:normal; } }
-/* Header Ko-fi link: small, top right, in the flow, never over content (PLAYBOOK 5.10) */
-.kit-header-tip { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-teal); border-radius:999px; color:var(--kit-accent); font-size:1rem; text-decoration:none; }
-.kit-header-tip:hover { text-decoration:underline; }
-.kit-header-tip-full { display:none; }
-@media (min-width:1100px) { .kit-header-tip-full { display:inline; } }
 
 /* Page width (PLAYBOOK 3.3): one column width and one gutter for every band (header, page, footer, tab bar). */
 :root { --kit-page-max:1100px; --kit-gutter:16px; }
@@ -211,10 +175,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-empty { max-width:40rem; margin:24px auto; text-align:left; }
 .kit-empty h1, .kit-empty h2 { margin-top:0; }
 
-/* Decline and donated actions are links, not buttons (B3x, 15 Dec). */
-.kit-support .kit-row { align-items:center; gap:4px 24px; }
-.kit-support .kit-row .kit-link-btn { width:auto; padding:0 4px; text-align:left; }
-
 /* Save your progress card (PLAYBOOK section 5.15) */
 .kit-save .kit-row { align-items:center; gap:4px 24px; }
 
@@ -243,18 +203,11 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 /* Icon-only heart toggles never carry an underline (B3x, 15 Dec). */
 .kit-stripe-action button, .fav-toggle { text-decoration:none; }
 
-/* Wide screens: the tea button keeps its label on one line. */
-@media (min-width: 640px) { .kit-footer .kit-footer-tip a.kit-kofi { flex: none; } }
-
-/* Left aligned: the tip box spans the footer column and starts where the links do (PLAYBOOK 3.3). */
-.kit-footer .kit-footer-tip { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; justify-content: flex-start; }
 .kit-footer > p { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; } /* same left edge as the tip box */
 
 /* Footer (suggestion, 30 Dec): a heading on the faded section, and the fade matches the footer background. */
 .kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
 .kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
 
-/* Ko-fi box sits ABOVE the footer card, never inside it (PLAYBOOK 5.10, 30 Dec 2026) */
-.kit-footer-kofi { max-width: var(--kit-page-max); margin: 24px auto 0; }
 .kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid #3FB3C9; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
 .kit-footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }

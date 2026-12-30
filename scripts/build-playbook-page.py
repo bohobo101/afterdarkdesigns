@@ -2,19 +2,26 @@
 
 Inputs (all in this repo, so CI can run it without access to the private kit):
   playbook-src/index.src.html  hand-made demos and layout (the template)
-  playbook-src/PLAYBOOK.md     copy of add-pwa-kit PLAYBOOK.md (refresh it when the kit changes)
-  playbook-src/kit.css         copy of add-pwa-kit components/kit.css
+  playbook-src/shared/         the playbook and CSS, copied from add-pwa-kit by its scripts/sync.mjs (PLAYBOOK 7.10).
+                               Never edit these here: change the kit, then sync.
+In the template, {{kofi: Tip box heading}} is replaced by that row of the Ko-fi wording table in PLAYBOOK 5.10.
 Usage: python3 scripts/build-playbook-page.py [OUT]   (default public/playbook/index.html)
 """
 import sys, os, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / 'playbook-src'
+SHARED = SRC_DIR / 'shared'
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public/playbook/index.html'
 
-md = (SRC_DIR / 'PLAYBOOK.md').read_text(encoding='utf-8').split('\n')
-css = (SRC_DIR / 'kit.css').read_text(encoding='utf-8')
+md = (SHARED / 'PLAYBOOK.md').read_text(encoding='utf-8').split('\n')
+css = '\n'.join((SHARED / 'components' / f).read_text(encoding='utf-8') for f in ('kit.css', 'kofi.css'))
 src = (SRC_DIR / 'index.src.html').read_text(encoding='utf-8')
 src = src.replace('/*KITCSS*/', css)
+
+# --- live Ko-fi wording, from the table the kit makes out of lib/kofi.ts ---
+a, b = md.index('<!-- kofi-wording:start -->'), md.index('<!-- kofi-wording:end -->')
+wording = dict([c.strip() for c in l.strip('|').split('|')] for l in md[a + 3:b])
+src = re.sub(r'\{\{kofi: ([^}]+)\}\}', lambda m: html.escape(wording[m.group(1)], quote=False), src)
 
 # --- pager and icon step (from the original build) ---
 P={'add':'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z','send':'M2.01 21L23 12 2.01 3 2 10l15 2-15 2z','login':'M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8v14z',
@@ -63,6 +70,8 @@ def render(lines):
         if ul: out.append('</ul>'); ul = False
     while i < len(lines):
         l = lines[i]
+        if l.startswith('<!--'):  # markers for scripts, not for readers
+            i += 1; continue
         if l.startswith('- '):
             flush_para()
             if not ul: out.append('<ul>'); ul = True
@@ -79,7 +88,7 @@ def render(lines):
             t = '<table><thead><tr>' + ''.join('<th scope="col">%s</th>' % inline(h) for h in head) + '</tr></thead><tbody>'
             for r in rows:
                 t += '<tr>' + ''.join('<td>%s</td>' % inline(c) for c in r) + '</tr>'
-            out.append('<div class="tablewrap">' + t + '</tbody></table></div>')
+            out.append('<div class="tablewrap" role="region" tabindex="0" aria-label="Table: %s, scrolls sideways">' % html.escape(', '.join(head)) + t + '</tbody></table></div>')
             continue
         elif l.strip() == '':
             flush_para(); close_ul()
@@ -119,7 +128,7 @@ for ci, (title, lines) in enumerate(chapters):
             chunk.append(l)
     emit(chunk)
     # section navigation: previous, next and back to contents, at the end of every section
-    nav = ['  <nav class="rules-nav" aria-label="Section navigation">']
+    nav = ['  <nav class="rules-nav" aria-label="Move from %s to another section">' % html.escape(title)]
     if ci > 0:
         nav.append('    <a href="#%s" rel="prev">Previous: %s</a>' % (names[ci-1][0], inline(names[ci-1][1])))
     nav.append('    <a href="#contents">Back to contents</a>')

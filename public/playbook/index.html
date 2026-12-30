@@ -36,20 +36,9 @@
 .kit-btn.kit-grey:hover { filter:brightness(.96); }
 .kit-btn.kit-danger { border-color:var(--kit-error); color:var(--kit-error); }
 .kit-link-btn { min-height:44px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
-:where(.kit-btn, .kit-link-btn, .kit-kofi, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
+:where(.kit-btn, .kit-link-btn, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
 .kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
-.kit-support { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; padding:16px; }
-.kit-support .kit-row { grid-column:1 / -1; }
-.kit-support-heading { margin:0 0 8px; font-family:var(--kit-display); font-size:var(--kit-fs-h3); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
-.kit-support-photo { width:48px; height:48px; border-radius:50%; object-fit:cover; }
-/* Card button is always filled: ghost buttons draw less attention (PLAYBOOK 5.10). */
-.kit-support .kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
-/* Smaller on phones: 48px photo, tight heading and body, buttons wrap in a row. */
-@media (max-width:599px) { .kit-support { padding:16px; gap:8px 12px; } .kit-support-heading { margin:0 0 4px; font-size:1.125rem; } .kit-support p { margin:0; } .kit-support .kit-row { margin-top:8px; gap:8px; } }
-@media (min-width:600px) { .kit-support-photo { width:64px; height:64px; } }
-.kit-tip-redirect { max-width:30rem; margin:48px auto; padding:0 16px; }
-.kit-support .kit-btn { justify-content:flex-start; text-align:left; }
 .kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
 .kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
 .kit-cookie .kit-btn { min-height:44px; background:transparent; border-color:#fff; color:#fff; }
@@ -66,8 +55,8 @@
 .kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
 .kit-pw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .kit-pw-row input { flex:1 1 12rem; min-width:0; }
-.kit-pw-toggle { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:8px 12px; background:var(--kit-bg); border:2px solid var(--kit-ink); border-radius:8px; color:var(--kit-ink); font:inherit; font-weight:600; cursor:pointer; }
-.kit-pw-toggle svg { width:24px; height:24px; flex:none; }
+.kit-pw-toggle { display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:4px 8px; background:transparent; border:0; border-radius:8px; color:var(--kit-ink); font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
+.kit-pw-toggle svg { width:20px; height:20px; flex:none; }
 .kit-pw-toggle[aria-pressed='true'] { background:var(--kit-tint, #e9eef8); }
 .kit-pw-toggle:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:inset 0 0 0 2px var(--kit-ink); }
 .kit-show-pw, .kit-radio { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
@@ -76,7 +65,6 @@
 @media (prefers-reduced-motion: reduce) { .kit-paw { opacity:1; } * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 @media (forced-colors: active) { .kit-btn { border:2px solid ButtonText; } }
 .kit-ext-icon { display:inline-block; vertical-align:-0.125em; margin-inline-start:0.25em; }
-
 
 /* Expandable text (PLAYBOOK section 5.7). The +/- is decorative; the word state is the open attribute. */
 .kit-expandable { margin:24px 0 8px; }
@@ -127,7 +115,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-readmore-body { line-height:1.5; overflow:hidden; position:relative; }
 .kit-readmore-clamped::after { content:""; position:absolute; inset:auto 0 0 0; height:3em; background:linear-gradient(to bottom, transparent, var(--kit-bg)); pointer-events:none; }
 .kit-readmore .kit-link-btn { display:inline-block; margin-top:8px; }
-/* Ko-fi card: buttons sit in a row that wraps, normal size (PLAYBOOK section 5.10). */
 
 /* Winding path progress (PLAYBOOK section 5.6): the percentage sits large in the top right, and the text keeps clear of it. */
 .kit-progress-path { position:relative; }
@@ -137,29 +124,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-shots li { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .kit-shots img { height:96px; width:auto; border:2px solid var(--kit-line, #b1b4b6); border-radius:8px; }
 .kit-file { left:0; }
-
-/* Footer tip box: compact, line and tea button together (PLAYBOOK 5.10). Teal outline: each app sets --kit-teal. */
-/* Footer tip box (PLAYBOOK 5.10): wavy fuchsia edges top and bottom, a row of hearts, the Becks photo beside the heading and line, then one outlined button centred in the box. Text left-aligned. */
-.kit-footer-tip { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; max-width:40rem; margin:1.5rem auto; padding:28px 16px; text-align:left; }
-.kit-footer-wave { position:absolute; left:0; width:100%; height:14px; fill:#E6549D; pointer-events:none; }
-.kit-footer-wave.top { top:0; }
-.kit-footer-wave.bottom { bottom:0; transform:scaleY(-1); }
-.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; text-align:center; width:100%; padding-left:.35em; }
-.kit-footer-tip-body { display:flex; align-items:center; gap:16px; width:100%; }
-.kit-footer-tip-body > div { display:flex; flex-direction:column; gap:6px; }
-.kit-footer-avatar { width:64px; height:64px; flex:0 0 64px; border-radius:9999px; object-fit:cover; border:2px solid #E6549D; }
-.kit-footer-tip-heading { margin:0; font-size:1.0625rem; font-weight:400; color:#8E0868; }
-.kit-footer-tip p { color:#000; margin:0; font-size:1rem; }
-.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:4px 16px; box-sizing:border-box; font-size:1rem; border-radius:8px; background:#fff; color:#000; border:2px solid #970c64; font-weight:500; text-decoration:none; white-space:nowrap; }
-.kit-footer .kit-footer-tip a.kit-kofi:hover { background:var(--kit-tint); }
-.kit-footer-tip .kit-kofi-label { text-decoration:none; }
-.kit-footer-tip .kit-ext { margin-left:6px; }
-@media (max-width:480px) { .kit-footer .kit-footer-tip a.kit-kofi { width:100%; white-space:normal; } }
-/* Header Ko-fi link: small, top right, in the flow, never over content (PLAYBOOK 5.10) */
-.kit-header-tip { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-teal); border-radius:999px; color:var(--kit-accent); font-size:1rem; text-decoration:none; }
-.kit-header-tip:hover { text-decoration:underline; }
-.kit-header-tip-full { display:none; }
-@media (min-width:1100px) { .kit-header-tip-full { display:inline; } }
 
 /* Page width (PLAYBOOK 3.3): one column width and one gutter for every band (header, page, footer, tab bar). */
 :root { --kit-page-max:1100px; --kit-gutter:16px; }
@@ -226,10 +190,6 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-empty { max-width:40rem; margin:24px auto; text-align:left; }
 .kit-empty h1, .kit-empty h2 { margin-top:0; }
 
-/* Decline and donated actions are links, not buttons (B3x, 15 Dec). */
-.kit-support .kit-row { align-items:center; gap:4px 24px; }
-.kit-support .kit-row .kit-link-btn { width:auto; padding:0 4px; text-align:left; }
-
 /* Save your progress card (PLAYBOOK section 5.15) */
 .kit-save .kit-row { align-items:center; gap:4px 24px; }
 
@@ -258,21 +218,83 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 /* Icon-only heart toggles never carry an underline (B3x, 15 Dec). */
 .kit-stripe-action button, .fav-toggle { text-decoration:none; }
 
-/* Wide screens: the tea button keeps its label on one line. */
-@media (min-width: 640px) { .kit-footer .kit-footer-tip a.kit-kofi { flex: none; } }
-
-/* Left aligned: the tip box spans the footer column and starts where the links do (PLAYBOOK 3.3). */
-.kit-footer .kit-footer-tip { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; justify-content: flex-start; }
 .kit-footer > p { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; } /* same left edge as the tip box */
 
 /* Footer (suggestion, 30 Dec): a heading on the faded section, and the fade matches the footer background. */
 .kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
 .kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
 
-/* Ko-fi box sits ABOVE the footer card, never inside it (PLAYBOOK 5.10, 30 Dec 2026) */
-.kit-footer-kofi { max-width: var(--kit-page-max); margin: 24px auto 0; }
 .kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid #3FB3C9; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
 .kit-footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }
+
+/* Shared Ko-fi styles (PLAYBOOK section 5.10). Needs nothing else from the kit. Import it after the app's own styles.
+   Each app sets its colours with the --kofi-* tokens in its own CSS, on :root:root so they win. Never edit this file inside an app.
+   Text pairs must reach 7:1 (WCAG AAA); lines, waves and rings must reach 3:1 unless they are decoration. */
+:root {
+  --kofi-ink: #0a1f44;          /* words */
+  --kofi-heading: #8E0868;      /* tip box heading */
+  --kofi-decor: #E6549D;        /* waves, hearts and photo ring: decoration only */
+  --kofi-line: #970c64;         /* outline of the footer button */
+  --kofi-surface: #ffffff;      /* fill of the footer button */
+  --kofi-surface-hover: #e9eef8;
+  --kofi-pill-ink: #17407f;
+  --kofi-pill-line: #006179;
+  --kofi-fill: #17407f;         /* filled button on the card and the Support section */
+  --kofi-fill-hover: #0a1f44;
+  --kofi-fill-ink: #ffffff;
+  --kofi-focus: #ffdd00;
+  --kofi-focus-ink: #0a1f44;
+  --kofi-display: "Source Serif 4", Georgia, serif;
+  --kofi-max: 1100px;           /* the app's page width and gutter */
+  --kofi-gutter: 16px;
+}
+.kofi-sr { position: absolute !important; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Links and buttons: 44px targets, label and icons centred (B3x, 30 Dec) */
+a.kofi-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px; margin: 0; padding: 4px 16px; box-sizing: border-box; border: 2px solid; border-radius: 8px; background-image: none; font-size: 1rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-align: center; text-decoration: none; }
+a.kofi-link:hover .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.kofi-ext { flex: none; }
+a.kofi-link.kofi-outline:is(:link, :visited, :hover, :active) { border-color: var(--kofi-line); background-color: var(--kofi-surface); color: var(--kofi-ink); }
+a.kofi-link.kofi-outline:hover { background-color: var(--kofi-surface-hover); }
+a.kofi-link.kofi-pill { padding: 4px 12px; border-radius: 999px; }
+a.kofi-link.kofi-pill:is(:link, :visited, :hover, :active) { border-color: var(--kofi-pill-line); background-color: transparent; color: var(--kofi-pill-ink); }
+a.kofi-link.kofi-filled { min-height: 48px; padding: 8px 16px; font-weight: 600; }
+a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
+a.kofi-link.kofi-filled:hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
+.kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.kofi-text-btn .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
+.kofi-text-btn:hover .kofi-label { text-decoration-thickness: 3px; }
+a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var(--kofi-focus); outline-offset: 0; box-shadow: 0 0 0 6px var(--kofi-focus-ink); }
+
+/* Pill under the first intro text */
+.kofi-pill-row { max-width: none; margin: 8px 0 16px; }
+
+/* Tip box, above the footer card: wavy edges, hearts, photo beside the words, one button centred in the box */
+.kofi-box-wrap { width: 100%; max-width: var(--kofi-max); margin: 24px auto 0; padding: 0 var(--kofi-gutter); box-sizing: border-box; }
+.kofi-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 0 auto; padding: 28px 16px; box-sizing: border-box; text-align: left; }
+.kofi-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--kofi-decor); pointer-events: none; }
+.kofi-wave-top { top: 0; }
+.kofi-wave-bottom { bottom: 0; transform: scaleY(-1); }
+.kofi-box .kofi-hearts { margin: 0; padding-left: .35em; color: var(--kofi-decor); font-size: .875rem; letter-spacing: .35em; white-space: nowrap; }
+.kofi-box-body { display: flex; align-items: center; gap: 16px; }
+.kofi-box-photo { flex: none; width: 64px; height: 64px; box-sizing: border-box; border: 2px solid var(--kofi-decor); border-radius: 50%; object-fit: cover; }
+.kofi-box .kofi-box-heading { margin: 0 0 6px; color: var(--kofi-heading); font-size: 1.0625rem; font-weight: 400; line-height: 1.4; }
+.kofi-box p { max-width: none; margin: 0; color: var(--kofi-ink); font-size: 1rem; line-height: 1.5; }
+@media (max-width: 480px) { .kofi-box a.kofi-link { width: 100%; } }
+
+/* Timed card and Support section. The app's own card class gives the surface. */
+.kofi-card { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; }
+.kofi-card .kofi-card-heading { margin: 0 0 4px; font-family: var(--kofi-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.kofi-card p { max-width: 70ch; margin: 0; }
+.kofi-card-photo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.kofi-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 8px; }
+@media (min-width: 600px) { .kofi-card { column-gap: 16px; } .kofi-card-photo { width: 64px; height: 64px; } }
+
+/* The page behind /tip/<spot> */
+.kofi-redirect { max-width: 30rem; margin: 48px auto; padding: 0 16px; }
+
+@media (forced-colors: active) { a.kofi-link { border-color: LinkText; } .kofi-wave { fill: CanvasText; } }
+@media print { .kofi-box-wrap, .kofi-card, .kofi-pill-row { display: none; } }
 
 /* Page styles (this page only, built on the kit tokens) */
 *,*::before,*::after{box-sizing:border-box}
@@ -324,12 +346,6 @@ th{background:#eef2f9}
 .kit-btn{border-radius:8px}
 .kit-icon{width:1.25em;height:1.25em;flex:none;fill:currentColor}
 .kit-btn:hover{text-decoration:underline}
-.kit-support{display:flex;flex-direction:column;gap:16px;max-width:36rem}
-.kit-support-top{display:flex;align-items:center;gap:16px}
-.kit-support-top .kit-support-heading{margin:0}
-.kit-support p{margin:0}
-.kit-support .kit-row{margin-top:0}
-.kit-support-photo{width:72px;height:72px}
 .range-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .range-row input[type=range]{width:min(320px,100%);min-height:44px;accent-color:var(--kit-accent)}
 .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -738,12 +754,15 @@ footer.page{padding:32px 0 96px}
     <p class="demo-label">Live demo</p>
     <p><a href="https://ko-fi.com/afterdarkdesigns?ref=playbook" target="_blank" rel="noopener">A plain external link (opens in a new tab)<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></a></p>
     <p><a href="#links">An internal link, no icon</a></p>
-    <div class="kofi-box" style="margin-top:16px;border-radius:12px;background:#fff;padding:24px 16px 16px;border-top:8px solid #E6549D;text-align:left">
-      <div class="kit-footer-tip">
-        <p><strong>Boost your good karma by leaving a tip</strong></p>
-        <p>Please help Becks keep this app free for everyone by leaving a tip.</p>
-        <a class="kit-kofi" href="/tip/footer" target="_blank" rel="noopener">Leave a tip<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+    <div class="kofi-box" style="margin:16px auto">
+      <svg class="kofi-wave kofi-wave-top" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7Q24 0 49 7T98 7T147 7T196 7T245 7T294 7T343 7T390 7V14H0Z"/></svg>
+      <p class="kofi-hearts" aria-hidden="true">♥ ♥ ♥</p>
+      <div class="kofi-box-body">
+        <img class="kofi-box-photo" src="/playbook/img/becks.jpg" alt="Becks" width="64" height="64">
+        <div><h3 class="kofi-box-heading">Boost your good karma by leaving a tip</h3><p>Please help Becks keep this app free for everyone by leaving a tip.</p></div>
       </div>
+      <a class="kofi-link kofi-outline" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-footer" target="_blank" rel="noopener"><span class="kofi-label">Leave a tip</span><svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kofi-sr"> (opens Ko-fi in a new tab)</span></a>
+      <svg class="kofi-wave kofi-wave-bottom" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7Q24 0 49 7T98 7T147 7T196 7T245 7T294 7T343 7T390 7V14H0Z"/></svg>
     </div>
     <footer class="kit-footer kit-footer-card" style="margin-top:16px;background:#EFEFEF;border-radius:12px;border-top:8px solid #3FB3C9;box-shadow:0 2px 8px rgba(74,40,120,.12);padding:24px 16px 16px;color:#0E2A33">
       <p><a href="#links">Feedback</a></p>
@@ -918,24 +937,21 @@ footer.page{padding:32px 0 96px}
       <li>Playbook 5.10. The page is ko-fi.com/afterdarkdesigns. Links carry <code>?ref=&lt;placement&gt;</code>, open in a new tab and show the external-link icon. Web only, never in the Android app.</li>
       <li>Always visible, and nowhere else: the footer tip box on every page, the tea pill under the first intro text (never in the header bar), and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
       <li>The timed ask is an inline card, never a pop-up, and never takes focus. It shows after the 3rd completed action or 15 minutes of active use, whichever comes first, and only at a calm moment: the home page or a success screen. At most once per visit, at least 14 days apart, no more than 5 times ever. Silent for 60 days after a Ko-fi click. Never again after "I've already donated". Never mid-task, in a quiz or during sign-in.</li>
-      <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are light grey. No feedback line on the card.</li>
-      <li>The Support section is a signed note from Becks, the one place where "I" means the developer.</li>
+      <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are underlined text buttons. No feedback line on the card.</li>
+      <li>The Support section is a signed note from Becks, the one place where "me" means the developer.</li>
       <li>The same round photo of Becks in every app. Each app's own colours and fonts. Local storage only; nothing is sent anywhere.</li>
     </ul>
   </div>
   <div class="demo">
     <p class="demo-label">Live demo: the timed card</p>
     <div id="kofi-host">
-      <section class="kit-card kit-support" aria-label="Timed Ko-fi card, Psst, do you like this app?" id="kofi-card">
-        <div class="kit-support-top">
-          <img class="kit-support-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="72" height="72">
-          <h3 class="kit-support-heading" id="kofi-card-h">Psst, do you like this app?</h3>
-        </div>
-        <p>This web app is free with no ads. If you like it, a £3 tip on Ko-fi helps cover the running costs.</p>
-        <div class="kit-row">
-          <a class="kit-btn kit-primary" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-card" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
-          <button type="button" class="kit-btn kit-grey" data-kofi-hide><span aria-hidden="true">😔</span> I can't afford it right now</button>
-          <button type="button" class="kit-btn kit-grey" data-kofi-hide>I've already donated</button>
+      <section class="kit-card kofi-card" aria-labelledby="kofi-card-h" id="kofi-card">
+        <img class="kofi-card-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="48" height="48">
+        <div><h3 class="kofi-card-heading" id="kofi-card-h">I hope you’re finding this app useful</h3><p>Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs.&nbsp;<span aria-hidden="true">❤</span></p></div>
+        <div class="kofi-actions">
+          <a class="kofi-link kofi-filled" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-card" target="_blank" rel="noopener"><span aria-hidden="true">☕</span><span class="kofi-label">Treat Becks to a cup of tea</span><svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kofi-sr"> (opens Ko-fi in a new tab)</span></a>
+          <button type="button" class="kofi-text-btn" data-kofi-hide><span aria-hidden="true">😔</span> <span class="kofi-label">I can’t afford it right now</span></button>
+          <button type="button" class="kofi-text-btn" data-kofi-hide><span aria-hidden="true">😇</span> <span class="kofi-label">I’ve already donated</span></button>
         </div>
       </section>
     </div>
@@ -943,19 +959,16 @@ footer.page{padding:32px 0 96px}
     <button type="button" class="kit-link-btn" id="kofi-reset" hidden>Show the card again (demo only)</button>
   </div>
   <div class="demo">
-    <p class="demo-label">Live demo: the Support section and header link</p>
-    <section class="kit-card kit-support" aria-label="Support section, Psst, do you like this app?">
-      <div class="kit-support-top">
-        <img class="kit-support-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="72" height="72">
-        <h3 class="kit-support-heading" id="kofi-sup-h">Psst, do you like this app?</h3>
-      </div>
-      <p>Hey there, I'm Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. ❤</p>
-      <div class="kit-row">
-        <a class="kit-btn kit-primary" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-account" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
-      </div>
-    </section>
-    <p style="margin:24px 0 8px">Header link, top right:</p>
-    <a class="kit-header-tip" style="margin-left:0" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-header" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span class="kit-header-tip-full">Free with no ads, in this economy!? </span><span>Treat Becks to a cup of tea</span> <span aria-hidden="true">↗</span><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+    <p class="demo-label">Live demo: the Support section and the pill</p>
+    <section class="kit-card kofi-card" aria-labelledby="kofi-sup-h">
+        <img class="kofi-card-photo" src="/playbook/img/becks.jpg" alt="Becks, who makes these apps" width="48" height="48">
+        <div><h3 class="kofi-card-heading" id="kofi-sup-h">Psst, do you like this app?</h3><p>Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs.&nbsp;<span aria-hidden="true">❤</span></p></div>
+        <div class="kofi-actions">
+          <a class="kofi-link kofi-filled" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-account" target="_blank" rel="noopener"><span aria-hidden="true">☕</span><span class="kofi-label">Treat Becks to a cup of tea</span><svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kofi-sr"> (opens Ko-fi in a new tab)</span></a>
+        </div>
+      </section>
+    <p style="margin:24px 0 8px">Pill under the first intro text:</p>
+    <p class="kofi-pill-row"><a class="kofi-link kofi-pill" href="https://ko-fi.com/afterdarkdesigns?ref=playbook-pill" target="_blank" rel="noopener"><span aria-hidden="true">☕</span><span class="kofi-label">Leave a tip</span><svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kofi-sr"> (opens Ko-fi in a new tab)</span></a></p>
   </div>
   <nav class="pager" aria-label="Move from Ko-fi to another section">
     <a class="kit-btn pager-back" href="#expand" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Expandable and fading text</a>
@@ -1214,7 +1227,7 @@ footer.page{padding:32px 0 96px}
 <li>Alt text for real images is approved by B3x before it goes live.</li>
 <li>Privacy pages written by Claude are drafts until B3x checks them.</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 1. Working with B3x to another section">
     <a href="#contents">Back to contents</a>
     <a href="#r-2-principles-and-sources" rel="next">Next: 2. Principles and sources</a>
   </nav>
@@ -1223,7 +1236,7 @@ footer.page{padding:32px 0 96px}
   <h2 id="r-2-principles-and-sources-h">2. Principles and sources</h2>
 <p>Goal for the apps (B3x, 14 Dec): Cello, Shrunken, Mauritian Creole and sports massage should be finished, polished, accessible and optimised for maximum reach, so that Ko-fi support can grow. This does not apply to afterdarkdesigns.co.uk or to dashboards and data visualisation in general. Every app change is checked against that goal, and the apps are not left half-finished.</p>
 <p>Rule: borrow proven patterns instead of inventing them, then apply the kit's own tokens (<code>components/kit.css</code>). Sources: GOV.UK Design System (GDS), Skyscanner Backpack, IBM Carbon, Atlassian and Airbnb. Where they disagree, accessibility (WCAG 2.2 AAA, section 3.1) wins, then the kit's existing rules.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Borrow from</th><th scope="col">What and why</th></tr></thead><tbody><tr><td>Spacing</td><td>Backpack, Airbnb</td><td>Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values</td></tr><tr><td>Type scale</td><td>GDS</td><td>Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override</td></tr><tr><td>Buttons</td><td>GDS</td><td>One primary button per screen; Cancel, Reset and Clear are links (section 5.1); no greyed-out buttons. Kit keeps <code>.kit-primary</code>, <code>.kit-quiet</code>, <code>.kit-danger</code>, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape</td></tr><tr><td>Forms</td><td>GDS</td><td>Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label</td></tr><tr><td>Error states</td><td>GDS, plus section 5.4</td><td>Message beside the field and a summary at the top. Say what to do. Never colour alone</td></tr><tr><td>Cards</td><td>Airbnb</td><td>Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action</td></tr><tr><td>Navigation</td><td>Backpack, GDS</td><td>Few top-level items, current page marked in text (not colour alone), back link always available, footer holds the rest</td></tr><tr><td>Feedback and progress</td><td>Airbnb, Backpack</td><td>Instant, specific, friendly. See sections 5.4 and 5.6</td></tr></tbody></table></div>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Table: Area, Borrow from, What and why, scrolls sideways"><table><thead><tr><th scope="col">Area</th><th scope="col">Borrow from</th><th scope="col">What and why</th></tr></thead><tbody><tr><td>Spacing</td><td>Backpack, Airbnb</td><td>Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values</td></tr><tr><td>Type scale</td><td>GDS</td><td>Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override</td></tr><tr><td>Buttons</td><td>GDS</td><td>One primary button per screen; Cancel, Reset and Clear are links (section 5.1); no greyed-out buttons. Kit keeps <code>.kit-primary</code>, <code>.kit-quiet</code>, <code>.kit-danger</code>, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape</td></tr><tr><td>Forms</td><td>GDS</td><td>Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label</td></tr><tr><td>Error states</td><td>GDS, plus section 5.4</td><td>Message beside the field and a summary at the top. Say what to do. Never colour alone</td></tr><tr><td>Cards</td><td>Airbnb</td><td>Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action</td></tr><tr><td>Navigation</td><td>Backpack, GDS</td><td>Few top-level items, current page marked in text (not colour alone), back link always available, footer holds the rest</td></tr><tr><td>Feedback and progress</td><td>Airbnb, Backpack</td><td>Instant, specific, friendly. See sections 5.4 and 5.6</td></tr></tbody></table></div>
 <p>Reconciling with existing rules:</p>
 <ul>
 <li>Skyscanner and Airbnb use soft colour and small grey text. Do not copy that. Text stays 7:1 and no text is smaller than 1rem, footers included (section 3.2).</li>
@@ -1233,7 +1246,7 @@ footer.page{padding:32px 0 96px}
 <li>If an app needs a pattern the kit lacks, copy it from the source above, note it here, and add a component to the kit.</li>
 </ul>
 <p>Where the playbook borrows from (counted on 15 Dec 2026, before this table was added; each name or short form counts once per mention):</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Mentions</th><th scope="col">Share</th><th scope="col">Bar</th></tr></thead><tbody><tr><td>Skyscanner Backpack</td><td>31</td><td>51%</td><td>████████████████████</td></tr><tr><td>GOV.UK Design System (GDS)</td><td>15</td><td>25%</td><td>██████████</td></tr><tr><td>Airbnb</td><td>7</td><td>11%</td><td>█████</td></tr><tr><td>IBM Carbon</td><td>4</td><td>7%</td><td>███</td></tr><tr><td>Atlassian</td><td>4</td><td>7%</td><td>███</td></tr></tbody></table></div>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Table: Source, Mentions, Share, Bar, scrolls sideways"><table><thead><tr><th scope="col">Source</th><th scope="col">Mentions</th><th scope="col">Share</th><th scope="col">Bar</th></tr></thead><tbody><tr><td>Skyscanner Backpack</td><td>31</td><td>51%</td><td>████████████████████</td></tr><tr><td>GOV.UK Design System (GDS)</td><td>15</td><td>25%</td><td>██████████</td></tr><tr><td>Airbnb</td><td>7</td><td>11%</td><td>█████</td></tr><tr><td>IBM Carbon</td><td>4</td><td>7%</td><td>███</td></tr><tr><td>Atlassian</td><td>4</td><td>7%</td><td>███</td></tr></tbody></table></div>
 <p>In words: Backpack is named 31 times (51 per cent of all mentions), GOV.UK 15 times (25 per cent), Airbnb 7 times (11 per cent), IBM Carbon 4 times (7 per cent) and Atlassian 4 times (7 per cent), 61 mentions in all. Shares are rounded, so they add up to 101. The bar is a picture of the numbers, not extra information: the numbers say the same thing, so nobody has to see the bars or tell colours apart.</p>
 <p>Which system to follow when the kit has no rule (sweep of all decisions, 10 Dec):</p>
 <ul>
@@ -1243,7 +1256,7 @@ footer.page{padding:32px 0 96px}
 <li>Airbnb is used for cards only.</li>
 <li>Motion timings, banner types, button rules and label wording: sections 3.5, 3.6, 4.4, 5.1 and 5.5 (from Backpack, 10 Dec).</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 2. Principles and sources to another section">
     <a href="#r-1-working-with-b3x" rel="prev">Previous: 1. Working with B3x</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-3-foundations" rel="next">Next: 3. Foundations</a>
@@ -1271,7 +1284,7 @@ footer.page{padding:32px 0 96px}
 <li>Typography [KIT]: Lexend (body), Source Serif 4 (headings, bold), bundled with @fontsource so every device sees the same. Body 1.125rem, line height 1.6, letter spacing 0.01em; h1 2rem, h2 1.5rem, h3 1.25rem. Matches the sports massage app. Montserrat or another face is an [APP] override where the brand calls for it.</li>
 </ul>
 <p>Set in the kit's CSS tokens (<code>components/kit.css</code>, the <code>--kit-fs-*</code>, <code>--kit-fw-*</code> and <code>--kit-lh-*</code> tokens). Sizes are rem, so they follow the reader's browser setting. Sizes and faces match the sports massage app. Weights are the kit standard for every app.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Line height</th><th scope="col">Font stack</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Body text</td><td>1.125rem</td><td>400</td><td>1.6</td><td>Lexend, Arial, system-ui, sans-serif</td><td>Letter spacing 0.01em. Lines at most 70ch.</td></tr><tr><td>Lead paragraph</td><td>1.25rem</td><td>400</td><td>1.6</td><td>as body</td><td>First paragraph under a heading only.</td></tr><tr><td>h1</td><td>2rem</td><td>700</td><td>1.25</td><td>Source Serif 4, Georgia, Times New Roman, serif</td><td>One per page. Letter spacing 0.</td></tr><tr><td>h2</td><td>1.5rem</td><td>600</td><td>1.25</td><td>as h1</td><td>Sentence case.</td></tr><tr><td>h3</td><td>1.25rem</td><td>600</td><td>1.25</td><td>as h1</td><td>Sentence case.</td></tr><tr><td>Buttons</td><td>1.125rem</td><td>600</td><td>1.25</td><td>as body</td><td>Minimum height 44px. Label in sentence case.</td></tr><tr><td>Links</td><td>inherit</td><td>400</td><td>inherit</td><td>as body</td><td>2px underline, 0.3em below the text (section 5.2). Never bold.</td></tr><tr><td>Labels and legends</td><td>1.125rem</td><td>600 (legend 700)</td><td>1.4</td><td>as body</td><td>Visible label above the field, never placeholder only.</td></tr><tr><td>Tags and chips</td><td>1rem</td><td>600</td><td>1.25</td><td>as body</td><td></td></tr><tr><td>Small text, captions, footer, cookie bar</td><td>1rem</td><td>400</td><td>1.5</td><td>as body</td><td>Never below 1rem (16px).</td></tr></tbody></table></div>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Table: Element, Size, Weight, Line height, Font stack, Notes, scrolls sideways"><table><thead><tr><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Line height</th><th scope="col">Font stack</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Body text</td><td>1.125rem</td><td>400</td><td>1.6</td><td>Lexend, Arial, system-ui, sans-serif</td><td>Letter spacing 0.01em. Lines at most 70ch.</td></tr><tr><td>Lead paragraph</td><td>1.25rem</td><td>400</td><td>1.6</td><td>as body</td><td>First paragraph under a heading only.</td></tr><tr><td>h1</td><td>2rem</td><td>700</td><td>1.25</td><td>Source Serif 4, Georgia, Times New Roman, serif</td><td>One per page. Letter spacing 0.</td></tr><tr><td>h2</td><td>1.5rem</td><td>600</td><td>1.25</td><td>as h1</td><td>Sentence case.</td></tr><tr><td>h3</td><td>1.25rem</td><td>600</td><td>1.25</td><td>as h1</td><td>Sentence case.</td></tr><tr><td>Buttons</td><td>1.125rem</td><td>600</td><td>1.25</td><td>as body</td><td>Minimum height 44px. Label in sentence case.</td></tr><tr><td>Links</td><td>inherit</td><td>400</td><td>inherit</td><td>as body</td><td>2px underline, 0.3em below the text (section 5.2). Never bold.</td></tr><tr><td>Labels and legends</td><td>1.125rem</td><td>600 (legend 700)</td><td>1.4</td><td>as body</td><td>Visible label above the field, never placeholder only.</td></tr><tr><td>Tags and chips</td><td>1rem</td><td>600</td><td>1.25</td><td>as body</td><td></td></tr><tr><td>Small text, captions, footer, cookie bar</td><td>1rem</td><td>400</td><td>1.5</td><td>as body</td><td>Never below 1rem (16px).</td></tr></tbody></table></div>
 <p>Rules:</p>
 <ul>
 <li>Two faces only: Lexend for reading, Source Serif 4 for headings. Montserrat or another face is an app override and must say why (brand, section 3.4).</li>
@@ -1341,7 +1354,7 @@ footer.page{padding:32px 0 96px}
 <li>Explain an unusual term on first use, and link to a glossary where the app has one.</li>
 <li>Non-text contrast: borders of fields, icons and focus reach 3:1 against their background (WCAG 1.4.11).</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 3. Foundations to another section">
     <a href="#r-2-principles-and-sources" rel="prev">Previous: 2. Principles and sources</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-4-words" rel="next">Next: 4. Words</a>
@@ -1417,7 +1430,7 @@ footer.page{padding:32px 0 96px}
 <li>Ask on first visit only where the device language is the one offered, and always let the learner change it in the menu.</li>
 <li>Labels for these switches are suggested wording, approved by B3x before they ship (section 1).</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 4. Words to another section">
     <a href="#r-3-foundations" rel="prev">Previous: 3. Foundations</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-5-components" rel="next">Next: 5. Components</a>
@@ -1426,7 +1439,7 @@ footer.page{padding:32px 0 96px}
 <section class="block rules" id="r-5-components" aria-labelledby="r-5-components-h">
   <h2 id="r-5-components-h">5. Components</h2>
 <p><strong>Component index</strong> (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Piece</th><th scope="col">Kit file</th><th scope="col">Section</th></tr></thead><tbody><tr><td>Buttons, links, footer</td><td><code>kit.css</code>, <code>Footer.tsx</code></td><td>5.1, 5.2, 5.15</td></tr><tr><td>Sign-in form, password field</td><td><code>PasswordField.tsx</code>; sign-in form: no kit component yet</td><td>5.3, 5.19</td></tr><tr><td>Success and failure messages, Done</td><td><code>Message.tsx</code>, <code>Done.tsx</code>, <code>Face.tsx</code></td><td>5.4, 5.6</td></tr><tr><td>Banners, toasts, update banner</td><td><code>UpdateBanner.tsx</code></td><td>5.5, 5.22</td></tr><tr><td>Progress path and paws</td><td><code>Progress.tsx</code></td><td>5.6</td></tr><tr><td>Expandable text, Show more</td><td><code>Expandable.tsx</code>, <code>ReadMore.tsx</code></td><td>5.7, 5.8</td></tr><tr><td>Ko-fi: footer box, tea pill, support section, tip card, link, tip redirect</td><td><code>Footer.tsx</code>, <code>KofiLink.tsx</code> (the tea pill and links), <code>SupportSection.tsx</code>, <code>SupportCard.tsx</code>, <code>TipRedirect.tsx</code></td><td>5.10</td></tr><tr><td>Screenshot tour</td><td>afterd only</td><td>5.11</td></tr><tr><td>Empty, 404, offline</td><td><code>EmptyState.tsx</code>, <code>NotFound.tsx</code>, <code>OfflineNotice.tsx</code></td><td>5.12, 5.15</td></tr><tr><td>Header, menu, tab bar</td><td><code>AppHeader.tsx</code></td><td>5.13</td></tr><tr><td>Favourites</td><td><code>FavouriteToggle.tsx</code></td><td>5.14</td></tr><tr><td>Save prompt, delete account</td><td><code>SavePrompt.tsx</code>, <code>DeleteAccount.tsx</code></td><td>5.15</td></tr><tr><td>Striped rows and tables</td><td><code>kit.css</code></td><td>5.16</td></tr><tr><td>On/off switch</td><td>no kit component yet</td><td>5.17</td></tr><tr><td>Account page, sync status, install, share</td><td>no kit component yet</td><td>5.20 to 5.23</td></tr><tr><td>Feedback form</td><td><code>FeedbackForm.tsx</code></td><td>6.4</td></tr><tr><td>Report a fact or word</td><td>no kit component yet</td><td>5.24</td></tr><tr><td>Permission notice, teacher note</td><td>app-only</td><td>5.25, 5.26</td></tr><tr><td>Superusers page</td><td>app-only (sports massage, mauritian)</td><td>5.28</td></tr><tr><td>Quiz screens</td><td>app-only</td><td>5.27, 10</td></tr><tr><td>Cookie bar</td><td>removed 9 Dec, history only</td><td>6.6, 6.10</td></tr><tr><td>Privacy, contact, terms, data stored, analytics</td><td><code>templates/docs/PRIVACY-TEMPLATE.md</code>, <code>firestore.rules</code></td><td>6.6, 6.8, 6.9, 6.10</td></tr></tbody></table></div>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Table: Piece, Kit file, Section, scrolls sideways"><table><thead><tr><th scope="col">Piece</th><th scope="col">Kit file</th><th scope="col">Section</th></tr></thead><tbody><tr><td>Buttons, links, footer</td><td><code>kit.css</code>, <code>Footer.tsx</code></td><td>5.1, 5.2, 5.15</td></tr><tr><td>Sign-in form, password field</td><td><code>PasswordField.tsx</code>; sign-in form: no kit component yet</td><td>5.3, 5.19</td></tr><tr><td>Success and failure messages, Done</td><td><code>Message.tsx</code>, <code>Done.tsx</code>, <code>Face.tsx</code></td><td>5.4, 5.6</td></tr><tr><td>Banners, toasts, update banner</td><td><code>UpdateBanner.tsx</code></td><td>5.5, 5.22</td></tr><tr><td>Progress path and paws</td><td><code>Progress.tsx</code></td><td>5.6</td></tr><tr><td>Expandable text, Show more</td><td><code>Expandable.tsx</code>, <code>ReadMore.tsx</code></td><td>5.7, 5.8</td></tr><tr><td>Ko-fi: footer box, tea pill, support section, tip card, link, tip redirect</td><td>Shared bundle <code>kofi</code> (section 7.10): <code>TipBox.tsx</code>, <code>TipPill.tsx</code>, <code>SupportSection.tsx</code>, <code>SupportCard.tsx</code>, <code>KofiLink.tsx</code>, <code>TipRedirect.tsx</code>, <code>kofi.css</code>, <code>lib/kofi.ts</code></td><td>5.10</td></tr><tr><td>Screenshot tour</td><td>afterd only</td><td>5.11</td></tr><tr><td>Empty, 404, offline</td><td><code>EmptyState.tsx</code>, <code>NotFound.tsx</code>, <code>OfflineNotice.tsx</code></td><td>5.12, 5.15</td></tr><tr><td>Header, menu, tab bar</td><td><code>AppHeader.tsx</code></td><td>5.13</td></tr><tr><td>Favourites</td><td><code>FavouriteToggle.tsx</code></td><td>5.14</td></tr><tr><td>Save prompt, delete account</td><td><code>SavePrompt.tsx</code>, <code>DeleteAccount.tsx</code></td><td>5.15</td></tr><tr><td>Striped rows and tables</td><td><code>kit.css</code></td><td>5.16</td></tr><tr><td>On/off switch</td><td>no kit component yet</td><td>5.17</td></tr><tr><td>Account page, sync status, install, share</td><td>no kit component yet</td><td>5.20 to 5.23</td></tr><tr><td>Feedback form</td><td><code>FeedbackForm.tsx</code></td><td>6.4</td></tr><tr><td>Report a fact or word</td><td>no kit component yet</td><td>5.24</td></tr><tr><td>Permission notice, teacher note</td><td>app-only</td><td>5.25, 5.26</td></tr><tr><td>Superusers page</td><td>app-only (sports massage, mauritian)</td><td>5.28</td></tr><tr><td>Quiz screens</td><td>app-only</td><td>5.27, 10</td></tr><tr><td>Cookie bar</td><td>removed 9 Dec, history only</td><td>6.6, 6.10</td></tr><tr><td>Privacy, contact, terms, data stored, analytics</td><td><code>templates/docs/PRIVACY-TEMPLATE.md</code>, <code>firestore.rules</code></td><td>6.6, 6.8, 6.9, 6.10</td></tr></tbody></table></div>
   <h3 id="r-5-1-buttons">5.1 Buttons</h3>
 <p>From GOV.UK, via shrunken:</p>
 <ul>
@@ -1560,26 +1573,29 @@ footer.page{padding:32px 0 96px}
 </ul>
   <h3 id="r-5-10-ko-fi">5.10 Ko-fi</h3>
 <ul>
+<li>Shared component [KIT]: the Ko-fi pieces are the <code>kofi</code> bundle, copied unchanged into each app (section 7.10). On it so far: sports massage and Cello (pilot, 30 Dec 2026). Shrunken and Mauritian Creole still use their own copies. Colours come from the <code>--kofi-*</code> tokens at the top of <code>components/kofi.css</code>; each app sets its own.</li>
 <li>Page: ko-fi.com/afterdarkdesigns; links carry <code>?ref=&lt;placement&gt;</code> so Ko-fi shows where the click came from. Every link opens in a new tab (section 5.2).</li>
 <li>Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using <code>components/SupportSection.tsx</code>. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.</li>
 <li>Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: <code>border: 0</code>; <code>border-radius: 12px</code>; top band <code>linear-gradient(90deg, #8E93EC, #3FB3C9)</code> at <code>top / 100% 8px no-repeat</code>; body <code>linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)</code> (pearl to lilac); <code>box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)</code>; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.</li>
 <li>Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): <code>background: #EFEFEF</code> with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.</li>
-<li>Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one outlined button centred in the box. Text is left-aligned; on phones the button is full width. The heading "Boost your good karma by leaving a tip" in dark fuchsia #8E0868, the line "Please help Becks keep this app free for everyone by leaving a tip." and the button "Leave a tip" (opens Ko-fi in a new tab, with ↗). <code>components/Footer.tsx</code>; wording in <code>lib/kofi.ts</code>. Apps copy <code>assets/becks.jpg</code> to <code>public/images/bex-avatar.jpg</code> (the name Mauritian Creole uses) and set the photo path with the <code>photoSrc</code> prop. Colours are each app's own; the outline and wave use the app's accent.</li>
+<li>Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one outlined button centred in the box. Text is left-aligned; on phones the button is full width. Component: <code>components/TipBox.tsx</code>, which sits above the footer card. The app passes the Becks photo (<code>assets/becks.jpg</code>) as <code>photoSrc</code>. Colours are each app's own, through the <code>--kofi-*</code> tokens.</li>
 <li>Footer order (B3x, 30 Dec 2026, corrected 30 Dec: the Ko-fi box is above the card, not inside it). Read top to bottom, the Ko-fi box first, then the footer card, with the useful things first and the legal lines last:</li>
 </ul>
 <p>1. The Ko-fi tip box, as its own block ABOVE the footer card, not inside it. Heading, line and button (below). 2. The footer card: a soft grey card (section 5.2) holding everything below. 3. Feedback, when the app has it, on its own line at the top of the card. 4. A "Footer" heading, then the credits (photos, bundled tools) in a faded section with "Show more" and a down chevron that flips when open, using <code>ReadMore</code> (kit) or <code>FooterFold</code> (Cello). The fade matches the card's grey. 5. Privacy, Rules of use (Shrunken only) and contact. 6. The iOS hint. 7. The licence and source lines at the very bottom of the card. Never put credits outside the card, never bury Feedback in the middle, and never put the Ko-fi box inside the card. Text is left-aligned; the button sits centred in its own box. The "Footer" heading is a suggestion; B3x approves the wording.</p>
 <ul>
-<li>Live Ko-fi box wording and link (checked against the shipped apps, 30 Dec 2026). Heading: "Boost your good karma by leaving a tip". Line: "Please help Becks keep this app free for everyone by leaving a tip." Button: "Leave a tip" with ↗ and the hidden text " (opens Ko-fi in a new tab)". The button points at the app's own <code>/tip/footer</code> path (section 5.10, click counting), which forwards to https://ko-fi.com/afterdarkdesigns?ref=footer. It opens in a new tab. The wording lives in <code>lib/kofi.ts</code> (<code>WORDING.footerHeading</code>, <code>WORDING.footer</code>, <code>WORDING.footerLink</code>).</li>
-<li>Tea pill (B3x, 30 Dec): decided under the first intro text, not in the header. Header tip dropped. <code>components/HeaderTip.tsx</code> is no longer used (delete it in a later kit change); Cello's header pill moves to the intro the next time it is touched. The pill is outlined, in the app's accent colour, 1rem text, with ↗.</li>
+<li>Every Ko-fi link points at the app's own <code>/tip/&lt;spot&gt;</code> page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=&lt;spot&gt; in a new tab.</li>
+<li>Tip pill (B3x, 30 Dec): under the first intro text, never in the header. <code>components/TipPill.tsx</code>: outlined, in the app's accent colour, 1rem text, with ↗. <code>HeaderTip.tsx</code> is gone.</li>
 <li>Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.</li>
-<li>Static Support section wording (B3x, 10 Dec): "Hey there, I'm Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. ❤" and the button "☕ Treat Becks to a cup of tea". This signed note is the one exception to the rule that "I" means the user: here "I" is Becks, because the note is signed. Everywhere else, say "Becks".</li>
+<li>Live wording. This table is made from <code>lib/kofi.ts</code> by <code>npm run playbook:wording</code>, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).</li>
+</ul>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Table: Where, Wording, scrolls sideways"><table><thead><tr><th scope="col">Where</th><th scope="col">Wording</th></tr></thead><tbody><tr><td>Tip box heading</td><td>Boost your good karma by leaving a tip</td></tr><tr><td>Tip box line</td><td>Please help Becks keep this app free for everyone by leaving a tip.</td></tr><tr><td>Tip box button</td><td>Leave a tip</td></tr><tr><td>Pill under the intro</td><td>Leave a tip</td></tr><tr><td>Timed card heading</td><td>I hope you’re finding this app useful</td></tr><tr><td>Timed card note</td><td>Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs.</td></tr><tr><td>Card and Support section button</td><td>Treat Becks to a cup of tea</td></tr><tr><td>Timed card, first text button</td><td>I can’t afford it right now</td></tr><tr><td>Timed card, second text button</td><td>I’ve already donated</td></tr><tr><td>Read out after the first</td><td>Message hidden.</td></tr><tr><td>Read out after the second</td><td>Thank you. You won’t see this message again.</td></tr><tr><td>Support section heading</td><td>Psst, do you like this app?</td></tr><tr><td>Support section note</td><td>Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs.</td></tr><tr><td>Read out after every link</td><td>(opens Ko-fi in a new tab)</td></tr><tr><td>Redirect page heading (suggested wording)</td><td>Taking you to Ko-fi.</td></tr><tr><td>Redirect page button (suggested wording)</td><td>Open Ko-fi</td></tr></tbody></table></div>
+<ul>
 <li>Timed ask (inline card, never a pop-up, never steals focus), decided by B3x 10 Dec. Trigger: the 3rd completed action (a lesson, a session, a save) OR 15 minutes of active use in total across visits (page visible, counted by <code>startActiveTimer()</code>), whichever comes first. Show it only at a calm moment: the home page or a success screen. Never mid-task, in a quiz, during sign-in, or while an error or notice is open (there is no cookie bar). At most once per visit, at least 14 days between asks, max 5 shows ever, silent for 60 days after a Ko-fi click, never again once the user taps "I've already donated". Every app uses these same rules; no app-specific variants.</li>
-<li>Card wording: heading "I hope you’re finding this app useful" (B3x, 15 Dec; the static Support section keeps "Psst, do you like this app?"); body (signed, B3x 15 Dec) "Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs. ❤"; buttons "☕ Treat Becks to a cup of tea", "😔 I can't afford it right now" (B3x chose to keep the face), "I've already donated". Icons on the left, text left-aligned. The £3 is the real suggested tip on the Ko-fi page.</li>
-<li>Wording (B3x, 30 Dec): footer heading and line as above, in <code>lib/kofi.ts</code>.</li>
 <li>Header link states (B3x, 30 Dec): the tea pill and the menu tea link show a clear focus ring (GOV.UK yellow #ffdd00 with an ink underline) and a hover state that is visible without colour alone. Ko-fi never sits in the header bar itself (section 5.13).</li>
 <li>Feedback appears only in the Menu card and in the footer, never as a header item (section 5.13).</li>
 <li>Use the same photo of Becks across all apps in the Ko-fi section [KIT].</li>
 <li>Card buttons (B3x, 9 Dec): "Treat Becks to a cup of tea" is a normal-size blue primary button (full width was too big). "I can't afford it right now" and "I've already donated" are plain underlined links, not buttons (B3x, 15 Dec).</li>
+<li>Long buttons (B3x, 30 Dec): the label and icon are centred in the button. This is the one exception to the no-centred-text rule (section 3.3).</li>
 <li>The card takes each app's own colours and fonts, not a shared look (kit PR 15). The Becks photo is round, with the whole head inside the frame.</li>
 <li>The footer Ko-fi box text is the same size as body text (Mauritian PR 89).</li>
 <li>Every Ko-fi link (card button, Support section button, footer link) opens in a new tab and carries the visible ↗ icon plus hidden " (opens Ko-fi in a new tab)" text, as in section 5.2.</li>
@@ -1784,7 +1800,7 @@ footer.page{padding:32px 0 96px}
 <li>Counts sit in the card's body text, never as the only cue, and they are plain numbers in the page text, so screen readers read them in order.</li>
 <li>Wording is a suggestion for B3x to rewrite or approve.</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 5. Components to another section">
     <a href="#r-4-words" rel="prev">Previous: 4. Words</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-6-patterns" rel="next">Next: 6. Patterns</a>
@@ -1915,7 +1931,7 @@ footer.page{padding:32px 0 96px}
 <li>Google Analytics was used until 9 Dec 2026 and is gone. If an app ever needs it again, it first needs a consent banner and a privacy page change (section 6.6). The old cookie bar wording is in git history only (decisions 3 and 13 were replaced by decision 17).</li>
 <li>Check after every deploy: the app's site shows a page view in Cloudflare within a few minutes (section 7.9).</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 6. Patterns to another section">
     <a href="#r-5-components" rel="prev">Previous: 5. Components</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-7-setup-and-platform" rel="next">Next: 7. Setup and platform</a>
@@ -2007,7 +2023,18 @@ footer.page{padding:32px 0 96px}
 <p>Sign-in domain: add the live domain under Authentication, then "Settings", then "Authorised domains" (section 7.3).</p>
 <p>Post-deploy test (mandatory before it counts as live): 1. Open the app's repo, then "Actions", and wait for the deploy to show a green tick. 2. Open the live address in a private window (in Chrome, press Cmd+Shift+N). Press Cmd+Shift+R if an old version shows (section 1). 3. Check that a sign-in button appears. If it does not, the keys are missing from the build: go back to the list above. 4. Sign in with Google. Check that the page shows you as signed in. 5. Sign out, then sign in with email and password. 6. Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.</p>
 <p>Suggestion only, not built (ask B3x before adding it to any app): a step in <code>deploy.yml</code> before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.</p>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <h3 id="r-7-10-shared-components-change-once-copy-everywhere-approved-">7.10 Shared components: change once, copy everywhere (approved by B3x 30 Dec 2026, Ko-fi pilot)</h3>
+<ul>
+<li>What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. <code>shared.json</code> in the kit lists the files, in bundles. Today: <code>kofi</code> (section 5.10) and <code>playbook</code> (the public playbook page in afterd).</li>
+<li>Each app has a <code>kit-shared.json</code> that names its shared folder and the bundles it wants. The files land in that folder, with a lock file that records what they should be.</li>
+<li>Never edit a file in the shared folder inside an app. The app's checks run <code>check-shared.mjs</code>, which fails when a shared file was changed there.</li>
+<li>To change a shared piece: 1. change it in the kit and open a draft PR. 2. In each app, on a new branch, run <code>node scripts/sync.mjs &lt;path to the app&gt;</code> from the kit. 3. Run the app's own tests, look at phone and desktop, and open a draft PR with screenshots. Each app still goes live only on B3x's Merge.</li>
+<li>To see which apps are behind: <code>node scripts/sync.mjs &lt;path to the app&gt; --check</code>.</li>
+<li>Differences between apps go in colour tokens, set in the app's own CSS, or in props. If an app needs something a token or prop cannot do, add one in the kit.</li>
+<li>A shared file imports only from its own bundle, never from the app or from a package other than React. A component with hooks or click handlers starts with <code>'use client';</code>, or the Mauritian Creole build (Next) fails. The kit's tests check both.</li>
+<li>Not shared: colours, fonts, lessons, quizzes, sign-in setup, database rules, and afterd's design.</li>
+</ul>
+  <nav class="rules-nav" aria-label="Move from 7. Setup and platform to another section">
     <a href="#r-6-patterns" rel="prev">Previous: 6. Patterns</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-8-per-app-differences" rel="next">Next: 8. Per-app differences</a>
@@ -2022,7 +2049,7 @@ footer.page{padding:32px 0 96px}
 <li>Shrunken sends feedback to GitHub issues and has a Terms page (AGPL).</li>
 <li>Mauritian keeps Montserrat and its dark scheme, but its buttons follow the 8px radius (decision 21), not the pills its own CLAUDE.md describes. The on-off <code>Switch</code> stays round, as a switch is not a button.</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 8. Per-app differences to another section">
     <a href="#r-7-setup-and-platform" rel="prev">Previous: 7. Setup and platform</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-9-checklists" rel="next">Next: 9. Checklists</a>
@@ -2054,7 +2081,7 @@ footer.page{padding:32px 0 96px}
 <li>Where the user is: is the current place (module, page, step) still visible while they move through it, for example a sticky heading?</li>
 <li>Then check the items above on phone and desktop, at 320px and 200% zoom.</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 9. Checklists to another section">
     <a href="#r-8-per-app-differences" rel="prev">Previous: 8. Per-app differences</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-10-quiz-rules-for-learning-apps-kit" rel="next">Next: 10. Quiz rules for learning apps [KIT]</a>
@@ -2072,7 +2099,7 @@ footer.page{padding:32px 0 96px}
 <li>Feedback. Show the right answer, a tick or cross with words, and the reason in one or two sentences.</li>
 <li>Tests. Each app has tests that fail when two cards in a row share a topic, or a wrong answer comes from an unrelated area.</li>
 </ul>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from 10. Quiz rules for learning apps [KIT] to another section">
     <a href="#r-9-checklists" rel="prev">Previous: 9. Checklists</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-appendix-e-good-examples-from-the-live-apps-30-dec-2026" rel="next">Next: Appendix E. Good examples from the live apps (30 Dec 2026)</a>
@@ -2097,7 +2124,7 @@ footer.page{padding:32px 0 96px}
 </ul>
 <p>No live screenshot yet (so no example, and none is faked): progress path and Done (5.6), failure and success messages (5.4), expandable text outside the footer (5.7), offline notice, install panel and update banner (5.22), report a fact (5.24), permission notice, teacher note, quiz screens (5.27) and sync status (5.21). These need a signed-in or in-app state that a signed-out visit can't reach. Take them from the live apps when B3x or a Chrome session can reach them.</p>
 <p>Wrong, stale or contradictory rules fixed in the 30 Dec audit: the Ko-fi box sits above the footer card (5.2, 5.10, 5.15); the tea pill goes under the first intro text and the header tip is dropped (B3x, 30 Dec); the tip card prefers a success screen but may show on the home page (5.10); the suggested strings in 5.3 and 5.15 use contractions; the Ko-fi hearts follow the 1rem rule (3.2).</p>
-  <nav class="rules-nav" aria-label="Section navigation">
+  <nav class="rules-nav" aria-label="Move from Appendix E. Good examples from the live apps (30 Dec 2026) to another section">
     <a href="#r-10-quiz-rules-for-learning-apps-kit" rel="prev">Previous: 10. Quiz rules for learning apps [KIT]</a>
     <a href="#contents">Back to contents</a>
   </nav>
