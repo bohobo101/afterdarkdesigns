@@ -6,7 +6,7 @@ import { Picture } from 'astro:assets';
 const images = import.meta.glob('../assets/apps/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
 const pick = (name) => name && Object.entries(images).find(([k]) => k.endsWith('/' + name))?.[1];
 const site = 'https://afterdarkdesigns.co.uk';
-const description = 'Learn Mauritian Creole, Shrunken Head PDF, Cello Positions and Sports Massage Anatomy: four apps built by R. R. Forbes, plus the AfterDarkDesigns Playbook, with screenshots, key features and links.';
+const description = 'Learn Mauritian Creole, Shrunken Head PDF, Cello Positions and Sports Massage Anatomy: four apps built by R. R. Forbes, plus the After Dark Designs Playbook, with screenshots, key features and links.';
 const pageTitle = `Apps · ${home.name} · After Dark Designs`;
 const apps = data.apps.map((a, i) => {
   const cut = a.title.lastIndexOf(' ');
