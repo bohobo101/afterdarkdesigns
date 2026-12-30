@@ -1718,7 +1718,7 @@ footer.page{padding:32px 0 96px}
 </ul>
   <h3 id="r-5-22-install-and-offline-panel-update-banner">5.22 Install and offline panel; update banner</h3>
 <ul>
-<li>Update banner (<code>UpdateBanner</code>): <code>role="status"</code>, "A new version of &lt;App&gt; is ready" and an "Update now" button. It never reloads by itself (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.</li>
+<li>Update banner (<code>UpdateBanner</code>): <code>role="status"</code>, "A new version of &lt;App&gt; is ready" and an "Update now" button. It only appears while the app is open; a version that arrives at the start of a visit is applied without it (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.</li>
 <li>Install button (<code>InstallButton</code>): a normal button, "Install app", shown only when the browser can install the app. It lives in the Menu (section 5.13) and on the Account page panel. A second tap must not throw an error.</li>
 <li>iOS: no install button exists, so the footer hint stands (section 5.15).</li>
 <li>Install panel (Mauritian <code>InstallPanel</code>): says whether the app is installed, whether lessons are saved for offline use, and whether the device is online now, each in a sentence.</li>
