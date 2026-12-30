@@ -1,0 +1,14 @@
+/* Returns table. The period column stays put while the accounts scroll sideways on a phone. */
+.rt-scroll { max-height: none; }
+.rt { max-width: none; border-collapse: separate; border-spacing: 0; }
+.rt th, .rt td { padding: 8px 0 8px 16px; vertical-align: top; border-bottom: 1px solid var(--cs-grid); }
+.rt thead th { vertical-align: bottom; border-bottom: 1.5px solid var(--cs-ink); }
+.rt th:first-child { position: sticky; left: 0; z-index: 1; padding: 8px 8px 8px 0; background: var(--cs-surface); }
+.rt tbody tr:nth-child(even) th:first-child { background: var(--kit-tint); }
+.rt tbody th { font-weight: 400; }
+.rt .rt-p, .rt .rt-r { display: block; white-space: nowrap; }
+.rt .rt-p, .rt .rt-start th { font-weight: 600; }
+.rt .rt-down { color: #8f1d2e; } /* 7:1 or more on white and on the tint; the minus sign carries the meaning */
+.rt .rt-start th, .rt .rt-start td { border-top: 1.5px solid var(--cs-ink); border-bottom: 0; }
+.rt-swipe { display: none; }
+@media (max-width: 600px) { .rt-swipe { display: block; } .rt th:first-child { width: 6rem; min-width: 6rem; } .rt thead .num { min-width: 7rem; } }

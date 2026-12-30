@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Msg, SaveNote, useSave } from './save';
 import { copy } from './copy';
 import { Markets } from './Markets';
+import { ReturnsTable } from './ReturnsTable';
 import { mcopy } from './market-copy';
 import { Insights } from './Insights';
 import { icopy } from './insights-copy';
@@ -75,7 +76,7 @@ export function App({ data, onSave, who, uid, onSignOut }: { uid: string; data: 
   else if (route.view === 'markets') { title = mcopy.title; body = <Markets accounts={data.accounts} />; }
   else if (route.view === 'insights') { title = icopy.title; body = <Insights data={data} onPrefs={(p) => update({ ...data, prefs: p })} />; }
   else if (route.view === 'plan') { title = pcopy.title; body = <Plan data={data} onPlan={(f) => change((d) => ({ ...d, plan: f(d.plan ?? {}) }))} />; }
-  else if (route.view === 'profit') { title = copy.profitLink; body = <><ProfitPanel accounts={data.accounts} /><Funds accounts={data.accounts} /></>; }
+  else if (route.view === 'profit') { title = copy.profitLink; body = <><ProfitPanel accounts={data.accounts} /><ReturnsTable accounts={data.accounts} /><Funds accounts={data.accounts} /></>; }
   else if (route.view === 'spending') { title = copy.spendLink; body = <Spending sp={data.spending ?? []} onChange={(f) => change((d) => ({ ...d, spending: f(d.spending ?? []) }))} />; }
   else if (route.view === 'review') { title = rcopy.title; body = <Review uid={uid} />; }
   else if (route.view === 'backup') { title = copy.backupTitle; body = <Backup data={data} onRestore={(d) => update(mergeBackup(data, d))} />; }
