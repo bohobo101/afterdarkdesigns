@@ -11,3 +11,5 @@ Before changing anything in this app, read `PLAYBOOK.md` in the private repo [bo
 - One branch and one draft pull request per change. Merge only when B3x says "merge". Never publish or deploy without asking.
 
 - Exceptions for this app: no Ko-fi, its own fonts, and no rawpixel images (the repo is public).
+
+- `playbook-src/shared/` is copied from the kit (the playbook and its CSS). Never edit it here: change it in `bohobo101/add-pwa-kit`, run the kit's `scripts/sync.mjs`, then `python3 scripts/build-playbook-page.py` (PLAYBOOK section 7.10).

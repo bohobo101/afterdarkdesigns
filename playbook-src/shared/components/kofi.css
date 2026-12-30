@@ -1,0 +1,68 @@
+/* Shared Ko-fi styles (PLAYBOOK section 5.10). Needs nothing else from the kit. Import it after the app's own styles.
+   Each app sets its colours with the --kofi-* tokens in its own CSS, on :root:root so they win. Never edit this file inside an app.
+   Text pairs must reach 7:1 (WCAG AAA); lines, waves and rings must reach 3:1 unless they are decoration. */
+:root {
+  --kofi-ink: #0a1f44;          /* words */
+  --kofi-heading: #8E0868;      /* tip box heading */
+  --kofi-decor: #E6549D;        /* waves, hearts and photo ring: decoration only */
+  --kofi-line: #970c64;         /* outline of the footer button */
+  --kofi-surface: #ffffff;      /* fill of the footer button */
+  --kofi-surface-hover: #e9eef8;
+  --kofi-pill-ink: #17407f;
+  --kofi-pill-line: #006179;
+  --kofi-fill: #17407f;         /* filled button on the card and the Support section */
+  --kofi-fill-hover: #0a1f44;
+  --kofi-fill-ink: #ffffff;
+  --kofi-focus: #ffdd00;
+  --kofi-focus-ink: #0a1f44;
+  --kofi-display: "Source Serif 4", Georgia, serif;
+  --kofi-max: 1100px;           /* the app's page width and gutter */
+  --kofi-gutter: 16px;
+}
+.kofi-sr { position: absolute !important; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Links and buttons: 44px targets, label and icons centred (B3x, 30 Dec) */
+a.kofi-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px; margin: 0; padding: 4px 16px; box-sizing: border-box; border: 2px solid; border-radius: 8px; background-image: none; font-size: 1rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-align: center; text-decoration: none; }
+a.kofi-link:hover .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.kofi-ext { flex: none; }
+a.kofi-link.kofi-outline:is(:link, :visited, :hover, :active) { border-color: var(--kofi-line); background-color: var(--kofi-surface); color: var(--kofi-ink); }
+a.kofi-link.kofi-outline:hover { background-color: var(--kofi-surface-hover); }
+a.kofi-link.kofi-pill { padding: 4px 12px; border-radius: 999px; }
+a.kofi-link.kofi-pill:is(:link, :visited, :hover, :active) { border-color: var(--kofi-pill-line); background-color: transparent; color: var(--kofi-pill-ink); }
+a.kofi-link.kofi-filled { min-height: 48px; padding: 8px 16px; font-weight: 600; }
+a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
+a.kofi-link.kofi-filled:hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
+.kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.kofi-text-btn .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
+.kofi-text-btn:hover .kofi-label { text-decoration-thickness: 3px; }
+a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var(--kofi-focus); outline-offset: 0; box-shadow: 0 0 0 6px var(--kofi-focus-ink); }
+
+/* Pill under the first intro text */
+.kofi-pill-row { max-width: none; margin: 8px 0 16px; }
+
+/* Tip box, above the footer card: wavy edges, hearts, photo beside the words, one button centred in the box */
+.kofi-box-wrap { width: 100%; max-width: var(--kofi-max); margin: 24px auto 0; padding: 0 var(--kofi-gutter); box-sizing: border-box; }
+.kofi-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 0 auto; padding: 28px 16px; box-sizing: border-box; text-align: left; }
+.kofi-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--kofi-decor); pointer-events: none; }
+.kofi-wave-top { top: 0; }
+.kofi-wave-bottom { bottom: 0; transform: scaleY(-1); }
+.kofi-box .kofi-hearts { margin: 0; padding-left: .35em; color: var(--kofi-decor); font-size: .875rem; letter-spacing: .35em; white-space: nowrap; }
+.kofi-box-body { display: flex; align-items: center; gap: 16px; }
+.kofi-box-photo { flex: none; width: 64px; height: 64px; box-sizing: border-box; border: 2px solid var(--kofi-decor); border-radius: 50%; object-fit: cover; }
+.kofi-box .kofi-box-heading { margin: 0 0 6px; color: var(--kofi-heading); font-size: 1.0625rem; font-weight: 400; line-height: 1.4; }
+.kofi-box p { max-width: none; margin: 0; color: var(--kofi-ink); font-size: 1rem; line-height: 1.5; }
+@media (max-width: 480px) { .kofi-box a.kofi-link { width: 100%; } }
+
+/* Timed card and Support section. The app's own card class gives the surface. */
+.kofi-card { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; }
+.kofi-card .kofi-card-heading { margin: 0 0 4px; font-family: var(--kofi-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.kofi-card p { max-width: 70ch; margin: 0; }
+.kofi-card-photo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.kofi-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 8px; }
+@media (min-width: 600px) { .kofi-card { column-gap: 16px; } .kofi-card-photo { width: 64px; height: 64px; } }
+
+/* The page behind /tip/<spot> */
+.kofi-redirect { max-width: 30rem; margin: 48px auto; padding: 0 16px; }
+
+@media (forced-colors: active) { a.kofi-link { border-color: LinkText; } .kofi-wave { fill: CanvasText; } }
+@media print { .kofi-box-wrap, .kofi-card, .kofi-pill-row { display: none; } }

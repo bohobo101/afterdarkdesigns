@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fail if a file shared from the kit was edited here
+        run: node playbook-src/shared/check-shared.mjs
       - name: Rebuild the public playbook page from playbook-src
         run: python3 scripts/build-playbook-page.py
       - name: Fail if the committed page differs from the build
