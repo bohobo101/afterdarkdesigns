@@ -392,7 +392,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
   7. The licence and source lines at the very bottom of the card.
   Never put credits outside the card, never bury Feedback in the middle, and never put the Ko-fi box inside the card. Text is left-aligned; the button sits centred in its own box. The "Footer" heading is a suggestion; B3x approves the wording.
 - Every Ko-fi link points at the app's own `/tip/<spot>` page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=<spot> in a new tab.
-- Tip pill (B3x, 30 Dec): under the first intro text, never in the header. `components/TipPill.tsx`: outlined, in the app's accent colour, 1rem text, with ↗. `HeaderTip.tsx` is gone.
+- Tip pill (B3x, 30 Dec): under the first intro text, never in the header. `components/TipPill.tsx`: filled with the app's button colour (`--kofi-fill`, the same as the tip card's button), 1rem text, with the new-tab icon. `HeaderTip.tsx` is gone.
 - Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.
 - Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).
 
@@ -437,7 +437,7 @@ Rule (B3x, 9 Dec): the support box (Ko-fi card, `components/SupportCard.tsx`) st
 
 Conversion update (15 Dec 2026, from the Opus research thread; evidence is medium unless stated, the ☕ on the button is a guess):
 - Click counting: every Ko-fi link points at a tiny page in the app, `/tip/card`, `/tip/footer`, `/tip/pill` or `/tip/support` (`lib/kofi.ts`: `tipPath`, `tipSpotFromPath`; page: `components/TipRedirect.tsx`). The page waits 600 ms, then forwards to `ko-fi.com/afterdarkdesigns?ref=<spot>`. Cloudflare Web Analytics counts each path as a page view, so each spot's clicks show per path, with no cookies and no custom events. Compare with tips in Ko-fi each month. Ko-fi is web only: no `/tip` pages in an Android build.
-- Card button is filled, never outline: ghost buttons draw less attention (NN/g). The quieter outline style (each app's accent) is for the footer button and the intro pill only.
+- Card button is filled, never outline: ghost buttons draw less attention (NN/g). The pill under the intro is filled too (B3x, 30 Dec). The quieter outline style is for the footer button only.
 - Smaller card on phones: 48px photo, tight heading and body, buttons in a wrapping row. 64px photo from 600px.
 - Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as B3x decided on 10 Dec. On desktop it sits in the main column, never a sidebar.
 - Footer box is slimmer: no ☕ icon, tighter padding. The footer, the pill and the Support section stay, but no new always-on spots.
