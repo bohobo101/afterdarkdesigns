@@ -451,11 +451,9 @@ footer.page{padding:32px 0 96px}
 
   <div class="demo">
     <p class="demo-label">Good examples (playbook Appendix E)</p>
-    <p>Grey footer card, Sports Massage Anatomy, phone and desktop. Taken from the 30 Dec build of PR 130, not a live URL.</p>
-    <img src="/playbook/img/footer-card-phone.png" alt="Sports Massage Anatomy footer on a phone: a grey card with the Ko-fi box, Feedback, the Footer heading, and the legal lines last." style="max-width:390px;width:100%;height:auto;border:1px solid var(--kit-line)">
-    <img src="/playbook/img/footer-card-desktop.png" alt="Sports Massage Anatomy footer on a desktop: the same grey card across the page width." style="max-width:100%;height:auto;border:1px solid var(--kit-line);margin-top:12px">
-    <p>Ko-fi box with centred hearts and a left-aligned heading, Mauritian Creole, phone.</p>
-    <img src="/playbook/img/footer-hearts-phone.png" alt="Mauritian Creole Ko-fi box on a phone: a row of hearts centred, the photo and heading left-aligned, and one outlined button." style="max-width:390px;width:100%;height:auto;border:1px solid var(--kit-line)">
+    <p>Real screenshots of live apps, taken 30 Dec 2026. Footer: Ko-fi box first, then Feedback, the Footer heading with Show more, and the legal lines last. Shrunken Head PDF, phone and desktop.</p>
+    <img src="/playbook/examples/shrunken-footer-phone.png" alt="Shrunken Head PDF footer on a phone: the Ko-fi tip box first, then Feedback, a Footer heading with faded credits and Show more, then Privacy and Rules of use, and the licence and source lines last." style="max-width:390px;width:100%;height:auto;border:1px solid var(--kit-line);margin-top:12px">
+    <img src="/playbook/examples/shrunken-footer-desktop.png" alt="Shrunken Head PDF footer on a desktop: the same order across the page width." style="max-width:100%;height:auto;border:1px solid var(--kit-line);margin-top:12px">
   </div>
 <section class="block" id="forms" aria-labelledby="forms-h">
   <h2 id="forms-h">Password and sign-in fields</h2>
@@ -641,10 +639,10 @@ footer.page{padding:32px 0 96px}
     </ul>
   </div>
   <div class="demo">
-    <p class="demo-label">Live demo: this page's components at phone width</p>
-    <div class="tour" id="tour-box" role="group" aria-roledescription="carousel" aria-label="Phone screenshots">
+    <p class="demo-label">Live screenshots from Sports Massage Anatomy, phone width</p>
+    <div class="tour" id="tour-box" role="group" aria-roledescription="carousel" aria-label="Live phone screenshots">
       <div class="tour-stage">
-        <img id="tour-img" src="img/phone-messages.png" alt="" width="358" height="300">
+        <img id="tour-img" src="examples/sports-massage-header-and-tabs-phone.png" alt="" width="390" height="844">
         <button type="button" class="tour-arrow tour-prev" id="tour-prev" aria-label="Previous screenshot"><i data-ico="chevl"></i></button>
         <button type="button" class="tour-arrow tour-next" id="tour-next" aria-label="Next screenshot"><i data-ico="chevr"></i></button>
       </div>
@@ -941,10 +939,12 @@ footer.page{padding:32px 0 96px}
   $$('[data-kofi-hide]').forEach(function(b){b.addEventListener('click',function(){card.hidden=true;note.textContent='Message hidden.';reset.hidden=false;reset.focus()})});
   reset.addEventListener('click',function(){card.hidden=false;note.textContent='';reset.hidden=true});
   var SHOTS=[
-    ['img/phone-messages.png','Phone-width screenshot: a failure message with a sad face and Oops, and a success message with a thumbs up and Good job','Messages'],
-    ['img/phone-progress.png','Phone-width screenshot: progress box saying Busy uploading 14 files, with paw prints weaving along a winding path and the percentage in the top right','Progress'],
-    ['img/phone-kofi.png','Phone-width screenshot: the Ko-fi card with Becks’s photo, the heading Psst, do you like this app?, and three buttons','Ko-fi card'],
-    ['img/phone-form.png','Phone-width screenshot: the password field with a Hide password eye button and a Sign in button','Password field']
+    ['examples/sports-massage-header-and-tabs-phone.png','Live screenshot: Sports Massage Anatomy home on a phone: a slim gradient header with the app name and a Menu button, the Ko-fi tea pill under the intro text, and the tab bar at the bottom','Header and tabs'],
+    ['examples/sports-massage-menu-open-phone.png','Live screenshot: Sports Massage Anatomy with the menu open: a white card under the Close button holding Feedback, Privacy and the tea link','Menu open'],
+    ['examples/sports-massage-sign-in-phone.png','Live screenshot: Sports Massage Anatomy sign-in form on a phone: Continue with Google, visible labels above the email and password fields, a Hide password button and a Sign in button','Sign-in form'],
+    ['examples/sports-massage-support-section-phone.png','Live screenshot: Sports Massage Anatomy support section: a note from Becks and one Treat Becks to a cup of tea button','Support section'],
+    ['examples/sports-massage-save-prompt-phone.png','Live screenshot: Sports Massage Anatomy Save your progress card with a Create an account button and a Not now link','Save prompt'],
+    ['examples/sports-massage-switch-phone.png','Live screenshot: Sports Massage Anatomy settings: two switches that say Off in words, each with a line explaining what it does','On/off switch']
   ];
   var cur=0,img=$('#tour-img'),cap=$('#tour-cap'),dots=$('#tour-dots'),prev=$('#tour-prev'),next=$('#tour-next');
   SHOTS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='tour-dot';b.setAttribute('aria-label','Screenshot '+(i+1)+' of '+SHOTS.length);b.innerHTML='<span></span>';b.addEventListener('click',function(){show(i)});dots.appendChild(b)});
