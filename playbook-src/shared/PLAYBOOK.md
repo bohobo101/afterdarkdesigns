@@ -220,6 +220,13 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 - B3x's own copy always wins over this section. Claude's wording stays a suggestion, marked "Suggested wording", until B3x approves it (section 1).
 - This is a rule only. No existing app text changes because of it.
 
+### 4.7 Language names (B3x, 30 Dec 2026; Mauritian Creole PR 162 and follow-up)
+- Write each language's name in that language, so a learner can find it: "Français" and "English", never "French" or "Anglais" next to each other in the wrong language.
+- A language switch shows the language it switches to, in its own language. In English, the switch reads "Français". In French, it reads "English".
+- Use `lang` on the name so screen readers pronounce it correctly (section 3.1).
+- Ask on first visit only where the device language is the one offered, and always let the learner change it in the menu.
+- Labels for these switches are suggested wording, approved by B3x before they ship (section 1).
+
 ## 5. Components
 
 **Component index** (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.
