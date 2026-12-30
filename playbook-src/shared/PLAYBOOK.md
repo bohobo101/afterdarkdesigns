@@ -440,7 +440,7 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Card button is filled, never outline: ghost buttons draw less attention (NN/g). The pill under the intro is filled too (B3x, 30 Dec). The quieter outline style is for the footer button only.
 - Smaller card on phones: 48px photo, tight heading and body, buttons in a wrapping row. 64px photo from 600px.
 - Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as B3x decided on 10 Dec. On desktop it sits in the main column, never a sidebar.
-- Footer box is slimmer: no ☕ icon, tighter padding. The footer, the pill and the Support section stay, but no new always-on spots.
+- Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (B3x, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.
 - Card wording is B3x's. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until B3x approves it.
 - Set £3 as the default amount in Ko-fi settings (B3x checks this).
 
