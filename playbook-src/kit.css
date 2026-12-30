@@ -158,7 +158,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-bar-wrap { position:relative; max-width:var(--kit-page-max); margin:0 auto; }
 .kit-bar-in { min-height:64px; padding:8px var(--kit-gutter); display:flex; align-items:center; gap:16px; }
 .kit-brand { display:flex; align-items:center; gap:10px; min-height:44px; margin-right:auto; color:#fff; text-decoration:none; font-family:var(--kit-display); font-size:1.125rem; font-weight:var(--kit-fw-semibold); line-height:1.2; }
-.kit-brand img { width:36px; height:36px; border-radius:50%; object-fit:contain; background:var(--kit-logo-bg, transparent); }
+.kit-brand img { width:40px; height:40px; flex:none; aspect-ratio:1; border-radius:50%; object-fit:contain; background:var(--kit-logo-bg, transparent); box-shadow:0 0 0 var(--kit-logo-ring, 0px) #fff; } /* PLAYBOOK 5.13a: 40px circle, never shrinks; use the maskable icon so the art keeps its safe-zone space */
 .kit-top-links { display:none; list-style:none; margin:0; padding:0; gap:4px; }
 .kit-top-links a { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px; border-radius:999px; color:#fff; text-decoration:none; font-size:1rem; }
 .kit-top-links a:hover span, .kit-menu a:hover span, .kit-menu button:hover span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
