@@ -274,9 +274,11 @@ From Backpack (10 Dec 2026):
 - Button states: hover and loading come from Backpack. Disabled does not. The kit keeps "no greyed-out buttons" (decision 16): hide the button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress (section 5.6).
 - Destructive buttons: Backpack needs a checkbox or a confirmation modal. The kit's typed "delete" confirmation (section 6.3) meets that rule.
 
-- Button width [KIT, suggestion from the audit of 30 Dec 2026, for B3x to approve]: a button is as wide as its label. Never stretch it across a panel, card or form unless it is the single primary action of a phone-width form, and say so in the PR. Good: "Continue with Google" sized to its words, left-aligned. Bad: the same button stretched across a sign-in panel, with the label floating in the middle (fixed 30 Dec 2026 in Shrunken PR 108, sports massage PR 140, Cello PR 149, Mauritian PR 153).
-- Button shape [KIT, suggestion, for B3x to approve]: 8px radius on every button. A pill shape is a bug.
-- Gap check against GOV.UK, Backpack, IBM Carbon, Atlassian, Airbnb and WCAG 2.2 AAA [KIT, suggestion, for B3x to approve]: field width follows the length of the answer (GOV.UK); focus ring at least 3px and 3:1 against field and page (WCAG 2.4.13); text still works at line height 1.5, paragraph spacing 2em, letter spacing 0.12em, word spacing 0.16em (WCAG 1.4.12); at least 8px between tappable items (WCAG 2.5.8); loading states say what is happening, with progress not a spinner alone (IBM Carbon).
+- Button width [KIT, suggestion from the audit of 30 Dec 2026, for B3x to approve]: a button is as wide as its label, plus its padding and icon. Never stretch it across a panel, card or form unless it is the single primary action of a phone-width form, and then say so in the PR. Left-align the label (section 5.1, icons). Keep the 48px tap target and AAA contrast.
+  - Good: "Continue with Google" sized to its words, left-aligned, sitting under the intro text.
+  - Bad: the same button stretched to the full width of a sign-in panel, with the label floating in the middle (fixed on 30 Dec 2026 in Shrunken PR 108, sports massage PR 140, Cello PR 149 and Mauritian PR 153).
+- Button shape [KIT, suggestion, for B3x to approve]: 8px radius on every button (section 5.1 Backpack rule). A pill shape is a bug, even where a theme's default shows one (sports massage's sign-in buttons showed pills on 30 Dec 2026; not yet fixed).
+- Decision, 30 Dec 2026 (B3x asked Claude to decide on UI best practice): a phone-width form may make its one primary button full width. Every other button is content-width. Shape is 8px everywhere, so pills go in the next pass of each app.
 
 ### 5.2 Links and footer
 - Links that open a new tab [KIT]: `target="_blank" rel="noopener"`, plus visually hidden text " (opens in a new tab)" (cello, mauritian); shrunken shows it as visible text. Default: hidden text for icon-style links, visible text for plain text links. Every new-tab link also shows a small visible external-link icon (decided 8 Dec 2026), marked `aria-hidden` so the hidden text is the only thing read aloud; icon-style buttons that already carry an arrow or external icon need no second one.
@@ -289,7 +291,7 @@ From Backpack (10 Dec 2026):
 Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its styles.
 - Visible label "Password" above the field, never placeholder-only.
 - Password managers: real `<form>`, a hidden read-only username field (`autocomplete="username"`), and `autocomplete="current-password"` on the password field (`new-password` when creating one). This lets the browser save and fill it.
-- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (B3x, 30 Dec 2026). The label changes with the state, so it is the accessible name; never icon-only (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
+- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (decided by B3x, 30 Dec 2026). It is 44px high, has no border, and carries its state in aria-pressed (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). Its visible word is its accessible name, so do not make it icon-only.. The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
 - Typing aids off: `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`. Trim spaces before checking.
 - Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.
 - While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (`aria-live`).
@@ -479,6 +481,14 @@ One wording and one layout for each piece below. The strings live in `lib/standa
 - Tables: numbers use `.kit-num` (right aligned). Wrap wide tables in `.kit-table-wrap` so they scroll sideways, never the page.
 - Axe AAA is checked at 320, 412 and 1280 before a PR ships.
 
+### 5.29 Sizing and states: gap check (suggestions, 30 Dec 2026, for B3x to approve)
+Checked against GOV.UK, Backpack, IBM Carbon, Atlassian, Airbnb and WCAG 2.2 AAA. Each line is a suggestion until B3x approves it.
+- Field width follows the length of the answer, not the column (GOV.UK, "input width"). A postcode or a short code gets a short field; a name or email gets a full one. Source: GOV.UK Design System, text input.
+- Focus ring: at least 3px, at least 3:1 against both the field and the page, and enclosing the control (WCAG 2.4.13 Focus Appearance, AAA). Source: WCAG 2.2.
+- Text spacing: the page still reads and works with line height 1.5, paragraph spacing 2em, letter spacing 0.12em and word spacing 0.16em (WCAG 1.4.12). Source: WCAG 2.2.
+- Spacing between tappable items is at least 8px, so two 44px targets never touch (Atlassian and WCAG 2.5.8 spacing). Source: WCAG 2.2.
+- Empty and loading states: say what is happening in words, and show progress rather than a spinner alone (IBM Carbon, loading). Source: IBM Carbon, loading.
+
 ### 5.17 On/off switch (from Mauritian Creole `Switch`; B3x approved in that app, suggested as the kit standard)
 - Use for a setting that is on or off and takes effect at once (show phonetic spelling, show English). Use a checkbox only inside a form that has a Save button.
 - One `<button type="button" role="switch" aria-checked>`. Label on the left, then the state in words ("On" or "Off") and a sliding track on the right, so state is never colour alone (section 3.7). The whole row is the target, 56px tall, 2px edge, 8px grid.
@@ -544,6 +554,12 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Progress line above the question: "Question 3 of 8" in an `aria-live` region.
 - Self-marked items (say it aloud, then reveal the model, then "I got it" or "Not yet", as Mauritian `SelfMark`): the answer is revealed by a button, never automatically. These are never counted as a test score unless B3x says so.
 - Score bar fixed to the bottom, with the pass mark and a link on (section 6.5). End of round: the pattern of mistakes, then choices (revise, test again, back to lessons).
+
+### 5.30 Printing lessons (sports massage pilot, PR 143, approved by B3x 30 Dec 2026)
+- Learning apps with lesson text may offer printing. Each lesson page has a content-width "Print this lesson" button (8px radius, 44px target). Wording is a suggestion for B3x to rewrite or approve.
+- Print styles hide the chrome (header, tab bar, footer, Ko-fi box, menu, feedback, favourite and report controls) and show black on white at 12pt, with the page title and a credit line. No page break inside headings, figures or cards.
+- Quizzes print questions only. Results, right and wrong marks and the answer key never print.
+- A Settings section "Print or save lessons" lists modules and lessons with tick boxes, Select all and Clear all, then Print selected lessons. "Save as PDF" in the print window makes the file. Browser print only, so it works offline.
 
 ### 5.28 Superusers page [APP: sports massage, mauritian]
 - Kit `Superusers` (`components/Superusers.tsx`), page `/superusers`, title "Superusers: App name". Only for apps that have superusers (section 6.3); cello and shrunken don't.
@@ -783,6 +799,7 @@ Before a PR is ready:
 - Search the text for "me", "my" and "I" (section 4.1).
 - Any new copy came from B3x, or is marked "[copy from B3x]" (section 4.4).
 - No greyed-out or `disabled` buttons, no `confirm()`, and one primary button per screen (section 5.1).
+- Buttons are content-width: none is stretched across a panel, card or form unless the PR says why (section 5.1, button width). Labels are left-aligned and button shapes have an 8px radius.
 - No text under 1rem and no all capitals (section 3.2). Targets 44px, list links included (section 3.1).
 - Each page has its own "Page: App" title; foreign words carry `lang`; the manifest does not lock orientation (sections 3.1 and 7.5).
 - Forced colours on: focus and control edges still show (section 3.1).
