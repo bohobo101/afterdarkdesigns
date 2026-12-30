@@ -771,7 +771,7 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <ul>
       <li>Playbook 5.3. A visible label above every field, never a placeholder alone.</li>
-      <li>The password shows by default, with a "Hide password" eye button beside the field. The label stays the same and <code>aria-pressed</code> carries the state. Minimum 10 characters for app accounts.</li>
+      <li>The password shows by default, with a small eye button at the right of the field, labelled Show or Hide. The label changes with the state and <code>aria-pressed</code> carries it too. Minimum 10 characters for app accounts.</li>
       <li>On submit the field switches to hidden, so browsers and password managers offer to save it. If the password is wrong, the shown state comes back.</li>
       <li>A real form with a hidden username field and <code>autocomplete="current-password"</code>. Typing aids off. Spaces trimmed.</li>
       <li>While checking: "Checking password, please wait." in a status region.</li>
@@ -789,7 +789,7 @@ footer.page{padding:32px 0 96px}
         <p class="kit-error" id="pw-err" hidden></p>
         <div class="kit-pw-row">
         <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-err">
-        <button type="button" class="kit-pw-toggle" id="pw-hide" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hide password</span></button>
+        <button type="button" class="kit-pw-toggle" id="pw-hide" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hide</span></button>
         </div>
       </div>
       <button type="submit" class="kit-btn kit-primary" style="min-height:48px"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8v14z"/></svg>Sign in</button>
@@ -1464,7 +1464,7 @@ footer.page{padding:32px 0 96px}
 <ul>
 <li>Visible label "Password" above the field, never placeholder-only.</li>
 <li>Password managers: real <code>&lt;form&gt;</code>, a hidden read-only username field (<code>autocomplete="username"</code>), and <code>autocomplete="current-password"</code> on the password field (<code>new-password</code> when creating one). This lets the browser save and fill it.</li>
-<li>Show or hide: the password is shown by default (<code>type="text"</code>), with an eye button beside the field (<code>components/PasswordField.tsx</code>, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries <code>aria-pressed</code>, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.</li>
+<li>Show or hide: the password is shown by default (<code>type="text"</code>), with a small eye button at the right of the field, labelled Show or Hide (B3x, 30 Dec 2026). The label changes with the state, so it is the accessible name; never icon-only (<code>components/PasswordField.tsx</code>, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries <code>aria-pressed</code>, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.</li>
 <li>Typing aids off: <code>autocapitalize="off"</code>, <code>autocorrect="off"</code>, <code>spellcheck="false"</code>. Trim spaces before checking.</li>
 <li>Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.</li>
 <li>While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (<code>aria-live</code>).</li>

@@ -289,7 +289,7 @@ From Backpack (10 Dec 2026):
 Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its styles.
 - Visible label "Password" above the field, never placeholder-only.
 - Password managers: real `<form>`, a hidden read-only username field (`autocomplete="username"`), and `autocomplete="current-password"` on the password field (`new-password` when creating one). This lets the browser save and fill it.
-- Show or hide: the password is shown by default (`type="text"`), with an eye button beside the field (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
+- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (B3x, 30 Dec 2026). The label changes with the state, so it is the accessible name; never icon-only (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
 - Typing aids off: `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`. Trim spaces before checking.
 - Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.
 - While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (`aria-live`).

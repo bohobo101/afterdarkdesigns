@@ -463,7 +463,7 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <ul>
       <li>Playbook 5.3. A visible label above every field, never a placeholder alone.</li>
-      <li>The password shows by default, with a "Hide password" eye button beside the field. The label stays the same and <code>aria-pressed</code> carries the state. Minimum 10 characters for app accounts.</li>
+      <li>The password shows by default, with a small eye button at the right of the field, labelled Show or Hide. The label changes with the state and <code>aria-pressed</code> carries it too. Minimum 10 characters for app accounts.</li>
       <li>On submit the field switches to hidden, so browsers and password managers offer to save it. If the password is wrong, the shown state comes back.</li>
       <li>A real form with a hidden username field and <code>autocomplete="current-password"</code>. Typing aids off. Spaces trimmed.</li>
       <li>While checking: "Checking password, please wait." in a status region.</li>
@@ -481,7 +481,7 @@ footer.page{padding:32px 0 96px}
         <p class="kit-error" id="pw-err" hidden></p>
         <div class="kit-pw-row">
         <input id="pw" name="password" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pw-err">
-        <button type="button" class="kit-pw-toggle" id="pw-hide" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hide password</span></button>
+        <button type="button" class="kit-pw-toggle" id="pw-hide" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Hide</span></button>
         </div>
       </div>
       <button type="submit" class="kit-btn kit-primary" style="min-height:48px"><i data-ico="login"></i>Sign in</button>
