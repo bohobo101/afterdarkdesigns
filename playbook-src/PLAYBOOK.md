@@ -585,6 +585,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Back always works: every screen, and every step that feels like a page, has its own address, so the browser and Android back button go one step back. Going back restores the scroll position.
 - Autofocus: never on page load. Only a dialog moves focus, to its first control or to the safe choice.
 - On small screens (390px), the main content and its primary control sit near the top, visible without scrolling. Secondary settings go in a closed fold (Cello, 15 Dec 2026).
+- Pinned module or section heading (learning apps, B3x 30 Dec 2026): when a module or position is long, its heading sticks under the header while its levels or strings scroll, so the learner always knows where they are. While pinned, the heading collapses to its name only: the count and the chevron hide until it is no longer pinned. Measure the real header height at runtime, so the heading clears it at 320px, 390px and 1280px. Cello, Mauritian Creole and sports massage (where there is a module or position list) follow this rule. Shrunken and afterd do not have this pattern.
 - Header, menu and tab bar follow section 5.13. External links that open a new tab carry a visible external-link icon (rule in section 5.2).
 
 ### 6.2 Calm design
