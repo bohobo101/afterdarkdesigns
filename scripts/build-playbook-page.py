@@ -102,7 +102,8 @@ if cur: chapters.append((cur, buf))
 
 parts = []
 toc = []
-for title, lines in chapters:
+names = [(ident(t), t) for t, _ in chapters]
+for ci, (title, lines) in enumerate(chapters):
     cid = ident(title)
     toc.append('<li><a href="#%s">%s</a></li>' % (cid, inline(title)))
     sec = ['<section class="block rules" id="%s" aria-labelledby="%s-h">' % (cid, cid), '  <h2 id="%s-h">%s</h2>' % (cid, inline(title))]
@@ -117,17 +118,26 @@ for title, lines in chapters:
         else:
             chunk.append(l)
     emit(chunk)
+    # section navigation: previous, next and back to contents, at the end of every section
+    nav = ['  <nav class="rules-nav" aria-label="Section navigation">']
+    if ci > 0:
+        nav.append('    <a href="#%s" rel="prev">Previous: %s</a>' % (names[ci-1][0], inline(names[ci-1][1])))
+    nav.append('    <a href="#contents">Back to contents</a>')
+    if ci < len(chapters) - 1:
+        nav.append('    <a href="#%s" rel="next">Next: %s</a>' % (names[ci+1][0], inline(names[ci+1][1])))
+    nav.append('  </nav>')
+    sec.append('\n'.join(nav))
     sec.append('</section>')
     parts.append('\n'.join(sec))
 
-rules = ('<nav class="block" aria-label="Rules chapters"><h2 id="rules-h">Full rules</h2>'
+rules = ('<nav class="block toc" id="contents" aria-labelledby="contents-h"><details><summary id="contents-h">Contents (all rules)</summary>'
          '<p>Generated from PLAYBOOK.md in add-pwa-kit. Edit the playbook, then rebuild; do not edit this page by hand.</p>'
-         '<ol>' + ''.join(toc) + '</ol></nav>\n' + '\n'.join(parts))
+         '<ol>' + ''.join(toc) + '</ol></details></nav>\n' + '\n'.join(parts))
 
 # hand-made demos stay in the template; the generated rules go before the footer
 marker = '</main>'
 assert src.count(marker) == 1, 'footer marker missing'
-extra = '<style>.rules{padding:0 var(--kit-gutter,16px);margin:0 auto;max-width:var(--kit-page-max,1100px)} .rules li,.rules p,.rules td{overflow-wrap:anywhere} .demo,.tour,.tour-stage{max-width:100%;box-sizing:border-box} .demo img,.tour img{max-width:100%;height:auto} .rules .tablewrap{overflow-x:auto;display:block}</style>'
+extra = '<style>.toc{margin:16px 0}.toc summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}.toc li{margin:0}.toc a{display:inline-flex;align-items:center;min-height:44px}.rules-nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 8px;border-top:1px solid #b9c7e0;padding-top:12px}.rules-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}@media (min-width:900px){.toc{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0}}focus-visible{outline:3px solid #ffdd00;box-shadow:0 0 0 6px #0a1f44}.rules{padding:0 var(--kit-gutter,16px);margin:0 auto;max-width:var(--kit-page-max,1100px)} .rules li,.rules p,.rules td{overflow-wrap:anywhere} .demo,.tour,.tour-stage{max-width:100%;box-sizing:border-box} .demo img,.tour img{max-width:100%;height:auto} .rules .tablewrap{overflow-x:auto;display:block}</style>'
 page = src.replace('/*KITCSS*/', css).replace(marker, '<div class="wrap">\n' + rules + '\n</div>\n' + marker, 1).replace('</head>', extra + '</head>', 1)
 # tidy: the old hand-typed "Generated from PLAYBOOK.md" note is replaced by the generated list
 page = page.replace('src="img/', 'src="/playbook/img/').replace("'img/", "'/playbook/img/").replace('url(fonts/', 'url(/playbook/fonts/')
