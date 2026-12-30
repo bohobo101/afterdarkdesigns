@@ -568,6 +568,13 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Rules (`templates/firestore.rules`): only an owner can create, update or delete another person's superuser document, never their own, and only with the keys `role`, `addedBy`, `createdAt`. Role checks in the app only hide things; the rules enforce them.
 - The privacy page says the app keeps each signed-in person's email and name for this list, and delete account removes it.
 
+### 5.31 How much there is (scale counts; sports massage PR 144 merged, Creole and Cello drafts; wording to approve)
+- Learning apps show how much there is on the Lessons or home page: one card titled "How much there is", then one plain sentence with the totals, then per-section counts where a section has its own page.
+- Every number is computed from the app's own data (lessons, words, pieces, questions), never typed by hand, so it stays right when content changes. Each app uses its own nouns: sports massage "sections, lessons and check questions", Mauritian Creole "levels, words and phrasebook phrases", Cello "positions, lessons and pieces".
+- Per-section lines use the same rule: "4 levels · 60 words", "6 lessons · 24 check questions". Singular for one ("1 lesson").
+- Counts sit in the card's body text, never as the only cue, and they are plain numbers in the page text, so screen readers read them in order.
+- Wording is a suggestion for B3x to rewrite or approve.
+
 ## 6. Patterns
 
 ### 6.1 Screen layout

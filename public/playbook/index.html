@@ -1768,6 +1768,14 @@ footer.page{padding:32px 0 96px}
 <li>Rules (<code>templates/firestore.rules</code>): only an owner can create, update or delete another person's superuser document, never their own, and only with the keys <code>role</code>, <code>addedBy</code>, <code>createdAt</code>. Role checks in the app only hide things; the rules enforce them.</li>
 <li>The privacy page says the app keeps each signed-in person's email and name for this list, and delete account removes it.</li>
 </ul>
+  <h3 id="r-5-31-how-much-there-is-scale-counts-sports-massage-pr-144-me">5.31 How much there is (scale counts; sports massage PR 144 merged, Creole and Cello drafts; wording to approve)</h3>
+<ul>
+<li>Learning apps show how much there is on the Lessons or home page: one card titled "How much there is", then one plain sentence with the totals, then per-section counts where a section has its own page.</li>
+<li>Every number is computed from the app's own data (lessons, words, pieces, questions), never typed by hand, so it stays right when content changes. Each app uses its own nouns: sports massage "sections, lessons and check questions", Mauritian Creole "levels, words and phrasebook phrases", Cello "positions, lessons and pieces".</li>
+<li>Per-section lines use the same rule: "4 levels · 60 words", "6 lessons · 24 check questions". Singular for one ("1 lesson").</li>
+<li>Counts sit in the card's body text, never as the only cue, and they are plain numbers in the page text, so screen readers read them in order.</li>
+<li>Wording is a suggestion for B3x to rewrite or approve.</li>
+</ul>
   <nav class="rules-nav" aria-label="Section navigation">
     <a href="#r-4-words" rel="prev">Previous: 4. Words</a>
     <a href="#contents">Back to contents</a>
