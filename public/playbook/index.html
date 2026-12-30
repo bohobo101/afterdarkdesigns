@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>After Dark Designs Playbook (Kit &amp; Caboodle) · After Dark Designs</title>
-<link rel="canonical" href="https://afterdarkdesigns.co.uk/playbook">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="description" content="After Dark Designs Playbook (Kit &amp; Caboodle): the colours, type, buttons, forms, messages, Ko-fi and tone of voice shared by the After Dark Designs apps.">
+<meta name="robots" content="noindex, nofollow">
+<title>After Dark Designs kit playbook</title>
+<meta name="claude:search" content="A single-page style guide and rulebook for a set of small web apps. It shows colours with contrast ratios, type, spacing, buttons, forms, messages, progress, links, Ko-fi and screenshot-tour components as live demos, plus words, tone of voice and do's and don'ts. Also called a design system, styleguide or brand guidelines page.">
+<meta name="description" content="Private style guide, rules and tone of voice for every After Dark Designs app.">
 <style>
 @font-face{font-family:"Lexend";font-weight:400;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Lexend";font-weight:600 700;font-style:normal;font-display:swap;src:url(/playbook/fonts/lexend-latin-700-normal.woff2) format("woff2")}
@@ -18,7 +17,7 @@
    Spacing on an 8px grid; all text pairs must meet 7:1 (WCAG AAA). */
 :root {
   --kit-tint: #e6e6e6; --kit-ink: #0a1f44; --kit-bg: #ffffff; --kit-accent: #17407f; --kit-line: #7f93b8;
-  --kit-error: #a3231b; --kit-ok: #2e7d32; --kit-focus: #ffdd00; --kit-radius: 12px;
+  --kit-teal: #006179; --kit-error: #a3231b; --kit-ok: #2e7d32; --kit-focus: #ffdd00; --kit-radius: 12px;
   /* Type scale (PLAYBOOK 10b). Sizes in rem so they follow the reader's setting. */
   --kit-fs-body: 1.125rem; --kit-fs-lead: 1.25rem; --kit-fs-h1: 2rem; --kit-fs-h2: 1.5rem; --kit-fs-h3: 1.25rem; --kit-fs-small: 1rem;
   --kit-fw-regular: 400; --kit-fw-semibold: 600; --kit-fw-bold: 700;
@@ -40,10 +39,16 @@
 :where(.kit-btn, .kit-link-btn, .kit-kofi, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
 .kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
-.kit-support { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; }
+.kit-support { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; padding:16px; }
 .kit-support .kit-row { grid-column:1 / -1; }
-.kit-support-heading { margin:0 0 12px; font-family:var(--kit-display); font-size:var(--kit-fs-h2); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
-.kit-support-photo { border-radius:50%; object-fit:cover; }
+.kit-support-heading { margin:0 0 8px; font-family:var(--kit-display); font-size:var(--kit-fs-h3); font-weight:var(--kit-fw-semibold); line-height:1.25; color:var(--kit-ink); }
+.kit-support-photo { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+/* Card button is always filled: ghost buttons draw less attention (PLAYBOOK 5.10). */
+.kit-support .kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
+/* Smaller on phones: 48px photo, tight heading and body, buttons wrap in a row. */
+@media (max-width:599px) { .kit-support { padding:16px; gap:8px 12px; } .kit-support-heading { margin:0 0 4px; font-size:1.125rem; } .kit-support p { margin:0; } .kit-support .kit-row { margin-top:8px; gap:8px; } }
+@media (min-width:600px) { .kit-support-photo { width:64px; height:64px; } }
+.kit-tip-redirect { max-width:30rem; margin:48px auto; padding:0 16px; }
 .kit-support .kit-btn { justify-content:flex-start; text-align:left; }
 .kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
 .kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
@@ -51,12 +56,20 @@
 .kit-cookie-actions { display:flex; gap:8px; }
 .kit-update { position:sticky; top:0; z-index:40; display:flex; gap:16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; }
 .kit-update .kit-btn { border-color:#fff; color:#fff; background:transparent; }
-.kit-footer { padding:24px 16px; text-align:center; font-size:1rem; }
+.kit-footer { padding:12px var(--kit-gutter); text-align:left; font-size:1rem; line-height:1.4; }
+.kit-footer p { margin:4px auto; }
+.kit-footer > * { max-width:var(--kit-page-max); margin-left:auto; margin-right:auto; }
 .kit-field { margin:0 0 24px; } .kit-field label { display:block; margin:0 0 8px; }
 .kit-field input:not([type=checkbox]):not([type=radio]), .kit-field textarea { display:block; width:100%; min-height:48px; padding:8px 12px; border:2px solid var(--kit-ink); border-radius:4px; font:inherit; }
 .kit-field [aria-invalid=true] { border-color:var(--kit-error); }
 .kit-hint { margin:0 0 8px; } .kit-error { margin:0 0 8px; color:var(--kit-error); font-weight:700; }
 .kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
+.kit-pw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.kit-pw-row input { flex:1 1 12rem; min-width:0; }
+.kit-pw-toggle { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:8px 12px; background:var(--kit-bg); border:2px solid var(--kit-ink); border-radius:8px; color:var(--kit-ink); font:inherit; font-weight:600; cursor:pointer; }
+.kit-pw-toggle svg { width:24px; height:24px; flex:none; }
+.kit-pw-toggle[aria-pressed='true'] { background:var(--kit-tint, #e9eef8); }
+.kit-pw-toggle:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:inset 0 0 0 2px var(--kit-ink); }
 .kit-show-pw, .kit-radio { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
 .kit-show-pw input, .kit-radio input { width:24px; height:24px; accent-color:var(--kit-accent); }
 .kit-warning { border-left:4px solid var(--kit-error); padding-left:12px; }
@@ -125,18 +138,136 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-shots img { height:96px; width:auto; border:2px solid var(--kit-line, #b1b4b6); border-radius:8px; }
 .kit-file { left:0; }
 
-/* Footer tip box: line and button together (PLAYBOOK 5.10) */
-.kit-footer-tip { display:flex; flex-direction:column; align-items:center; gap:8px; max-width:44rem; margin:12px auto; padding:16px; background:var(--kit-bg); border:2px solid var(--kit-accent); border-radius:var(--kit-radius); }
-.kit-footer-tip p { margin:0; }
-.kit-footer-cup { font-size:1.6rem; line-height:1; }
-.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border-radius:999px; background:var(--kit-accent); color:#fff; font-weight:700; text-decoration:none; }
+/* Footer tip box: compact, line and tea button together (PLAYBOOK 5.10). Teal outline: each app sets --kit-teal. */
+/* Footer tip box (PLAYBOOK 5.10): wavy fuchsia edges top and bottom, a row of hearts, the Becks photo beside the heading and line, then one outlined button centred in the box. Text left-aligned. */
+.kit-footer-tip { position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; max-width:40rem; margin:1.5rem auto; padding:28px 16px; text-align:left; }
+.kit-footer-wave { position:absolute; left:0; width:100%; height:14px; fill:#E6549D; pointer-events:none; }
+.kit-footer-wave.top { top:0; }
+.kit-footer-wave.bottom { bottom:0; transform:scaleY(-1); }
+.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; }
+.kit-footer-tip-body { display:flex; align-items:center; gap:16px; width:100%; }
+.kit-footer-tip-body > div { display:flex; flex-direction:column; gap:6px; }
+.kit-footer-avatar { width:64px; height:64px; flex:0 0 64px; border-radius:9999px; object-fit:cover; border:2px solid #E6549D; }
+.kit-footer-tip-heading { margin:0; font-size:1.0625rem; font-weight:400; color:#8E0868; }
+.kit-footer-tip p { color:#000; margin:0; font-size:1rem; }
+.kit-footer .kit-footer-tip a.kit-kofi { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:4px 16px; box-sizing:border-box; font-size:1rem; border-radius:8px; background:#fff; color:#000; border:2px solid #970c64; font-weight:500; text-decoration:none; white-space:nowrap; }
+.kit-footer .kit-footer-tip a.kit-kofi:hover { background:var(--kit-tint); }
 .kit-footer-tip .kit-kofi-label { text-decoration:none; }
 .kit-footer-tip .kit-ext { margin-left:6px; }
+@media (max-width:480px) { .kit-footer .kit-footer-tip a.kit-kofi { width:100%; white-space:normal; } }
 /* Header Ko-fi link: small, top right, in the flow, never over content (PLAYBOOK 5.10) */
-.kit-header-tip { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-accent); border-radius:999px; color:var(--kit-accent); font-size:.9rem; text-decoration:none; }
+.kit-header-tip { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:4px 12px; margin-left:auto; border:2px solid var(--kit-teal); border-radius:999px; color:var(--kit-accent); font-size:1rem; text-decoration:none; }
 .kit-header-tip:hover { text-decoration:underline; }
 .kit-header-tip-full { display:none; }
 @media (min-width:1100px) { .kit-header-tip-full { display:inline; } }
+
+/* Page width (PLAYBOOK 3.3): one column width and one gutter for every band (header, page, footer, tab bar). */
+:root { --kit-page-max:1100px; --kit-gutter:16px; }
+@media (min-width:768px) { :root { --kit-gutter:24px; } }
+.kit-wrap { width:100%; max-width:var(--kit-page-max); margin:0 auto; padding-inline:var(--kit-gutter); box-sizing:border-box; }
+
+/* Shared header and tab bar (PLAYBOOK 5.13). Each app sets --kit-g1 and --kit-g2 (white text must reach 7:1 on both). */
+:root { --kit-g1: #34379c; --kit-g2: #005f79; --kit-bar-btn-ink: #0a1f44; --kit-menu-bg: #fff; --kit-menu-ink: #0b0c0c; --kit-menu-line: #d6d6d6; }
+.kit-nav-icon { width:1.25em; height:1.25em; flex:none; fill:currentColor; }
+.kit-bar { position:sticky; top:0; z-index:20; background:linear-gradient(90deg, var(--kit-g1), var(--kit-g2)); color:#fff; }
+.kit-bar-wrap { position:relative; max-width:var(--kit-page-max); margin:0 auto; }
+.kit-bar-in { min-height:64px; padding:8px var(--kit-gutter); display:flex; align-items:center; gap:16px; }
+.kit-brand { display:flex; align-items:center; gap:10px; min-height:44px; margin-right:auto; color:#fff; text-decoration:none; font-family:var(--kit-display); font-size:1.125rem; font-weight:var(--kit-fw-semibold); line-height:1.2; }
+.kit-brand img { width:36px; height:36px; border-radius:50%; object-fit:contain; background:var(--kit-logo-bg, transparent); }
+.kit-top-links { display:none; list-style:none; margin:0; padding:0; gap:4px; }
+.kit-top-links a { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px; border-radius:999px; color:#fff; text-decoration:none; font-size:1rem; }
+.kit-top-links a:hover span, .kit-menu a:hover span, .kit-menu button:hover span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-top-links a[aria-current] { background:#fff; color:var(--kit-bar-btn-ink); }
+.kit-top-links a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-menu-btn { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:2px solid #fff; border-radius:999px; background:#fff; color:var(--kit-bar-btn-ink); font:inherit; font-size:1rem; font-weight:var(--kit-fw-semibold); cursor:pointer; }
+.kit-menu-btn:hover { box-shadow:0 4px 12px rgba(0,0,0,.25); }
+.kit-menu { position:absolute; right:16px; top:64px; width:min(20rem, calc(100vw - 32px)); padding:8px 0; border-radius:12px; background:var(--kit-menu-bg); color:var(--kit-menu-ink); box-shadow:0 8px 28px rgba(0,0,0,.28); }
+.kit-menu[hidden] { display:none; }
+.kit-menu ul { list-style:none; margin:0; padding:0; }
+.kit-menu a, .kit-menu button { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 20px; border:0; background:none; color:inherit; font:inherit; font-size:1.125rem; text-align:left; text-decoration:none; cursor:pointer; }
+.kit-menu a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+.kit-menu hr { margin:8px 0; border:0; border-top:1px solid var(--kit-menu-line); }
+.kit-narrow-only { display:none; }
+.kit-tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; padding-bottom:env(safe-area-inset-bottom); background:linear-gradient(90deg, var(--kit-g1), var(--kit-g2)); color:#fff; }
+.kit-tabs ul { display:flex; list-style:none; margin:0 auto; padding:4px; max-width:var(--kit-page-max); }
+.kit-tabs li { flex:1 1 auto; min-width:0; }
+.kit-tabs a { letter-spacing:0; padding:0 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:60px; border-radius:12px; color:#fff; text-decoration:none; font-size:1rem; line-height:1.2; }
+.kit-tabs a .kit-nav-icon { width:26px; height:26px; }
+.kit-tabs a[aria-current] { background:rgba(0,0,0,.3); }
+.kit-tabs a[aria-current] span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.25em; }
+/* Apps with tabs add this class to body so content clears the fixed bar. */
+.kit-has-tabs main { padding-bottom:96px; }
+/* Inline tabs need about 900px: at 768px the five labels plus the Menu button overflow sideways (measured 15 Dec). */
+@media (min-width:900px) {
+  .kit-top-links { display:flex; }
+  .kit-tabs { display:none; }
+  .kit-has-tabs main { padding-bottom:24px; }
+}
+@media (max-width:359px) {
+  .kit-tabs { display:none; }
+  .kit-has-tabs main { padding-bottom:24px; }
+  .kit-narrow-only { display:block; }
+  .kit-brand { font-size:1rem; }
+}
+@media (min-width:768px) { .kit-narrow-only { display:none; } }
+/* Apps that draw body links with a background line: keep it off header, menu and tab links */
+.kit-bar a, .kit-menu a, .kit-tabs a { background-image:none; padding-bottom:0; }
+/* Tea link at the foot of the Menu card (web only) */
+.kit-menu-tip { margin:8px 16px 4px; padding-top:8px; border-top:1px solid var(--kit-menu-line); }
+.kit-menu .kit-menu-tip a { justify-content:center; gap:8px; min-height:44px; width:100%; padding:4px 12px; border:2px solid var(--kit-teal); border-radius:999px; font-size:1rem; font-weight:var(--kit-fw-semibold); text-align:center; }
+/* Header links keep their colour in every state (PLAYBOOK 5.13): an app's own a:hover or a:visited rule must never win on the gradient bar */
+.kit-bar a.kit-brand:is(:link,:visited,:hover,:active,:focus-visible),
+.kit-bar .kit-top-links a:not([aria-current]):is(:link,:visited,:hover,:active,:focus-visible),
+.kit-tabs a:is(:link,:visited,:hover,:active,:focus-visible) { color:#fff; }
+.kit-bar .kit-top-links a[aria-current]:is(:link,:visited,:hover,:active,:focus-visible) { color:var(--kit-bar-btn-ink); }
+.kit-menu a:is(:link,:visited,:hover,:active,:focus-visible) { color:var(--kit-menu-ink); }
+
+/* Not found, offline and empty states (PLAYBOOK section 5.15) */
+.kit-empty { max-width:40rem; margin:24px auto; text-align:left; }
+.kit-empty h1, .kit-empty h2 { margin-top:0; }
+
+/* Decline and donated actions are links, not buttons (B3x, 15 Dec). */
+.kit-support .kit-row { align-items:center; gap:4px 24px; }
+.kit-support .kit-row .kit-link-btn { width:auto; padding:0 4px; text-align:left; }
+
+/* Save your progress card (PLAYBOOK section 5.15) */
+.kit-save .kit-row { align-items:center; gap:4px 24px; }
+
+/* Striped rows and tables (PLAYBOOK 5.16). Stripes are a fill, never the only cue: every row keeps its line. */
+.kit-stripes { list-style:none; margin:0; padding:0; border:1px solid var(--kit-line); border-radius:var(--kit-radius); overflow:hidden; background:var(--kit-bg); }
+.kit-stripes > li { margin:0; border-top:1px solid var(--kit-line); }
+.kit-stripes > li:first-child { border-top:0; }
+.kit-stripes > li:nth-child(even) { background:var(--kit-stripe, #fbeee6); }
+.kit-stripe-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; column-gap:16px; row-gap:4px; min-height:44px; padding:12px 16px; line-height:1.5; }
+.kit-stripe-title { min-width:0; overflow-wrap:anywhere; color:var(--kit-ink); }
+.kit-time { justify-self:end; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--kit-ink); }
+.kit-stripe-action { justify-self:end; }
+@media (max-width:479px) {
+  .kit-stripe-row { grid-template-columns:minmax(0,1fr) auto; }
+  .kit-stripe-row .kit-time { grid-row:2; padding-top:4px; }
+  .kit-stripe-row .kit-time { grid-column:1; grid-row:2; justify-self:start; text-align:left; white-space:normal; padding-top:4px; }
+}
+.kit-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; color:var(--kit-ink); }
+.kit-table th, .kit-table td { padding:8px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--kit-line); overflow-wrap:break-word; }
+@media (max-width:479px) { .kit-table th, .kit-table td { padding:8px; } }
+.kit-table thead th { border-bottom:2px solid var(--kit-line); font-weight:var(--kit-fw-semibold); }
+.kit-table .kit-num { text-align:right; white-space:nowrap; }
+.kit-table tbody tr:nth-child(even) { background:var(--kit-stripe, #fbeee6); }
+.kit-table-wrap { overflow-x:auto; border:1px solid var(--kit-line); border-radius:var(--kit-radius); }
+
+/* Icon-only heart toggles never carry an underline (B3x, 15 Dec). */
+.kit-stripe-action button, .fav-toggle { text-decoration:none; }
+
+/* Wide screens: the tea button keeps its label on one line. */
+@media (min-width: 640px) { .kit-footer .kit-footer-tip a.kit-kofi { flex: none; } }
+
+/* Left aligned: the tip box spans the footer column and starts where the links do (PLAYBOOK 3.3). */
+.kit-footer .kit-footer-tip { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; justify-content: flex-start; }
+.kit-footer > p { max-width: var(--kit-page-max); margin-left: auto; margin-right: auto; } /* same left edge as the tip box */
+
+/* Footer (suggestion, 30 Dec): a heading on the faded section, and the fade matches the footer background. */
+.kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
+.kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
 
 /* Page styles (this page only, built on the kit tokens) */
 *,*::before,*::after{box-sizing:border-box}
@@ -229,9 +360,9 @@ footer.page{padding:32px 0 96px}
 <a class="skip" href="#main">Skip to the playbook</a>
 <header class="top">
   <div class="wrap">
-    <p><a href="/apps">After Dark Designs apps</a></p>
-    <h1>After Dark Designs Playbook (Kit &amp; Caboodle)</h1>
-    <p>One page for how every app looks, behaves and sounds: foundations, words, components, patterns, live demos, and do's and don'ts. It shows how the apps are designed and written, so they feel like one family.</p>
+    <p><strong>After Dark Designs</strong> · private page</p>
+    <h1>The kit playbook</h1>
+    <p>One page for how every app looks, behaves and sounds: foundations, words, components, patterns, live demos, and do's and don'ts. Built from PLAYBOOK.md in the add-pwa-kit repo (chaptered version, decisions up to 10 December 2026).</p>
     <p>Every demo on this page is real and usable. Try them with a mouse, a keyboard and a screen reader.</p>
   </div>
 </header>
@@ -241,6 +372,7 @@ footer.page{padding:32px 0 96px}
     <h2 id="toc-h">Contents</h2>
     <ol>
       <li><a href="#start">How to read this page</a></li>
+      <li><a href="#working">Working with B3x</a></li>
       <li><a href="#sources">Principles and sources</a></li>
       <li><a href="#a11y">Accessibility baseline</a></li>
       <li><a href="#type">Type</a></li>
@@ -262,6 +394,8 @@ footer.page{padding:32px 0 96px}
       <li><a href="#patterns">Patterns</a></li>
       <li><a href="#privacy">Analytics and privacy</a></li>
       <li><a href="#dd">Do's and don'ts</a></li>
+      <li><a href="#check">Checklists</a></li>
+      <li><a href="#source">Where the rules live</a></li>
     </ol>
   </div>
 </nav>
@@ -280,10 +414,34 @@ footer.page{padding:32px 0 96px}
       <li><span class="tag">PICK</span> the apps disagreed, so a default was proposed.</li>
     </ul>
     <p>The kit fixes <em>structure</em>. Each app keeps its own colour palette, ornaments and wording. The colours shown here are the kit's defaults.</p>
-    <p>Example wording on this page is taken from the playbook.</p>
+    <p>All example wording on this page is quoted from the playbook. Where the playbook has no example yet, the page says "[copy from B3x]", because Claude does not write app copy.</p>
   </div>
   <nav class="pager" aria-label="Move from How to read this page to another section">
     <span></span>
+    <a class="kit-btn kit-primary pager-next" href="#working" rel="next">Next: Working with B3x<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="working" aria-labelledby="working-h">
+  <h2 id="working-h">Working with B3x</h2>
+  <div class="prose">
+    <p>Playbook chapter 1. These apply in every app and every chat.</p>
+    <ul>
+      <li>Usage-limited plan: short replies, work in batches, and say when a fresh chat would save effort.</li>
+      <li>Use the lowest model that can do the job: Haiku for small edits, Sonnet for most building, Opus only when stuck.</li>
+      <li>Every question comes with quick-reply buttons. Say what B3x needs to do in one short list, or "nothing yet".</li>
+      <li>Every manual step is explained for a beginner: what is being done, why, then numbered steps with one action each, using the exact button and menu names, then what success looks like.</li>
+      <li>One branch and one draft pull request per change. Merge only when told "merge". Never publish or deploy without asking.</li>
+      <li>Show phone (390px) and desktop (1280px) screenshots in the thread with every pull request that changes what people see. B3x cannot open preview links.</li>
+      <li>All app and playbook copy is in B3x's tone of voice. Claude asks B3x for any example or real copy and does not write it.</li>
+      <li>When a site will not load for Claude, offer a /bp prompt for Claude in Chrome straight away.</li>
+      <li>afterdarkdesigns.co.uk is called "afterd".</li>
+      <li>Alt text for real images, and privacy pages written by Claude, are drafts until B3x approves them.</li>
+      <li>Say "B3x" and "Claude" instead of "I" and "you", so it is always clear who does what.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Working with B3x to another section">
+    <a class="kit-btn pager-back" href="#start" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: How to read this page</a>
     <a class="kit-btn kit-primary pager-next" href="#sources" rel="next">Next: Principles and sources<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
   </nav>
 </section>
@@ -291,15 +449,15 @@ footer.page{padding:32px 0 96px}
 <section class="block" id="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Principles and sources</h2>
   <div class="prose">
-    <p>Borrow proven patterns instead of inventing them, then apply the kit's own tokens. Where sources disagree, accessibility (WCAG 2.2 AAA) wins, then Becks's decisions.</p>
+    <p>Playbook chapter 2. Borrow proven patterns instead of inventing them, then apply the kit's own tokens. Where sources disagree, accessibility (WCAG 2.2 AAA) wins, then B3x's decisions.</p>
   </div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Which design system to follow, scrolls sideways on small screens">
     <table>
       <caption class="kit-sr-only">Which design system to follow when the kit has no rule</caption>
       <thead><tr><th scope="col">System</th><th scope="col">Why</th><th scope="col">Wins on</th></tr></thead>
       <tbody>
-        <tr><th scope="row">GOV.UK</th><td>Closest to Becks's values: plain words, access for everyone, no tricks, one thing per screen</td><td>Structure, forms, errors, accessibility</td></tr>
-        <tr><th scope="row">Atlassian</th><td>Closest to Becks's tone: practical, warm, with a wink at good moments</td><td>Tone by moment, token naming</td></tr>
+        <tr><th scope="row">GOV.UK</th><td>Closest to B3x's values: plain words, access for everyone, no tricks, one thing per screen</td><td>Structure, forms, errors, accessibility</td></tr>
+        <tr><th scope="row">Atlassian</th><td>Closest to B3x's tone: practical, warm, with a wink at good moments</td><td>Tone by moment, token naming</td></tr>
         <tr><th scope="row">Skyscanner Backpack</th><td>Clear, tested component rules</td><td>Buttons, motion, shadows, label length</td></tr>
         <tr><th scope="row">IBM Carbon</th><td>Thorough guidance on messages</td><td>Notifications, empty states</td></tr>
         <tr><th scope="row">Airbnb</th><td>Simple, friendly cards</td><td>Cards only</td></tr>
@@ -312,7 +470,7 @@ footer.page{padding:32px 0 96px}
     <p>One main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.</p>
   </div>
   <nav class="pager" aria-label="Move from Principles and sources to another section">
-    <a class="kit-btn pager-back" href="#start" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: How to read this page</a>
+    <a class="kit-btn pager-back" href="#working" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Working with B3x</a>
     <a class="kit-btn kit-primary pager-next" href="#a11y" rel="next">Next: Accessibility baseline<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
   </nav>
 </section>
@@ -476,7 +634,7 @@ footer.page{padding:32px 0 96px}
     <p>"Us" and "we" are fine when they clearly mean the app and its developer together, as on the feedback form. Before merging any text change, search for "me", "my" and "I" and check each one.</p>
     <h3>Spelling and plain English (4.2)</h3>
     <ul>
-      <li>OUP British English: -ise spelling, serial comma, single quotation marks, curly apostrophes, "per cent" in running text.</li>
+      <li>OUP British English: Oxford -ize spelling, serial comma, single quotation marks, curly apostrophes, "per cent" in running text.</li>
       <li>GOV.UK plain English: sentence case, front-load key words, a reading age a 9-year-old can follow, no jargon, <strong>no em dashes</strong>.</li>
       <li>No closing full stop on single words and short phrases (labels, buttons, card text). Full sentences keep it.</li>
       <li>One term for one thing, used everywhere. Never reword the same control in different places.</li>
@@ -514,7 +672,7 @@ footer.page{padding:32px 0 96px}
         <tr><th scope="row">Ko-fi</th><td>Treat Becks to a cup of tea</td><td>Treat me to a cup of tea, or Buy me a cuppa</td></tr>
         <tr><th scope="row">Feedback</th><td>Tell us all about it and we will try to squish it</td><td>Tell me all about it and I'll squish it</td></tr>
         <tr><th scope="row">Near miss</th><td>Kindness, and the real score</td><td>So close (unless within 20 points)</td></tr>
-        <tr><th scope="row">Update ready</th><td>A new version of &lt;App&gt; is ready. Update now</td><td>Not yet written</td></tr>
+        <tr><th scope="row">Update ready</th><td>A new version of &lt;App&gt; is ready. Update now</td><td>[copy from B3x]</td></tr>
       </tbody>
     </table>
   </div>
@@ -532,7 +690,7 @@ footer.page{padding:32px 0 96px}
       <li>One primary button per screen. Cancel, Reset, Clear and Preview are links, not buttons.</li>
       <li>Styles: primary, secondary, link and destructive. Default and large sizes. 8px radius on every size and style.</li>
       <li><strong>No greyed-out buttons anywhere:</strong> hide a button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress.</li>
-      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are Becks's exception.</li>
+      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are B3x's exception.</li>
       <li>A delete needs a confirmation step: type "delete" to confirm.</li>
       <li>Arrows only for Back and Next, or when the button leaves for another site.</li>
       <li>Toggles keep a constant label and carry state in <code>aria-pressed</code>. A button never sits inside a link.</li>
@@ -563,19 +721,20 @@ footer.page{padding:32px 0 96px}
       <li>Playbook 5.2. Underline every text link and link-style button, with room below the underline so it never touches g, j, p, q or y. The line is 2px, set 0.3em below the text, and 3px on hover. Skip-ink breaks it around any descender it would still meet.</li>
       <li>A link that opens a new tab has <code>target="_blank" rel="noopener"</code>, the words "(opens in a new tab)", and a small external-link icon on the right, marked <code>aria-hidden</code>.</li>
       <li>Plain text links show those words. Button-style and icon-style links keep them for screen readers only.</li>
-      <li>Footer: a bordered tip box with a ☕, the line "Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip." and a "Treat Becks to a cup of tea" button. Then Privacy and contact. All at body text size.</li>
+      <li>Footer (30 Dec): the whole footer sits in one soft grey card. Order: the Ko-fi tip box with a "Boost your good karma by leaving a tip" heading and a "Leave a tip" button, then Feedback, the credits behind Show more, Privacy and contact, the iOS hint, and the licence and source lines last. Text is left-aligned, the button is centred in the box. Playbook 5.2, 5.10 and Appendix E.</li>
     </ul>
   </div>
   <div class="demo">
     <p class="demo-label">Live demo</p>
     <p><a href="https://ko-fi.com/afterdarkdesigns?ref=playbook" target="_blank" rel="noopener">A plain external link (opens in a new tab)<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></a></p>
     <p><a href="#links">An internal link, no icon</a></p>
-    <footer class="kit-footer" style="border-top:1px solid var(--kit-line);margin-top:16px">
+    <footer class="kit-footer kit-footer-card" style="margin-top:16px">
       <div class="kit-footer-tip">
-        <span class="kit-footer-cup" aria-hidden="true">☕</span>
-        <p>Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip.</p>
-        <a class="kit-kofi" href="https://ko-fi.com/afterdarkdesigns?ref=footer" target="_blank" rel="noopener">Treat Becks to a cup of tea<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+        <p><strong>Boost your good karma by leaving a tip</strong></p>
+        <p>Please help Becks keep this app free for everyone by leaving a tip.</p>
+        <a class="kit-kofi" href="https://ko-fi.com/afterdarkdesigns?ref=footer" target="_blank" rel="noopener">Leave a tip<svg class="kit-ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
       </div>
+      <p><a href="#links">Feedback</a></p>
       <p><a href="#privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="#links">Contact</a></p>
     </footer>
   </div>
@@ -655,7 +814,7 @@ footer.page{padding:32px 0 96px}
       <li>Critical messages never clear on a timer. A dismissible banner never holds anything needed to finish a task. No links in a banner's default state.</li>
       <li>Every message says what happened and what to do next. Dismissed notices stay hidden on that device.</li>
     </ul>
-    <p>Banner wording: Not yet written.</p>
+    <p>Banner wording: [copy from B3x].</p>
   </div>
   <nav class="pager" aria-label="Move from Banners and notifications to another section">
     <a class="kit-btn pager-back" href="#messages" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Failure and success messages</a>
@@ -735,7 +894,7 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <ul>
       <li>Playbook 5.10. The page is ko-fi.com/afterdarkdesigns. Links carry <code>?ref=&lt;placement&gt;</code>, open in a new tab and show the external-link icon. Web only, never in the Android app.</li>
-      <li>Always visible, and nowhere else: the footer tip box on every page, a small ☕ link at the top right of the header, and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
+      <li>Always visible, and nowhere else: the footer tip box on every page, the tea pill under the first intro text (never in the header bar), and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
       <li>The timed ask is an inline card, never a pop-up, and never takes focus. It shows after the 3rd completed action or 15 minutes of active use, whichever comes first, and only at a calm moment: the home page or a success screen. At most once per visit, at least 14 days apart, no more than 5 times ever. Silent for 60 days after a Ko-fi click. Never again after "I've already donated". Never mid-task, in a quiz or during sign-in.</li>
       <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are light grey. No feedback line on the card.</li>
       <li>The Support section is a signed note from Becks, the one place where "I" means the developer.</li>
@@ -819,7 +978,7 @@ footer.page{padding:32px 0 96px}
       <li>Always a path forward, so nobody reaches a dead end. Never a joke at an error.</li>
       <li>Hide empty secondary sections until they have content. Use an empty state only where the main task would otherwise be blank.</li>
     </ul>
-    <p>Empty state wording: Not yet written.</p>
+    <p>Empty state wording: [copy from B3x].</p>
   </div>
   <nav class="pager" aria-label="Move from Empty states to another section">
     <a class="kit-btn pager-back" href="#tour" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Screenshot tour</a>
@@ -895,7 +1054,7 @@ footer.page{padding:32px 0 96px}
       <li>Google Analytics is no longer used. Any app that adds a cookie must add a consent banner first.</li>
       <li>Say the analytics is cookieless and stores nothing on the device. Do not say "anonymous" unless it is true of the whole app.</li>
       <li>Every app has a privacy page: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with the ICO link), changes, and a "Last updated" date.</li>
-      <li>Process on the device where possible. Firestore rules deny by default.</li>
+      <li>Process on the device where possible. Firestore rules deny by default. Never commit the admin email.</li>
     </ul>
   </div>
   <nav class="pager" aria-label="Move from Analytics and privacy to another section">
@@ -939,7 +1098,7 @@ footer.page{padding:32px 0 96px}
       <li>Say what is wrong and what to do next.</li>
       <li>Add the error code in brackets.</li>
       <li>Name Becks when the developer is meant.</li>
-      <li>Get example copy from Becks.</li>
+      <li>Get example copy from B3x.</li>
       <li>Praise real wins only.</li>
     </ul></div>
     <div class="dont"><h3>Words</h3><ul>
@@ -964,12 +1123,48 @@ footer.page{padding:32px 0 96px}
   </div>
   <nav class="pager" aria-label="Move from Do's and don'ts to another section">
     <a class="kit-btn pager-back" href="#privacy" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Analytics and privacy</a>
+    <a class="kit-btn kit-primary pager-next" href="#check" rel="next">Next: Checklists<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="check" aria-labelledby="check-h">
+  <h2 id="check-h">Checklists</h2>
+  <div class="prose">
+    <p>Playbook chapter 9 and 7.6.</p>
+    <h3 style="margin-top:0">Before a pull request is ready</h3>
+    <ol>
+      <li>Phone and desktop screenshots in the thread.</li>
+      <li>axe-core with the AAA tags at 390px and a wide screen, including modal, fold and signed-in states.</li>
+      <li>Keyboard only, 320px wide, 200% and 400% zoom without sideways scroll.</li>
+      <li>Reduced motion, forced colours, and AAA focus appearance.</li>
+      <li>Search the text for "me", "my" and "I".</li>
+      <li>Any new copy came from B3x, or is marked "[copy from B3x]".</li>
+      <li>No greyed-out buttons, and one primary button per screen.</li>
+    </ol>
+  </div>
+  <nav class="pager" aria-label="Move from Checklists to another section">
+    <a class="kit-btn pager-back" href="#dd" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Do's and don'ts</a>
+    <a class="kit-btn kit-primary pager-next" href="#source" rel="next">Next: Where the rules live<svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+  </nav>
+</section>
+
+<section class="block" id="source" aria-labelledby="source-h">
+  <h2 id="source-h">Where the rules live</h2>
+  <div class="prose">
+    <ul>
+      <li><code>PLAYBOOK.md</code> in bohobo101/add-pwa-kit: the full rules, the decisions log (Appendix A) and old section numbers (Appendix D).</li>
+      <li><code>components/kit.css</code>: the tokens and styles shown here.</li>
+      <li><code>CLAUDE.md</code>: the short rules every app points to.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Move from Where the rules live to another section">
+    <a class="kit-btn pager-back" href="#check" rel="prev"><svg class="kit-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back: Checklists</a>
   </nav>
 </section>
 
 </div>
 </main>
-<footer class="page"><div class="wrap"><p>After Dark Designs Playbook. Decisions up to 10 December 2026.</p></div></footer>
+<footer class="page"><div class="wrap"><p>Private page. Not for search engines. Playbook decisions up to 30 December 2026.</p></div></footer>
 
 <script>
 (function(){
@@ -1084,10 +1279,10 @@ footer.page{padding:32px 0 96px}
   $$('[data-kofi-hide]').forEach(function(b){b.addEventListener('click',function(){card.hidden=true;note.textContent='Message hidden.';reset.hidden=false;reset.focus()})});
   reset.addEventListener('click',function(){card.hidden=false;note.textContent='';reset.hidden=true});
   var SHOTS=[
-    ['/playbook/img/phone-messages.png','Phone-width screenshot: a failure message with a sad face and Oops, and a success message with a thumbs up and Good job','Messages'],
-    ['/playbook/img/phone-progress.png','Phone-width screenshot: progress box saying Busy uploading 14 files, with paw prints weaving along a winding path and the percentage in the top right','Progress'],
-    ['/playbook/img/phone-kofi.png','Phone-width screenshot: the Ko-fi card with Becks’s photo, the heading Psst, do you like this app?, and three buttons','Ko-fi card'],
-    ['/playbook/img/phone-form.png','Phone-width screenshot: the password field with a Hide password eye button and a Sign in button','Password field']
+    ['img/phone-messages.png','Phone-width screenshot: a failure message with a sad face and Oops, and a success message with a thumbs up and Good job','Messages'],
+    ['img/phone-progress.png','Phone-width screenshot: progress box saying Busy uploading 14 files, with paw prints weaving along a winding path and the percentage in the top right','Progress'],
+    ['img/phone-kofi.png','Phone-width screenshot: the Ko-fi card with Becks’s photo, the heading Psst, do you like this app?, and three buttons','Ko-fi card'],
+    ['img/phone-form.png','Phone-width screenshot: the password field with a Hide password eye button and a Sign in button','Password field']
   ];
   var cur=0,img=$('#tour-img'),cap=$('#tour-cap'),dots=$('#tour-dots'),prev=$('#tour-prev'),next=$('#tour-next');
   SHOTS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='tour-dot';b.setAttribute('aria-label','Screenshot '+(i+1)+' of '+SHOTS.length);b.innerHTML='<span></span>';b.addEventListener('click',function(){show(i)});dots.appendChild(b)});
