@@ -1,0 +1,868 @@
+# PWA Playbook
+
+Single source of truth for every After Dark Designs PWA. Harvested on 8 December 2026 from cello (Vite, React, JS), shrunken-head-pdf (Vite, React, TS) and MauritianCreole (Next.js static export, TS, Tailwind v4).
+
+Tags: **[KIT]** reuse in every app (the default where no tag is shown). **[APP]** belongs to one app only. **[PICK]** the apps disagree, so a default is proposed. **[?]** open question.
+
+How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules. Logs and history are in the appendix. Old section numbers (0 to 26) are listed in Appendix D.
+
+## 1. Working with B3x
+- Usage-limited plan: concise replies, batch work, say when a fresh chat would save tokens.
+- Missing permission, repo or access: ask for it straight away with a tappable card, and never send B3x to Project settings or any other screen to find it (B3x, 30 Dec). Attach a repo the session can reach yourself before asking.
+- Use the lowest model that can do the job: Haiku for small edits, Sonnet for most building, Opus only when stuck.
+- Ask questions with quick-reply buttons (decision cards). Say what B3x needs to do in one short list, or say "nothing yet".
+- Decision cards: use one card, with 2 to 4 options and a recommended one, for any choice that changes the goal or cannot be undone.
+- Explain every manual step in beginner terms: what we are doing, why, then numbered steps with one action each, using the exact button and menu names. Mac steps must be very simple. Say what success looks like.
+- Check before making a document unless a file was asked for. Documents: Garamond 12pt, double-spaced, numbered pages.
+- One branch and one draft PR per change. Merge only when told "merge". Never publish or deploy without asking.
+- Copy: UK English, no em dashes, no padding. Write "device", not "phone": the apps also run on laptops, and Shrunken will be a Google extension (B3x, 14 Dec).
+- In replies, say "B3x" and "Claude" instead of "I" and "you", so it is always clear who does what.
+- Cloud sessions cannot sign in: ask B3x to check signed-in screens on their phone. Send screenshots of UI changes.
+- After a deploy: hard refresh (Cmd+Shift+R). A stale service worker is the first suspect when "it doesn't work".
+- Local deploy script asks for `y` before publishing.
+- Terminal gotcha: pasted commands can land twice on one line. Fix: Ctrl+C, `clear`, type the command by hand, Enter once. A new Terminal window needs `cd` into the project first.
+- Handover: keep `CLAUDE.md` plus `docs/HANDOVER.md` current; start new chats with "Read CLAUDE.md and docs/HANDOVER.md, then carry on."
+- Show phone (390px) and desktop (1280px) screenshots in the thread with every PR that changes what people see. B3x cannot open preview links (B3x, 9 Dec).
+- All app and playbook copy is in B3x's tone of voice (B3x, 10 Dec). Claude may draft app copy, marked "Suggested wording"; B3x approves or rewrites it before it ships (B3x, 29 Dec). This overrides any app rule that says B3x writes all copy.
+- Suggest, then approve (B3x, 14 Dec): Claude may suggest the best wording, clearly marked "Suggested wording", from checked facts. B3x rewrites or approves it before it ships. Nothing ships unmarked.
+- Claude in Chrome (the browser extension tools): load all the tools in one ToolSearch call, and stop and ask after 2 or 3 failed attempts. When a site will not load for Claude, offer a /bp prompt straight away, instead of asking B3x to paste text (B3x, 10 Dec).
+- afterdarkdesigns.co.uk is called "afterd" (B3x, 10 Dec).
+- Copy mauritian's `bp` skill (`.claude/skills/bp/SKILL.md`) into the kit. It never asks the browser extension to type passwords or secrets.
+- Alt text for real images is approved by B3x before it goes live.
+- Privacy pages written by Claude are drafts until B3x checks them.
+
+## 2. Principles and sources
+Goal for the apps (B3x, 14 Dec): Cello, Shrunken, Mauritian Creole and sports massage should be finished, polished, accessible and optimised for maximum reach, so that Ko-fi support can grow. This does not apply to afterdarkdesigns.co.uk or to dashboards and data visualisation in general. Every app change is checked against that goal, and the apps are not left half-finished.
+
+Rule: borrow proven patterns instead of inventing them, then apply the kit's own tokens (`components/kit.css`). Sources: GOV.UK Design System (GDS), Skyscanner Backpack, IBM Carbon, Atlassian and Airbnb. Where they disagree, accessibility (WCAG 2.2 AAA, section 3.1) wins, then the kit's existing rules.
+| Area | Borrow from | What and why |
+|---|---|---|
+| Spacing | Backpack, Airbnb | Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values |
+| Type scale | GDS | Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override |
+| Buttons | GDS | One primary button per screen; Cancel, Reset and Clear are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
+| Forms | GDS | Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label |
+| Error states | GDS, plus section 5.4 | Message beside the field and a summary at the top. Say what to do. Never colour alone |
+| Cards | Airbnb | Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action |
+| Navigation | Backpack, GDS | Few top-level items, current page marked in text (not colour alone), back link always available, footer holds the rest |
+| Feedback and progress | Airbnb, Backpack | Instant, specific, friendly. See sections 5.4 and 5.6 |
+Reconciling with existing rules:
+- Skyscanner and Airbnb use soft colour and small grey text. Do not copy that. Text stays 7:1 and no text is smaller than 1rem, footers included (section 3.2).
+- GDS uses a yellow focus ring with dark outline. The kit already does (section 3.1). Keep it on every interactive element.
+- Brand colour, ornament and tone stay [APP] (section 3.4). The styleguide fixes structure, not decoration.
+- UX best practice checks before any new screen: one main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.
+- If an app needs a pattern the kit lacks, copy it from the source above, note it here, and add a component to the kit.
+
+Where the playbook borrows from (counted on 15 Dec 2026, before this table was added; each name or short form counts once per mention):
+
+| Source | Mentions | Share | Bar |
+|---|---|---|---|
+| Skyscanner Backpack | 31 | 51% | ████████████████████ |
+| GOV.UK Design System (GDS) | 15 | 25% | ██████████ |
+| Airbnb | 7 | 11% | █████ |
+| IBM Carbon | 4 | 7% | ███ |
+| Atlassian | 4 | 7% | ███ |
+
+In words: Backpack is named 31 times (51 per cent of all mentions), GOV.UK 15 times (25 per cent), Airbnb 7 times (11 per cent), IBM Carbon 4 times (7 per cent) and Atlassian 4 times (7 per cent), 61 mentions in all. Shares are rounded, so they add up to 101. The bar is a picture of the numbers, not extra information: the numbers say the same thing, so nobody has to see the bars or tell colours apart.
+
+Which system to follow when the kit has no rule (sweep of all decisions, 10 Dec):
+- GOV.UK is the closest match to B3x's values: plain words, access for everyone, no tricks, one thing per screen. It wins on structure, forms, errors and accessibility.
+- Atlassian is the closest match to B3x's tone: practical, warm, with a wink at good moments (section 4.5). It also sets how tokens are named (section 3.4).
+- Backpack wins on buttons, motion, shadows and label length. IBM Carbon wins on notifications and empty states.
+- Airbnb is used for cards only.
+- Motion timings, banner types, button rules and label wording: sections 3.5, 3.6, 4.4, 5.1 and 5.5 (from Backpack, 10 Dec).
+
+## 3. Foundations
+
+### 3.1 Accessibility baseline
+- Contrast: WCAG 2.2 AAA, 7:1 text; test with axe-core via Playwright [KIT].
+- Targets: buttons and form fields 48px tall; every other target at least 44px by 44px (WCAG 2.5.5, AAA). Links stacked in a list or menu are targets too, so each row is 44px; only links inside a sentence are exempt.
+- Focus: yellow GOV.UK focus (#ffdd00 with a dark underline), 3px, on every interactive element. Draw it with `outline` (a transparent outline under a `box-shadow` is fine), because a `box-shadow` alone disappears in forced colours (Windows high contrast).
+- Focus is never hidden behind the sticky header or the bottom tab bar (WCAG 2.4.11 and 2.4.12): set `scroll-padding-top` and `scroll-padding-bottom` to the bar heights, and check by tabbing through a long page.
+- Skip link as the first focusable item, 44px tall when shown; focus the `h1` on route change.
+- Non-text contrast: field borders, icons that carry meaning and the focus ring reach at least 3:1 against what is next to them (WCAG 1.4.11).
+- Language of parts (WCAG 3.1.2): every word or phrase not in English carries its own `lang` (Mauritian Creole `lang="mfe"`, French `lang="fr"`, Italian music terms `lang="it"`), so screen readers say it properly.
+- Orientation (WCAG 1.3.4): never lock it. The manifest uses `"orientation": "any"`.
+- No timing (WCAG 2.2.3): nothing closes or moves on by itself on a timer. A timed activity (for example timed revision) always offers an untimed choice.
+- Moving content (WCAG 2.2.2): any animation that runs for more than 5 seconds stops by itself or has a Pause button. Reduced motion stops it at once.
+- Forced colours: check every screen with forced colours on; borders that show a control's shape use a real border (transparent if needed), not only a background.
+
+### 3.2 Typography
+- Typography [KIT]: Lexend (body), Source Serif 4 (headings, bold), bundled with @fontsource so every device sees the same. Body 1.125rem, line height 1.6, letter spacing 0.01em; h1 2rem, h2 1.5rem, h3 1.25rem. Matches the sports massage app. Montserrat or another face is an [APP] override where the brand calls for it.
+
+Set in the kit's CSS tokens (`components/kit.css`, the `--kit-fs-*`, `--kit-fw-*` and `--kit-lh-*` tokens). Sizes are rem, so they follow the reader's browser setting. Sizes and faces match the sports massage app. Weights are the kit standard for every app.
+
+| Element | Size | Weight | Line height | Font stack | Notes |
+|---|---|---|---|---|---|
+| Body text | 1.125rem | 400 | 1.6 | Lexend, Arial, system-ui, sans-serif | Letter spacing 0.01em. Lines at most 70ch. |
+| Lead paragraph | 1.25rem | 400 | 1.6 | as body | First paragraph under a heading only. |
+| h1 | 2rem | 700 | 1.25 | Source Serif 4, Georgia, Times New Roman, serif | One per page. Letter spacing 0. |
+| h2 | 1.5rem | 600 | 1.25 | as h1 | Sentence case. |
+| h3 | 1.25rem | 600 | 1.25 | as h1 | Sentence case. |
+| Buttons | 1.125rem | 600 | 1.25 | as body | Minimum height 44px. Label in sentence case. |
+| Links | inherit | 400 | inherit | as body | 2px underline, 0.3em below the text (section 5.2). Never bold. |
+| Labels and legends | 1.125rem | 600 (legend 700) | 1.4 | as body | Visible label above the field, never placeholder only. |
+| Tags and chips | 1rem | 600 | 1.25 | as body | |
+| Small text, captions, footer, cookie bar | 1rem | 400 | 1.5 | as body | Never below 1rem (16px). |
+
+Rules:
+- Two faces only: Lexend for reading, Source Serif 4 for headings. Montserrat or another face is an app override and must say why (brand, section 3.4).
+- Bold is for headings, buttons and labels. Body text never goes above 400.
+- Lexend and Source Serif 4 come from `@fontsource`. Import Lexend latin 400 and 700 (weight 600 uses the 700 file), and Source Serif 4 latin 400, 600 and 700. Every app imports them itself, so the same faces show on every device.
+- The dyslexia-friendly setting (section 3.2) keeps these sizes and changes only the spacing. Sports massage's setting also switches to Atkinson Hyperlegible [APP].
+
+- Minimum text size: 1rem (16px) for all text, everywhere: footers, tags, credits, captions, the Ko-fi pill and screen-reader-only text included. Larger, darker text over pale and small.
+- No all capitals (`text-transform: uppercase`), not even for small tags such as "Start here". Capitals are harder to read, especially for dyslexic readers, and some screen readers spell them out. Use sentence case.
+- Dyslexia-friendly: generous line height and letter spacing, light but not thin type (afterdarkdesigns).
+
+### 3.3 Spacing and layout
+- No centred text (B3x, 30 Dec 2026). Everything is left-aligned, the footer and its Ko-fi box included: paragraphs, headings, link lines, credits and button labels that wrap. Only the icon labels in the tab bar sit centred under their icons. A page column may be centred on the screen; the text inside it starts at the left.
+- Spacing: 8px grid, 70ch maximum line length, 12px radius cards [KIT].
+- Wide screens: a photo fills the sides, the app sits on a solid panel, about 1,100px maximum column. Every app uses the same column, Mauritian included (B3x, 15 Dec 2026).
+- Page width [KIT, decided 15 Dec 2026, draft PR for B3x's approval]: one maximum column of 1100px (`--kit-page-max`) and one gutter (`--kit-gutter`): 16px below 768px, 24px from 768px. Every band uses it: header inner, page content, footer inner, tab bar inner. Backgrounds run full width; only the content sits in the column. Apps take these tokens from `components/kit.css` and wrap content in `.kit-wrap` or the equivalent, so no app keeps its own width. Check at 320, 412, 768 and 1280px: no horizontal scrolling at any of them.
+- Fixed bars: a fixed bottom tab bar adds `padding-bottom: env(safe-area-inset-bottom)`, and the page gets bottom padding equal to the bar height, so the last content and the footer are never hidden under it.
+- Layout shift: every image has `width` and `height` (or an aspect ratio), and images below the first screen load lazily, so nothing jumps while the page loads.
+
+### 3.4 Colour and imagery
+- Colour palette, ornaments and tone of each app are [APP] (cello: blue-and-white chinoiserie; mauritian: off-black with pastel fills; shrunken: its own).
+- No neutral greys (B3x, 15 Dec: "I hate grey"). One exception, approved by B3x on 30 Dec: the footer card in sports massage uses a light grey (#EFEFEF, AAA) with a coloured band (section 5.10). Keep other greys out. Use a tinted wash from the app's own palette for stripes, borders, secondary backgrounds and quiet text, and keep 7:1 for text. Pick a complementary wash where the palette allows (sports massage: warm peach `#FBEEE6` against teal). Kit default: `#FBEEE6`.
+- Grey still in the kit: `--kit-tint: #e6e6e6` (the `kit-grey` button, used for "Add a screenshot" in the feedback form). Fix to a palette wash when the kit next changes.
+- Token names (Atlassian, read 10 Dec 2026): name a token by what it is for, not by its value. Order: foundation, then property, then an optional modifier, for example `color.text.danger` or `color.icon.success`. In CSS that becomes `--kit-color-text-danger`. New kit tokens follow this; existing names such as `--kit-error` stay until they are next touched.
+- Neighbouring cards never share the same colour or picture. Inclusive imagery: varied skin tones, mostly women.
+- Emoji skin tone: always the default yellow, never white or pale (B3x, 10 Dec; section 5.4).
+- Light or dark: each app has one colour scheme and does not switch with the device setting (Mauritian is dark; the others are light). Set the CSS `color-scheme` to match (so form controls and scroll bars match) and `theme-color` to the header colour. A dark app checks every colour at 7:1 on its dark background, as a light app does. [?] B3x may later want a dark version of the light apps; that would be a new decision.
+
+### 3.5 Shadows (Backpack, read 10 Dec 2026; full guidelines still to come)
+- Three shadow levels: sm is the resting state for a card, lg is the hover state for a card, and xl is reserved for floating elements such as a floating action button.
+- Shadows add distinction and lift only. Never use a shadow to show state on its own (sections 3.1, 3.7 and 6.1 still apply).
+- Kit: cards keep the 12px radius (section 3.3). Use sm at rest and lg on hover for tappable cards, and xl only for a floating button or sheet.
+
+### 3.6 Motion
+Source: Skyscanner Backpack (skyscanner.design), read by B3x in Chrome on 10 Dec 2026. Backpack says its full animation guidelines are still to come, so only the timings it gives are used. Where Backpack differs from a decided kit rule, the kit rule wins and the difference is noted. Empty states and toasts are not in Backpack and are not covered here yet.
+- Default timings from Backpack: 50ms for the smallest moves, 200ms for small ones and 400ms for larger ones. Short distances use the quicker timing and long distances the slower one.
+- Motion gives feedback only. No autoplay, no flashing, and no looping animation except the progress paw prints in section 5.6.
+- Reduced motion: when the device asks for less motion, keep the same state change as text or colour, so nothing is lost (the global reduced-motion rule in section 5.6 already does this).
+
+### 3.7 Icons
+- Icons [KIT]: decorative spots (Ko-fi, support) use emoji marked `aria-hidden` (☕ 😔). Functional UI icons (navigation, actions) use Material icons generated into a local file (tree-shaken, no network request). Never convey meaning by icon or colour alone; pair with words.
+- An icon sits on the left of the button text, with a gap of 8px. This matches the Ko-fi tea icon, `☕`, which comes before the label.
+- Buttons with a left icon have left-aligned text (`justify-content: flex-start; text-align: left`, already in `.kit-btn`), so wrapped lines line up under the label, not under the icon. B3x agreed 10 Dec.
+- Size the icon at 1.25em, so it follows the button text size. Use `components/kit.css` class `kit-icon` on an SVG, or a `<span aria-hidden="true">` for an emoji.
+- A decorative icon next to visible text is `aria-hidden="true"` and `focusable="false"`. The label carries the meaning.
+- An icon-only button is never allowed. Keep the label visible, or add `aria-label` and a visible tooltip on hover and focus.
+- Icons are the colour of the button text (`currentColor`), so they pass the same 7:1 contrast as the text.
+- Exception: the external-link icon (`ExternalIcon`) goes on the right, after the label, because it means "opens in a new tab". Keep it there.
+
+### 3.8 Audit gaps (15 Dec 2026, B3x chose to fix all)
+- Focus is never hidden: set `scroll-padding-top` and `scroll-padding-bottom` to the header and tab bar heights, and check by tabbing through each page.
+- Focus always uses `outline`, not only `box-shadow`, so it shows in Windows forced colours. Test in forced colours.
+- No timed messages: a toast or banner stays until it is closed or the next action. Any timed activity (such as timed revision) offers an untimed choice (WCAG 2.2.3, AAA).
+- Motion that runs longer than 5 seconds (such as looping paw prints) stops after 5 seconds or has a Pause button (WCAG 2.2.2).
+- Form help: `autocomplete` on every personal field, `inputmode` for numbers and email, never block paste, never ask for the same thing twice, and no `autofocus` on page load (only inside a dialog).
+- Set `color-scheme` and `theme-color` to match the app's one colour scheme (no switching).
+- Bottom tab bar: `padding-bottom: env(safe-area-inset-bottom)` on the bar, and page bottom padding equal to the bar height.
+- Every image has `width` and `height`; lazy-load images below the fold; use the progress pattern in 5.6, not spinners.
+- Explain an unusual term on first use, and link to a glossary where the app has one.
+- Non-text contrast: borders of fields, icons and focus reach 3:1 against their background (WCAG 1.4.11).
+
+## 4. Words
+
+### 4.1 Who is speaking: "I", "me" and Becks
+Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using the app. Never use them for the developer. Use "Becks", or "the developer" where no name fits. Always make clear whom a sentence is about.
+- Right: "I can't afford it right now" (button, the user speaking). "Treat Becks to a cup of tea". "Tell us all about it" (feedback form). "Delete my account" (the user's own account).
+- Wrong: "Treat me to a cup of tea", "Buy me a cuppa", "tell me all about it and I'll squish it". A reader cannot tell whether "me" is them or the developer, and on the same screen as "I can't afford it" it reads as the user asking to be treated.
+- Buttons, links and form labels are written in the user's voice ("Yep, fine with me", "My progress"). Everything else about the developer uses the name.
+- "Us" and "we" are allowed when they clearly mean the app and its developer together, as on the feedback form ("tell us all about it and we will try to squish it", decided by B3x 8 Dec) and the cookie bar ("Can we also count which lessons get used?"). Not for the Ko-fi card wording, which names Becks. The one exception is the signed Support note (section 5.10).
+- Avoid "they", "it" and "he or she" when two people could be meant. Repeat the name instead.
+- Ko-fi wording lives in `lib/kofi.ts` and names Becks.
+- Before merging any app text change, search the text for "me", "my" and "I" and check each one.
+
+### 4.2 Spelling, plain English and labels
+- OUP British English: -ise spelling (never -ize), serial comma, single quotation marks, curly apostrophes, "per cent" in running text. GOV.UK plain English, sentence case, front-load key words, low reading age, no jargon, no em dashes.
+- Never reword the same control in different places. Consistent labels everywhere.
+- Never invent facts. Flag unverified content in data (`reviewed: false`) and in an OPEN-ITEMS doc; show a small "Sources" link; credit photos with licence (Wikimedia CC BY / BY-SA). Important for an anatomy app.
+- No closing full stop on single words and short phrases (labels, buttons, card text) in every app (decided 8 Dec). Full sentences keep it; question and exclamation marks stay. Strip at display time with a `plain()` helper (mauritian `src/lib/text.ts`).
+- Contractions (B3x, 15 Dec 2026): app wording uses contractions with a curly apostrophe: "you’ve", "you’re", "it’s", "doesn’t", "can’t", "isn’t", "we’ve", not "you have" (as a helping verb), "you are", "it is", "does not", "cannot", "is not". Keep the full form where the contraction would sound stiff ("have" as a main verb: "if you have a question"), where the full form is needed for emphasis, and in legal text (privacy notice, terms). Changing existing text needs B3x's approval.
+- Plain language at about reading grade 9 (section 4.4), short words first. One term for one thing, used everywhere (shrunken: always "compression level"). Sentence-case labels. Progress labels must be unambiguous, with status in words.
+- Unusual words (WCAG 3.1.3 and 3.1.4, AAA): explain a technical term or abbreviation in plain words where it first appears in a lesson or page, and link it to a glossary where the app has one.
+- Errors in plain words, always followed by the error code in brackets so it can be looked up (`lib/errors.ts`). Never blame the person.
+
+### 4.3 Tone of voice
+- Voice [APP wording, KIT principle]: encouragement in Becks's own voice, warm, cheeky and British ("Well done, you!", "clever little sausage", "Oopsie"). Praise only follows a real pass or right answer; a miss gets kindness, never a softened score. No "so close" unless it really was (within 20 points). Lines picked by a seed so they never flicker.
+
+### 4.4 Labels and words (Backpack's content guidelines, read 10 Dec 2026; adapted to the kit)
+- Plain language. Aim for a Flesch reading ease of about 59 and a grade level of about 9, which is Backpack's target. Use the simplest word: buy becomes "get", help is "help", refund stays "refund", extra stays "extra".
+- No jargon. Explain any technical term in plain words the first time it appears.
+- Be conversational: contractions are fine, write to one reader, and start a sentence with "And" or "But" when it helps.
+- Keep sentences to about 15 words, and never over 25. Split long ones. Use bullets for lists. One idea per paragraph.
+- Lead with the action or outcome: "To create your account, enter your email", not "Enter your email to create your account".
+- Remove any word that does not change the meaning. Say each thing once.
+- Apologise once if the app is at fault, then offer a way forward. Show empathy instead when it is not. Section 5.4 keeps the kit's "Oops!" lead word.
+- Ask nicely in body copy: "Please read the safety info", not "Read the info". Thank the person when they give time or feedback, whether the news is good or bad. Never on a button (section 5.1).
+- Who "I", "me" and "we" refer to is set by section 4.1, which wins over Backpack's "you, not we" rule. The person using the app is the subject where possible.
+- Titles start with the place, then the item, in the same order on every screen: "1st position · D string · Session 1 of 10" (Cello, 15 Dec 2026). Use one separator throughout.
+- Buttons say what happens in one plain verb: "Open piece", not "Try it anyway". Drop hedges such as "anyway" and "just" (Cello, 15 Dec 2026).
+- Never say where something is on the screen (B3x, 30 Dec): no "above", "below", "the link above" or "at the top of the page". It should be obvious, so name the thing instead: "The table shows the compression level for each file", not "The table below shows".
+- Example wording: Claude may suggest it, marked "Suggested wording". B3x rewrites or approves it before it ships (B3x, 14 Dec). Until then it is marked "[copy from B3x]".
+
+### 4.5 Tone by moment (Atlassian voice and tone, read 10 Dec 2026)
+- Be practical and direct when someone is stuck or has an error. No jokes there.
+- Save the wink (B3x's cheeky lines, section 4.3) for moments when people feel successful or relieved, such as a pass or a finished job.
+- Be gentler and give more guidance to new or confused people.
+- A line that is funny once can grate on the tenth time. Vary it or keep it rare (section 4.3 picks lines by a seed).
+- Wording: Claude may suggest it, marked "Suggested wording"; B3x rewrites or approves it (section 1). Until then, mark it "[copy from B3x]".
+
+### 4.6 Plainspoken and genuine (Mailchimp's content style guide voice, read 15 Dec 2026, summarised in our own words)
+- Be plainspoken: short, everyday words, no jargon and no corporate padding.
+- Be genuine: say what is true, kindly, and never oversell. This matches the no-guilt and no-inflated-scores rules.
+- Be clear first: the person should know what happened and what to do next. Clarity beats cleverness.
+- Use light humour only where it fits and never at the expense of someone who is stuck (section 4.5). Humour that gets in the way of the task goes.
+- B3x's own copy always wins over this section. Claude's wording stays a suggestion, marked "Suggested wording", until B3x approves it (section 1).
+- This is a rule only. No existing app text changes because of it.
+
+## 5. Components
+
+**Component index** (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.
+
+| Piece | Kit file | Section |
+|---|---|---|
+| Buttons, links, footer | `kit.css`, `Footer.tsx` | 5.1, 5.2, 5.15 |
+| Sign-in form, password field | `PasswordField.tsx`; sign-in form: no kit component yet | 5.3, 5.19 |
+| Success and failure messages, Done | `Message.tsx`, `Done.tsx`, `Face.tsx` | 5.4, 5.6 |
+| Banners, toasts, update banner | `UpdateBanner.tsx` | 5.5, 5.22 |
+| Progress path and paws | `Progress.tsx` | 5.6 |
+| Expandable text, Show more | `Expandable.tsx`, `ReadMore.tsx` | 5.7, 5.8 |
+| Ko-fi: footer box, header tip, support section, tip card, link, tip redirect | `Footer.tsx`, `HeaderTip.tsx`, `SupportSection.tsx`, `SupportCard.tsx`, `KofiLink.tsx`, `TipRedirect.tsx` | 5.10 |
+| Screenshot tour | afterd only | 5.11 |
+| Empty, 404, offline | `EmptyState.tsx`, `NotFound.tsx`, `OfflineNotice.tsx` | 5.12, 5.15 |
+| Header, menu, tab bar | `AppHeader.tsx` | 5.13 |
+| Favourites | `FavouriteToggle.tsx` | 5.14 |
+| Save prompt, delete account | `SavePrompt.tsx`, `DeleteAccount.tsx` | 5.15 |
+| Striped rows and tables | `kit.css` | 5.16 |
+| On/off switch | no kit component yet | 5.17 |
+| Account page, sync status, install, share | no kit component yet | 5.20 to 5.23 |
+| Feedback form | `FeedbackForm.tsx` | 6.4 |
+| Report a fact or word | no kit component yet | 5.24 |
+| Permission notice, teacher note | app-only | 5.25, 5.26 |
+| Quiz screens | app-only | 5.27, 10 |
+| Cookie bar | removed 9 Dec, history only | 6.6, 6.10 |
+| Privacy, contact, terms, data stored, analytics | `templates/docs/PRIVACY-TEMPLATE.md`, `firestore.rules` | 6.6, 6.8, 6.9, 6.10 |
+
+### 5.1 Buttons
+From GOV.UK, via shrunken:
+- One big primary button per screen; Cancel, Reset, Clear and Preview are links, not buttons. Each table row has at most one bordered button.
+- Pop-ups: the main action is large and on top, Cancel underneath.
+- No greyed-out buttons anywhere (decided 8 Dec, GOV.UK): hide a button until it can be used, or let it run and explain what is missing. Never use the `disabled` attribute on a button, including while something is saving or sending: ignore extra taps while busy (keep a `busy` flag and return early), and show what is happening in a status region (section 5.6).
+- Confirmations use the kit's own dialog or typed "delete" pattern (section 6.3), never the browser's `confirm()` or `alert()` pop-ups, which cannot be styled, read badly on phones and block the page.
+- Warn before doing the same thing twice by accident; never overwrite a person's file or make duplicates.
+- Celebrate real achievements (shrunken's "Hooray" banner for space saved, cello's milestone cards).
+- Toggle buttons (e.g. save heart) keep a constant label and carry state in `aria-pressed`.
+- A button can never sit inside a link.
+
+From Backpack (10 Dec 2026):
+- One primary button per screen, as section 2 already says. Backpack's wording is the same: the primary button is the single key action.
+- A destructive action (delete) needs a confirmation step. The kit already has one: type "delete" to confirm (section 6.3). Keep that.
+- Button labels (Backpack, read 10 Dec 2026): start with a verb that names the action, keep the label under 3 words, use sentence case, and say what the action does in context (for example "Turn on alerts"). Do not use "learn more" or "click here", and do not repeat the same label on one screen.
+- Exception, decided by B3x: the Ko-fi buttons ("Treat Becks to a cup of tea", "I can't afford it right now", "I've already donated") keep their wording. They are four words or fewer and are not verb-led, but B3x chose them for the warm tone, and they fall under section 4.1.
+- No "please" or "thank you" on a button. Those words belong in body copy only (section 4.4).
+- Arrows on a button only for going back or next, or when the button leaves the app for a third-party site. Otherwise a button needs no arrow.
+- Back and Next (Backpack style, B3x 10 Dec): at the foot of a step-by-step flow or a long guide, Back is an outlined secondary button with a left arrow, on the left. Next is the primary button with a right arrow, on the right. Each names where it goes. These are the arrow exception to section 3.7 (arrow on the outer side).
+- Icon-only buttons: Backpack allows them, but the kit's rule in section 3.7 stands. An icon-only button is never allowed.
+- Button styles adopted from Backpack (B3x, 10 Dec 2026): primary, secondary, link and destructive styles; default and large sizes; 8px radius on every size and style. The 8px radius replaces the pill shape in section 2.
+- Button states: hover and loading come from Backpack. Disabled does not. The kit keeps "no greyed-out buttons" (decision 16): hide the button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress (section 5.6).
+- Destructive buttons: Backpack needs a checkbox or a confirmation modal. The kit's typed "delete" confirmation (section 6.3) meets that rule.
+
+### 5.2 Links and footer
+- Links that open a new tab [KIT]: `target="_blank" rel="noopener"`, plus visually hidden text " (opens in a new tab)" (cello, mauritian); shrunken shows it as visible text. Default: hidden text for icon-style links, visible text for plain text links. Every new-tab link also shows a small visible external-link icon (decided 8 Dec 2026), marked `aria-hidden` so the hidden text is the only thing read aloud; icon-style buttons that already carry an arrow or external icon need no second one.
+- Link underline [KIT, decided by B3x 10 Dec]: a 2px underline set 0.3em below the text, so it sits well clear of the letters. CSS: `text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-skip-ink: auto`. Hover makes the line 3px. Skip-ink breaks the line around any descender (g, j, p, q, y) it would still meet, which fixes the heading problem found in sports-massage PR 37. Buttons, the Ko-fi link, the skip link and nav links keep their own styling. Replaces the 9 Dec rule (1px line drawn as a background under 0.2em padding). Apps change over next time they are touched.
+- Footer [KIT, 30 Dec 2026, B3x]: the whole footer sits in a soft grey card (section 5.10). Order: the Ko-fi tip box, Feedback on its own line, a "Footer" heading with the faded credits and Show more, then Privacy, Contact, Terms (Shrunken only, AGPL), the iOS hint, and the licence and source lines last. Iconless text, left-aligned. Not Feedback buried in the middle.
+- Footer text wraps onto a new line on small screens and never causes sideways scroll. Check at 390px (section 7.6).
+- Underline every text link and link-style button, with room below the underline (section 5.2: 2px line, 0.3em offset).
+
+### 5.3 Password and sign-in fields
+Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its styles.
+- Visible label "Password" above the field, never placeholder-only.
+- Password managers: real `<form>`, a hidden read-only username field (`autocomplete="username"`), and `autocomplete="current-password"` on the password field (`new-password` when creating one). This lets the browser save and fill it.
+- Show or hide: the password is shown by default (`type="text"`), with an eye button beside the field (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
+- Typing aids off: `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`. Trim spaces before checking.
+- Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.
+- While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (`aria-live`).
+- Wrong password: "That password is not right. Please check it and try again." in an error region with a left accent border, `aria-invalid="true"` on the field, focus returned to the field. Say what is wrong and what to do, without blaming.
+- Targets: 48px high fields and buttons; focus ring 3px in the accent colour.
+- Forgotten password link on every sign-in form (cello: "I've forgotten my password").
+- Google sign-in button: the Google "G" icon sits on the left and the label is left-aligned, as in section 5.1 (Cello, 15 Dec 2026).
+- Help the browser help people (WCAG 1.3.5, 3.3.7 and 3.3.8): `autocomplete` on every personal field (`email`, `name`, `current-password`, `new-password`), `type="email"` or `inputmode` where it fits, never block paste, never ask for the same thing twice in one flow, and no puzzle or memory test to sign in.
+- Never store or log the password; secrets live in repo secrets (`PORTFOLIO_PASSWORD`), never in the repo.
+- Saving the password: on submit, switch the field to `type="password"` so browsers and password managers offer to save it, and restore the shown state if the password is wrong (afterd PR 40). Where the page never reloads after sign-in, also store it with the browser's Credential Management API (afterd PR 51).
+
+### 5.4 Failure and success messages
+Rule: never show content by colour alone. Every message has a friendly graphic, a bold lead word and words that say what happened and what to do.
+- Graphics (B3x, 15 Dec 2026: both face sets are allowed, and each app is free to choose whichever looks best; the kit ships Fluent Emoji): the failure face is Microsoft Fluent Emoji "frowning face" (MIT licence), via `components/Face.tsx` and `lib/faces.ts`, with the SVG and its licence in `assets/fluent-emoji/`. Failure: the frowning face, with "Oops!" then a clear sentence saying what to correct. Success: a thumbs up (👍, the default yellow, `aria-hidden`), with "Good job!" then a short sentence. Example: "Oops! Looks like that email address isn't right. Try again." The Done screen uses our own drawn cat (section 5.6). The face and thumbs up are decoration (empty `alt` or `aria-hidden`); the words carry the meaning.
+- Skin tone (B3x, 10 Dec): any emoji or graphic with skin uses the default yellow. Never white or pale, because white is not the default for everyone. The success thumbs up follows this.
+- Licence: MIT allows use in public and private repositories. Keep `LICENSE.txt` next to the SVGs and name "Fluent Emoji by Microsoft, MIT licence" on the privacy or credits page. No other credit line is needed.
+- Rawpixel faces (B3x, 15 Dec 2026: allowed again, per app): each app chooses freely, by what looks best, between the rawpixel.com faces from Magnific and Fluent Emoji. Rules: never in a public repository, because the free licence forbids redistributing the files (afterd is public, so it never uses them); keep the credit "Image by rawpixel.com on Magnific" on the page or footer where they are used; one set within an app keeps it consistent. Cello and Shrunken use them today. The Noun Project set and OpenMoji are still not used.
+- Components: `ErrorMessage`, `SuccessMessage` and `ErrorFromException` in `components/Message.tsx`, styles `.kit-message` in `kit.css`. Failure has a solid red border (`--kit-error`) and success a solid dark green border (`--kit-ok` #2e7d32, from Cello's ok colour). Both have the same weight, so the box shape matches; the face and the words tell them apart, not the colour alone.
+- ARIA: failures use `role="alert"` (read out at once), success uses `role="status"` (read out politely). Emoji are `aria-hidden`; the words carry the meaning.
+- Sits with other rules: `explainError()` in `lib/errors.ts` keeps plain words plus the error code in brackets (section 4.2), so a failure reads "Oops! Enter an email address in the correct format, like name@example.com (auth/invalid-email)". Field-level errors (section 5.3) keep `aria-invalid="true"` and focus return; the message component is for the summary at the top and for results of actions (sign in, save, delete).
+- Success wording stays calm: no streaks, praise ladders or nudges (CLAUDE.md non-negotiables).
+- Mount the message in the page before it is filled, or render it after the action; do not move focus to a success message, but do move focus to the first problem on a failure.
+
+### 5.5 Banners and notifications
+- Four banner types, from Backpack: Info, Success, Warning and Error. Use each type only for its own kind of message. Add no decoration and no new colours.
+- A dismissible banner never holds anything the user needs to finish a task. Put that information on the page.
+- No links in a banner's default state.
+- Notification types (IBM Carbon, read 10 Dec 2026): inline (next to the related item, stays until fixed or dismissed), toast (short, brief, for a system update), and actionable (one optional button; it takes focus, so use it sparingly). Use an inline message for a task result and a toast only for a quick system update.
+- Placement: inline messages sit near the related item and never cover other content. Toasts appear at the top of the content, under the header, never over the header or the Menu button. Only one banner or toast at a time, not sticky.
+- Dismissal and timing: inline messages, banners and toasts stay until the person closes them or takes their next action. Nothing clears on a timer (section 3.1, WCAG 2.2.3), because some people need more time. Modals only when the person must act straight away.
+- Users can switch off noncritical notifications. Kit rule (section 5.5): every toast has a close button.
+- Every message says what happened and what to do next.
+- A confirmation after an action (saved, sent) can offer one short action such as "Undo". The kit's failure and success messages in section 5.4 still apply to results of actions.
+- Dismissible notices remember "hidden" per device.
+- Status updates in `role="status"` / `aria-live` regions; toasts have a close button.
+- Offline: when an action needs the network and there is none, say so in words ("You're offline, so this can't be sent yet." [copy from B3x]), keep everything the person typed, and offer Try again. Never lose input.
+
+### 5.6 Progress
+Rule: when something runs in the background, say what is happening, in plain words with numbers where known. Never show a blank screen or an unexplained spinner.
+- Component: `Progress` in `components/Progress.tsx`, styles in `kit.css`. Wording helper in `lib/progress.ts` (`progressDetail('Uploading', 14, 'file')` gives "Busy uploading 14 files.").
+- Wording: the bold line says what is happening ("Busy uploading 14 files." or "Busy saving your changes."), then the calm line "Breathe, hydrate, have a little wiggle." No "Have a little patience" line.
+- Amount known (`done` and `total`): a winding path fills as the job runs, and 14 full-size cat paw prints (24 units) weave from side to side of the path, 22 to 30 units away, facing the direction of travel. They cross the line between prints but never sit on it, and each appears as the fill reaches it. Same layout as the web preview (`getSpots`, approved by B3x 10 Dec). The percentage is large (2.25rem, bold, the kit's display font Source Serif 4, section 3.2) in the top right of the box, with 96px right padding on the text lines so they never run under it.
+- Amount not known: the paw prints appear one by one along the bottom in a slow loop. The loop stops after 5 seconds and the prints stay still while the words keep updating (section 3.1, WCAG 2.2.2).
+- ARIA: `role="status"` with `aria-live="polite"`. A visually hidden native `<progress>` carries the value for screen readers. The path and paws are `aria-hidden` decoration, and the percentage is shown as text, so it is never colour alone.
+- Reduced motion: no looping or fading. The loop version shows all paw prints still. The path version still fills and shows paws as the bar passes them, because that is real progress.
+- Finish: at 100 per cent the progress is replaced by a success-style message (`components/Done.tsx`, the same card pattern as section 5.4, not a big banner) that keeps the title of what was done, for example **Done! 14 files uploaded** (no closing full stop; build it with `doneDetail('uploaded', 14, 'file')`), with a small black-and-white cat to its left. The cat is our own original drawing (no licence or credit needed). The words carry the meaning and the cat is decoration (`aria-hidden`). It blinks now and then, and the global reduced-motion rule stops that. If the job failed, show a failure message (section 5.4) instead, never "Done!".
+- Show it for anything over about one second. On finish, replace it with a success message (section 5.4) or a failure message with what to do next.
+- No fake progress: never show a path or bar that is not tied to real work.
+
+### 5.7 Expandable text
+Rule: fold long lists and secondary text into a tap-to-open section, using the native `<details>` and `<summary>`. No custom JavaScript accordion. This is how "fold long pages into tap-to-open sections" (section 6.1) is done.
+- Component: `components/Expandable.tsx` with `.kit-expandable` in `kit.css`. Plain HTML version on the site: `<details class="features"><summary>Key features</summary><ul>…</ul></details>`.
+- The summary replaces a heading plus list. It is a sentence-case label in the display font (Source Serif 4), at least 1.5rem, with the whole row tappable (44px minimum height).
+- Closed by default. Never opens by itself, and never hides anything essential: the main action, errors, and anything needed to finish a task stay visible.
+- Indicator is a "+" that becomes "−" when open, on the right in the accent colour. It is decoration only; the browser announces expanded or collapsed state, so meaning is not carried by the symbol alone (section 3.7).
+- Hide the default triangle (`list-style: none` plus `::-webkit-details-marker`) so only the +/− shows.
+- Focus: the standard kit focus ring (yellow with dark outline, section 3.1). Do not remove it.
+- One level only. Do not nest expandables or use them for navigation.
+- Several on one page are independent (no "only one open at a time"), so people never lose their place.
+- Exception to "never opens by itself": a fold opens when a link points straight at it (the address ends in its id), so a link such as "feedback form" lands on the open form (Mauritian PR 83).
+
+### 5.8 Fading long text with Show more and Show less
+Rule: for one long paragraph or block where the start is useful on its own, show the first few lines, fade them out at the bottom to show there is more, and add a "Show more" button that becomes "Show less". Use `Expandable` (section 5.7) instead when a whole section or list can be folded away behind a heading.
+- Component: `components/ReadMore.tsx` with `.kit-readmore` in `kit.css`. `lines` sets how many lines show while collapsed (default 4).
+- The fade is a hint only. The words "Show more" and "Show less" carry the meaning, so it is never colour alone.
+- Button: a real `<button>` with `aria-expanded` and `aria-controls`, the standard link-button style, 44px minimum height. It sits under the text, never over it.
+- All the text stays in the page, so screen readers read it all whatever the state. Short text gets no fade and no button.
+- Expanding never moves focus. Collapsing keeps focus on the button.
+- Reduced motion: no height animation. The kit's global rule turns transitions off.
+- Never use it to hide errors or anything needed to finish a task.
+
+### 5.9 Folds and dialogs
+- MobileFold: secondary content open on wide screens, folded on phones behind a 44px toggle.
+- Summary shows the count in words, such as "2 of 5 sessions done", with a status word (Done, Next, In progress). Never a colour or badge alone (Cello, 15 Dec 2026).
+- Credits and small print kept unobtrusive. Plain black and white native `<dialog>` for dull utility pop-ups and confirmations.
+
+### 5.10 Ko-fi
+- Page: ko-fi.com/afterdarkdesigns; links carry `?ref=<placement>` so Ko-fi shows where the click came from. Every link opens in a new tab (section 5.2).
+- Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.
+- Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: `border: 0`; `border-radius: 12px`; top band `linear-gradient(90deg, #8E93EC, #3FB3C9)` at `top / 100% 8px no-repeat`; body `linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)` (pearl to lilac); `box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)`; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.
+- Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): `background: #EFEFEF` with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.
+- Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one outlined button centred in the box. Text is left-aligned; on phones the button is full width. The heading "Boost your good karma by leaving a tip" in dark fuchsia #8E0868, the line "Please help Becks keep this app free for everyone by leaving a tip." and the button "Leave a tip" (opens Ko-fi in a new tab, with ↗). `components/Footer.tsx`; wording in `lib/kofi.ts`. Apps copy `assets/becks.jpg` to `public/images/bex-avatar.jpg` (the name Mauritian Creole uses) and set the photo path with the `photoSrc` prop. Colours are each app's own; the outline and wave use the app's accent.
+- Footer order (B3x, 30 Dec; merged in Shrunken PR 93 and 95, Cello PR 139, kit PR 73, sports massage PR 129 and 130, Mauritian PR 144): read top to bottom, the useful things first and the legal lines last. 1 the Ko-fi tip box. 2 Feedback, when the app has it, on its own line. 3 a "Footer" heading, then the credits (photos, bundled tools) in a faded section with "Show more" and a down chevron that flips when open, using `ReadMore` (kit) or `FooterFold` (Cello). The fade matches the footer background, and the words carry the meaning. 4 Privacy, Rules of use and contact. 5 the iOS hint. 6 the licence and source lines at the very bottom. Never put credits outside the footer, never bury Feedback in the middle, and the button is centred inside the tip box with text left-aligned. The "Footer" heading is a suggestion; B3x approves the wording.
+- Header tip (B3x, 30 Dec): a small ☕ pill top right reading "Leave a tip" with ↗ at every width, `components/HeaderTip.tsx`, in the header flow, never over content. Not in afterd.
+- Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.
+- Static Support section wording (B3x, 10 Dec): "Hey there, I'm Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. ❤" and the button "☕ Treat Becks to a cup of tea". This signed note is the one exception to the rule that "I" means the user: here "I" is Becks, because the note is signed. Everywhere else, say "Becks".
+- Timed ask (inline card, never a pop-up, never steals focus), decided by B3x 10 Dec. Trigger: the 3rd completed action (a lesson, a session, a save) OR 15 minutes of active use in total across visits (page visible, counted by `startActiveTimer()`), whichever comes first. Show it only at a calm moment: the home page or a success screen. Never mid-task, in a quiz, during sign-in, or while the cookie bar is open. At most once per visit, at least 14 days between asks, max 5 shows ever, silent for 60 days after a Ko-fi click, never again once the user taps "I've already donated". Every app uses these same rules; no app-specific variants.
+- Card wording: heading "I hope you’re finding this app useful" (B3x, 15 Dec; the static Support section keeps "Psst, do you like this app?"); body (signed, B3x 15 Dec) "Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs. ❤"; buttons "☕ Treat Becks to a cup of tea", "😔 I can't afford it right now" (B3x chose to keep the face), "I've already donated". Icons on the left, text left-aligned. The £3 is the real suggested tip on the Ko-fi page.
+- Wording (B3x, 30 Dec): footer heading and line as above, in `lib/kofi.ts`.
+- Header link states (B3x, 30 Dec): the tea pill and the menu tea link show a clear focus ring (GOV.UK yellow #ffdd00 with an ink underline) and a hover state that is visible without colour alone. Ko-fi never sits in the header bar itself (section 5.13).
+- Feedback appears only in the Menu card and in the footer, never as a header item (section 5.13).
+- Use the same photo of Becks across all apps in the Ko-fi section [KIT].
+- Card buttons (B3x, 9 Dec): "Treat Becks to a cup of tea" is a normal-size blue primary button (full width was too big). "I can't afford it right now" and "I've already donated" are plain underlined links, not buttons (B3x, 15 Dec).
+- The card takes each app's own colours and fonts, not a shared look (kit PR 15). The Becks photo is round, with the whole head inside the frame.
+- The footer Ko-fi box text is the same size as body text (Mauritian PR 89).
+- Every Ko-fi link (card button, Support section button, footer link) opens in a new tab and carries the visible ↗ icon plus hidden " (opens Ko-fi in a new tab)" text, as in section 5.2.
+- Where each piece lives, per app (checked 10 Dec after the merge of the Ko-fi changes): footer line on every page in all five apps; static Support section on Account in Cello, Mauritian and sports massage (Shrunken and afterd have no Account page, so no section); timed card on the home page (Cello, Mauritian), home and lesson pass screen (sports massage), the Done screen (Shrunken). afterd has no Ko-fi at all.
+- Local storage only; nothing sent anywhere.
+
+Rule (B3x, 9 Dec): the support box (Ko-fi card, `components/SupportCard.tsx`) stacks in one column on every screen size, phone and desktop. It never sits in side-by-side columns.
+- Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No feedback line on the card (decided 10 Dec); feedback has its own page.
+- The tea button and the two links sit in a row that wraps. Each keeps 44px minimum height and the link underline offset from section 5.2.
+- The box re-flows at 320px wide and at 200% zoom without horizontal scrolling. Check both before merging.
+- Apps that have a side-by-side Ko-fi box must change to this layout (see the list in the PR that added this section).
+
+Conversion update (15 Dec 2026, from the Opus research thread; evidence is medium unless stated, the ☕ on the button is a guess):
+- Click counting: every Ko-fi link points at a tiny page in the app, `/tip/card`, `/tip/footer`, `/tip/pill` or `/tip/support` (`lib/kofi.ts`: `tipPath`, `tipSpotFromPath`; page: `components/TipRedirect.tsx`). The page waits 600 ms, then forwards to `ko-fi.com/afterdarkdesigns?ref=<spot>`. Cloudflare Web Analytics counts each path as a page view, so each spot's clicks show per path, with no cookies and no custom events. Compare with tips in Ko-fi each month. Ko-fi is web only: no `/tip` pages in an Android build.
+- Card button is filled, never outline: ghost buttons draw less attention (NN/g). The quieter outline style (each app's accent) is for the footer button and the intro pill only.
+- Smaller card on phones: 48px photo, tight heading and body, buttons in a wrapping row. 64px photo from 600px.
+- Show the card on a success screen, right after a win, not on the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). On desktop it sits in the main column, never a sidebar.
+- Footer box is slimmer: no ☕ icon, tighter padding. The footer, the pill and the Support section stay, but no new always-on spots.
+- Card wording is B3x's. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until B3x approves it.
+- Set £3 as the default amount in Ko-fi settings (B3x checks this).
+
+### 5.11 Screenshot tour: arrows and dots
+Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
+- Arrows: rounded, semi-opaque dark backing (about 70 per cent opacity) with a light arrow. Each arrow is a button of at least 44px with a visible label for screen readers ("Previous screenshot", "Next screenshot"). Use a focus ring that meets section 3.1 and hide the arrow at the ends of the set rather than wrapping. Never disable it (section 5.1).
+- Dots: at least 16px across, with a clear outline in the current colour, so the current screenshot is shown by fill and not by colour alone. Each dot is a button of at least 44px target size with a label such as "Screenshot 2 of 4", and the current one carries `aria-current`.
+- Reduced motion: no sliding animation. Change screenshots without motion.
+- Check with axe-core (AAA tags) before merging, as in section 7.6.
+- The viewer keeps one fixed width (up to 44rem) on every slide, so the arrows and dots never move (afterd PR 56).
+
+### 5.12 Empty states (IBM Carbon, read 10 Dec 2026)
+- An empty state has a short title phrased positively, a line of body copy and one clear action. An image is optional and non-interactive, and is left out in small spaces.
+- The body copy says why the space is empty, what to do next and the benefit of doing it.
+- Always give a path forward, so nobody reaches a dead end. One primary action, with an optional link for more help. Where several empty states show at once, use a link style instead of several primary buttons.
+- Tone: minimal, direct and plain. Never joke at an error or a problem.
+- Cases: first use with nothing added yet, no search results, and a problem that needs a fix (permission, offline, unsupported).
+- Kit difference: section 6.1 says to hide empty secondary sections until they have content. Keep that. Use an empty state only where the screen is the main task and would otherwise be blank.
+- Wording: Claude may suggest it, marked "Suggested wording"; B3x rewrites or approves it (section 1). Until then, mark it "[copy from B3x]".
+
+### 5.13 Header, menu and tab bar (B3x approved 15 Dec 2026; Cello, Shrunken, Mauritian, sports massage and the kit; not afterd)
+- Components: `components/AppHeader.tsx` (header, menu card, `NavIcon`), `TabBar` (same file), icons in `lib/navIcons.ts`, styles in `kit.css`. Each app sets only `--kit-g1` and `--kit-g2`; white text must reach 7:1 on both (sports massage #34379c to #005f79, Cello #1f4e9c to #0a1f44, Mauritian #3012AB to #1d5563, Shrunken #970c64 to #5c0a3f). Fonts and menu colours may follow the app (Mauritian is dark with Montserrat).
+- Role: one `header` per page, a banner landmark after the skip link and before `main`. It never holds a second `h1`.
+- Slim bar, 64px minimum: logo (decoration only, `alt=""`) and app name on the left as the home link, a white pill Menu button on the right. No large header. The large logo stays on the home page only, in the page content.
+- Menu: an Airbnb-style white card (dark in a dark app) that opens under the button. The button says "Menu" or "Close" and sets `aria-expanded`; Escape and a click outside close it and return focus to the button. Items are 48px tall with an icon: Feedback, Install app (only when the browser can install the app), Privacy, plus Tips (Cello) and Terms (Shrunken). Feedback is also in the footer ("Feedback · Privacy").
+- Tabs: at most five, icon plus a 1rem label. Phones: a fixed gradient bar at the bottom (same gradient as the header). The current tab has a dark overlay (rgba(0,0,0,.3)), an underline and `aria-current="page"`, so it is never shown by colour alone. From 900px the tabs sit inline in the top bar and the bottom bar is hidden (at 768px the labels overflow sideways, measured 15 Dec 2026). Under 360px, or at 200% zoom, the tabs fold into the Menu card. Add the class `kit-has-tabs` to `body` so content clears the bar. An app with no tabs (Shrunken) has the Menu only.
+- Links and text on a gradient bar (B3x, 30 Dec): every link in the header, tab bar and menu is checked in every state (resting, hover, active, focus, visited, current tab) on its real background, at the lightest and darkest end of the gradient, and each must reach 7:1 (AAA). Colour is set for each state in the kit CSS (`a.kit-brand:is(:link,:visited,:hover,:active,:focus-visible)` and so on), because an app's own `a:hover` or `a:visited` rule is more specific than `.kit-brand` and silently turned the Cello name navy on blue. Never use the page link colour on a gradient. Check with Playwright: force each state with `CSS.forcePseudoState`, read the computed colour, and compute the ratio against both gradient ends.
+- Section tops: a card's decorative 8px top band uses the header gradient mixed 55% with white (`color-mix(in srgb, var(--kit-g1) 55%, #fff)`), not the yellow-to-pink band.
+- Ko-fi: not in the bar. The tea pill sits under the first intro text (section 5.10) and the footer box stays. B3x (15 Dec) also wants a teal-outlined tea link at the foot of the Menu card (`tip` prop, web only, never in an Android build). The bar never shows the Ko-fi pill.
+- Wording is a suggestion until B3x approves it: Menu, Close, Install app, Feedback, Privacy.
+- Sticky bar: a sticky bar needs a matching top offset on anything pinned below it (the Cello player bar).
+- Checked with axe-core (WCAG 2.2 AAA) at 320, 412 and 1280px.
+- Never in the bar: streaks, counters, timers, reminders, badges, promotional banners or guilt wording (section 6.2). Login and sync status is shown in words, in the account page.
+
+### 5.14 Favourites (approved by B3x 15 Dec 2026, from sports massage PR 86)
+- When to use: a learning or reference app where people want to keep lessons, sections or items to come back to. Not for settings, and not for anything with a streak or a reminder (section 15).
+- Control: a heart-only toggle, `FavouriteToggle` (`components/FavouriteToggle.tsx`). Filled heart when saved, outlined when not. No visible word, because B3x chose a heart on its own. Accessible name "Favourite, <label>" and state in `aria-pressed`. This overrides the icon-only rule in sections 3.7 and 5.1 for this one control only. It is 44px square, with plum (#6B2D5C, 9.7:1 on white) for the filled heart.
+- Removing: tapping a filled heart empties it and the item leaves the Favourites list straight away. On the Favourites page, a calm status line ("Removed. Undo" [copy from B3x]) stays until the next action, with no timer, so a slip is easy to put right.
+- Storage: `lib/favourites.ts`. On this device under a key the app names (for example `sm:favourites`). Items are ids, kept in the order saved, with duplicates and junk dropped. A broken saved value gives an empty list.
+- Sign-in sync: signed-in people also sync to `users/{uid}/data/favourites` (the `users/{uid}/**` rule already allows it). On sign-in, `mergeFavourites` joins the device and account lists so nothing is lost, then both are saved. Apps add their own remote adapter. Until it is built, the favourites stay on the device and the app says so.
+- Page: a Favourites page reached from a link at the top of the lesson or content list (not a tab, to keep the bottom bar to five). It lists saved items with the heart beside each one. Empty state: one line saying how to save, no button.
+- Suggested wording (B3x rewrites or approves before it ships, section 1): page heading "Favourites"; intro "Lessons and sections you've saved. Saved on this device."; empty state "Nothing saved yet. Tap the heart on any lesson or section."
+- Tests: `tests/favourites.test.ts` covers toggling, cleaning, merging, storage and the sync path.
+
+### 5.15 Standard shared pieces (15 Dec 2026; Cello, Shrunken, Mauritian, sports massage and the kit; not afterd)
+One wording and one layout for each piece below. The strings live in `lib/standard.ts`. Every wording marked "suggestion" is Claude's proposal until B3x approves or rewrites it.
+- Footer: Ko-fi box (section 5.10), then one line "Feedback · Privacy · Contact" in that order (Contact only when a contact address is set). The label is "Privacy", never "Privacy notice". Terms ("Rules of use") only where a licence needs it (Shrunken). Then the iOS hint, then app credits. `components/Footer.tsx`; apps pass credits as children. App-only lines (a dedication, music credit, licence text) go below, never between the links.
+- iOS hint (B3x, 15 Dec, yes): every app shows "On iPhone, tap Share then Add to Home Screen to install" in the footer on iOS. The "Install app" button shows only where the browser can install, and sits in the menu.
+- Privacy link: in the footer and in the menu in every app, label "Privacy", path `/privacy`. Also on the Account page where the app has one.
+- Delete account: `components/DeleteAccount.tsx` in every app with sign-in. Button "Delete my account", heading "Delete your account", warning "This cannot be undone.", type "delete", then a fresh identity check. A public page at `/delete-account` (needed for the Play Store data safety form) lists the steps and what is removed. Shrunken has no accounts, so neither.
+- Sign-in buttons: "Continue with Google", "Sign in", "Create account", "Sign out". Never "Sign in with Google". Shrunken alone adds "Email link".
+- Feedback guest line: "Please sign in to send a message, so we know who to thank or reply to." (suggestion; "we" is allowed on the feedback form, section 4.1).
+- Not found: title "Page not found", "That page does not exist, or it has moved.", one button "Go to the home page" (suggestion). `components/NotFound.tsx`.
+- Offline: title "You are offline", "This page needs a connection. Pages you have already opened still work.", button "Try again" (suggestion). `components/OfflineNotice.tsx`.
+- Empty states: `components/EmptyState.tsx`, rules in section 5.12.
+- Page titles: "Page: App name" with a colon (`pageTitle()`, B3x 15 Dec, section 4.4), one unique title per page.
+- Service worker version: stamped at build time by `scripts/stamp-sw.mjs`, never typed by hand. The template `public/sw.js` uses `__BUILD_VERSION__`.
+- Save your progress (B3x asked 15 Dec): one inline card, `components/SavePrompt.tsx`, never a banner. Heading "Save your progress", "Your progress is only on this device. Create a free account to keep it safe and use it on all your devices.", button "Create an account", link-style "Not now" (hides it for the visit). Shown to signed-out people who have started, on the home and progress screens. The Account page says "You do not need an account to learn. Sign in to keep your progress safe and use it on all your devices.", with the link "Sign in or create an account" elsewhere. Say "account", never "login" or "profile". Toggle labels: "I’m new here, create an account" and "I already have an account". Apps with nothing to save (Shrunken) show none of this. Suggested wording for B3x to approve.
+- Cookie notice: none. Analytics is cookieless (section 6.6).
+
+### 5.16 Striped rows, tables and the time column (asked for by B3x, 15 Dec 2026; wording to approve, kit and all four apps)
+- Use striped rows for every list or table of rows: lessons, pieces, progress, results, settings lists. Classes in `components/kit.css`: `.kit-stripes` (list), `.kit-stripe-row` (grid row), `.kit-table` inside `.kit-table-wrap` (real table).
+- Stripes: every second row gets `--kit-stripe`, which defaults to a warm peach wash `#fbeee6`, the complement of the teal and blue palettes, not grey. Each app sets its own stripe colour, and every row must still pass 7:1 with ink text. Each row keeps its top line, so stripes are never the only cue.
+- Row order: title, time, then any heart or action. Time and status sit in their own right-aligned column (`.kit-time`): tabular figures, so the column lines up down the page. Format: "10 minutes · Not started". Title left, any heart or action far right, 44px minimum targets.
+- Phones: under 480px the time moves onto a second line under the title, left aligned, with the same wording. Nothing overflows at 320px, and text stays at 1rem.
+- Tables: numbers use `.kit-num` (right aligned). Wrap wide tables in `.kit-table-wrap` so they scroll sideways, never the page.
+- Axe AAA is checked at 320, 412 and 1280 before a PR ships.
+
+### 5.17 On/off switch (from Mauritian Creole `Switch`; B3x approved in that app, suggested as the kit standard)
+- Use for a setting that is on or off and takes effect at once (show phonetic spelling, show English). Use a checkbox only inside a form that has a Save button.
+- One `<button type="button" role="switch" aria-checked>`. Label on the left, then the state in words ("On" or "Off") and a sliding track on the right, so state is never colour alone (section 3.7). The whole row is the target, 56px tall, 2px edge, 8px grid.
+- Fixed label text: never reword a switch when its state changes ("Phonetic spelling" stays "Phonetic spelling").
+- Optional hint line under the label, 1rem. Optional round icon on the left (section 5.18).
+- The track is the one round shape in the app besides icon discs, so it keeps its rounded ends (section 8). Everything else follows the 8px radius.
+- Settings made with switches stay on the device and are set up in one place (section 6.3). A page-wide switch group has a `role="group"` and a label, for example "Show on every card".
+- Snippet: `<button type="button" role="switch" aria-checked="true" class="kit-switch"><span>Phonetic spelling</span><span aria-hidden="true">On</span><span class="kit-switch-track"></span></button>`. The kit has no component yet; add one when a second app needs it.
+
+### 5.18 Show and hide a single item, round-icon toggle [APP: Mauritian Creole]
+- A text link with a round icon on the left (ear for phonetics, UK flag for English, French flag for origin). `aria-expanded`, `aria-controls`, 44px minimum height.
+- While the item is hidden the icon is dimmed and struck through, and the name is not reworded. The page-wide version is the switch in section 5.17.
+- The round icon discs are the only other round shape allowed beside the switch track.
+
+### 5.19 Sign-in form
+Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every app.
+- Plain GOV.UK form: visible labels, an error summary at the top that takes focus, each message tied to its field with `aria-describedby` and `aria-invalid` (section 5.3), messages in the form "Enter your email address." and "Enter an email address in the correct format, like name@example.com." (GOV.UK).
+- Order: Continue with Google, then email and password (`PasswordField`), then the primary button, then "I've forgotten my password" as a link. A two-way toggle switches the same form between sign in and create account (labels in section 5.15).
+- Create account asks only for email and password. Password minimum is 10 characters (section 5.3). Never ask for the same thing twice.
+- Email link sign-in is offered only where the app has it (Mauritian, Shrunken). When someone opens the emailed link on another device it asks for the email address again, then finishes.
+- After sign-in, go to the home page and keep the person's place. Do not show a success message.
+- While working: one status line, "Checking, please wait." in `aria-live`, and ignore extra taps (section 5.1). Never `disabled`.
+- Where Firebase keys are missing, the form says so in words instead of failing silently (section 7.9).
+
+### 5.20 Account page
+- Order: who you are signed in as, name and password (only for email accounts), sync status (section 5.21), install and offline (section 5.22), share the app (section 5.23), the Ko-fi Support section (section 5.10), About, Sign out, then Delete your account last (section 5.15). Each is its own `h2` section, with the fold pattern (section 5.7) when long.
+- Guests see "You do not need an account to learn" and the save prompt line (section 5.15).
+- Change name and change password each have their own small form with the same field rules as section 5.3. Success is a status line (section 5.4).
+- Sign out is one button. Delete is a separate section with the typed "delete" check (section 6.3). They never sit side by side.
+
+### 5.21 Sync status
+- A short panel on the Account page, `role="status"`, with an icon (cloud off, cloud done, cloud sync) beside the heading "Sync" and a plain sentence for each state. The icon is decoration; the sentence carries the meaning.
+- States: device only, signed in and waiting, synced, failed. Failed never alarms: "Not synced. Progress is safe on this device, and will try again on your next save." No red badge, no count.
+- Suggested wording from Mauritian Creole: "Progress is saved on this device only. Sign in to keep a copy online." and "Synced. Your progress is also saved online."
+
+### 5.22 Install and offline panel; update banner
+- Update banner (`UpdateBanner`): `role="status"`, "A new version of <App> is ready" and an "Update now" button. It never reloads by itself (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.
+- Install button (`InstallButton`): a normal button, "Install app", shown only when the browser can install the app. It lives in the Menu (section 5.13) and on the Account page panel. A second tap must not throw an error.
+- iOS: no install button exists, so the footer hint stands (section 5.15).
+- Install panel (Mauritian `InstallPanel`): says whether the app is installed, whether lessons are saved for offline use, and whether the device is online now, each in a sentence.
+- Offline page and notice: section 5.15. Claim "works offline" only for what was tested (section 7.4).
+
+### 5.23 Share this app
+- One button, "Share this app", with a share icon on the left. It uses the device's share sheet where there is one, otherwise it copies the link and says "Link copied. Paste it into a message." in a `role="status"` line. If copying fails it shows the link as text. Never shares anything but the app's address.
+- Lives on the Account page. Not in the header or footer (B3x keeps those short).
+
+### 5.24 Report a fact or word
+- Learning apps with content a person can check: "Report this fact" (sports massage `ReportFact`) or "Report this word" (Mauritian `ReportWord`). A link-style button under the content that opens a small fold (section 5.7): a short list of issues (radio group), an optional note, and a Send button.
+- Sent through the feedback form path as "Something to fix", with the lesson and section or the word in the message, so the note reaches B3x or the teacher check. Sign-in required (section 6.4); guests see the standard sign-in line (section 5.15).
+- Busy taps are ignored, never `disabled`. Success is "Thanks, it has been sent." in a status line [copy from B3x]; a failure says what to do next (section 5.4).
+- Suggested issue list for facts: "The fact looks wrong", "It's hard to understand", "Something else". For words: "Meaning", "Pronunciation", "French or origin", "Audio", "Something else".
+
+### 5.25 Permission notice (from Cello `PermissionNotice`)
+- Shown only when the browser has blocked a permission the app needs (microphone for the tuner). One `section` with a heading, a line on what does not work, what still works, and a button to try again.
+- If trying again does nothing, it explains how to turn it on in the browser's site settings. A "Hide this message" link remembers the choice on the device (section 5.5).
+- Never relies on colour. Never asks again on a timer.
+
+### 5.26 Teacher note [APP: sports massage]
+- A button on every page for the teacher role only. It opens a short form that records the page, the lesson and the text (up to 2,000 characters) and sends it to the teacher check. Uses the kit's success and failure messages (section 5.4). Not visible to learners.
+
+### 5.27 Quiz and drill screens (rules are in section 10)
+- Multiple choice: large buttons, one per option, 64px tall, in a `role="group"` with the label "Choose your answer". After a pick, every option keeps its words and gains a tick or cross with words ("Right" or "Not quite"), the right answer is marked, and the reason is one line. Use `aria-disabled` after answering (not `disabled`), so keyboard focus is not lost.
+- Progress line above the question: "Question 3 of 8" in an `aria-live` region.
+- Self-marked items (say it aloud, then reveal the model, then "I got it" or "Not yet", as Mauritian `SelfMark`): the answer is revealed by a button, never automatically. These are never counted as a test score unless B3x says so.
+- Score bar fixed to the bottom, with the pass mark and a link on (section 6.5). End of round: the pattern of mistakes, then choices (revise, test again, back to lessons).
+
+## 6. Patterns
+
+### 6.1 Screen layout
+- Uncluttered screens: one clear task and one primary action per screen, one `h1`, back link on deeper pages, unique page titles.
+- Quick defaults and "jump back in": one tap starts the common action; options sit behind a fold ("Change what or how", GOV.UK Details pattern); remember the last choice on the device. Never make the user choose before doing.
+- Declutter: hide empty sections until they have content, never show the same navigation twice, merge duplicate stats, fold long pages into tap-to-open sections (section 5.7).
+- Header is a banner landmark; on-off switches show their state in words, label on the left.
+- Back always works: every screen, and every step that feels like a page, has its own address, so the browser and Android back button go one step back. Going back restores the scroll position.
+- Autofocus: never on page load. Only a dialog moves focus, to its first control or to the safe choice.
+- On small screens (390px), the main content and its primary control sit near the top, visible without scrolling. Secondary settings go in a closed fold (Cello, 15 Dec 2026).
+- Header, menu and tab bar follow section 5.13. External links that open a new tab carry a visible external-link icon (rule in section 5.2).
+
+### 6.2 Calm design
+- No streaks, nudges, reminders, push notifications or guilt wording, ever, in any app (decided 8 Dec). Show calm progress counts instead. Do not add the notifications permission. Cello's streak to be replaced with a plain count.
+
+### 6.3 Account, login and settings
+- Sign-in: Google, email and password, and email link (mauritian); not Apple. Friendly error messages ("Email address or password is incorrect").
+- Guest first: progress saved in the browser, merged into the account on sign-in. Sync with Firestore.
+- Account page: who you are signed in as, sign out, delete account [KIT, all apps with sign-in]. Delete flow: clear warning, type "delete" to confirm, fresh identity check (GDPR right to erasure). Kit `DeleteAccount` (section 5.15); page layout in section 5.20.
+- Settings are global, kept per device, with sensible defaults in one place.
+- Admin identified by Google email only inside `firestore.rules`; never commit the real address. [APP: mauritian only]
+
+### 6.4 Feedback form
+- Two kinds: "Something to fix" and "Something nice". Optional screenshots in every app (decided 10 Dec): up to three, shrunk to JPEG by `lib/feedbackImages.ts` and stored on the message; `firestore.rules` allows at most three. Message limit 2,000 characters.
+- Visible labels, error summary that takes focus, "Enter your feedback" style messages (GOV.UK).
+- Where Feedback appears (B3x, 30 Dec 2026): its own page, `/feedback/`, linked from the Menu card (section 5.13) and from the footer, on its own line (section 5.10). Never as a header item, never in the middle of the footer. The feedback form is part of the playbook, so it is listed in the public playbook page too (section 5.2 and Appendix E).
+- Stored in Firestore. Sign-in required (decided 8 Dec, to stop bot spam). Guests see the intro and the standard sign-in line (section 5.15) with a Sign in button. Suggested wording (B3x to approve, section 4.1: "I" is never the developer): "Please sign in to send a message, so Becks knows who to thank or reply to". The sender's uid is attached and enforced by `firestore.rules`; replies show in the app (mauritian pattern).
+- Tone [KIT]: "This app is built and maintained by one little human bean. If you spot a bug, tell us all about it and we will try to squish it. And if you have something nice to say, we love a compliment too." (Reworded 8 Dec: "me" and "I" never mean the developer; B3x allows "us" and "we" on the feedback form, section 4.1.) Shrunken instead links to GitHub issues [APP: open source].
+- Shrunken [APP]: the form sits in a fold whose summary reads "Feedback" (B3x, 14 Dec). Its other wording is the kit wording above, including the screenshot help ("Up to 3. We can’t take screen recordings yet, so a screenshot and a few words work best.") and the Sign in button for guests.
+
+### 6.5 Learning apps (cello, mauritian, sports-massage)
+- Pass mark 80%, never inflate scores. Answers show tick or cross plus words, never colour alone; feedback reveals the full answer; round summary names the mistake pattern; end-of-round choices.
+- Never test anything not already taught (scaffolding). Mastery tracked with spaced repetition (section 6.7): sports massage uses FSRS; cello (custom schedule) and mauritian (Leitner boxes) are moving to it.
+- Recommended order, nothing locked; a gentle inset when the user skips ahead.
+- Save and resume the exact lesson position; show "In progress" percentage, held at 99% until truly done.
+- Let learners file away or mark "I already know this" so items stop coming up; long-break refresher; fade hints and markings as items are learnt (cello SRS plan).
+- On a fail, the first button is Revise. Revision starts in one tap with a sensible length and can be extended.
+- Wrong-answer review (Relearn): show the full card, the rule behind it, then a way to redo.
+- "Report this fact" on every content card, sent through the feedback form (mauritian "Report this word"). Essential for anatomy.
+- Prompt guests to create an account to keep their progress, once and gently. Show cloud sync status in settings.
+- Locked or later items show a dimmed preview, never a blank.
+- Lists grouped by stage put ready items first in each group. A group with a ready item starts open, so the next step is never hidden (Cello, 15 Dec 2026).
+- Show attempts or the count above the action button, in the same layout on every device (Cello, 15 Dec 2026).
+- Review scheduling: FSRS, as set out in section 6.7. Older Leitner progress is converted on first read (sports massage PR 28).
+- After a check, offer one retest button, "Take the test again": the questions missed, in a new wording where one exists, plus others from the same module, with answers shuffled (sports massage PRs 33 and 57).
+- Score bar fixed to the bottom of a check, `role="status"`, with a link to the next part or back to the lessons (sports massage PR 57).
+- The first use of each new term in a module is bold, shown as a highlight (sports massage PR 49).
+
+### 6.6 Analytics and privacy
+- Analytics is Cloudflare Web Analytics. It is cookieless: the beacon sets no cookies and stores nothing on the device. It counts page views without identifying anyone, so no consent banner is needed for analytics alone.
+- Google Analytics is no longer used (decided 9 Dec 2026). Do not add GA4 or any other analytics that sets cookies without first adding a cookie banner. Rule: if any app adds GA or another cookie, that app needs a consent banner (the old cello wording, "Help make <App> better", is in git history on main) before it loads.
+- Privacy wording must stay accurate: say the analytics is cookieless and does not store anything on the device. Do not say "anonymous" unless it is true of the whole app.
+- Custom events are not recorded. Cloudflare counts page views only, so `trackEvent` calls are no-ops. Any event-level question (which lessons get used) needs a different plan, not a cookie.
+- `lib/analytics.ts` adds the beacon once, only when the token is set. `trackEvent` and `trackPage` are no-ops kept so call sites stay unchanged.
+- Repo variable: `VITE_CF_BEACON_TOKEN`, the token from the site's Cloudflare Web Analytics page. It is public, like the Firebase values.
+- Privacy page: state the analytics as in `templates/docs/PRIVACY-TEMPLATE.md`. No "Change cookie settings" button in the footer.
+
+#### Adding Cloudflare Web Analytics to a new app (B3x does this once per app)
+1. Sign in at dash.cloudflare.com, then open "Analytics & Logs", then "Web Analytics". Click "Add a site".
+2. Add the app's domain (for example `cello.afterdarkdesigns.co.uk`) and save. Button names here are from memory, so check them against the screen.
+3. Copy the token: it is the long code shown in the JavaScript snippet, inside `data-cf-beacon='{"token": "..."}'`. Only the token is needed, not the whole snippet.
+4. Give the token to Claude, or add it yourself on GitHub: open the app's repo, then Settings, "Secrets and variables", "Actions", "Variables" tab, "New repository variable". Name: VITE_CF_BEACON_TOKEN. Value: the token. Click "Add variable".
+5. After the next deploy is live, visit the app, then in Cloudflare open "Web Analytics" for the site. Success: the page view shows within a few minutes.
+
+- Replaced 9 Dec by Cloudflare Web Analytics (afterd PRs 55 and 57); kept for history: one shared `analytics.js` (consent bar, GA4 only after Accept, choice saved in `localStorage` key `analytics-choice`); each page loads it with `data-id`.
+- Privacy page structure: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with ICO link), changes, "Last updated" date. Use as the template for every app's `/privacy`.
+- Firestore rules: deny by default, owner-only `users/{uid}`, shape and size checks, feedback is create-only with a whitelist of keys.
+- Admin identified only in `firestore.rules` with a placeholder; never commit the real email. After any rules change, B3x copies the file, swaps the placeholder and publishes it in the console (give beginner steps).
+- Privacy-first: process on the device where possible (shrunken never uploads files).
+- Role checks in the app only hide links; `firestore.rules` is what enforces them. Best-effort writes (profiles, analytics) never block the learner.
+
+### 6.7 Spaced repetition with FSRS
+FSRS means Free Spaced Repetition Scheduler. It works out when a learner should see a question again, based on how well they remember it. Every learning app uses it (B3x decision 30, 16 Dec 2026). Sports massage is the reference build.
+
+[KIT] What the apps do:
+- Library: `ts-fsrs` (MIT, npm). It runs on the device, so review works offline and nothing about answers leaves the device.
+- Shared helper: `lib/fsrs.ts` (grading, conversion of old progress, due check), with tests in `tests/fsrs.test.ts`. Apps copy it or import it from the kit. Mauritian Creole uses its own copy for now.
+- Grading: a right answer is graded Good and a wrong one Again. Do not offer Hard or Easy buttons. The learner only answers.
+- Default settings: `generatorParameters({ enable_fuzz: false })` with the library's default retention (0.9). Fuzz is off so dates are predictable and tests stay repeatable. Change retention only if B3x decides to.
+- Card shape, one per question id, stored as epoch milliseconds: `state` (0 new, 1 learning, 2 review, 3 relearning), `due`, `last_review`, `stability`, `difficulty`, `elapsed_days`, `scheduled_days`, `learning_steps`, `reps`, `lapses`.
+- Review queue: a question is due when it is still learning or relearning, or when it is in review and its `due` date has passed. Only questions already taught can enter the queue (section 6.5, scaffolding).
+- Storage: guests keep cards in one localStorage key per app. Signed-in users keep them in Firestore under the user's own document (section 6.3). Keep the card shape the same in both places.
+- Sign-in merge: for each question id, keep the card with the later `last_review`. If only one side has the card, keep it. Never drop a card silently.
+- Migration: any older scheme (for example Leitner boxes) is converted on first read. Sports massage converts `{ box, due, missed }` to an FSRS review card in `migrateLegacyCard`. Keep that converter until no saved data needs it.
+- Tests: check that Good moves `due` later than Again, that a converted card lands in the queue at the right time, and that only taught questions appear in the queue.
+
+[KIT] What not to do:
+- No streaks, "days in a row", "you are behind" or overdue counts. These break the calm rule in section 6.2.
+- No push notifications or reminders for due reviews (decision 14).
+- Show the queue as a plain count, for example "12 questions to revise", with text and not colour alone. No red badges.
+- The Revise button is an option. It is never a warning.
+
+Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these questions" on the button, and "Nothing to revise right now." when the queue is empty.
+
+### 6.8 Privacy page, contact and terms
+- Every app has a public `/privacy` page, linked from the footer and the Menu as "Privacy" (section 5.15), and reachable without signing in. Start from `templates/docs/PRIVACY-TEMPLATE.md`. Sections, in this order: who we are, what we collect and why, cookies and local storage, who we share data with, feedback form, support (Ko-fi), how long we keep it, your rights (with the ICO link, ico.org.uk), changes with a "Last updated" date, and contact. Wording is a draft until B3x checks it (section 1).
+- Say only what is true. Analytics is cookieless and stores nothing on the device (section 6.6); do not call it "anonymous" unless the whole app is. Name every outside service the app actually uses: Google Firebase (hosting, sign-in, database), Cloudflare Web Analytics, Ko-fi (only when someone follows the link), and any app-specific one (Google Drive in Shrunken).
+- Contact: the address is the repo variable `VITE_CONTACT_EMAIL` (`NEXT_PUBLIC_PRIVACY_CONTACT` in Mauritian Creole). The privacy page and the delete-account page show it as a `mailto:` link. If it is empty the page says the owner will add it, so set it before launch (section 7.9). A "Contact" link in the footer appears only when the address is set (section 5.15).
+- Terms ("Rules of use"): only Shrunken has them, because it is AGPL-licensed (decision 7). Page at `/terms/`, linked in the menu and footer.
+- Public delete-account page: `/delete-account/`, no sign-in needed to read it, listing the steps in the app and what is removed, with the contact address for people who cannot sign in. The Google Play data safety form links to it (section 7.7). Written steps match the in-app flow (section 5.15).
+- Update the privacy page in the same PR whenever the app starts to collect or share something new.
+
+### 6.9 What is stored, and where
+- On the device (local storage): progress and settings for guests, favourites, hidden notices, Ko-fi timing counters, and the saved password-manager entry if the person allows it. Nothing sent anywhere. Cleared when the person clears browser data.
+- In Firebase (europe-west2, signed-in people only): `users/{uid}/**` holds progress, favourites and settings, readable and writable only by that person. `feedback` is create-only for signed-in people, readable by the sender and the admin (up to three screenshots and 2,000 characters). Deny everything else by default (`templates/firestore.rules`). Guest progress merges into the account on sign-in (section 6.3).
+- Not stored: passwords (Firebase Authentication handles them), payment details (Ko-fi handles tips), audio from the tuner, files in Shrunken (processed on the device).
+- Retention: account and progress data until the person deletes their account; feedback as long as needed to deal with it; page-view counts under Cloudflare's own retention.
+- Delete account removes the `users/{uid}` data and the sign-in (section 5.15). Feedback already sent is kept unless the person asks by email.
+- Rules changes: B3x publishes `firestore.rules` in the Firebase console, after Claude gives beginner steps (section 6.6).
+
+### 6.10 Analytics in practice
+- Cloudflare Web Analytics only (section 6.6): page views, no cookies, no consent banner, no custom events. Token in `VITE_CF_BEACON_TOKEN`; `lib/analytics.ts` loads the beacon only when the token is set.
+- Click counting for Ko-fi: every Ko-fi link goes through `/tip/<spot>` (section 5.10), so Cloudflare shows clicks per spot (card, footer, pill, support, menu). Compare with real tips in Ko-fi each month. Not in Android builds.
+- Google Analytics was used until 9 Dec 2026 and is gone. If an app ever needs it again, it first needs a consent banner and a privacy page change (section 6.6). The old cookie bar wording is in git history only (decisions 3 and 13 were replaced by decision 17).
+- Check after every deploy: the app's site shows a page view in Cloudflare within a few minutes (section 7.9).
+
+## 7. Setup and platform
+
+### 7.1 New app setup order
+1. Repo from the kit template. 2. Firebase project: enable Hosting, Authentication (Google + email/password; Apple deliberately not used), Firestore in europe-west2, publish `firestore.rules`. 3. Domain and DNS (section 7.3). 4. Cloudflare Web Analytics site for the app (section 6.6), token saved as the `VITE_CF_BEACON_TOKEN` repo variable. 5. Repo secret and variables (section 7.2). 6. Manifest, icons (192, 512, maskable, apple-touch), screenshots. 7. Service worker. 8. Components: feedback, Ko-fi, footer, privacy page. 9. axe-core AAA check, Lighthouse, install test on Android and iOS. 10. Add `CLAUDE.md` pointing at this playbook.
+
+### 7.2 Hosting and deployment
+- Host on Firebase Hosting (free Spark plan). Nothing is hosted locally; a local run is for testing only.
+- Deploy from GitHub Actions (cello's `deploy.yml` is the model): build on every push and PR; deploy live on push to `main`; temporary preview link (1 day) on PRs, and the preview is deleted when the PR closes. Deploy step is skipped with a notice until the secret and variables exist.
+- Repo secret: `FIREBASE_SERVICE_ACCOUNT`. Repo variables: `FIREBASE_PROJECT_ID`, the four `*_FIREBASE_*` values, `VITE_CF_BEACON_TOKEN` (the app's Cloudflare Web Analytics token, section 6.6), Ko-fi URL, contact email. These identifiers are public, but keep `.env.local` out of git and give each app a `.env.example`.
+- `firebase.json`: SPA rewrite to `index.html`; `Cache-Control: no-cache` on `/sw.js`, `/` and every `.html` page (so new deploys show straight away); a year's `immutable` cache on hashed JS, CSS and fonts. Static sites need `cleanUrls` (or `trailingSlash`) or pages 404.
+- Manual `firebase deploy` is a local fallback only (a deploy script must ask for `y` first). Shrunken and cello already deploy from Actions; Mauritian Creole still deploys live by hand (Actions only makes a preview).
+- Pull requests are created as drafts; the workflow posts the preview link.
+
+### 7.3 Domain and DNS
+1. Firebase console > Hosting > Add custom domain: `<app>.afterdarkdesigns.co.uk`.
+2. Copy the DNS records Firebase shows into the registrar's DNS page (registrar is IONOS: Domains > DNS). Wait for the SSL certificate (can take hours).
+3. Add the domain under Authentication > Settings > Authorised domains, or sign-in fails.
+4. If Google sign-in is used, also add it to the OAuth client's authorised JavaScript origins and any API key website restrictions (shrunken `HOSTING.md`).
+5. Changes can take a few minutes to start working.
+
+### 7.4 PWA and service worker
+- Manifest with maskable icon, shortcuts, screenshots. Service worker caches shell and built assets; stamp the version string at build time in every app, never typed by hand (B3x, 15 Dec). Mauritian Creole and sports massage already do this; Cello and Shrunken move to it the next time they are touched. "Install app" button, "Update now" banner when a new version waits.
+- Offline: each app's `docs/HANDOVER.md` lists what works offline and what needs the network, tested with the network switched off. Claim "works offline" only for what was tested (section 7.7).
+- Manifest `"orientation": "any"` (section 3.1).
+- PWA wording: "A new version of <App> is ready. Update now"; "Install app" button; iOS add-to-home-screen hint.
+- Heavy work runs in a Web Worker so the page never freezes.
+- Permissions (microphone, files): when blocked, explain and offer a route to turn it on; notices never rely on colour.
+- Service worker never reloads by itself, checks for a new version when the app is reopened, and never caches Firebase's `/__/` auth pages (template updated).
+- A second tap on Install must not throw an error.
+
+### 7.5 Page basics
+- `lang="en-GB"`, canonical URL, favicon, `apple-touch-icon`, og image, `robots.txt`.
+- Page titles (B3x, 15 Dec): page first, then a colon, then the app name, on every page, home included: "Privacy: Shrunken Head PDF". Every page has its own title (WCAG 2.4.2). Use a colon in every app, never "–", "|" or "·". The "·" in section 4.4 is for headings inside the page, not the browser title.
+
+### 7.6 Testing and quality
+- CI gate: typecheck, tests, build on every PR. Never force-push.
+- axe-core with wcag2a/aa/aaa, wcag21a/aa, wcag22aa and best-practice tags, at 390px and a wide screen, including modal, fold and signed-in states. Test at 320px (the same as 400% zoom), 412px and 1280px. Manual: keyboard-only run, focus never hidden under a bar, 200% and 400% zoom without sideways scroll, reduced motion, forced colours, screen-reader names for icon-only controls, AAA focus appearance.
+
+### 7.7 Android and stores
+- Capacitor wrapper is optional per app. Google Play needs public `/privacy/` and `/delete-account/` pages and a closed test (12 to 20 testers for 14 days).
+- Ko-fi is web only, never inside the Android app (store payment rules).
+- Android package name: the reverse of the web address, in lowercase, with full stops between the parts and no hyphens. Cello uses `co.uk.afterdarkdesigns.cello`.
+- The package name is permanent once the first build is uploaded to Play, so settle it before the first upload. It must be unique on Play. The link to the website comes from `assetlinks.json`, not from the name.
+- Store listings (Play Store search research, 14 Dec): research only, with no Play Console changes until B3x says so. Claude suggests the listing wording from checked facts; B3x rewrites or approves it (section 1).
+- Store claims must be checked, or left out: no "works offline" until tested on a device; no file-size targets; no "sync" for progress kept only on the device; no awarding-body names, "accredited" or "certified" unless B3x confirms the status.
+- Before a store title is used, search the store for it. Rename first if an existing app uses the same name (Mauritian Creole, 14 Dec).
+- The Data safety answers must match the app's privacy page, and be rechecked when analytics changes.
+
+### 7.8 SEO and AI search (suggested wording, B3x to approve)
+- Every public page has its own canonical URL, title, description, Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image` at 1200×630) and Twitter card (`summary_large_image`).
+- Add WebApplication structured data (`applicationCategory`, `inLanguage: en-GB`, `offers` at price 0 GBP, author After Dark Designs). Do not add ratings or reviews unless they are real.
+- `public/robots.txt` allows crawling, adds a `User-agent: Google-Extended` allow rule (this controls Google's AI use, not Search ranking), blocks private routes such as `/admin/`, and points to the sitemap.
+- `public/sitemap.xml` lists public pages only. Leave out sign-in-only, admin and private pages.
+- `public/llms.txt` is a short plain-text summary for AI search tools: what the app does, its public pages, and what it does not do yet. Claim only what has been tested (for example, "works offline" only once tested offline).
+- Client-rendered apps: add a `<noscript>` summary for crawlers that do not run JavaScript. Prerendering public pages is a bigger change; ask B3x before doing it.
+- Copy in these tags is a suggestion for B3x to rewrite or approve.
+- Search Console (beginner steps, once per site):
+  1. Open search.google.com/search-console and choose "Add property", then "URL prefix".
+  2. Enter the live address and choose "Continue".
+  3. Verify ownership with the method Search Console offers (DNS record or HTML file). Ask Claude for help if the step is unclear.
+  4. Open "Sitemaps", type `sitemap.xml` and choose "Submit".
+  5. Check that the sitemap status says "Success". Check "Pages" once a month.
+
+### 7.9 Go-live checklist (suggested wording, B3x to rewrite or approve)
+Why: an app builds fine without its Firebase keys, but sign-in is then hidden with no warning. Mauritian Creole's live sign-in was off for this reason (29 Dec 2026), and Cello's live build was missing its `VITE_FIREBASE_*` values. Run this checklist before the first live deploy of any app, and again after any change to its deploy workflow.
+
+Keys each app needs (check the names against its `deploy.yml` before going live, because the names are copied from the notes):
+- Cello: repo variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
+- Mauritian Creole: repo secrets `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`.
+- Shrunken Head PDF: its Firebase values are repo secrets. Confirm the exact names in its `deploy.yml`.
+- Sports massage: flagged as fine in the 29 Dec 2026 review, but not re-checked against its `deploy.yml`. Confirm the names there.
+- afterd: Firebase Hosting settings live in `init.json`. It has no sign-in, so this list does not apply.
+
+Where to find each value (beginner steps):
+1. Open console.firebase.google.com and choose the app's Firebase project.
+2. Click the gear icon next to "Project Overview", then click "Project settings".
+3. Scroll to "Your apps" and click the web app.
+4. Under "SDK setup and configuration", choose "Config".
+5. Copy `apiKey`, `authDomain`, `projectId` and `appId`. Success: all four are filled in. Button names here are from memory, so check them against the screen.
+
+Where to put each value:
+1. Open the app's repo on GitHub, then click "Settings", "Secrets and variables", "Actions".
+2. Use the "Secrets" tab for a secret, or the "Variables" tab for a variable.
+3. Click "New repository secret" or "New repository variable". Type the name exactly as listed above, paste the value, then click "Add secret" or "Add variable".
+
+Sign-in domain: add the live domain under Authentication, then "Settings", then "Authorised domains" (section 7.3).
+
+Post-deploy test (mandatory before it counts as live):
+1. Open the app's repo, then "Actions", and wait for the deploy to show a green tick.
+2. Open the live address in a private window (in Chrome, press Cmd+Shift+N). Press Cmd+Shift+R if an old version shows (section 1).
+3. Check that a sign-in button appears. If it does not, the keys are missing from the build: go back to the list above.
+4. Sign in with Google. Check that the page shows you as signed in.
+5. Sign out, then sign in with email and password.
+6. Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.
+
+Suggestion only, not built (ask B3x before adding it to any app): a step in `deploy.yml` before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.
+
+## 8. Per-app differences
+App-only rules are tagged [APP] where they sit. Brand look stays with each app (section 3.4). Montserrat in Mauritian Creole and afterd's own fonts are app overrides (section 3.2).
+- afterd keeps its own fonts (B3x, 10 Dec). It is a static site, not a PWA.
+- Sports massage adds plum (#6B2D5C) and saffron (#F2C14E) tokens, used only for term highlights, progress fill and lesson icons.
+- Shrunken sends feedback to GitHub issues and has a Terms page (AGPL).
+- Mauritian keeps Montserrat and its dark scheme, but its buttons follow the 8px radius (decision 21), not the pills its own CLAUDE.md describes. The on-off `Switch` stays round, as a switch is not a button.
+
+## 9. Checklists
+New screen: the checks at the end of section 2.
+
+Before the first live deploy of an app, or after a change to its deploy workflow: the go-live checklist in section 7.9.
+
+Before a PR is ready:
+- Phone and desktop screenshots in the thread (section 1).
+- axe-core with the AAA tags, then keyboard only, 320px wide and 200% zoom (section 7.6).
+- Search the text for "me", "my" and "I" (section 4.1).
+- Any new copy came from B3x, or is marked "[copy from B3x]" (section 4.4).
+- No greyed-out or `disabled` buttons, no `confirm()`, and one primary button per screen (section 5.1).
+- No text under 1rem and no all capitals (section 3.2). Targets 44px, list links included (section 3.1).
+- Each page has its own "Page: App" title; foreign words carry `lang`; the manifest does not lock orientation (sections 3.1 and 7.5).
+- Forced colours on: focus and control edges still show (section 3.1).
+- Store copy and claims checked against section 7.7 (research only, no console changes without B3x).
+
+## 10. Quiz rules for learning apps [KIT]
+- Mix the session. Spread cards across topics (muscles, regions, nerves, landmarks) and question types. Never let one topic fill a set.
+- No repeats in a row. Two cards in a row never share the same topic, unless only one topic is left. Due cards still come first.
+- Sensible wrong answers. Take them from the same area as the right answer (same body group or topic). Never mix in items from an unrelated area. A wrong answer must never be right too. Skip a question if two answers fit.
+- Vary the question type. Use a mix such as name, fill the gap, which one does this, story. Keep the same question type from repeating back to back.
+- Check every fact. Each question cites a source, and each source supports the exact claim. Mark unchecked facts `reviewed: false` until B3x's teacher has checked them.
+- Wording. Short, plain sentences. Name the thing being asked about in the prompt only where the question needs it. Never give the answer away in the prompt. Copy is approved by B3x before it ships.
+- Feedback. Show the right answer, a tick or cross with words, and the reason in one or two sentences.
+- Tests. Each app has tests that fail when two cards in a row share a topic, or a wrong answer comes from an unrelated area.
+
+## Appendix A. Decisions log
+1. Ko-fi timing (updated 10 Dec): after the 3rd completed action or 15 minutes of active use, whichever first; calm moments only; once per visit; 14+ days apart; max 5 shows; 60 days silence after click; stop if donated. See section 5.10. Same Becks photo across all apps.
+2. Typography: Lexend (body) + Source Serif 4 (headings, bold). Changed from Source Sans 3 and Georgia to match sports massage.
+3. (Replaced 9 Dec: no cookie bar, see decision 17.) Cookie banner: slim fixed bar with cello's friendly wording ("Help make <App> better... Yep, fine with me / No thanks"). Confirmed 8 Dec.
+4. Icons: emoji (`aria-hidden`) for decorative; Material icons (local file) for functional UI.
+5. Feedback: sign-in required, to stop spam (revised 8 Dec; was optional email).
+6. Deploy from GitHub Actions in every app (shrunken and cello already do; Mauritian Creole still to move its live deploy).
+7. Terms pages: Shrunken only (AGPL).
+8. Delete account: all apps with sign-in (follow mauritian's pattern).
+9. Instruction style: locked in section 1 (what + why, numbered steps, exact button names, success state).
+10. Sports-massage Ko-fi/branding: same as other apps (personal learning app by Becks).
+11. Password field: shown by default with a "Hide password" toggle (decided). Minimum length for app accounts: 10 characters (decided).
+12. Password minimum length: 10 characters.
+13. (Replaced 9 Dec, see decision 17.) Cookie wording: cello's friendly version, shortened for the slim bar.
+14. Streaks, nudges and notifications: banned in every app.
+15. No full stops on words and short phrases: every app.
+16. No greyed-out buttons anywhere, including delete account.
+17. Analytics: Cloudflare Web Analytics, cookieless, no cookie bar (9 Dec).
+18. Ko-fi card heading, body and buttons as in section 5.10 (wording updated 10 Dec: £3).
+19. PR previews last 1 day and are deleted when the PR closes (9 Dec).
+20. Sports massage type is the standard for every app except afterd (10 Dec).
+21. Backpack button styles with an 8px radius replace the pill shape (10 Dec).
+22. Back and Next buttons in Backpack style (10 Dec).
+23. Link underline: 2px line, 0.3em below the text (10 Dec).
+24. Suggest, then approve (B3x, 14 Dec): Claude may suggest wording, marked "Suggested wording"; B3x rewrites or approves before it ships. Say "device", not "phone".
+25. Store listings (B3x, 14 Dec): research only, no Play Console changes without a go; claims only where checked on a device (section 7.7).
+26. Android package name (B3x, 15 Dec): every app uses `co.uk.afterdarkdesigns.<app>`. It cannot be changed after publishing, so Mauritian Creole's `app.kreolmorisien.learn` is replaced before its first publish.
+27. Page titles (B3x, 15 Dec): page name first, then the app name, on every page, home included. Separator is a colon (UX review, 15 Dec).
+28. Faces: Microsoft Fluent Emoji (MIT) is the kit default (B3x, 9 Dec). B3x decided on 15 Dec that rawpixel faces and Fluent may both be used, each app free to choose whichever looks best; rawpixel never in public repos and its credit stays where used.
+29. UX review (15 Dec, B3x chose to fix): no `disabled` buttons even while busy, no `confirm()`, 1rem minimum for every piece of text, no all capitals, `lang` on foreign words, no orientation lock, no timers on messages, focus never hidden under bars, list links 44px.
+30. Learning method (B3x, 16 Dec): FSRS (Free Spaced Repetition Scheduler, `ts-fsrs`) for all learning in every app. Right is Good, wrong is Again, device-only storage, no streaks or reminders. See section 6.7.
+
+## Appendix B. Lessons log
+| Date | App | What broke | Fix |
+|------|-----|-----------|-----|
+| 2026 | all | Sign-in fails on a new domain | Add it to Authorised domains (and OAuth origins) |
+| 2026 | cello | Stale app after a deploy | `Cache-Control: no-cache` on `/sw.js`, bump `VERSION` |
+| 2026 | cello | Headless audio tests | Playwright needs the proxy setting; wait out the count-in |
+| 2026 | mauritian, cello | Live sign-in hidden with no warning: Firebase keys missing from the deploy build | Add the keys before going live (section 7.9) |
+| 2026 | sports-massage | PR preview fails with Firebase 429 (quota) | Old preview channels use the quota; B3x clears them in Firebase Hosting |
+| 2026 | shrunken | PRs were based on an old default branch | Check the default branch is `main` before opening a PR |
+
+## Appendix C. Per-app gap list (8 Dec)
+Cello Positions
+- Replace the streak with a plain progress count (decision 14).
+- Feedback: open with optional email to sign-in required (decision 5).
+- Add delete account (decision 8).
+- Password: minimum 6 to 10; shown by default with Hide password (decision 11).
+- Cookie banner: in-page card at the top to the slim bottom bar; keep its wording (decisions 3 and 13).
+- Ko-fi: add max 5 shows, 60-day silence (was 90), "I've already donated"; drop the A/B labels for the kit wording; add Becks photo (decision 1).
+- firebase.json: add no-cache on `/` and `.html`.
+- Apply the no-full-stop rule (decision 15).
+
+Shrunken Head PDF
+- Cookie bar: plain "Accept Google Analytics cookies?" to cello's friendly wording.
+- Ko-fi: "after 3rd then every 5th save" to the kit rules; add the "Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip." footer line and Becks photo; button wording to kit wording.
+- Typography: system fonts to Source Sans 3 + Georgia (decision 2).
+- Feedback: GitHub issues link stays (open source) [APP]; consider adding the kit form too.
+- Sign-in is Google only, for Drive, with no stored data: delete account not needed, sign out is enough. [Check with B3x if data is ever stored.]
+
+Learn Mauritian Creole
+- Cookie bar wording to cello's (decision 13).
+- Ko-fi: "3 lessons or second visit day, max 3" to kit rules; "Not now" to "I can't afford it right now", add "I've already donated" and Becks photo.
+- Password: minimum 8 to 10; hidden by default to shown with Hide password.
+- Delete flow: make the Delete button always active; pressed too early it shows "Type delete to confirm" (decision 16).
+- Live deploy is manual (`deploy.sh`); move it to Actions like cello.
+- Typography: keeps Montserrat light as a brand override [APP], unless B3x wants Source Sans 3 + Georgia.
+
+afterdarkdesigns.co.uk (portfolio site, not a PWA)
+- Source of the shared `analytics.js` and the password rules. Its bar uses the plain GA wording; optional to switch to cello's.
+
+Sports massage (new)
+- Start from the kit. Needs: anatomy content with sources and "Report this fact", spaced repetition, the kit components, subdomain sports-massage.afterdarkdesigns.co.uk.
+- All apps (8 Dec gap, from section 4.1): replace "me" and "I" that mean the developer with "Becks" (Ko-fi footer and card button, feedback intro and labels, any About text), keeping "I" for the user's own buttons.
+
+## Appendix D. Old section numbers
+Sections 0 to 26 were renumbered on 10 Dec 2026. Text was moved, not changed. 0 is now 1. 1, 2, 3 are 7.2, 7.3, 7.1. 4 is 6.6. 5 and 24 are 5.10. 6 is 6.4. 7 is 5.2, 3.1 and 3.7. 8 is 6.3. 9 is 7.4. 10, 10b and 10c are 3.1 to 3.4 and 3.7. 11 is Appendix B. 12 and 16 are Appendix A. 13 is 5.3. 14 is 6.6, 7.5 and 3.1. 15 and 17 (sweep findings) are spread across chapters 1, 3 to 7. 18 is Appendix C. 19 and 19b are 5.7 and 5.8. 20 is 2. 21 is 5.4. 22 is 5.6. 23 is 4.1. 25 is 5.11. 26 is 3.5, 3.6, 4.4, 5.1 and 5.5.
+
+## Appendix E. Good examples from the apps (16 Dec 2026)
+Screenshots of each element applied correctly, taken from a live app. Phone and desktop pairs are in `assets/examples/`. Captions are suggestions for B3x to rewrite or approve (section 1); they are not shipped copy.
+
+- **Subtle-border card (section 5.10).** Sports massage footer card, phone and desktop, the same card style as the home cards. Suggested caption: "Cards have no hard border: a soft shadow, a thin colour band on top and a light body, with text at 7:1 or better." Files: `assets/examples/sportsmassage-footer-card-phone.png`, `assets/examples/sportsmassage-footer-card-desktop.png` (shared with the grey footer example). Taken from the 30 Dec build (not a live URL).
+- **Footer card, grey (sections 5.2 and 5.10).** Sports massage, phone (390px) and desktop. Suggested caption: "The footer in one soft grey card: Ko-fi box first, then Feedback, the credits behind Show more, and the legal lines last." Files: `assets/examples/sportsmassage-footer-card-phone.png`, `assets/examples/sportsmassage-footer-card-desktop.png`. Taken from the 30 Dec build of PR 130 (not a live URL).
+- **Footer order and fade (sections 5.2 and 5.10).** Shrunken, phone and desktop. Suggested caption: "Footer with a Footer heading and a faded credits section: the useful things first, the source and licence at the very bottom." Files: `assets/examples/shrunken-footer-order-phone.png`, `assets/examples/shrunken-footer-fade-desktop.png`. Taken from the 30 Dec build (PR 93 and 95 layout).
+- **Ko-fi footer box with centred hearts (section 5.10).** Mauritian Creole, phone and desktop. Suggested caption: "Ko-fi tip box: a row of hearts centred, the photo and heading left-aligned, one outlined button." Files: `assets/examples/mauritian-footer-phone.png`, `assets/examples/mauritian-footer-desktop.png`. Taken from the 30 Dec build of PR 144 (not a live URL).
+- **Header and menu (section 5.13).** Cello Positions, phone (412px) and desktop (1280px). Suggested caption: "Cello Positions header: the app name on the left, one Menu button on the right, and the same gradient bar on every screen." Files: `assets/examples/cello-header-phone.png`, `assets/examples/cello-header-desktop.png`.
+- **Ko-fi footer box and support note (sections 5.2 and 5.10).** Cello Positions home page, phone and desktop. Suggested caption: "Ko-fi tip box at the foot of every page: one short line, then one button, with the link underline clear of the text." Files: `assets/examples/cello-kofi-phone.png`, `assets/examples/cello-kofi-desktop.png`.
+- **Buttons and the typed delete confirmation (sections 5.1 and 6.3).** Cello Positions delete account page, phone and desktop. Suggested caption: "One primary button for the main action, a plain link to cancel, and a typed 'delete' check before anything is removed." Files: `assets/examples/cello-buttons-phone.png`, `assets/examples/cello-buttons-desktop.png`.
+
+- **Messages, switch, sync status, save prompt, empty state and 404, striped rows, update banner (sections 5.4, 5.12, 5.15, 5.16, 5.17, 5.21, 5.22).** Built from the kit's own CSS on one page, phone and desktop. These are kit renderings, not a live app, so they are marked as examples until an app B3x has approved shows each one. Files: `assets/examples/kit-components-phone.png`, `assets/examples/kit-components-desktop.png`, source `assets/examples/kit-components.html`.
+
+Not yet shown here, because no approved example exists: progress (section 5.6), sign-in form (5.19), account page (5.20), install panel (5.22), report a fact (5.24), quiz screens (5.27). Add them once an app has one B3x has approved.
