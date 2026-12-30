@@ -1186,7 +1186,7 @@ footer.page{padding:32px 0 96px}
 
 </div>
 <div class="wrap">
-<nav class="block toc" id="contents" aria-labelledby="contents-h"><details><summary id="contents-h">Contents (all rules)</summary><p>Generated from PLAYBOOK.md in add-pwa-kit. Edit the playbook, then rebuild; do not edit this page by hand.</p><ol><li><a href="#r-1-working-with-b3x">1. Working with B3x</a></li><li><a href="#r-2-principles-and-sources">2. Principles and sources</a></li><li><a href="#r-3-foundations">3. Foundations</a></li><li><a href="#r-4-words">4. Words</a></li><li><a href="#r-5-components">5. Components</a></li><li><a href="#r-6-patterns">6. Patterns</a></li><li><a href="#r-7-setup-and-platform">7. Setup and platform</a></li><li><a href="#r-8-per-app-differences">8. Per-app differences</a></li><li><a href="#r-9-checklists">9. Checklists</a></li><li><a href="#r-10-quiz-rules-for-learning-apps-kit">10. Quiz rules for learning apps [KIT]</a></li><li><a href="#r-appendix-a-decisions-log">Appendix A. Decisions log</a></li><li><a href="#r-appendix-b-lessons-log">Appendix B. Lessons log</a></li><li><a href="#r-appendix-c-per-app-gap-list-8-dec">Appendix C. Per-app gap list (8 Dec)</a></li><li><a href="#r-appendix-d-old-section-numbers">Appendix D. Old section numbers</a></li><li><a href="#r-appendix-e-good-examples-from-the-live-apps-30-dec-2026">Appendix E. Good examples from the live apps (30 Dec 2026)</a></li></ol></details></nav>
+<nav class="block toc" id="contents" aria-labelledby="contents-h"><details><summary id="contents-h">Contents (all rules)</summary><p>Generated from PLAYBOOK.md in add-pwa-kit. Edit the playbook, then rebuild; do not edit this page by hand.</p><ol><li><a href="#r-1-working-with-b3x">1. Working with B3x</a></li><li><a href="#r-2-principles-and-sources">2. Principles and sources</a></li><li><a href="#r-3-foundations">3. Foundations</a></li><li><a href="#r-4-words">4. Words</a></li><li><a href="#r-5-components">5. Components</a></li><li><a href="#r-6-patterns">6. Patterns</a></li><li><a href="#r-7-setup-and-platform">7. Setup and platform</a></li><li><a href="#r-8-per-app-differences">8. Per-app differences</a></li><li><a href="#r-9-checklists">9. Checklists</a></li><li><a href="#r-10-quiz-rules-for-learning-apps-kit">10. Quiz rules for learning apps [KIT]</a></li><li><a href="#r-appendix-e-good-examples-from-the-live-apps-30-dec-2026">Appendix E. Good examples from the live apps (30 Dec 2026)</a></li></ol></details></nav>
 <section class="block rules" id="r-1-working-with-b3x" aria-labelledby="r-1-working-with-b3x-h">
   <h2 id="r-1-working-with-b3x-h">1. Working with B3x</h2>
 <ul>
@@ -1994,6 +1994,15 @@ footer.page{padding:32px 0 96px}
 <li>Forced colours on: focus and control edges still show (section 3.1).</li>
 <li>Store copy and claims checked against section 7.7 (research only, no console changes without B3x).</li>
 </ul>
+<p>Self-review before any UI PR (B3x, 30 Dec 2026: "you should have picked this up in the review"). Run it on your own change before asking B3x to look, and say in the PR which items you checked:</p>
+<ul>
+<li>Spacing between repeated items: do repeated blocks (levels, cards, rows) have enough space to read as separate? Compare with the gap between sections.</li>
+<li>Repeated or redundant wording: does the same words appear in a heading and the line under it, or in two places on one card? Say each thing once.</li>
+<li>Nested containers: does a box sit inside another box that says the same thing? Use one container per item unless a second one adds a control or a state.</li>
+<li>Look-alike, different meaning: do two labels look the same but mean different things (for example a module and a level)? Give each its own shape and size.</li>
+<li>Where the user is: is the current place (module, page, step) still visible while they move through it, for example a sticky heading?</li>
+<li>Then check the items above on phone and desktop, at 320px and 200% zoom.</li>
+</ul>
   <nav class="rules-nav" aria-label="Section navigation">
     <a href="#r-8-per-app-differences" rel="prev">Previous: 8. Per-app differences</a>
     <a href="#contents">Back to contents</a>
@@ -2014,78 +2023,6 @@ footer.page{padding:32px 0 96px}
 </ul>
   <nav class="rules-nav" aria-label="Section navigation">
     <a href="#r-9-checklists" rel="prev">Previous: 9. Checklists</a>
-    <a href="#contents">Back to contents</a>
-    <a href="#r-appendix-a-decisions-log" rel="next">Next: Appendix A. Decisions log</a>
-  </nav>
-</section>
-<section class="block rules" id="r-appendix-a-decisions-log" aria-labelledby="r-appendix-a-decisions-log-h">
-  <h2 id="r-appendix-a-decisions-log-h">Appendix A. Decisions log</h2>
-<p>1. Ko-fi timing (updated 10 Dec): after the 3rd completed action or 15 minutes of active use, whichever first; calm moments only; once per visit; 14+ days apart; max 5 shows; 60 days silence after click; stop if donated. See section 5.10. Same Becks photo across all apps. 2. Typography: Lexend (body) + Source Serif 4 (headings, bold). Changed from Source Sans 3 and Georgia to match sports massage. 3. (Replaced 9 Dec: no cookie bar, see decision 17.) Cookie banner: slim fixed bar with cello's friendly wording ("Help make &lt;App&gt; better... Yep, fine with me / No thanks"). Confirmed 8 Dec. 4. Icons: emoji (<code>aria-hidden</code>) for decorative; Material icons (local file) for functional UI. 5. Feedback: sign-in required, to stop spam (revised 8 Dec; was optional email). 6. Deploy from GitHub Actions in every app (shrunken and cello already do; Mauritian Creole still to move its live deploy). 7. Terms pages: Shrunken only (AGPL). 8. Delete account: all apps with sign-in (follow mauritian's pattern). 9. Instruction style: locked in section 1 (what + why, numbered steps, exact button names, success state). 10. Sports-massage Ko-fi/branding: same as other apps (personal learning app by Becks). 11. Password field: shown by default with a "Hide password" toggle (decided). Minimum length for app accounts: 10 characters (decided). 12. Password minimum length: 10 characters. 13. (Replaced 9 Dec, see decision 17.) Cookie wording: cello's friendly version, shortened for the slim bar. 14. Streaks, nudges and notifications: banned in every app. 15. No full stops on words and short phrases: every app. 16. No greyed-out buttons anywhere, including delete account. 17. Analytics: Cloudflare Web Analytics, cookieless, no cookie bar (9 Dec). 18. Ko-fi card heading, body and buttons as in section 5.10 (wording updated 10 Dec: £3). 19. PR previews last 1 day and are deleted when the PR closes (9 Dec). 20. Sports massage type is the standard for every app except afterd (10 Dec). 21. Backpack button styles with an 8px radius replace the pill shape (10 Dec). 22. Back and Next buttons in Backpack style (10 Dec). 23. Link underline: 2px line, 0.3em below the text (10 Dec). 24. Suggest, then approve (B3x, 14 Dec): Claude may suggest wording, marked "Suggested wording"; B3x rewrites or approves before it ships. Say "device", not "phone". 25. Store listings (B3x, 14 Dec): research only, no Play Console changes without a go; claims only where checked on a device (section 7.7). 26. Android package name (B3x, 15 Dec): every app uses <code>co.uk.afterdarkdesigns.&lt;app&gt;</code>. It cannot be changed after publishing, so Mauritian Creole's <code>app.kreolmorisien.learn</code> is replaced before its first publish. 27. Page titles (B3x, 15 Dec): page name first, then the app name, on every page, home included. Separator is a colon (UX review, 15 Dec). 28. Faces: Microsoft Fluent Emoji (MIT) is the kit default (B3x, 9 Dec). B3x decided on 15 Dec that rawpixel faces and Fluent may both be used, each app free to choose whichever looks best; rawpixel never in public repos and its credit stays where used. 29. UX review (15 Dec, B3x chose to fix): no <code>disabled</code> buttons even while busy, no <code>confirm()</code>, 1rem minimum for every piece of text, no all capitals, <code>lang</code> on foreign words, no orientation lock, no timers on messages, focus never hidden under bars, list links 44px. 30. Learning method (B3x, 16 Dec): FSRS (Free Spaced Repetition Scheduler, <code>ts-fsrs</code>) for all learning in every app. Right is Good, wrong is Again, device-only storage, no streaks or reminders. See section 6.7.</p>
-  <nav class="rules-nav" aria-label="Section navigation">
-    <a href="#r-10-quiz-rules-for-learning-apps-kit" rel="prev">Previous: 10. Quiz rules for learning apps [KIT]</a>
-    <a href="#contents">Back to contents</a>
-    <a href="#r-appendix-b-lessons-log" rel="next">Next: Appendix B. Lessons log</a>
-  </nav>
-</section>
-<section class="block rules" id="r-appendix-b-lessons-log" aria-labelledby="r-appendix-b-lessons-log-h">
-  <h2 id="r-appendix-b-lessons-log-h">Appendix B. Lessons log</h2>
-<div class="tablewrap"><table><thead><tr><th scope="col">Date</th><th scope="col">App</th><th scope="col">What broke</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>2026</td><td>all</td><td>Sign-in fails on a new domain</td><td>Add it to Authorised domains (and OAuth origins)</td></tr><tr><td>2026</td><td>cello</td><td>Stale app after a deploy</td><td><code>Cache-Control: no-cache</code> on <code>/sw.js</code>, bump <code>VERSION</code></td></tr><tr><td>2026</td><td>cello</td><td>Headless audio tests</td><td>Playwright needs the proxy setting; wait out the count-in</td></tr><tr><td>2026</td><td>mauritian, cello</td><td>Live sign-in hidden with no warning: Firebase keys missing from the deploy build</td><td>Add the keys before going live (section 7.9)</td></tr><tr><td>2026</td><td>sports-massage</td><td>PR preview fails with Firebase 429 (quota)</td><td>Old preview channels use the quota; B3x clears them in Firebase Hosting</td></tr><tr><td>2026</td><td>shrunken</td><td>PRs were based on an old default branch</td><td>Check the default branch is <code>main</code> before opening a PR</td></tr></tbody></table></div>
-  <nav class="rules-nav" aria-label="Section navigation">
-    <a href="#r-appendix-a-decisions-log" rel="prev">Previous: Appendix A. Decisions log</a>
-    <a href="#contents">Back to contents</a>
-    <a href="#r-appendix-c-per-app-gap-list-8-dec" rel="next">Next: Appendix C. Per-app gap list (8 Dec)</a>
-  </nav>
-</section>
-<section class="block rules" id="r-appendix-c-per-app-gap-list-8-dec" aria-labelledby="r-appendix-c-per-app-gap-list-8-dec-h">
-  <h2 id="r-appendix-c-per-app-gap-list-8-dec-h">Appendix C. Per-app gap list (8 Dec)</h2>
-<p>Cello Positions</p>
-<ul>
-<li>Replace the streak with a plain progress count (decision 14).</li>
-<li>Feedback: open with optional email to sign-in required (decision 5).</li>
-<li>Add delete account (decision 8).</li>
-<li>Password: minimum 6 to 10; shown by default with Hide password (decision 11).</li>
-<li>Cookie banner: in-page card at the top to the slim bottom bar; keep its wording (decisions 3 and 13).</li>
-<li>Ko-fi: add max 5 shows, 60-day silence (was 90), "I've already donated"; drop the A/B labels for the kit wording; add Becks photo (decision 1).</li>
-<li>firebase.json: add no-cache on <code>/</code> and <code>.html</code>.</li>
-<li>Apply the no-full-stop rule (decision 15).</li>
-</ul>
-<p>Shrunken Head PDF</p>
-<ul>
-<li>Cookie bar: plain "Accept Google Analytics cookies?" to cello's friendly wording.</li>
-<li>Ko-fi: "after 3rd then every 5th save" to the kit rules; add the "Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip." footer line and Becks photo; button wording to kit wording.</li>
-<li>Typography: system fonts to Source Sans 3 + Georgia (decision 2).</li>
-<li>Feedback: GitHub issues link stays (open source) [APP]; consider adding the kit form too.</li>
-<li>Sign-in is Google only, for Drive, with no stored data: delete account not needed, sign out is enough. [Check with B3x if data is ever stored.]</li>
-</ul>
-<p>Learn Mauritian Creole</p>
-<ul>
-<li>Cookie bar wording to cello's (decision 13).</li>
-<li>Ko-fi: "3 lessons or second visit day, max 3" to kit rules; "Not now" to "I can't afford it right now", add "I've already donated" and Becks photo.</li>
-<li>Password: minimum 8 to 10; hidden by default to shown with Hide password.</li>
-<li>Delete flow: make the Delete button always active; pressed too early it shows "Type delete to confirm" (decision 16).</li>
-<li>Live deploy is manual (<code>deploy.sh</code>); move it to Actions like cello.</li>
-<li>Typography: keeps Montserrat light as a brand override [APP], unless B3x wants Source Sans 3 + Georgia.</li>
-</ul>
-<p>afterdarkdesigns.co.uk (portfolio site, not a PWA)</p>
-<ul>
-<li>Source of the shared <code>analytics.js</code> and the password rules. Its bar uses the plain GA wording; optional to switch to cello's.</li>
-</ul>
-<p>Sports massage (new)</p>
-<ul>
-<li>Start from the kit. Needs: anatomy content with sources and "Report this fact", spaced repetition, the kit components, subdomain sports-massage.afterdarkdesigns.co.uk.</li>
-<li>All apps (8 Dec gap, from section 4.1): replace "me" and "I" that mean the developer with "Becks" (Ko-fi footer and card button, feedback intro and labels, any About text), keeping "I" for the user's own buttons.</li>
-</ul>
-  <nav class="rules-nav" aria-label="Section navigation">
-    <a href="#r-appendix-b-lessons-log" rel="prev">Previous: Appendix B. Lessons log</a>
-    <a href="#contents">Back to contents</a>
-    <a href="#r-appendix-d-old-section-numbers" rel="next">Next: Appendix D. Old section numbers</a>
-  </nav>
-</section>
-<section class="block rules" id="r-appendix-d-old-section-numbers" aria-labelledby="r-appendix-d-old-section-numbers-h">
-  <h2 id="r-appendix-d-old-section-numbers-h">Appendix D. Old section numbers</h2>
-<p>Sections 0 to 26 were renumbered on 10 Dec 2026. Text was moved, not changed. 0 is now 1. 1, 2, 3 are 7.2, 7.3, 7.1. 4 is 6.6. 5 and 24 are 5.10. 6 is 6.4. 7 is 5.2, 3.1 and 3.7. 8 is 6.3. 9 is 7.4. 10, 10b and 10c are 3.1 to 3.4 and 3.7. 11 is Appendix B. 12 and 16 are Appendix A. 13 is 5.3. 14 is 6.6, 7.5 and 3.1. 15 and 17 (sweep findings) are spread across chapters 1, 3 to 7. 18 is Appendix C. 19 and 19b are 5.7 and 5.8. 20 is 2. 21 is 5.4. 22 is 5.6. 23 is 4.1. 25 is 5.11. 26 is 3.5, 3.6, 4.4, 5.1 and 5.5.</p>
-  <nav class="rules-nav" aria-label="Section navigation">
-    <a href="#r-appendix-c-per-app-gap-list-8-dec" rel="prev">Previous: Appendix C. Per-app gap list (8 Dec)</a>
     <a href="#contents">Back to contents</a>
     <a href="#r-appendix-e-good-examples-from-the-live-apps-30-dec-2026" rel="next">Next: Appendix E. Good examples from the live apps (30 Dec 2026)</a>
   </nav>
@@ -2110,7 +2047,7 @@ footer.page{padding:32px 0 96px}
 <p>No live screenshot yet (so no example, and none is faked): progress path and Done (5.6), failure and success messages (5.4), expandable text outside the footer (5.7), offline notice, install panel and update banner (5.22), report a fact (5.24), permission notice, teacher note, quiz screens (5.27) and sync status (5.21). These need a signed-in or in-app state that a signed-out visit can't reach. Take them from the live apps when B3x or a Chrome session can reach them.</p>
 <p>Wrong, stale or contradictory rules fixed in the 30 Dec audit: the Ko-fi box sits above the footer card (5.2, 5.10, 5.15); the tea pill goes under the first intro text and the header tip is dropped (B3x, 30 Dec); the tip card prefers a success screen but may show on the home page (5.10); the suggested strings in 5.3 and 5.15 use contractions; the Ko-fi hearts follow the 1rem rule (3.2).</p>
   <nav class="rules-nav" aria-label="Section navigation">
-    <a href="#r-appendix-d-old-section-numbers" rel="prev">Previous: Appendix D. Old section numbers</a>
+    <a href="#r-10-quiz-rules-for-learning-apps-kit" rel="prev">Previous: 10. Quiz rules for learning apps [KIT]</a>
     <a href="#contents">Back to contents</a>
   </nav>
 </section>
