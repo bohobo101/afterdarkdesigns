@@ -22,7 +22,7 @@
     {
       "label": "Global pharma · 2023 to 2026",
       "title": "Clinical safety service redesign",
-      "summary": "I rebuilt the safety reporting service behind up to 150 concurrent trials a year across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
+      "summary": "I rebuilt the safety reporting service behind up to 150 trials at once across 5,600 sites, where one ambiguous question could mean serious harm going unreported.",
       "role": "My role: I led end-to-end service design. I researched alongside safety case handlers, event adjudicators, trial nurses, principal investigators, clinical research associates, biostatisticians and several software vendors, then built the journey maps and re-engineered the form logic.",
       "outcome": "Outcome: my journey maps became the company’s reference for trials covering 50,000+ participants.",
       "image": "clinical-safety.png",
@@ -59,8 +59,8 @@
       "label": "Medical device software · 2019 to 2022",
       "title": "Computer game therapy for stereopsis (3D depth perception from having two eyes work together)",
       "summary": "I led the UX on a Software as a Medical Device prescription game for amblyopia, built in partnership with McGill University and Ubisoft.",
-      "role": "My role: Running the feasibility study, investigating the proof of concept technology, leading the design thinking workshops with users involved. Creating the proof of concept for the first clinical trial.",
-      "outcome": "Outcome: A proof of concept study ready for clinical trials.",
+      "role": "My role: I ran the feasibility study, investigated the technology, led design thinking workshops with users and created the proof of concept for the first clinical trial.",
+      "outcome": "Outcome: a proof of concept study ready for clinical trials.",
       "image": "game-therapy.png",
       "imageAlt": "Instructions page for the game, with a brightness check step and a step to confirm which glasses you have."
     },
@@ -69,7 +69,7 @@
       "title": "Investor platform",
       "summary": "I researched and redesigned the investor platforms.",
       "role": "My role: I was head of UX for investor platforms for the world’s biggest investment platform. I researched with real users (traders, money managers, portfolio managers) how they worked and pain points. I also investigated complaints and feedback. I led the strategy for redesigning the portal to make it more user-friendly and eliminate the causes of complaints.",
-      "outcome": "Outcome: Improved user experience on the trading platform.",
+      "outcome": "Outcome: improved user experience on the trading platform.",
       "image": "investor-platform.png",
       "imageAlt": "Trading platform shown on a tablet, laptop and phone."
     }
