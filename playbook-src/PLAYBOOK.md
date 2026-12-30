@@ -525,7 +525,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Suggested wording from Mauritian Creole: "Progress is saved on this device only. Sign in to keep a copy online." and "Synced. Your progress is also saved online."
 
 ### 5.22 Install and offline panel; update banner
-- Update banner (`UpdateBanner`): `role="status"`, "A new version of <App> is ready" and an "Update now" button. It never reloads by itself (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.
+- Update banner (`UpdateBanner`): `role="status"`, "A new version of <App> is ready" and an "Update now" button. It only appears while the app is open; a version that arrives at the start of a visit is applied without it (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.
 - Install button (`InstallButton`): a normal button, "Install app", shown only when the browser can install the app. It lives in the Menu (section 5.13) and on the Account page panel. A second tap must not throw an error.
 - iOS: no install button exists, so the footer hint stands (section 5.15).
 - Install panel (Mauritian `InstallPanel`): says whether the app is installed, whether lessons are saved for offline use, and whether the device is online now, each in a sentence.
@@ -616,6 +616,9 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - "Report this fact" on every content card, sent through the feedback form (mauritian "Report this word"). Essential for anatomy.
 - Prompt guests to create an account to keep their progress, once and gently. Show cloud sync status in settings.
 - Locked or later items show a dimmed preview, never a blank.
+- Module heading [KIT, suggestion from Mauritian Creole PRs 157 and 158, 30 Dec 2026, for B3x to approve]: a module heading is a solid band in the module's colour, with the name at 1.5rem. It sticks under the header while its levels scroll, so the learner always knows where they are (section 9, "Where the user is").
+- Level card [KIT, same source]: one card per level, showing the level number, name, summary and status. Do not repeat the same words in a second card. Give each level space so it stands apart.
+- Level tags are outlined in the module colour, with the level name beside them. Never reuse the module's solid black box for a level, so module and level never look the same (section 9, "Look-alike").
 - Lists grouped by stage put ready items first in each group. A group with a ready item starts open, so the next step is never hidden (Cello, 15 Dec 2026).
 - Show attempts or the count above the action button, in the same layout on every device (Cello, 15 Dec 2026).
 - Review scheduling: FSRS, as set out in section 6.7. Older Leitner progress is converted on first read (sports massage PR 28).
@@ -718,7 +721,9 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - PWA wording: "A new version of <App> is ready. Update now"; "Install app" button; iOS add-to-home-screen hint.
 - Heavy work runs in a Web Worker so the page never freezes.
 - Permissions (microphone, files): when blocked, explain and offer a route to turn it on; notices never rely on colour.
-- Service worker never reloads by itself, checks for a new version when the app is reopened, and never caches Firebase's `/__/` auth pages (template updated).
+- Service worker: pages are fetched from the network first (no HTTP cache), so a new deploy shows at once; built assets are cache first; `/__/` auth pages are never cached (template updated).
+- Updates reach the person without a manual cache clear. A new version waits in the background. When the app starts, a waiting version is applied straight away and the page reloads once, because nothing is in progress at that point. When the app is already open and a version arrives, the 'Update now' banner shows, and the app never reloads under the person's hands. Each time the app comes back to the front, it checks for a new version.
+- Installed apps on Android: clearing the browser's cache does not clear an installed app's stored files. The one-off fix is to uninstall the app and install it again (or clear the site's storage in Chrome: Settings, Site settings, Storage, Clear data).
 - A second tap on Install must not throw an error.
 
 ### 7.5 Page basics
@@ -728,6 +733,14 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 ### 7.6 Testing and quality
 - CI gate: typecheck, tests, build on every PR. Never force-push.
 - axe-core with wcag2a/aa/aaa, wcag21a/aa, wcag22aa and best-practice tags, at 390px and a wide screen, including modal, fold and signed-in states. Test at 320px (the same as 400% zoom), 412px and 1280px. Manual: keyboard-only run, focus never hidden under a bar, 200% and 400% zoom without sideways scroll, reduced motion, forced colours, screen-reader names for icon-only controls, AAA focus appearance.
+
+- Full audit every 50 merged changes [KIT, suggested wording, for B3x to rewrite or approve]. Once every 50 merged changes in an app, run one full audit covering the checklist below, and log the results in that app's `docs/HANDOVER.md`.
+- Audit, Clean UI: one primary button per screen, 8px radius on buttons, no centred text, no greyed-out buttons, no clipped headers, and the same spacing and page width as the rest of the app.
+- Audit, Best practice: axe-core run at AAA with the tags in this section; no console errors; the service worker and update banner behave as in section 7.4.
+- Audit, All links and functionality: every link in the header, menu, footer and content opens the right place; every button does what its label says; sign-in, sign-out and feedback work.
+- Audit, User test: one person who has not seen the latest changes completes the main task with no help, and says what confused them.
+- Audit, UAT (user acceptance test): B3x walks through the changes since the last audit on phone and desktop, and says "merge" or lists what to fix.
+- Audit, Verification and validation: verification asks "did we build it right?" (tests, axe, link check). Validation asks "did we build the right thing?" (the user test and UAT). Both must pass before the next 50 changes start.
 
 ### 7.7 Android and stores
 - Capacitor wrapper is optional per app. Google Play needs public `/privacy/` and `/delete-account/` pages and a closed test (12 to 20 testers for 14 days).
