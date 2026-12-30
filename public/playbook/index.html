@@ -1741,7 +1741,14 @@ footer.page{padding:32px 0 96px}
 <li>Self-marked items (say it aloud, then reveal the model, then "I got it" or "Not yet", as Mauritian <code>SelfMark</code>): the answer is revealed by a button, never automatically. These are never counted as a test score unless B3x says so.</li>
 <li>Score bar fixed to the bottom, with the pass mark and a link on (section 6.5). End of round: the pattern of mistakes, then choices (revise, test again, back to lessons).</li>
 </ul>
-  <h3 id="r-5-28-superusers-page-app-sports-massage-mauritian">5.28 Superusers page [APP: sports massage, mauritian]</h3>
+  <h3 id="r-5-30-printing-lessons-sports-massage-pilot-pr-143-approved-by-b3x-30-dec-2026">5.30 Printing lessons (sports massage pilot, PR 143, approved by B3x 30 Dec 2026)</h3>
+<ul>
+<li>Learning apps with lesson text may offer printing. Each lesson page has a content-width "Print this lesson" button (8px radius, 44px target). Wording is a suggestion for B3x to rewrite or approve.</li>
+<li>Print styles hide the chrome (header, tab bar, footer, Ko-fi box, menu, feedback, favourite and report controls) and show black on white at 12pt, with the page title and a credit line. No page break inside headings, figures or cards.</li>
+<li>Quizzes print questions only. Results, right and wrong marks and the answer key never print.</li>
+<li>A Settings section "Print or save lessons" lists modules and lessons with tick boxes, Select all and Clear all, then Print selected lessons. "Save as PDF" in the print window makes the file. Browser print only, so it works offline.</li>
+</ul>
+<h3 id="r-5-28-superusers-page-app-sports-massage-mauritian">5.28 Superusers page [APP: sports massage, mauritian]</h3>
 <ul>
 <li>Kit <code>Superusers</code> (<code>components/Superusers.tsx</code>), page <code>/superusers</code>, title "Superusers: App name". Only for apps that have superusers (section 6.3); cello and shrunken don't.</li>
 <li>Owner only. The owner is one superuser whose <code>superusers/{uid}</code> document has <code>owner = true</code>, set by B3x by hand in the console, once. The app can never set it. Anyone else who opens the page sees "This page is for the app's owner only". Link "Manage superusers" appears on the Account page for the owner only.</li>
