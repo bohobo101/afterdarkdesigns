@@ -32,9 +32,11 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 /* Pill under the first intro text */
 .kofi-pill-row { max-width: none; margin: 8px 0 16px; }
 
-/* Tip box, above the footer card: wavy edges, hearts, photo beside the words, one button centred in the box */
+/* Tip box, above the footer card: wavy edges, hearts, photo beside the words, one button on the right of the box (B3x, 30 Dec 2026) */
 .kofi-box-wrap { width: 100%; max-width: var(--kofi-max); margin: 24px auto 0; padding: 0 var(--kofi-gutter); box-sizing: border-box; }
-.kofi-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 0 auto; padding: 28px 16px; box-sizing: border-box; text-align: left; }
+.kofi-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 0 auto; padding: 28px 16px; box-sizing: border-box; text-align: left; align-items: flex-start; }
+.kofi-box .kofi-hearts { align-self: stretch; text-align: center; }
+.kofi-box a.kofi-link { align-self: flex-end; }
 .kofi-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--kofi-decor); pointer-events: none; }
 .kofi-wave-top { top: 0; }
 .kofi-wave-bottom { bottom: 0; transform: scaleY(-1); }
@@ -46,7 +48,6 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 /* The box's button is the same colour as its waves (B3x, 30 Dec) */
 .kofi-box a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-decor); background-color: var(--kofi-decor); }
 .kofi-box a.kofi-link.kofi-filled:hover { border-color: var(--kofi-heading); background-color: var(--kofi-heading); }
-@media (max-width: 480px) { .kofi-box a.kofi-link { width: 100%; } }
 
 /* Timed card and Support section. The app's own card class gives the surface. */
 .kofi-card { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; }
