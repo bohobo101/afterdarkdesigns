@@ -4,7 +4,7 @@ Single source of truth for every After Dark Designs PWA. Harvested on 8 December
 
 Tags: **[KIT]** reuse in every app (the default where no tag is shown). **[APP]** belongs to one app only. **[PICK]** the apps disagree, so a default is proposed. **[?]** open question.
 
-How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules. Logs and history are in the appendix. Old section numbers (0 to 26) are listed in Appendix D.
+How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules.
 
 ## 1. Working with B3x
 - Usage-limited plan: concise replies, batch work, say when a fresh chat would save tokens.
@@ -788,6 +788,14 @@ Before a PR is ready:
 - Forced colours on: focus and control edges still show (section 3.1).
 - Store copy and claims checked against section 7.7 (research only, no console changes without B3x).
 
+Self-review before any UI PR (B3x, 30 Dec 2026: "you should have picked this up in the review"). Run it on your own change before asking B3x to look, and say in the PR which items you checked:
+- Spacing between repeated items: do repeated blocks (levels, cards, rows) have enough space to read as separate? Compare with the gap between sections.
+- Repeated or redundant wording: does the same words appear in a heading and the line under it, or in two places on one card? Say each thing once.
+- Nested containers: does a box sit inside another box that says the same thing? Use one container per item unless a second one adds a control or a state.
+- Look-alike, different meaning: do two labels look the same but mean different things (for example a module and a level)? Give each its own shape and size.
+- Where the user is: is the current place (module, page, step) still visible while they move through it, for example a sticky heading?
+- Then check the items above on phone and desktop, at 320px and 200% zoom.
+
 ## 10. Quiz rules for learning apps [KIT]
 - Mix the session. Spread cards across topics (muscles, regions, nerves, landmarks) and question types. Never let one topic fill a set.
 - No repeats in a row. Two cards in a row never share the same topic, unless only one topic is left. Due cards still come first.
@@ -797,84 +805,6 @@ Before a PR is ready:
 - Wording. Short, plain sentences. Name the thing being asked about in the prompt only where the question needs it. Never give the answer away in the prompt. Copy is approved by B3x before it ships.
 - Feedback. Show the right answer, a tick or cross with words, and the reason in one or two sentences.
 - Tests. Each app has tests that fail when two cards in a row share a topic, or a wrong answer comes from an unrelated area.
-
-## Appendix A. Decisions log
-1. Ko-fi timing (updated 10 Dec): after the 3rd completed action or 15 minutes of active use, whichever first; calm moments only; once per visit; 14+ days apart; max 5 shows; 60 days silence after click; stop if donated. See section 5.10. Same Becks photo across all apps.
-2. Typography: Lexend (body) + Source Serif 4 (headings, bold). Changed from Source Sans 3 and Georgia to match sports massage.
-3. (Replaced 9 Dec: no cookie bar, see decision 17.) Cookie banner: slim fixed bar with cello's friendly wording ("Help make <App> better... Yep, fine with me / No thanks"). Confirmed 8 Dec.
-4. Icons: emoji (`aria-hidden`) for decorative; Material icons (local file) for functional UI.
-5. Feedback: sign-in required, to stop spam (revised 8 Dec; was optional email).
-6. Deploy from GitHub Actions in every app (shrunken and cello already do; Mauritian Creole still to move its live deploy).
-7. Terms pages: Shrunken only (AGPL).
-8. Delete account: all apps with sign-in (follow mauritian's pattern).
-9. Instruction style: locked in section 1 (what + why, numbered steps, exact button names, success state).
-10. Sports-massage Ko-fi/branding: same as other apps (personal learning app by Becks).
-11. Password field: shown by default with a "Hide password" toggle (decided). Minimum length for app accounts: 10 characters (decided).
-12. Password minimum length: 10 characters.
-13. (Replaced 9 Dec, see decision 17.) Cookie wording: cello's friendly version, shortened for the slim bar.
-14. Streaks, nudges and notifications: banned in every app.
-15. No full stops on words and short phrases: every app.
-16. No greyed-out buttons anywhere, including delete account.
-17. Analytics: Cloudflare Web Analytics, cookieless, no cookie bar (9 Dec).
-18. Ko-fi card heading, body and buttons as in section 5.10 (wording updated 10 Dec: £3).
-19. PR previews last 1 day and are deleted when the PR closes (9 Dec).
-20. Sports massage type is the standard for every app except afterd (10 Dec).
-21. Backpack button styles with an 8px radius replace the pill shape (10 Dec).
-22. Back and Next buttons in Backpack style (10 Dec).
-23. Link underline: 2px line, 0.3em below the text (10 Dec).
-24. Suggest, then approve (B3x, 14 Dec): Claude may suggest wording, marked "Suggested wording"; B3x rewrites or approves before it ships. Say "device", not "phone".
-25. Store listings (B3x, 14 Dec): research only, no Play Console changes without a go; claims only where checked on a device (section 7.7).
-26. Android package name (B3x, 15 Dec): every app uses `co.uk.afterdarkdesigns.<app>`. It cannot be changed after publishing, so Mauritian Creole's `app.kreolmorisien.learn` is replaced before its first publish.
-27. Page titles (B3x, 15 Dec): page name first, then the app name, on every page, home included. Separator is a colon (UX review, 15 Dec).
-28. Faces: Microsoft Fluent Emoji (MIT) is the kit default (B3x, 9 Dec). B3x decided on 15 Dec that rawpixel faces and Fluent may both be used, each app free to choose whichever looks best; rawpixel never in public repos and its credit stays where used.
-29. UX review (15 Dec, B3x chose to fix): no `disabled` buttons even while busy, no `confirm()`, 1rem minimum for every piece of text, no all capitals, `lang` on foreign words, no orientation lock, no timers on messages, focus never hidden under bars, list links 44px.
-30. Learning method (B3x, 16 Dec): FSRS (Free Spaced Repetition Scheduler, `ts-fsrs`) for all learning in every app. Right is Good, wrong is Again, device-only storage, no streaks or reminders. See section 6.7.
-
-## Appendix B. Lessons log
-| Date | App | What broke | Fix |
-|------|-----|-----------|-----|
-| 2026 | all | Sign-in fails on a new domain | Add it to Authorised domains (and OAuth origins) |
-| 2026 | cello | Stale app after a deploy | `Cache-Control: no-cache` on `/sw.js`, bump `VERSION` |
-| 2026 | cello | Headless audio tests | Playwright needs the proxy setting; wait out the count-in |
-| 2026 | mauritian, cello | Live sign-in hidden with no warning: Firebase keys missing from the deploy build | Add the keys before going live (section 7.9) |
-| 2026 | sports-massage | PR preview fails with Firebase 429 (quota) | Old preview channels use the quota; B3x clears them in Firebase Hosting |
-| 2026 | shrunken | PRs were based on an old default branch | Check the default branch is `main` before opening a PR |
-
-## Appendix C. Per-app gap list (8 Dec)
-Cello Positions
-- Replace the streak with a plain progress count (decision 14).
-- Feedback: open with optional email to sign-in required (decision 5).
-- Add delete account (decision 8).
-- Password: minimum 6 to 10; shown by default with Hide password (decision 11).
-- Cookie banner: in-page card at the top to the slim bottom bar; keep its wording (decisions 3 and 13).
-- Ko-fi: add max 5 shows, 60-day silence (was 90), "I've already donated"; drop the A/B labels for the kit wording; add Becks photo (decision 1).
-- firebase.json: add no-cache on `/` and `.html`.
-- Apply the no-full-stop rule (decision 15).
-
-Shrunken Head PDF
-- Cookie bar: plain "Accept Google Analytics cookies?" to cello's friendly wording.
-- Ko-fi: "after 3rd then every 5th save" to the kit rules; add the "Free with no ads, in this economy!? Please help Becks keep it free by leaving a tip." footer line and Becks photo; button wording to kit wording.
-- Typography: system fonts to Source Sans 3 + Georgia (decision 2).
-- Feedback: GitHub issues link stays (open source) [APP]; consider adding the kit form too.
-- Sign-in is Google only, for Drive, with no stored data: delete account not needed, sign out is enough. [Check with B3x if data is ever stored.]
-
-Learn Mauritian Creole
-- Cookie bar wording to cello's (decision 13).
-- Ko-fi: "3 lessons or second visit day, max 3" to kit rules; "Not now" to "I can't afford it right now", add "I've already donated" and Becks photo.
-- Password: minimum 8 to 10; hidden by default to shown with Hide password.
-- Delete flow: make the Delete button always active; pressed too early it shows "Type delete to confirm" (decision 16).
-- Live deploy is manual (`deploy.sh`); move it to Actions like cello.
-- Typography: keeps Montserrat light as a brand override [APP], unless B3x wants Source Sans 3 + Georgia.
-
-afterdarkdesigns.co.uk (portfolio site, not a PWA)
-- Source of the shared `analytics.js` and the password rules. Its bar uses the plain GA wording; optional to switch to cello's.
-
-Sports massage (new)
-- Start from the kit. Needs: anatomy content with sources and "Report this fact", spaced repetition, the kit components, subdomain sports-massage.afterdarkdesigns.co.uk.
-- All apps (8 Dec gap, from section 4.1): replace "me" and "I" that mean the developer with "Becks" (Ko-fi footer and card button, feedback intro and labels, any About text), keeping "I" for the user's own buttons.
-
-## Appendix D. Old section numbers
-Sections 0 to 26 were renumbered on 10 Dec 2026. Text was moved, not changed. 0 is now 1. 1, 2, 3 are 7.2, 7.3, 7.1. 4 is 6.6. 5 and 24 are 5.10. 6 is 6.4. 7 is 5.2, 3.1 and 3.7. 8 is 6.3. 9 is 7.4. 10, 10b and 10c are 3.1 to 3.4 and 3.7. 11 is Appendix B. 12 and 16 are Appendix A. 13 is 5.3. 14 is 6.6, 7.5 and 3.1. 15 and 17 (sweep findings) are spread across chapters 1, 3 to 7. 18 is Appendix C. 19 and 19b are 5.7 and 5.8. 20 is 2. 21 is 5.4. 22 is 5.6. 23 is 4.1. 25 is 5.11. 26 is 3.5, 3.6, 4.4, 5.1 and 5.5.
 
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for B3x to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
