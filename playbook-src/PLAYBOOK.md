@@ -269,6 +269,7 @@ From Backpack (10 Dec 2026):
 - Back and Next (Backpack style, B3x 10 Dec): at the foot of a step-by-step flow or a long guide, Back is an outlined secondary button with a left arrow, on the left. Next is the primary button with a right arrow, on the right. Each names where it goes. These are the arrow exception to section 3.7 (arrow on the outer side).
 - Icon-only buttons: Backpack allows them, but the kit's rule in section 3.7 stands. An icon-only button is never allowed.
 - Button styles adopted from Backpack (B3x, 10 Dec 2026): primary, secondary, link and destructive styles; default and large sizes; 8px radius on every size and style. The 8px radius replaces the pill shape in section 2.
+- Pill exception (B3x, 15 Dec 2026, confirmed 30 Dec): the white Menu button in the header, its inline tab links and the tea pill keep their round pill shape (`border-radius: 999px`). Every other button is 8px.
 - Button states: hover and loading come from Backpack. Disabled does not. The kit keeps "no greyed-out buttons" (decision 16): hide the button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress (section 5.6).
 - Destructive buttons: Backpack needs a checkbox or a confirmation modal. The kit's typed "delete" confirmation (section 6.3) meets that rule.
 

@@ -144,7 +144,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-footer-wave { position:absolute; left:0; width:100%; height:14px; fill:#E6549D; pointer-events:none; }
 .kit-footer-wave.top { top:0; }
 .kit-footer-wave.bottom { bottom:0; transform:scaleY(-1); }
-.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; }
+.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; text-align:center; width:100%; padding-left:.35em; }
 .kit-footer-tip-body { display:flex; align-items:center; gap:16px; width:100%; }
 .kit-footer-tip-body > div { display:flex; flex-direction:column; gap:6px; }
 .kit-footer-avatar { width:64px; height:64px; flex:0 0 64px; border-radius:9999px; object-fit:cover; border:2px solid #E6549D; }
@@ -268,6 +268,11 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 /* Footer (suggestion, 30 Dec): a heading on the faded section, and the fade matches the footer background. */
 .kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
 .kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
+
+/* Ko-fi box sits ABOVE the footer card, never inside it (PLAYBOOK 5.10, 30 Dec 2026) */
+.kit-footer-kofi { max-width: var(--kit-page-max); margin: 24px auto 0; }
+.kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid #3FB3C9; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
+.kit-footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }
 
 /* Page styles (this page only, built on the kit tokens) */
 *,*::before,*::after{box-sizing:border-box}
@@ -1434,6 +1439,7 @@ footer.page{padding:32px 0 96px}
 <li>Back and Next (Backpack style, B3x 10 Dec): at the foot of a step-by-step flow or a long guide, Back is an outlined secondary button with a left arrow, on the left. Next is the primary button with a right arrow, on the right. Each names where it goes. These are the arrow exception to section 3.7 (arrow on the outer side).</li>
 <li>Icon-only buttons: Backpack allows them, but the kit's rule in section 3.7 stands. An icon-only button is never allowed.</li>
 <li>Button styles adopted from Backpack (B3x, 10 Dec 2026): primary, secondary, link and destructive styles; default and large sizes; 8px radius on every size and style. The 8px radius replaces the pill shape in section 2.</li>
+<li>Pill exception (B3x, 15 Dec 2026, confirmed 30 Dec): the white Menu button in the header, its inline tab links and the tea pill keep their round pill shape (<code>border-radius: 999px</code>). Every other button is 8px.</li>
 <li>Button states: hover and loading come from Backpack. Disabled does not. The kit keeps "no greyed-out buttons" (decision 16): hide the button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress (section 5.6).</li>
 <li>Destructive buttons: Backpack needs a checkbox or a confirmation modal. The kit's typed "delete" confirmation (section 6.3) meets that rule.</li>
 </ul>

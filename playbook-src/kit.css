@@ -129,7 +129,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-footer-wave { position:absolute; left:0; width:100%; height:14px; fill:#E6549D; pointer-events:none; }
 .kit-footer-wave.top { top:0; }
 .kit-footer-wave.bottom { bottom:0; transform:scaleY(-1); }
-.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; }
+.kit-footer-hearts { margin:0; color:#E6549D; letter-spacing:.35em; font-size:.875rem; white-space:nowrap; text-align:center; width:100%; padding-left:.35em; }
 .kit-footer-tip-body { display:flex; align-items:center; gap:16px; width:100%; }
 .kit-footer-tip-body > div { display:flex; flex-direction:column; gap:6px; }
 .kit-footer-avatar { width:64px; height:64px; flex:0 0 64px; border-radius:9999px; object-fit:cover; border:2px solid #E6549D; }
@@ -253,3 +253,8 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 /* Footer (suggestion, 30 Dec): a heading on the faded section, and the fade matches the footer background. */
 .kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
 .kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
+
+/* Ko-fi box sits ABOVE the footer card, never inside it (PLAYBOOK 5.10, 30 Dec 2026) */
+.kit-footer-kofi { max-width: var(--kit-page-max); margin: 24px auto 0; }
+.kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid #3FB3C9; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
+.kit-footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }
