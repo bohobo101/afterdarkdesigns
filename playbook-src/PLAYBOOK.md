@@ -525,7 +525,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Suggested wording from Mauritian Creole: "Progress is saved on this device only. Sign in to keep a copy online." and "Synced. Your progress is also saved online."
 
 ### 5.22 Install and offline panel; update banner
-- Update banner (`UpdateBanner`): `role="status"`, "A new version of <App> is ready" and an "Update now" button. It never reloads by itself (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.
+- Update banner (`UpdateBanner`): `role="status"`, "A new version of <App> is ready" and an "Update now" button. It only appears while the app is open; a version that arrives at the start of a visit is applied without it (section 7.4). It sits at the top of the content under the header, one at a time, with no timer.
 - Install button (`InstallButton`): a normal button, "Install app", shown only when the browser can install the app. It lives in the Menu (section 5.13) and on the Account page panel. A second tap must not throw an error.
 - iOS: no install button exists, so the footer hint stands (section 5.15).
 - Install panel (Mauritian `InstallPanel`): says whether the app is installed, whether lessons are saved for offline use, and whether the device is online now, each in a sentence.
@@ -718,7 +718,9 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - PWA wording: "A new version of <App> is ready. Update now"; "Install app" button; iOS add-to-home-screen hint.
 - Heavy work runs in a Web Worker so the page never freezes.
 - Permissions (microphone, files): when blocked, explain and offer a route to turn it on; notices never rely on colour.
-- Service worker never reloads by itself, checks for a new version when the app is reopened, and never caches Firebase's `/__/` auth pages (template updated).
+- Service worker: pages are fetched from the network first (no HTTP cache), so a new deploy shows at once; built assets are cache first; `/__/` auth pages are never cached (template updated).
+- Updates reach the person without a manual cache clear. A new version waits in the background. When the app starts, a waiting version is applied straight away and the page reloads once, because nothing is in progress at that point. When the app is already open and a version arrives, the 'Update now' banner shows, and the app never reloads under the person's hands. Each time the app comes back to the front, it checks for a new version.
+- Installed apps on Android: clearing the browser's cache does not clear an installed app's stored files. The one-off fix is to uninstall the app and install it again (or clear the site's storage in Chrome: Settings, Site settings, Storage, Clear data).
 - A second tap on Install must not throw an error.
 
 ### 7.5 Page basics
