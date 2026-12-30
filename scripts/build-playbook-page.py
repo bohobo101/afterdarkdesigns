@@ -125,10 +125,10 @@ rules = ('<nav class="block" aria-label="Rules chapters"><h2 id="rules-h">Full r
          '<ol>' + ''.join(toc) + '</ol></nav>\n' + '\n'.join(parts))
 
 # hand-made demos stay in the template; the generated rules go before the footer
-marker = '<footer class="page">'
+marker = '</main>'
 assert src.count(marker) == 1, 'footer marker missing'
 extra = '<style>.rules{padding:0 var(--kit-gutter,16px);margin:0 auto;max-width:var(--kit-page-max,1100px)} .rules li,.rules p,.rules td{overflow-wrap:anywhere} .demo,.tour,.tour-stage{max-width:100%;box-sizing:border-box} .demo img,.tour img{max-width:100%;height:auto} .rules .tablewrap{overflow-x:auto;display:block}</style>'
-page = src.replace('/*KITCSS*/', css).replace(marker, rules + '\n' + marker, 1).replace('</head>', extra + '</head>', 1)
+page = src.replace('/*KITCSS*/', css).replace(marker, '<div class="wrap">\n' + rules + '\n</div>\n' + marker, 1).replace('</head>', extra + '</head>', 1)
 # tidy: the old hand-typed "Generated from PLAYBOOK.md" note is replaced by the generated list
 page = page.replace('src="img/', 'src="/playbook/img/').replace("'img/", "'/playbook/img/").replace('url(fonts/', 'url(/playbook/fonts/')
 pathlib.Path(OUT).write_text(page, encoding='utf-8')
