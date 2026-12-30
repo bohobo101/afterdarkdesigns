@@ -616,6 +616,9 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - "Report this fact" on every content card, sent through the feedback form (mauritian "Report this word"). Essential for anatomy.
 - Prompt guests to create an account to keep their progress, once and gently. Show cloud sync status in settings.
 - Locked or later items show a dimmed preview, never a blank.
+- Module heading [KIT, suggestion from Mauritian Creole PRs 157 and 158, 30 Dec 2026, for B3x to approve]: a module heading is a solid band in the module's colour, with the name at 1.5rem. It sticks under the header while its levels scroll, so the learner always knows where they are (section 9, "Where the user is").
+- Level card [KIT, same source]: one card per level, showing the level number, name, summary and status. Do not repeat the same words in a second card. Give each level space so it stands apart.
+- Level tags are outlined in the module colour, with the level name beside them. Never reuse the module's solid black box for a level, so module and level never look the same (section 9, "Look-alike").
 - Lists grouped by stage put ready items first in each group. A group with a ready item starts open, so the next step is never hidden (Cello, 15 Dec 2026).
 - Show attempts or the count above the action button, in the same layout on every device (Cello, 15 Dec 2026).
 - Review scheduling: FSRS, as set out in section 6.7. Older Leitner progress is converted on first read (sports massage PR 28).
@@ -730,6 +733,14 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 ### 7.6 Testing and quality
 - CI gate: typecheck, tests, build on every PR. Never force-push.
 - axe-core with wcag2a/aa/aaa, wcag21a/aa, wcag22aa and best-practice tags, at 390px and a wide screen, including modal, fold and signed-in states. Test at 320px (the same as 400% zoom), 412px and 1280px. Manual: keyboard-only run, focus never hidden under a bar, 200% and 400% zoom without sideways scroll, reduced motion, forced colours, screen-reader names for icon-only controls, AAA focus appearance.
+
+- Full audit every 50 merged changes [KIT, suggested wording, for B3x to rewrite or approve]. Once every 50 merged changes in an app, run one full audit covering the checklist below, and log the results in that app's `docs/HANDOVER.md`.
+- Audit, Clean UI: one primary button per screen, 8px radius on buttons, no centred text, no greyed-out buttons, no clipped headers, and the same spacing and page width as the rest of the app.
+- Audit, Best practice: axe-core run at AAA with the tags in this section; no console errors; the service worker and update banner behave as in section 7.4.
+- Audit, All links and functionality: every link in the header, menu, footer and content opens the right place; every button does what its label says; sign-in, sign-out and feedback work.
+- Audit, User test: one person who has not seen the latest changes completes the main task with no help, and says what confused them.
+- Audit, UAT (user acceptance test): B3x walks through the changes since the last audit on phone and desktop, and says "merge" or lists what to fix.
+- Audit, Verification and validation: verification asks "did we build it right?" (tests, axe, link check). Validation asks "did we build the right thing?" (the user test and UAT). Both must pass before the next 50 changes start.
 
 ### 7.7 Android and stores
 - Capacitor wrapper is optional per app. Google Play needs public `/privacy/` and `/delete-account/` pages and a closed test (12 to 20 testers for 14 days).
