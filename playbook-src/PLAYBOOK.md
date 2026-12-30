@@ -865,4 +865,27 @@ Screenshots of each element applied correctly, taken from a live app. Phone and 
 
 - **Messages, switch, sync status, save prompt, empty state and 404, striped rows, update banner (sections 5.4, 5.12, 5.15, 5.16, 5.17, 5.21, 5.22).** Built from the kit's own CSS on one page, phone and desktop. These are kit renderings, not a live app, so they are marked as examples until an app B3x has approved shows each one. Files: `assets/examples/kit-components-phone.png`, `assets/examples/kit-components-desktop.png`, source `assets/examples/kit-components.html`.
 
-Not yet shown here, because no approved example exists: progress (section 5.6), sign-in form (5.19), account page (5.20), install panel (5.22), report a fact (5.24), quiz screens (5.27). Add them once an app has one B3x has approved.
+- **Example for every component (30 Dec 2026).** Each file is `assets/examples/components/<name>-phone.png` (390px) and `<name>-desktop.png` (1280px). Components in the kit (progress, messages, Done, header and menu, footer, feedback, delete account, password field, expandable, Show more, favourite, support section, save prompt, empty states, 404, offline) are the real kit components rendered in Chromium. Pieces that exist only in an app (switch, sign-in form, account page, install panel, update banner, report a fact, permission notice, teacher note, quiz screens, striped rows) are built from the kit's CSS with the apps' wording, so they show the layout rather than a live app. Replace each with a live-app screen once B3x approves one. Source and build script: `assets/examples/src/`.
+
+| Component | Section | File names |
+|---|---|---|
+| Progress, amount known or unknown, and Done | 5.6 | progress-known, progress-unknown, done |
+| Failure and success messages | 5.4 | messages |
+| On/off switch | 5.17 | switch |
+| Sign-in form | 5.19 | sign-in |
+| Account page | 5.20 | account |
+| Install panel and Update banner | 5.22 | install-panel, update-banner |
+| Report a fact | 5.24 | report-fact |
+| Permission notice | 5.25 | permission-notice |
+| Teacher note | 5.26 | teacher-note |
+| Quiz question, answered question, self-marked item | 5.27 | quiz-question, quiz-answered, self-mark |
+| Striped rows | 5.16 | striped-rows |
+| Save prompt, empty state, 404, offline | 5.12, 5.15 | save-prompt, empty-state, empty-404, offline |
+| Feedback form, guest and signed in | 6.4 | feedback-form, feedback-guest |
+| Delete account | 5.15 | delete-account |
+| Password field | 5.3 | password-field |
+| Expandable and Show more | 5.7, 5.8 | expandable, read-more |
+| Favourite heart | 5.14 | favourite |
+| Support section | 5.10 | support-section |
+| Header, menu open | 5.13 | header, header-menu-open |
+| Footer | 5.2, 5.10 | footer |

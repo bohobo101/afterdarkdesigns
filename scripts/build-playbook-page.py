@@ -66,7 +66,9 @@ def render(lines):
         if l.startswith('- '):
             flush_para()
             if not ul: out.append('<ul>'); ul = True
-            out.append('<li>%s</li>' % inline(l[2:]))
+            imgs = re.findall(r'assets/examples/([\w.-]+\.png)', l)
+            pics = ''.join('<img src="/playbook/examples/%s" alt="Example screenshot: %s" style="max-width:100%%;height:auto;border:1px solid var(--kit-line);margin:8px 0">' % (f, f.replace('-', ' ').replace('.png', '')) for f in imgs)
+            out.append('<li>%s%s</li>' % (inline(l[2:]), pics))
         elif l.startswith('|') and i + 1 < len(lines) and re.match(r'^\|[\s\-:|]+\|$', lines[i+1]):
             flush_para(); close_ul()
             head = [c.strip() for c in l.strip('|').split('|')]
@@ -125,9 +127,9 @@ rules = ('<nav class="block" aria-label="Rules chapters"><h2 id="rules-h">Full r
 # hand-made demos stay in the template; the generated rules go before the footer
 marker = '<footer class="page">'
 assert src.count(marker) == 1, 'footer marker missing'
-extra = '<style>.rules{padding:0 var(--kit-gutter,16px);margin:0 auto;max-width:var(--kit-page-max,1100px)} .rules li,.rules p,.rules td{overflow-wrap:anywhere} .rules .tablewrap{overflow-x:auto;display:block}</style>'
+extra = '<style>.rules{padding:0 var(--kit-gutter,16px);margin:0 auto;max-width:var(--kit-page-max,1100px)} .rules li,.rules p,.rules td{overflow-wrap:anywhere} .demo,.tour,.tour-stage{max-width:100%;box-sizing:border-box} .demo img,.tour img{max-width:100%;height:auto} .rules .tablewrap{overflow-x:auto;display:block}</style>'
 page = src.replace('/*KITCSS*/', css).replace(marker, rules + '\n' + marker, 1).replace('</head>', extra + '</head>', 1)
 # tidy: the old hand-typed "Generated from PLAYBOOK.md" note is replaced by the generated list
-page = page.replace('src="img/', 'src="/playbook/img/').replace('url(fonts/', 'url(/playbook/fonts/')
+page = page.replace('src="img/', 'src="/playbook/img/').replace("'img/", "'/playbook/img/").replace('url(fonts/', 'url(/playbook/fonts/')
 pathlib.Path(OUT).write_text(page, encoding='utf-8')
 print('chapters', len(chapters), 'bytes', len(page))
