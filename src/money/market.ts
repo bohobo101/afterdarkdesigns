@@ -5,13 +5,14 @@
 export type Row = [string, number]; // [yyyy-mm-dd, adjusted close]
 export type News = { title: string; source: string; d: string; url: string };
 export type Instrument = { ticker: string; name: string; symbol: string; currency: string; monthly: Row[]; daily: Row[]; news: News[] };
-export type Market = { updated: string; items: Instrument[] };
+/** fx: US dollars per pound, for shares priced in dollars. Missing on older files. */
+export type Market = { updated: string; items: Instrument[]; fx?: Row[] };
 export type Bar = { label: string; r: number }; // r: return as a fraction, 0.05 is 5%
 export type Grain = 'week' | 'month' | 'year';
 
 export function isMarket(x: unknown): x is Market {
   const m = x as Market;
-  return !!m && typeof m.updated === 'string' && Array.isArray(m.items) && m.items.every((i) =>
+  return !!m && typeof m.updated === 'string' && Array.isArray(m.items) && (m.fx === undefined || Array.isArray(m.fx)) && m.items.every((i) =>
     typeof i.ticker === 'string' && Array.isArray(i.monthly) && Array.isArray(i.daily) && Array.isArray(i.news));
 }
 

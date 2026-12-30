@@ -38,6 +38,8 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 .kofi-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 40rem; margin: 0 auto; padding: 28px 16px; box-sizing: border-box; text-align: left; align-items: flex-start; }
 .kofi-box .kofi-hearts { align-self: stretch; text-align: center; }
 .kofi-box a.kofi-link { align-self: flex-end; }
+/* Phones: the button sits centred under the text, so the box reads as one balanced block. Desktop keeps it on the right (PLAYBOOK 5.10). */
+@media (max-width: 599px) { .kofi-box a.kofi-link { align-self: center; } }
 .kofi-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--kofi-decor); pointer-events: none; }
 .kofi-wave-top { top: 0; }
 .kofi-wave-bottom { bottom: 0; transform: scaleY(-1); }

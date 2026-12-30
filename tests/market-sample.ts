@@ -34,5 +34,5 @@ export function sampleMarket(end = '2026-12-11'): Market {
       ],
     };
   });
-  return { updated: `${end}T05:30:00Z`, items };
+  return { updated: `${end}T05:30:00Z`, items, fx: walk(104729, 1.3, 0, 0.07, 3650, end).slice(-500) };
 }
