@@ -237,9 +237,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
   --kofi-line: #970c64;         /* outline of the footer button */
   --kofi-surface: #ffffff;      /* fill of the footer button */
   --kofi-surface-hover: #e9eef8;
-  --kofi-pill-ink: #17407f;
-  --kofi-pill-line: #006179;
-  --kofi-fill: #17407f;         /* filled button on the card and the Support section */
+  --kofi-fill: #17407f;         /* filled pill, and filled button on the card and the Support section */
   --kofi-fill-hover: #0a1f44;
   --kofi-fill-ink: #ffffff;
   --kofi-focus: #ffdd00;
@@ -257,10 +255,9 @@ a.kofi-link:hover .kofi-label { text-decoration: underline; text-decoration-thic
 a.kofi-link.kofi-outline:is(:link, :visited, :hover, :active) { border-color: var(--kofi-line); background-color: var(--kofi-surface); color: var(--kofi-ink); }
 a.kofi-link.kofi-outline:hover { background-color: var(--kofi-surface-hover); }
 a.kofi-link.kofi-pill { padding: 4px 12px; border-radius: 999px; }
-a.kofi-link.kofi-pill:is(:link, :visited, :hover, :active) { border-color: var(--kofi-pill-line); background-color: transparent; color: var(--kofi-pill-ink); }
 a.kofi-link.kofi-filled { min-height: 48px; padding: 8px 16px; font-weight: 600; }
-a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
-a.kofi-link.kofi-filled:hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
+a.kofi-link:is(.kofi-filled, .kofi-pill):is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
+a.kofi-link:is(.kofi-filled, .kofi-pill):hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
 .kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
 .kofi-text-btn .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
 .kofi-text-btn:hover .kofi-label { text-decoration-thickness: 3px; }
@@ -1584,7 +1581,7 @@ footer.page{padding:32px 0 96px}
 <p>1. The Ko-fi tip box, as its own block ABOVE the footer card, not inside it. Heading, line and button (below). 2. The footer card: a soft grey card (section 5.2) holding everything below. 3. Feedback, when the app has it, on its own line at the top of the card. 4. A "Footer" heading, then the credits (photos, bundled tools) in a faded section with "Show more" and a down chevron that flips when open, using <code>ReadMore</code> (kit) or <code>FooterFold</code> (Cello). The fade matches the card's grey. 5. Privacy, Rules of use (Shrunken only) and contact. 6. The iOS hint. 7. The licence and source lines at the very bottom of the card. Never put credits outside the card, never bury Feedback in the middle, and never put the Ko-fi box inside the card. Text is left-aligned; the button sits centred in its own box. The "Footer" heading is a suggestion; B3x approves the wording.</p>
 <ul>
 <li>Every Ko-fi link points at the app's own <code>/tip/&lt;spot&gt;</code> page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=&lt;spot&gt; in a new tab.</li>
-<li>Tip pill (B3x, 30 Dec): under the first intro text, never in the header. <code>components/TipPill.tsx</code>: outlined, in the app's accent colour, 1rem text, with ↗. <code>HeaderTip.tsx</code> is gone.</li>
+<li>Tip pill (B3x, 30 Dec): under the first intro text, never in the header. <code>components/TipPill.tsx</code>: filled with the app's button colour (<code>--kofi-fill</code>, the same as the tip card's button), 1rem text, with the new-tab icon. <code>HeaderTip.tsx</code> is gone.</li>
 <li>Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.</li>
 <li>Live wording. This table is made from <code>lib/kofi.ts</code> by <code>npm run playbook:wording</code>, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).</li>
 </ul>
@@ -1612,7 +1609,7 @@ footer.page{padding:32px 0 96px}
 <p>Conversion update (15 Dec 2026, from the Opus research thread; evidence is medium unless stated, the ☕ on the button is a guess):</p>
 <ul>
 <li>Click counting: every Ko-fi link points at a tiny page in the app, <code>/tip/card</code>, <code>/tip/footer</code>, <code>/tip/pill</code> or <code>/tip/support</code> (<code>lib/kofi.ts</code>: <code>tipPath</code>, <code>tipSpotFromPath</code>; page: <code>components/TipRedirect.tsx</code>). The page waits 600 ms, then forwards to <code>ko-fi.com/afterdarkdesigns?ref=&lt;spot&gt;</code>. Cloudflare Web Analytics counts each path as a page view, so each spot's clicks show per path, with no cookies and no custom events. Compare with tips in Ko-fi each month. Ko-fi is web only: no <code>/tip</code> pages in an Android build.</li>
-<li>Card button is filled, never outline: ghost buttons draw less attention (NN/g). The quieter outline style (each app's accent) is for the footer button and the intro pill only.</li>
+<li>Card button is filled, never outline: ghost buttons draw less attention (NN/g). The pill under the intro is filled too (B3x, 30 Dec). The quieter outline style is for the footer button only.</li>
 <li>Smaller card on phones: 48px photo, tight heading and body, buttons in a wrapping row. 64px photo from 600px.</li>
 <li>Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as B3x decided on 10 Dec. On desktop it sits in the main column, never a sidebar.</li>
 <li>Footer box is slimmer: no ☕ icon, tighter padding. The footer, the pill and the Support section stay, but no new always-on spots.</li>

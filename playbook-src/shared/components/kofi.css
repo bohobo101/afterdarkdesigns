@@ -8,9 +8,7 @@
   --kofi-line: #970c64;         /* outline of the footer button */
   --kofi-surface: #ffffff;      /* fill of the footer button */
   --kofi-surface-hover: #e9eef8;
-  --kofi-pill-ink: #17407f;
-  --kofi-pill-line: #006179;
-  --kofi-fill: #17407f;         /* filled button on the card and the Support section */
+  --kofi-fill: #17407f;         /* filled pill, and filled button on the card and the Support section */
   --kofi-fill-hover: #0a1f44;
   --kofi-fill-ink: #ffffff;
   --kofi-focus: #ffdd00;
@@ -28,10 +26,9 @@ a.kofi-link:hover .kofi-label { text-decoration: underline; text-decoration-thic
 a.kofi-link.kofi-outline:is(:link, :visited, :hover, :active) { border-color: var(--kofi-line); background-color: var(--kofi-surface); color: var(--kofi-ink); }
 a.kofi-link.kofi-outline:hover { background-color: var(--kofi-surface-hover); }
 a.kofi-link.kofi-pill { padding: 4px 12px; border-radius: 999px; }
-a.kofi-link.kofi-pill:is(:link, :visited, :hover, :active) { border-color: var(--kofi-pill-line); background-color: transparent; color: var(--kofi-pill-ink); }
 a.kofi-link.kofi-filled { min-height: 48px; padding: 8px 16px; font-weight: 600; }
-a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
-a.kofi-link.kofi-filled:hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
+a.kofi-link:is(.kofi-filled, .kofi-pill):is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
+a.kofi-link:is(.kofi-filled, .kofi-pill):hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
 .kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
 .kofi-text-btn .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
 .kofi-text-btn:hover .kofi-label { text-decoration-thickness: 3px; }
