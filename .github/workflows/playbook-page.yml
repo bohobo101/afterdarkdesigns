@@ -1,0 +1,26 @@
+name: Playbook page is up to date
+on:
+  pull_request:
+    paths:
+      - 'playbook-src/**'
+      - 'scripts/build-playbook-page.py'
+      - 'public/playbook/**'
+  push:
+    branches: [main]
+    paths:
+      - 'playbook-src/**'
+      - 'scripts/build-playbook-page.py'
+      - 'public/playbook/**'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the public playbook page from playbook-src
+        run: python3 scripts/build-playbook-page.py
+      - name: Fail if the committed page differs from the build
+        run: |
+          if ! git diff --exit-code -- public/playbook/index.html; then
+            echo "public/playbook/index.html is out of date. Run: python3 scripts/build-playbook-page.py and commit the result."
+            exit 1
+          fi
