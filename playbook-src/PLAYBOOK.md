@@ -244,6 +244,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 | Feedback form | `FeedbackForm.tsx` | 6.4 |
 | Report a fact or word | no kit component yet | 5.24 |
 | Permission notice, teacher note | app-only | 5.25, 5.26 |
+| Superusers page | app-only (sports massage, mauritian) | 5.28 |
 | Quiz screens | app-only | 5.27, 10 |
 | Cookie bar | removed 9 Dec, history only | 6.6, 6.10 |
 | Privacy, contact, terms, data stored, analytics | `templates/docs/PRIVACY-TEMPLATE.md`, `firestore.rules` | 6.6, 6.8, 6.9, 6.10 |
@@ -437,7 +438,7 @@ Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over t
 - Wording is a suggestion until B3x approves it: Menu, Close, Install app, Feedback, Privacy.
 - Sticky bar: a sticky bar needs a matching top offset on anything pinned below it (the Cello player bar).
 - Checked with axe-core (WCAG 2.2 AAA) at 320, 412 and 1280px.
-- Never in the bar: streaks, counters, timers, reminders, badges, promotional banners or guilt wording (section 6.2). Login and sync status is shown in words, in the account page.
+- Never in the bar: streaks, counters, timers, reminders, badges, promotional banners or guilt wording (section 6.3). Login and sync status is shown in words, in the account page.
 
 ### 5.14 Favourites (approved by B3x 15 Dec 2026, from sports massage PR 86)
 - When to use: a learning or reference app where people want to keep lessons, sections or items to come back to. Not for settings, and not for anything with a streak or a reminder (section 15).
@@ -531,13 +532,20 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Never relies on colour. Never asks again on a timer.
 
 ### 5.26 Teacher note [APP: sports massage]
-- A button on every page for the teacher role only. It opens a short form that records the page, the lesson and the text (up to 2,000 characters) and sends it to the teacher check. Uses the kit's success and failure messages (section 5.4). Not visible to learners.
+- A button on every page for superusers only (section 6.3). It opens a short form that records the page, the lesson and the text (up to 2,000 characters) and sends it to the teacher check. Uses the kit's success and failure messages (section 5.4). Not visible to learners.
 
 ### 5.27 Quiz and drill screens (rules are in section 10)
 - Multiple choice: large buttons, one per option, 64px tall, in a `role="group"` with the label "Choose your answer". After a pick, every option keeps its words and gains a tick or cross with words ("Right" or "Not quite"), the right answer is marked, and the reason is one line. Use `aria-disabled` after answering (not `disabled`), so keyboard focus is not lost.
 - Progress line above the question: "Question 3 of 8" in an `aria-live` region.
 - Self-marked items (say it aloud, then reveal the model, then "I got it" or "Not yet", as Mauritian `SelfMark`): the answer is revealed by a button, never automatically. These are never counted as a test score unless B3x says so.
 - Score bar fixed to the bottom, with the pass mark and a link on (section 6.5). End of round: the pattern of mistakes, then choices (revise, test again, back to lessons).
+
+### 5.28 Superusers page [APP: sports massage, mauritian]
+- Kit `Superusers` (`components/Superusers.tsx`), page `/superusers`, title "Superusers: App name". Only for apps that have superusers (section 6.3); cello and shrunken don't.
+- Owner only. The owner is one superuser whose `superusers/{uid}` document has `owner = true`, set by B3x by hand in the console, once. The app can never set it. Anyone else who opens the page sees "This page is for the app's owner only". Link "Manage superusers" appears on the Account page for the owner only.
+- Lists everyone who has signed in (email and name, from `profiles/{uid}`, which each person writes for themselves on sign-in). One card per person with a button: "Make NAME a superuser" (primary) or "Remove NAME as a superuser". The button names the person, never greyed out, status line (`role="status"`) says what happened. Uses the kit's failure wording (section 5.4).
+- Rules (`templates/firestore.rules`): only an owner can create, update or delete another person's superuser document, never their own, and only with the keys `role`, `addedBy`, `createdAt`. Role checks in the app only hide things; the rules enforce them.
+- The privacy page says the app keeps each signed-in person's email and name for this list, and delete account removes it.
 
 ## 6. Patterns
 
@@ -559,7 +567,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Guest first: progress saved in the browser, merged into the account on sign-in. Sync with Firestore.
 - Account page: who you are signed in as, sign out, delete account [KIT, all apps with sign-in]. Delete flow: clear warning, type "delete" to confirm, fresh identity check (GDPR right to erasure). Kit `DeleteAccount` (section 5.15); page layout in section 5.20.
 - Settings are global, kept per device, with sensible defaults in one place.
-- Admin identified by Google email only inside `firestore.rules`; never commit the real address. [APP: mauritian only]
+- One shared role, **superuser**, replaces admin and teacher. Only apps that need one have it (today: sports massage and mauritian; cello and shrunken have none). It is a document `superusers/{uid}` that B3x adds by hand in the Firebase console (Firestore, Start collection or Add document, Document ID = the person's user ID from Authentication). Rules deny all writes to it from the app, so nobody can promote themselves. Rules use `isSuperuser()` (`templates/firestore.rules`); no email address appears in the repo. Unlocks: feedback inbox and replies, teacher notes, report-a-fact review, user list and suspend, recording approvals. Contributor (mauritian recording) stays a separate, lower role. Turn on 2-step verification for the superuser's Google account.
 
 ### 6.4 Feedback form
 - Two kinds: "Something to fix" and "Something nice". Optional screenshots in every app (decided 10 Dec): up to three, shrunk to JPEG by `lib/feedbackImages.ts` and stored on the message; `firestore.rules` allows at most three. Message limit 2,000 characters.
@@ -606,7 +614,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Replaced 9 Dec by Cloudflare Web Analytics (afterd PRs 55 and 57); kept for history: one shared `analytics.js` (consent bar, GA4 only after Accept, choice saved in `localStorage` key `analytics-choice`); each page loads it with `data-id`.
 - Privacy page structure: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with ICO link), changes, "Last updated" date. Use as the template for every app's `/privacy`.
 - Firestore rules: deny by default, owner-only `users/{uid}`, shape and size checks, feedback is create-only with a whitelist of keys.
-- Admin identified only in `firestore.rules` with a placeholder; never commit the real email. After any rules change, B3x copies the file, swaps the placeholder and publishes it in the console (give beginner steps).
+- Superuser identified only by a `superusers/{uid}` document added in the console (section 6.3); no email in the repo. After any rules change, B3x copies the file and publishes it in the console (give beginner steps).
 - Privacy-first: process on the device where possible (shrunken never uploads files).
 - Role checks in the app only hide links; `firestore.rules` is what enforces them. Best-effort writes (profiles, analytics) never block the learner.
 
@@ -643,7 +651,7 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 
 ### 6.9 What is stored, and where
 - On the device (local storage): progress and settings for guests, favourites, hidden notices, Ko-fi timing counters, and the saved password-manager entry if the person allows it. Nothing sent anywhere. Cleared when the person clears browser data.
-- In Firebase (europe-west2, signed-in people only): `users/{uid}/**` holds progress, favourites and settings, readable and writable only by that person. `feedback` is create-only for signed-in people, readable by the sender and the admin (up to three screenshots and 2,000 characters). Deny everything else by default (`templates/firestore.rules`). Guest progress merges into the account on sign-in (section 6.3).
+- In Firebase (europe-west2, signed-in people only): `users/{uid}/**` holds progress, favourites and settings, readable and writable only by that person. `feedback` is create-only for signed-in people, readable by the sender and superusers (up to three screenshots and 2,000 characters). Deny everything else by default (`templates/firestore.rules`). Guest progress merges into the account on sign-in (section 6.3).
 - Not stored: passwords (Firebase Authentication handles them), payment details (Ko-fi handles tips), audio from the tuner, files in Shrunken (processed on the device).
 - Retention: account and progress data until the person deletes their account; feedback as long as needed to deal with it; page-view counts under Cloudflare's own retention.
 - Delete account removes the `users/{uid}` data and the sign-in (section 5.15). Feedback already sent is kept unless the person asks by email.
