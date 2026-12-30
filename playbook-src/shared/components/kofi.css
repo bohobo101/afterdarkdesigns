@@ -3,9 +3,9 @@
    Text pairs must reach 7:1 (WCAG AAA); lines, waves and rings must reach 3:1 unless they are decoration. */
 :root {
   --kofi-ink: #0a1f44;          /* words */
-  --kofi-heading: #8E0868;      /* tip box heading */
-  --kofi-decor: #E6549D;        /* waves, hearts and photo ring: decoration only */
-  --kofi-fill: #17407f;         /* every tip button */
+  --kofi-heading: #8E0868;      /* tip box heading, and its button on hover */
+  --kofi-decor: #A30876;        /* tip box waves, hearts, photo ring and button: white text on it needs 7:1 */
+  --kofi-fill: #17407f;         /* tip buttons outside the tip box */
   --kofi-fill-hover: #0a1f44;
   --kofi-fill-ink: #ffffff;
   --kofi-focus: #ffdd00;
@@ -43,6 +43,9 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 .kofi-box-photo { flex: none; width: 64px; height: 64px; box-sizing: border-box; border: 2px solid var(--kofi-decor); border-radius: 50%; object-fit: cover; }
 .kofi-box .kofi-box-heading { margin: 0 0 6px; color: var(--kofi-heading); font-size: 1.0625rem; font-weight: 400; line-height: 1.4; }
 .kofi-box p { max-width: none; margin: 0; color: var(--kofi-ink); font-size: 1rem; line-height: 1.5; }
+/* The box's button is the same colour as its waves (B3x, 30 Dec) */
+.kofi-box a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-decor); background-color: var(--kofi-decor); }
+.kofi-box a.kofi-link.kofi-filled:hover { border-color: var(--kofi-heading); background-color: var(--kofi-heading); }
 @media (max-width: 480px) { .kofi-box a.kofi-link { width: 100%; } }
 
 /* Timed card and Support section. The app's own card class gives the surface. */

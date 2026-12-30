@@ -232,9 +232,9 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
    Text pairs must reach 7:1 (WCAG AAA); lines, waves and rings must reach 3:1 unless they are decoration. */
 :root {
   --kofi-ink: #0a1f44;          /* words */
-  --kofi-heading: #8E0868;      /* tip box heading */
-  --kofi-decor: #E6549D;        /* waves, hearts and photo ring: decoration only */
-  --kofi-fill: #17407f;         /* every tip button */
+  --kofi-heading: #8E0868;      /* tip box heading, and its button on hover */
+  --kofi-decor: #A30876;        /* tip box waves, hearts, photo ring and button: white text on it needs 7:1 */
+  --kofi-fill: #17407f;         /* tip buttons outside the tip box */
   --kofi-fill-hover: #0a1f44;
   --kofi-fill-ink: #ffffff;
   --kofi-focus: #ffdd00;
@@ -272,6 +272,9 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 .kofi-box-photo { flex: none; width: 64px; height: 64px; box-sizing: border-box; border: 2px solid var(--kofi-decor); border-radius: 50%; object-fit: cover; }
 .kofi-box .kofi-box-heading { margin: 0 0 6px; color: var(--kofi-heading); font-size: 1.0625rem; font-weight: 400; line-height: 1.4; }
 .kofi-box p { max-width: none; margin: 0; color: var(--kofi-ink); font-size: 1rem; line-height: 1.5; }
+/* The box's button is the same colour as its waves (B3x, 30 Dec) */
+.kofi-box a.kofi-link.kofi-filled:is(:link, :visited, :active) { border-color: var(--kofi-decor); background-color: var(--kofi-decor); }
+.kofi-box a.kofi-link.kofi-filled:hover { border-color: var(--kofi-heading); background-color: var(--kofi-heading); }
 @media (max-width: 480px) { .kofi-box a.kofi-link { width: 100%; } }
 
 /* Timed card and Support section. The app's own card class gives the surface. */
@@ -1570,7 +1573,7 @@ footer.page{padding:32px 0 96px}
 <li>Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using <code>components/SupportSection.tsx</code>. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.</li>
 <li>Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: <code>border: 0</code>; <code>border-radius: 12px</code>; top band <code>linear-gradient(90deg, #8E93EC, #3FB3C9)</code> at <code>top / 100% 8px no-repeat</code>; body <code>linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)</code> (pearl to lilac); <code>box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)</code>; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.</li>
 <li>Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): <code>background: #EFEFEF</code> with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.</li>
-<li>Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy pink edge top and bottom, no border or fill, a row of pink hearts, then the Becks photo (64px, round, pink ring) beside the heading, the line, and one filled button centred in the box. Text is left-aligned; on phones the button is full width. Component: <code>components/TipBox.tsx</code>, which sits above the footer card. The app passes the Becks photo (<code>assets/becks.jpg</code>) as <code>photoSrc</code>. Colours are each app's own, through the <code>--kofi-*</code> tokens.</li>
+<li>Footer box (B3x, 30 Dec, the Mauritian Creole box from PR 141, now the kit standard): a wavy edge top and bottom, no border or fill, a row of hearts, then the Becks photo (64px, round, with a ring) beside the heading, the line, and one filled button centred in the box. The button is always the same colour as the wavy lines (B3x, 30 Dec), so that colour (<code>--kofi-decor</code>) must give white text 7:1. The kit's fuchsia is #A30876 (7.4:1); the lighter #E6549D is only 3.4:1, so do not use it here. Text is left-aligned; on phones the button is full width. Component: <code>components/TipBox.tsx</code>, which sits above the footer card. The app passes the Becks photo (<code>assets/becks.jpg</code>) as <code>photoSrc</code>. Colours are each app's own, through the <code>--kofi-*</code> tokens.</li>
 <li>Footer order (B3x, 30 Dec 2026, corrected 30 Dec: the Ko-fi box is above the card, not inside it). Read top to bottom, the Ko-fi box first, then the footer card, with the useful things first and the legal lines last:</li>
 </ul>
 <p>1. The Ko-fi tip box, as its own block ABOVE the footer card, not inside it. Heading, line and button (below). 2. The footer card: a soft grey card (section 5.2) holding everything below. 3. Feedback, when the app has it, on its own line at the top of the card. 4. A "Footer" heading, then the credits (photos, bundled tools) in a faded section with "Show more" and a down chevron that flips when open, using <code>ReadMore</code> (kit) or <code>FooterFold</code> (Cello). The fade matches the card's grey. 5. Privacy, Rules of use (Shrunken only) and contact. 6. The iOS hint. 7. The licence and source lines at the very bottom of the card. Never put credits outside the card, never bury Feedback in the middle, and never put the Ko-fi box inside the card. Text is left-aligned; the button sits centred in its own box. The "Footer" heading is a suggestion; B3x approves the wording.</p>
@@ -1604,7 +1607,7 @@ footer.page{padding:32px 0 96px}
 <p>Conversion update (15 Dec 2026, from the Opus research thread; evidence is medium unless stated, the ☕ on the button is a guess):</p>
 <ul>
 <li>Click counting: every Ko-fi link points at a tiny page in the app, <code>/tip/card</code>, <code>/tip/footer</code>, <code>/tip/pill</code> or <code>/tip/support</code> (<code>lib/kofi.ts</code>: <code>tipPath</code>, <code>tipSpotFromPath</code>; page: <code>components/TipRedirect.tsx</code>). The page waits 600 ms, then forwards to <code>ko-fi.com/afterdarkdesigns?ref=&lt;spot&gt;</code>. Cloudflare Web Analytics counts each path as a page view, so each spot's clicks show per path, with no cookies and no custom events. Compare with tips in Ko-fi each month. Ko-fi is web only: no <code>/tip</code> pages in an Android build.</li>
-<li>Every tip button is a primary action, so every one is filled (<code>--kofi-fill</code>), never outlined: the footer button, the pill under the intro, the card and the Support section (B3x, 30 Dec). Ghost buttons draw less attention (NN/g).</li>
+<li>Every tip button is a primary action, so every one is filled, never outlined (B3x, 30 Dec). The footer button takes the colour of its wavy lines; the pill under the intro, the card and the Support section take the app's button colour (<code>--kofi-fill</code>). Ghost buttons draw less attention (NN/g).</li>
 <li>Smaller card on phones: 48px photo, tight heading and body, buttons in a wrapping row. 64px photo from 600px.</li>
 <li>Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as B3x decided on 10 Dec. On desktop it sits in the main column, never a sidebar.</li>
 <li>Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (B3x, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.</li>
