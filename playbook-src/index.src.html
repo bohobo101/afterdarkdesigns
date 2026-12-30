@@ -424,21 +424,27 @@ footer.page{padding:32px 0 96px}
       <li>Plain text links show those words. Button-style and icon-style links keep them for screen readers only.</li>
       <li>Subtle-border cards (playbook 5.10): no hard border. A soft shadow (0 2px 8px rgba(74, 40, 120, 0.12)), an 8px colour band on top (#8E93EC to #3FB3C9), 12px corners, and a light body. Text is ink #0E2A33: 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6. Links #004E60 are 8.5:1 and 7.8:1. All AAA.</li>
       <li>Feedback (playbook 6.4 and 5.13): its own page, /feedback/, linked from the Menu card and from the footer on its own line. Never a header item.</li>
-      <li>Footer (30 Dec): the whole footer sits in one soft grey card. Order: the Ko-fi tip box with a "Boost your good karma by leaving a tip" heading and a "Leave a tip" button, then Feedback, the credits behind Show more, Privacy and contact, the iOS hint, and the licence and source lines last. Text is left-aligned, the button is centred in the box. Playbook 5.2, 5.10 and Appendix E.</li>
+      <li>Footer (30 Dec, corrected): the Ko-fi box sits above the grey footer card, not inside it. Inside the card: Feedback, the faded credits behind Show more, Privacy and contact, the iOS hint, then the licence and source last. The example footer is below. Playbook 5.2 and 5.10.</li>
     </ul>
   </div>
   <div class="demo">
     <p class="demo-label">Live demo</p>
     <p><a href="https://ko-fi.com/afterdarkdesigns?ref=playbook" target="_blank" rel="noopener">A plain external link (opens in a new tab)<i data-ico="ext"></i></a></p>
     <p><a href="#links">An internal link, no icon</a></p>
-    <footer class="kit-footer kit-footer-card" style="margin-top:16px;background:#EFEFEF;border-radius:12px;border-top:8px solid #3FB3C9;box-shadow:0 2px 8px rgba(74,40,120,.12);padding:24px 16px 16px;color:#0E2A33">
+    <div class="kofi-box" style="margin-top:16px;border-radius:12px;background:#fff;padding:24px 16px 16px;border-top:8px solid #E6549D;text-align:left">
       <div class="kit-footer-tip">
         <p><strong>Boost your good karma by leaving a tip</strong></p>
         <p>Please help Becks keep this app free for everyone by leaving a tip.</p>
-        <a class="kit-kofi" href="https://ko-fi.com/afterdarkdesigns?ref=footer" target="_blank" rel="noopener">Leave a tip<i data-ico="ext"></i><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
+        <a class="kit-kofi" href="/tip/footer" target="_blank" rel="noopener">Leave a tip<i data-ico="ext"></i><span class="kit-sr-only"> (opens Ko-fi in a new tab)</span></a>
       </div>
+    </div>
+    <footer class="kit-footer kit-footer-card" style="margin-top:16px;background:#EFEFEF;border-radius:12px;border-top:8px solid #3FB3C9;box-shadow:0 2px 8px rgba(74,40,120,.12);padding:24px 16px 16px;color:#0E2A33">
       <p><a href="#links">Feedback</a></p>
+      <p class="kit-footer-heading"><strong>Footer</strong></p>
+      <p>Credits for photos and bundled tools go here, faded with Show more.</p>
       <p><a href="#privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="#links">Contact</a></p>
+      <p>On iPhone, tap Share then Add to Home Screen to install.</p>
+      <p>Licence and source: the licence text and a link to the source code, last.</p>
     </footer>
   </div>
 </section>
