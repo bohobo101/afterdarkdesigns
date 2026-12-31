@@ -39,7 +39,7 @@ Rule: borrow proven patterns instead of inventing them, then apply the kit's own
 |---|---|---|
 | Spacing | Backpack, Airbnb | Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values |
 | Type scale | GDS | Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override |
-| Buttons | GDS | One primary button per screen; Cancel, Reset, Clear and Preview are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
+| Buttons | GDS | One primary button per screen; Cancel, Reset, Clear and Preview are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 48px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
 | Forms | GDS | Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label |
 | Error states | GDS, plus section 5.4 | Message beside the field and a summary at the top. Say what to do. Never colour alone |
 | Cards | Airbnb | Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action |
@@ -299,7 +299,7 @@ From Backpack (10 Dec 2026):
 Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its styles.
 - Visible label "Password" above the field, never placeholder-only.
 - Password managers: real `<form>`, a hidden read-only username field (`autocomplete="username"`), and `autocomplete="current-password"` on the password field (`new-password` when creating one). This lets the browser save and fill it.
-- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (decided by B3x, 30 Dec 2026). It is 44px high, has no border, and carries its state in aria-pressed (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). Its visible word is its accessible name, so do not make it icon-only.. The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
+- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (decided by B3x, 30 Dec 2026). It is 48px high, has no border, and carries its state in aria-pressed (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). Its visible word is its accessible name, so do not make it icon-only.. The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
 - Typing aids off: `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`. Trim spaces before checking.
 - Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.
 - While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (`aria-live`).
@@ -365,7 +365,7 @@ Rule: fold long lists and secondary text into a tap-to-open section, using the n
 Rule: for one long paragraph or block where the start is useful on its own, show the first few lines, fade them out at the bottom to show there is more, and add a "Show more" button that becomes "Show less". Use `Expandable` (section 5.7) instead when a whole section or list can be folded away behind a heading.
 - Component: `components/ReadMore.tsx` with `.kit-readmore` in `kit.css`. `lines` sets how many lines show while collapsed (default 4).
 - The fade is a hint only. The words "Show more" and "Show less" carry the meaning, so it is never colour alone.
-- Button: a real `<button>` with `aria-expanded` and `aria-controls`, the standard link-button style, 44px minimum height. It sits under the text, never over it.
+- Button: a real `<button>` with `aria-expanded` and `aria-controls`, the standard link-button style, 48px minimum height. It sits under the text, never over it.
 - All the text stays in the page, so screen readers read it all whatever the state. Short text gets no fade and no button.
 - Expanding never moves focus. Collapsing keeps focus on the button.
 - Reduced motion: no height animation. The kit's global rule turns transitions off.
@@ -433,7 +433,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 
 Rule (B3x, 9 Dec): the support box (Ko-fi card, `components/SupportCard.tsx`) stacks in one column on every screen size, phone and desktop. It never sits in side-by-side columns.
 - Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No inline thank-you or status message inside the card (decided 10 Dec); feedback has its own page.
-- The tea button and the two links sit in a row that wraps. Each keeps 44px minimum height and the link underline offset from section 5.2.
+- The tea button and the two links sit in a row that wraps. Each keeps 48px minimum height and the link underline offset from section 5.2.
 - The box re-flows at 320px wide and at 200% zoom without horizontal scrolling. Check both before merging.
 - Apps that have a side-by-side Ko-fi box must change to this layout (see the list in the PR that added this section).
 
