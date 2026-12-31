@@ -18,14 +18,14 @@
 .kofi-sr { position: absolute !important; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Links and buttons: 44px targets, label and icons centred (B3x, 30 Dec) */
-a.kofi-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px; margin: 0; padding: 4px 16px; box-sizing: border-box; border: 2px solid; border-radius: 8px; background-image: none; font-size: 1rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-align: center; text-decoration: none; }
+a.kofi-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 48px; margin: 0; padding: 4px 16px; box-sizing: border-box; border: 2px solid; border-radius: 8px; background-image: none; font-size: 1rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-align: center; text-decoration: none; }
 a.kofi-link:hover .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .kofi-ext { flex: none; }
 a.kofi-link.kofi-pill { padding: 4px 12px; border-radius: 999px; }
 a.kofi-link.kofi-filled { min-height: 48px; padding: 8px 16px; font-weight: var(--kofi-strong); }
 a.kofi-link:is(.kofi-filled, .kofi-pill):is(:link, :visited, :active) { border-color: var(--kofi-fill); background-color: var(--kofi-fill); color: var(--kofi-fill-ink); }
 a.kofi-link:is(.kofi-filled, .kofi-pill):hover { border-color: var(--kofi-fill-hover); background-color: var(--kofi-fill-hover); color: var(--kofi-fill-ink); }
-.kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.kofi-text-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
 .kofi-text-btn .kofi-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-skip-ink: auto; }
 .kofi-text-btn:hover .kofi-label { text-decoration-thickness: 3px; }
 a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var(--kofi-focus); outline-offset: 0; box-shadow: 0 0 0 6px var(--kofi-focus-ink); }

@@ -11,7 +11,7 @@
   --kit-display: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 .kit-sr-only { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.kit-btn { display:inline-flex; align-items:center; justify-content:flex-start; text-align:left; gap:8px; min-height:44px; padding:8px 16px; border:2px solid var(--kit-accent); border-radius:8px; background:var(--kit-bg); color:var(--kit-accent); font:inherit; font-size:var(--kit-fs-body); font-weight:var(--kit-fw-semibold); line-height:1.25; text-decoration:none; cursor:pointer; }
+.kit-btn { display:inline-flex; align-items:center; justify-content:flex-start; text-align:left; gap:8px; min-height:48px; padding:8px 16px; border:2px solid var(--kit-accent); border-radius:8px; background:var(--kit-bg); color:var(--kit-accent); font:inherit; font-size:var(--kit-fs-body); font-weight:var(--kit-fw-semibold); line-height:1.25; text-decoration:none; cursor:pointer; }
 .kit-btn.kit-primary { background:var(--kit-accent); color:#fff; }
 /* Icons on buttons sit on the left, at the button text size (PLAYBOOK 10c). */
 .kit-icon { width:1.25em; height:1.25em; flex:none; fill:currentColor; }
@@ -20,13 +20,13 @@
 .kit-btn.kit-grey { background:var(--kit-tint, #e6e6e6); border-color:var(--kit-tint, #e6e6e6); color:var(--kit-ink); text-decoration:none; }
 .kit-btn.kit-grey:hover { filter:brightness(.96); }
 .kit-btn.kit-danger { border-color:var(--kit-error); color:var(--kit-error); }
-.kit-link-btn { min-height:44px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
+.kit-link-btn { min-height:48px; padding:0; background:none; border:0; color:var(--kit-accent); font:inherit; text-decoration:underline; cursor:pointer; }
 :where(.kit-btn, .kit-link-btn, a, input, textarea):focus-visible { outline:3px solid var(--kit-focus); outline-offset:0; box-shadow:0 0 0 6px var(--kit-ink); }
 .kit-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 .kit-card { padding:24px; border:1px solid var(--kit-line); border-radius:var(--kit-radius); background:var(--kit-bg); }
 .kit-cookie { position:fixed; inset:auto 0 0 0; z-index:50; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; font-size:var(--kit-fs-small); }
 .kit-cookie p { margin:0; max-width:70ch; } .kit-cookie a { color:#fff; }
-.kit-cookie .kit-btn { min-height:44px; background:transparent; border-color:#fff; color:#fff; }
+.kit-cookie .kit-btn { min-height:48px; background:transparent; border-color:#fff; color:#fff; }
 .kit-cookie-actions { display:flex; gap:8px; }
 .kit-update { position:sticky; top:0; z-index:40; display:flex; gap:16px; align-items:center; justify-content:center; padding:8px 16px; background:var(--kit-ink); color:#fff; }
 .kit-update .kit-btn { border-color:#fff; color:#fff; background:transparent; }
@@ -40,7 +40,7 @@
 .kit-error-summary { padding:16px; border:4px solid var(--kit-error); margin:0 0 24px; }
 .kit-pw-row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
 .kit-pw-row input { flex:1 1 12rem; min-width:0; }
-.kit-pw-toggle { display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:4px 8px; background:transparent; border:0; border-radius:8px; color:var(--kit-ink); font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
+.kit-pw-toggle { display:inline-flex; align-items:center; gap:4px; min-height:48px; padding:4px 8px; background:transparent; border:0; border-radius:8px; color:var(--kit-ink); font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
 .kit-pw-toggle svg { width:20px; height:20px; flex:none; }
 .kit-pw-toggle[aria-pressed='true'] { background:var(--kit-tint, #e9eef8); }
 .kit-pw-toggle:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:inset 0 0 0 2px var(--kit-ink); }
