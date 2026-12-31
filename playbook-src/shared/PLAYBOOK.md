@@ -85,7 +85,7 @@ Which system to follow when the kit has no rule (sweep of all decisions, 10 Dec)
 - Orientation (WCAG 1.3.4): never lock it. The manifest uses `"orientation": "any"`.
 - No timing (WCAG 2.2.3): nothing closes or moves on by itself on a timer. A timed activity (for example timed revision) always offers an untimed choice.
 - Moving content (WCAG 2.2.2): any animation that runs for more than 5 seconds stops by itself or has a Pause button. Reduced motion stops it at once.
-- Forced colours: check every screen with forced colours on; borders that show a control's shape use a real border (transparent if needed), not only a background.
+- Forced colours: check every screen with forced colours on; borders that show a control's shape use a real border (transparent if needed), not only a background. Fixed bars (header, tab bar) lose their gradient there, so give them `background: Canvas`, or page text shows through behind the labels.
 
 ### 3.2 Typography
 - Typography [KIT]: Lexend (body), Source Serif 4 (headings, bold), bundled with @fontsource so every device sees the same. Body 1.125rem, line height 1.6, letter spacing 0.01em; h1 2rem, h2 1.5rem, h3 1.25rem. Matches the sports massage app. Montserrat or another face is an [APP] override where the brand calls for it.
@@ -130,7 +130,8 @@ Rules:
 - No neutral greys (B3x, 15 Dec: "I hate grey"). One exception, approved by B3x on 30 Dec: the footer card in sports massage uses a light grey (#EFEFEF, AAA) with a coloured band (section 5.10). Keep other greys out. Use a tinted wash from the app's own palette for stripes, borders, secondary backgrounds and quiet text, and keep 7:1 for text. Pick a complementary wash where the palette allows (sports massage: warm peach `#FBEEE6` against teal). Kit default: `#FBEEE6`.
 - Grey still in the kit: `--kit-tint: #e6e6e6` (the `kit-grey` button, used for "Add a screenshot" in the feedback form). Fix to a palette wash when the kit next changes.
 - Token names (Atlassian, read 10 Dec 2026): name a token by what it is for, not by its value. Order: foundation, then property, then an optional modifier, for example `color.text.danger` or `color.icon.success`. In CSS that becomes `--kit-color-text-danger`. New kit tokens follow this; existing names such as `--kit-error` stay until they are next touched.
-- Neighbouring cards never share the same colour or picture. Inclusive imagery: varied skin tones, mostly women.
+- Photos are used sparingly, and only when they show the thing they sit beside (B3x, 31 Dec 2026: "the images don't match the modules"). A place photo belongs on that place, a recipe photo on that recipe. If no photo clearly fits, use an icon tile (section 5.32) or plain text, never a stand-in photo. Suggested wording, B3x to approve.
+- Neighbouring cards never share the same colour or picture. A step darker each time counts as different (section 5.32). Inclusive imagery: varied skin tones, mostly women.
 - Emoji skin tone: always the default yellow, never white or pale (B3x, 10 Dec; section 5.4).
 - Light or dark: each app has one colour scheme and does not switch with the device setting (Mauritian is dark; the others are light). Set the CSS `color-scheme` to match (so form controls and scroll bars match) and `theme-color` to the header colour. A dark app checks every colour at 7:1 on its dark background, as a light app does. [?] B3x may later want a dark version of the light apps; that would be a new decision.
 
@@ -253,6 +254,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 | Feedback form | `FeedbackForm.tsx` | 6.4 |
 | Report a fact or word | no kit component yet | 5.24 |
 | Permission notice, teacher note | app-only | 5.25, 5.26 |
+| Icon tiles, folded corner on the current one | `kit.css` | 5.32 |
 | Superusers page | app-only (sports massage, mauritian) | 5.28 |
 | Quiz screens | app-only | 5.27, 10 |
 | Cookie bar | removed 9 Dec, history only | 6.6, 6.10 |
@@ -608,6 +610,18 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Per-section lines use the same rule: "4 levels · 60 words", "6 lessons · 24 check questions". Singular for one ("1 lesson").
 - Counts sit in the card's body text, never as the only cue, and they are plain numbers in the page text, so screen readers read them in order.
 - Wording is a suggestion for B3x to rewrite or approve.
+
+### 5.32 Icon tiles and the folded corner (B3x, 31 Dec 2026, from Mauritian Creole; suggested wording, B3x to approve)
+- Use for a set of places to go: levels, modules or guide topics. The pattern is Skyscanner's: a solid tile with an icon at the top left and the name at the bottom left. No photo, no description, no button inside. The whole tile is one link.
+- CSS: `.kit-tiles` on the list, `.kit-tile` on the link (`kit.css`). Two across on phones, three from 640px, then `--kit-tiles` across from 900px (5 unless the app sets it). A grid, never a row to swipe sideways. At least 144px tall, 12px corners, 16px padding (24px at the bottom, so there is room for the progress bar).
+- Icons match what the item teaches or holds (section 3.7), for example a basket for "Market and food" and theatre masks for "Jokes and timing". The name is always there in words, so the icon is decoration (`aria-hidden`).
+- A small line above the name gives the number. Show a status only once there is one ("Level 1 · 99%"). Never repeat "Ready" on every tile.
+- Progress: a started tile has a slim bar along the bottom (`.kit-tile-bar`), full when the level is completed. A tile not started has no bar. The figure or "Completed" is always there in words too, so the bar is decoration (`aria-hidden`).
+- Nothing hangs under a single tile, because it pushes the row out of line. Extra links, such as a checkpoint test, go below the whole grid.
+- Colour: one colour from the app's palette that gets a step darker with each tile, so the set reads as a path. White text stays at 7:1 or better on every tile; the lightest one is the one to check. Mauritian Creole runs from #6E3AA8 (7.4:1) at Level 1 to #250D3F (17.4:1) at Level 18. The app sets `--kit-tile` on each tile.
+- Folded corner: the tile the person is on now has a turned-down page corner, top right, and no other tile has it. Set `aria-current="true"` on the link and the CSS draws it, so screen readers hear it as the current one too. The fold is a shape, so it doesn't rely on colour. It is drawn on top of the tile, not cut out with `clip-path`, which would also cut the focus ring.
+- The fold's outer half is the page colour (`--kit-bg`) and the flap is a pale tint of the tile colour (`--kit-tile-flap`). It moves as the person moves on. Someone new sees it on the first tile.
+- Forced colours: the tile keeps a real border, and the flap uses the system text colour.
 
 ## 6. Patterns
 
