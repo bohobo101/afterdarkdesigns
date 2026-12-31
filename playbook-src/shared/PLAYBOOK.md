@@ -15,6 +15,7 @@ How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations
 - Explain every manual step in beginner terms: what we are doing, why, then numbered steps with one action each, using the exact button and menu names. Mac steps must be very simple. Say what success looks like.
 - Check before making a document unless a file was asked for. Documents: Garamond 12pt, double-spaced, numbered pages.
 - One branch and one draft PR per change. Merge only when told "merge". Never publish or deploy without asking.
+- Free GitHub Actions allowance: 2000 minutes a month on private repos. Each PR costs minutes for checks and previews. Batch related changes into fewer PRs per app. The coordinator warns B3x before large PR runs and when the allowance runs low (GitHub emails at 90%). Workflows cancel superseded runs, skip docs-only deploys, and build previews only for ready-for-review PRs. Usage hit 90% on 31 Dec 2026.
 - Copy: UK English, no em dashes, no padding. Write "device", not "phone": the apps also run on laptops, and Shrunken will be a Google extension (B3x, 14 Dec).
 - In replies, say "B3x" and "Claude" instead of "I" and "you", so it is always clear who does what.
 - Cloud sessions cannot sign in: ask B3x to check signed-in screens on their phone. Send screenshots of UI changes.
@@ -737,11 +738,11 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 
 ### 7.2 Hosting and deployment
 - Host on Firebase Hosting (free Spark plan). Nothing is hosted locally; a local run is for testing only.
-- Deploy from GitHub Actions (cello's `deploy.yml` is the model): build on every push and PR; deploy live on push to `main`; temporary preview link (1 day) on PRs, and the preview is deleted when the PR closes. Deploy step is skipped with a notice until the secret and variables exist.
+- Deploy from GitHub Actions (cello's `deploy.yml` is the model): build and test on every push and PR; deploy live on push to `main`; temporary preview link (1 day) only on pull requests marked ready for review, not on drafts, to save Actions minutes. The preview is deleted when the PR closes. Deploy step is skipped with a notice until the secret and variables exist.
 - Repo secret: `FIREBASE_SERVICE_ACCOUNT`. Repo variables: `FIREBASE_PROJECT_ID`, the four `*_FIREBASE_*` values, `VITE_CF_BEACON_TOKEN` (the app's Cloudflare Web Analytics token, section 6.6), Ko-fi URL, contact email. These identifiers are public, but keep `.env.local` out of git and give each app a `.env.example`.
 - `firebase.json`: SPA rewrite to `index.html`; `Cache-Control: no-cache` on `/sw.js`, `/` and every `.html` page (so new deploys show straight away); a year's `immutable` cache on hashed JS, CSS and fonts. Static sites need `cleanUrls` (or `trailingSlash`) or pages 404.
 - Manual `firebase deploy` is a local fallback only (a deploy script must ask for `y` first). Shrunken and cello already deploy from Actions; Mauritian Creole still deploys live by hand (Actions only makes a preview).
-- Pull requests are created as drafts; the workflow posts the preview link.
+- Pull requests are created as drafts. Once a PR is marked ready for review, the workflow posts the preview link.
 
 ### 7.3 Domain and DNS
 1. Firebase console > Hosting > Add custom domain: `<app>.afterdarkdesigns.co.uk`.
