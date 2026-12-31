@@ -448,7 +448,7 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 
 ### 5.11 Screenshot tour: arrows and dots
 Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
-- Arrows: rounded, semi-opaque dark backing (about 70 per cent opacity) with a light arrow. Each arrow is a button of at least 44px with a visible label for screen readers ("Previous screenshot", "Next screenshot"). Use a focus ring that meets section 3.1 and hide the arrow at the ends of the set rather than wrapping. Never disable it (section 5.1).
+- Arrows: rounded, semi-opaque dark backing (about 70 per cent opacity) with a light arrow. Each arrow is an icon-only button of at least 48px, with an aria-label ("Previous screenshot", "Next screenshot") and a visible tooltip on hover and focus, the route section 3.7 allows. Use a focus ring that meets section 3.1 and hide the arrow at the ends of the set rather than wrapping. Never disable it (section 5.1).
 - Dots: at least 16px across, with a clear outline in the current colour, so the current screenshot is shown by fill and not by colour alone. Each dot is a button of at least 44px target size with a label such as "Screenshot 2 of 4", and the current one carries `aria-current`.
 - Reduced motion: no sliding animation. Change screenshots without motion.
 - Check with axe-core (AAA tags) before merging, as in section 7.6.
