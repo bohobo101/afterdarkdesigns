@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>After Dark Designs kit playbook</title>
 <meta name="claude:search" content="A single-page style guide and rulebook for a set of small web apps. It shows colours with contrast ratios, type, spacing, buttons, forms, messages, progress, links, Ko-fi and screenshot-tour components as live demos, plus words, tone of voice and do's and don'ts. Also called a design system, styleguide or brand guidelines page.">
-<meta name="description" content="Private style guide, rules and tone of voice for every After Dark Designs app.">
+<meta name="description" content="The style guide, rules and tone of voice for every After Dark Designs app.">
 <style>
 @font-face{font-family:"Lexend";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Lexend";font-weight:600 700;font-style:normal;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
@@ -153,7 +153,7 @@ footer.page{padding:32px 0 96px}
       <li><span class="tag">PICK</span> the apps disagreed, so a default was proposed.</li>
     </ul>
     <p>The kit fixes <em>structure</em>. Each app keeps its own colour palette, ornaments and wording. The colours shown here are the kit's defaults.</p>
-    <p>All example wording on this page is quoted from the playbook. Where the playbook has no example yet, the page says "[copy from B3x]", because Claude does not write app copy.</p>
+    <p>All example wording on this page is quoted from the playbook. Where the playbook has no example yet, the page says "[copy from B3x]", because Claude only suggests wording until B3x approves it.</p>
   </div>
 </section>
 
@@ -168,7 +168,7 @@ footer.page{padding:32px 0 96px}
       <li>Every manual step is explained for a beginner: what is being done, why, then numbered steps with one action each, using the exact button and menu names, then what success looks like.</li>
       <li>One branch and one draft pull request per change. Merge only when told "merge". Never publish or deploy without asking.</li>
       <li>Show phone (390px) and desktop (1280px) screenshots in the thread with every pull request that changes what people see. B3x cannot open preview links.</li>
-      <li>All app and playbook copy is in B3x's tone of voice. Claude asks B3x for any example or real copy and does not write it.</li>
+      <li>All app and playbook copy is in B3x's tone of voice. Claude may suggest wording, marked "Suggested wording"; B3x rewrites or approves it before it ships.</li>
       <li>When a site will not load for Claude, offer a /bp prompt for Claude in Chrome straight away.</li>
       <li>afterdarkdesigns.co.uk is called "afterd".</li>
       <li>Alt text for real images, and privacy pages written by Claude, are drafts until B3x approves them.</li>
@@ -198,7 +198,7 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <p>Never copy the soft colours and small grey text that Skyscanner and Airbnb use. Text stays at 7:1 contrast and never smaller than 1rem.</p>
     <h3>Before any new screen</h3>
-    <p>One main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.</p>
+    <p>One main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide (the same as 400% zoom) and 200% zoom, keyboard only, screen reader.</p>
   </div>
 </section>
 
@@ -392,7 +392,7 @@ footer.page{padding:32px 0 96px}
       <li><strong>Button shape (suggestion, for Becks to approve):</strong> 8px radius on every button. A pill shape is a bug.</li>
       <li><strong>Gap check (suggestion, for Becks to approve):</strong> field width follows the length of the answer; focus ring at least 3px and 3:1 against field and page; text still works at line height 1.5, paragraph spacing 2em, letter spacing 0.12em, word spacing 0.16em; at least 8px between tappable items; loading states say what is happening, not a spinner alone.</li>
       <li><strong>No greyed-out buttons anywhere:</strong> hide a button until it can be used, or let it run and explain what is missing. While loading, ignore extra taps and show progress.</li>
-      <li>Labels start with a verb, stay under 3 words, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are B3x's exception.</li>
+      <li>Labels start with a verb, stay at 3 words or fewer, use sentence case, and say what happens. No "learn more" or "click here". The Ko-fi buttons are B3x's exception.</li>
       <li>A delete needs a confirmation step: type "delete" to confirm.</li>
       <li>Arrows only for Back and Next, or when the button leaves for another site.</li>
       <li>Toggles keep a constant label and carry state in <code>aria-pressed</code>. A button never sits inside a link.</li>
@@ -585,9 +585,9 @@ footer.page{padding:32px 0 96px}
   <div class="prose">
     <ul>
       <li>Playbook 5.10. The page is ko-fi.com/afterdarkdesigns. Links carry <code>?ref=&lt;placement&gt;</code>, open in a new tab and show the external-link icon. Web only, never in the Android app.</li>
-      <li>Always visible, and nowhere else: the footer tip box on every page, the tea pill under the first intro text (never in the header bar), and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
+      <li>Always visible. Apart from the one timed card (rules below), nowhere else: the footer tip box on every page, the tea pill under the first intro text (never in the header bar), and one Support section on the Account or Settings page. No floating tip button, and no thank-you ask after install or sign-in.</li>
       <li>The timed ask is an inline card, never a pop-up, and never takes focus. It shows after the 3rd completed action or 15 minutes of active use, whichever comes first, and only at a calm moment: the home page or a success screen. At most once per visit, at least 14 days apart, no more than 5 times ever. Silent for 60 days after a Ko-fi click. Never again after "I've already donated". Never mid-task, in a quiz or during sign-in.</li>
-      <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are underlined text buttons. No feedback line on the card.</li>
+      <li>The card stacks in one column on every screen: photo and heading, the message, then the buttons. "Treat Becks to a cup of tea" is a normal-size blue primary button. The other two are underlined text buttons. No inline thank-you or status message inside the card.</li>
       <li>The Support section is a signed note from Becks, the one place where "me" means the developer.</li>
       <li>The same round photo of Becks in every app. Each app's own colours and fonts. Local storage only; nothing is sent anywhere.</li>
     </ul>
