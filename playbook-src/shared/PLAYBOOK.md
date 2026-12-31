@@ -189,7 +189,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 - Errors in plain words, always followed by the error code in brackets so it can be looked up (`lib/errors.ts`). Never blame the person.
 
 ### 4.3 Tone of voice
-- Voice [APP wording, KIT principle]: encouragement in Becks's own voice, warm, cheeky and British ("Well done, you!", "clever little sausage", "Oopsie"). Praise only follows a real pass or right answer; a miss gets kindness, never a softened score. No "so close" unless it really was (within 20 points). Lines picked by a seed so they never flicker.
+- Voice [APP wording, KIT principle]: encouragement in Becks's own voice, warm, cheeky and British ("Well done, you!", "clever little sausage", "Oopsie"). Praise only follows a real pass or right answer; a miss gets kindness, never a softened score. No "so close" unless it really was (within 20 percentage points of the 80 per cent pass mark). Lines picked by a seed so they never flicker.
 
 ### 4.4 Labels and words (Backpack's content guidelines, read 10 Dec 2026; adapted to the kit)
 - Plain language. Aim for a Flesch reading ease of about 59 and a grade level of about 9, which is Backpack's target. Use the simplest word: buy becomes "get", help is "help", refund stays "refund", extra stays "extra".
