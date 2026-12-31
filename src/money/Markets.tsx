@@ -8,6 +8,7 @@ import { allHoldings, fmtDate, type Account } from './money';
 import { fundLabel, fundName } from './funds';
 import { ExtLink } from './form';
 import { Forecasts } from './Forecasts';
+import { marketFromSheets } from './sheet';
 import './chart-style.css';
 import './markets.css';
 
@@ -35,6 +36,14 @@ export function useMarket(initial?: Market) {
   const [m, setM] = useState<Market | null | undefined>(initial);
   useEffect(() => {
     if (initial) return;
+    const pricesUrl = import.meta.env.VITE_MONEY_PRICES_CSV as string | undefined;
+    const newsUrl = import.meta.env.VITE_MONEY_HEADLINES_CSV as string | undefined;
+    if (pricesUrl && newsUrl) {
+      Promise.all([fetch(pricesUrl, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')),
+        fetch(newsUrl, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : ''))])
+        .then(([p, h]) => setM(p ? marketFromSheets(p, h) : null)).catch(() => setM(null));
+      return;
+    }
     fetch('/money/market.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null)).then((x) => setM(isMarket(x) ? x : null)).catch(() => setM(null));
   }, [initial]);
