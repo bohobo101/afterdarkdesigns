@@ -1,7 +1,7 @@
 {
   "note": "Written by scripts/sync.mjs in bohobo101/add-pwa-kit. Do not edit these files here.",
   "files": {
-    "PLAYBOOK.md": "22e5035919fc7690e4eef147119b849653ce9ea3ee48b1a3925fbcb5295b5252",
+    "PLAYBOOK.md": "d3490829073410f64aff07c127983bd6f557bd9e71e3f370f516647bd09f1577",
     "check-shared.mjs": "592521e4d9e8ccc29ebec47dbccd53054e173d156a3993486a77f1e2b664838a",
     "components/kit.css": "32ded41f776f757522021c9e941ec813ecc0cc1543f3a04d36fd7eefe0c71a7e",
     "components/kofi.css": "ac394cf62438bb64f74395c4af54fe19c7bfbeb5dd7e19a4dbf4ba6547afefc8"
