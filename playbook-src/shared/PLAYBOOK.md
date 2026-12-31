@@ -39,7 +39,7 @@ Rule: borrow proven patterns instead of inventing them, then apply the kit's own
 |---|---|---|
 | Spacing | Backpack, Airbnb | Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values |
 | Type scale | GDS | Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override |
-| Buttons | GDS | One primary button per screen; Cancel, Reset and Clear are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
+| Buttons | GDS | One primary button per screen; Cancel, Reset, Clear and Preview are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 48px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
 | Forms | GDS | Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label |
 | Error states | GDS, plus section 5.4 | Message beside the field and a summary at the top. Say what to do. Never colour alone |
 | Cards | Airbnb | Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action |
@@ -49,7 +49,7 @@ Reconciling with existing rules:
 - Skyscanner and Airbnb use soft colour and small grey text. Do not copy that. Text stays 7:1 and no text is smaller than 1rem, footers included (section 3.2).
 - GDS uses a yellow focus ring with dark outline. The kit already does (section 3.1). Keep it on every interactive element.
 - Brand colour, ornament and tone stay [APP] (section 3.4). The styleguide fixes structure, not decoration.
-- UX best practice checks before any new screen: one main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.
+- UX best practice checks before any new screen: one main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide (the same as 400% zoom) and 200% zoom, keyboard only, screen reader.
 - If an app needs a pattern the kit lacks, copy it from the source above, note it here, and add a component to the kit.
 
 Where the playbook borrows from (counted on 15 Dec 2026, before this table was added; each name or short form counts once per mention):
@@ -173,7 +173,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 - Right: "I can't afford it right now" (button, the user speaking). "Treat Becks to a cup of tea". "Tell us all about it" (feedback form). "Delete my account" (the user's own account).
 - Wrong: "Treat me to a cup of tea", "Buy me a cuppa", "tell me all about it and I'll squish it". A reader cannot tell whether "me" is them or the developer, and on the same screen as "I can't afford it" it reads as the user asking to be treated.
 - Buttons, links and form labels are written in the user's voice ("Yep, fine with me", "My progress"). Everything else about the developer uses the name.
-- "Us" and "we" are allowed when they clearly mean the app and its developer together, as on the feedback form ("tell us all about it and we will try to squish it", decided by B3x 8 Dec) and the cookie bar ("Can we also count which lessons get used?"). Not for the Ko-fi card wording, which names Becks. The one exception is the signed Support note (section 5.10).
+- "Us" and "we" are allowed when they clearly mean the app and its developer together, as on the feedback form ("tell us all about it and we will try to squish it", decided by B3x 8 Dec) and the cookie bar ("Can we also count which lessons get used?"). Not for the Ko-fi card wording, which names Becks. The exceptions are the signed Ko-fi notes: the Support section note and the timed card's intro, where "I'm Becks" is allowed (section 5.10).
 - Avoid "they", "it" and "he or she" when two people could be meant. Repeat the name instead.
 - Ko-fi wording lives in `lib/kofi.ts` and names Becks.
 - Before merging any app text change, search the text for "me", "my" and "I" and check each one.
@@ -189,7 +189,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 - Errors in plain words, always followed by the error code in brackets so it can be looked up (`lib/errors.ts`). Never blame the person.
 
 ### 4.3 Tone of voice
-- Voice [APP wording, KIT principle]: encouragement in Becks's own voice, warm, cheeky and British ("Well done, you!", "clever little sausage", "Oopsie"). Praise only follows a real pass or right answer; a miss gets kindness, never a softened score. No "so close" unless it really was (within 20 points). Lines picked by a seed so they never flicker.
+- Voice [APP wording, KIT principle]: encouragement in Becks's own voice, warm, cheeky and British ("Well done, you!", "clever little sausage", "Oopsie"). Praise only follows a real pass or right answer; a miss gets kindness, never a softened score. No "so close" unless it really was (within 20 percentage points of the 80 per cent pass mark). Lines picked by a seed so they never flicker.
 
 ### 4.4 Labels and words (Backpack's content guidelines, read 10 Dec 2026; adapted to the kit)
 - Plain language. Aim for a Flesch reading ease of about 59 and a grade level of about 9, which is Backpack's target. Use the simplest word: buy becomes "get", help is "help", refund stays "refund", extra stays "extra".
@@ -271,7 +271,7 @@ From GOV.UK, via shrunken:
 From Backpack (10 Dec 2026):
 - One primary button per screen, as section 2 already says. Backpack's wording is the same: the primary button is the single key action.
 - A destructive action (delete) needs a confirmation step. The kit already has one: type "delete" to confirm (section 6.3). Keep that.
-- Button labels (Backpack, read 10 Dec 2026): start with a verb that names the action, keep the label under 3 words, use sentence case, and say what the action does in context (for example "Turn on alerts"). Do not use "learn more" or "click here", and do not repeat the same label on one screen.
+- Button labels (Backpack, read 10 Dec 2026): start with a verb that names the action, keep the label to 3 words or fewer, use sentence case, and say what the action does in context (for example "Turn on alerts"). Do not use "learn more" or "click here", and do not repeat the same label on one screen.
 - Exception, decided by B3x: the Ko-fi buttons ("Treat Becks to a cup of tea", "I can't afford it right now", "I've already donated") keep their wording. They are four words or fewer and are not verb-led, but B3x chose them for the warm tone, and they fall under section 4.1.
 - No "please" or "thank you" on a button. Those words belong in body copy only (section 4.4).
 - Arrows on a button only for going back or next, or when the button leaves the app for a third-party site. Otherwise a button needs no arrow.
@@ -299,7 +299,7 @@ From Backpack (10 Dec 2026):
 Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its styles.
 - Visible label "Password" above the field, never placeholder-only.
 - Password managers: real `<form>`, a hidden read-only username field (`autocomplete="username"`), and `autocomplete="current-password"` on the password field (`new-password` when creating one). This lets the browser save and fill it.
-- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (decided by B3x, 30 Dec 2026). It is 44px high, has no border, and carries its state in aria-pressed (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). Its visible word is its accessible name, so do not make it icon-only.. The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
+- Show or hide: the password is shown by default (`type="text"`), with a small eye button at the right of the field, labelled Show or Hide (decided by B3x, 30 Dec 2026). It is 48px high, has no border, and carries its state in aria-pressed (`components/PasswordField.tsx`, as afterd and the kit do since kit PR 30). Its visible word is its accessible name, so do not make it icon-only.. The button keeps visible words, "Hide password" or "Show password", carries `aria-pressed`, and is 44px. The field re-hides on submit. This replaces the older "Hide password" checkbox.
 - Typing aids off: `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`. Trim spaces before checking.
 - Minimum length: 10 characters for app accounts (decided; enforce in the form, as Firebase only requires 6). The portfolio gate password stays at 12.
 - While checking: keep the button active but ignore extra taps (section 5.1), and show "Checking password, please wait." in a status region (`aria-live`).
@@ -365,7 +365,7 @@ Rule: fold long lists and secondary text into a tap-to-open section, using the n
 Rule: for one long paragraph or block where the start is useful on its own, show the first few lines, fade them out at the bottom to show there is more, and add a "Show more" button that becomes "Show less". Use `Expandable` (section 5.7) instead when a whole section or list can be folded away behind a heading.
 - Component: `components/ReadMore.tsx` with `.kit-readmore` in `kit.css`. `lines` sets how many lines show while collapsed (default 4).
 - The fade is a hint only. The words "Show more" and "Show less" carry the meaning, so it is never colour alone.
-- Button: a real `<button>` with `aria-expanded` and `aria-controls`, the standard link-button style, 44px minimum height. It sits under the text, never over it.
+- Button: a real `<button>` with `aria-expanded` and `aria-controls`, the standard link-button style, 48px minimum height. It sits under the text, never over it.
 - All the text stays in the page, so screen readers read it all whatever the state. Short text gets no fade and no button.
 - Expanding never moves focus. Collapsing keeps focus on the button.
 - Reduced motion: no height animation. The kit's global rule turns transitions off.
@@ -379,7 +379,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 ### 5.10 Ko-fi
 - Shared component [KIT]: the Ko-fi pieces are the `kofi` bundle, copied unchanged into each app (section 7.10). All four PWAs use it: sports massage, Cello, Shrunken and Mauritian Creole (30 Dec 2026). Colours come from the `--kofi-*` tokens at the top of `components/kofi.css`; each app sets its own. An app with lighter type, such as Mauritian Creole, also sets `--kofi-strong` to 500.
 - Page: ko-fi.com/afterdarkdesigns; links carry `?ref=<placement>` so Ko-fi shows where the click came from. Every link opens in a new tab (section 5.2).
-- Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.
+- Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Apart from the one timed card (rules below), nowhere else: no floating tip button, no thank-you ask after install or sign-in.
 - Button centred (B3x, 30 Dec 2026): every Ko-fi button in a card or section is centred under its text on every screen size: the timed Psst card (`SupportCard.tsx`) and the Account Support section (`SupportSection.tsx`), as well as the footer tip box. The words stay left-aligned, the photo stays beside the heading, and the button is never full width. Suggested wording for the card is unchanged.
 - Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: `border: 0`; `border-radius: 12px`; top band `linear-gradient(90deg, #8E93EC, #3FB3C9)` at `top / 100% 8px no-repeat`; body `linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)` (pearl to lilac); `box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)`; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.
 - Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): `background: #EFEFEF` with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.
@@ -396,7 +396,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 - Every Ko-fi link points at the app's own `/tip/<spot>` page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=<spot> in a new tab.
 - Tip pill (B3x, 30 Dec): under the first intro text, never in the header. `components/TipPill.tsx`: filled with the app's button colour (`--kofi-fill`, the same as the tip card's button), 1rem text, with the new-tab icon. `HeaderTip.tsx` is gone.
 - Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.
-- Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).
+- Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note and the timed card intro are signed, so "I" and "me" mean Becks there and nowhere else (section 4.1).
 
 <!-- kofi-wording:start -->
 | Where | Wording |
@@ -432,8 +432,8 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 - Local storage only; nothing sent anywhere.
 
 Rule (B3x, 9 Dec): the support box (Ko-fi card, `components/SupportCard.tsx`) stacks in one column on every screen size, phone and desktop. It never sits in side-by-side columns.
-- Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No feedback line on the card (decided 10 Dec); feedback has its own page.
-- The tea button and the two links sit in a row that wraps. Each keeps 44px minimum height and the link underline offset from section 5.2.
+- Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No inline thank-you or status message inside the card (decided 10 Dec); feedback has its own page.
+- The tea button and the two links sit in a row that wraps. Each keeps 48px minimum height and the link underline offset from section 5.2.
 - The box re-flows at 320px wide and at 200% zoom without horizontal scrolling. Check both before merging.
 - Apps that have a side-by-side Ko-fi box must change to this layout (see the list in the PR that added this section).
 
@@ -448,7 +448,7 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 
 ### 5.11 Screenshot tour: arrows and dots
 Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
-- Arrows: rounded, semi-opaque dark backing (about 70 per cent opacity) with a light arrow. Each arrow is a button of at least 44px with a visible label for screen readers ("Previous screenshot", "Next screenshot"). Use a focus ring that meets section 3.1 and hide the arrow at the ends of the set rather than wrapping. Never disable it (section 5.1).
+- Arrows: rounded, semi-opaque dark backing (about 70 per cent opacity) with a light arrow. Each arrow is an icon-only button of at least 48px, with an aria-label ("Previous screenshot", "Next screenshot") and a visible tooltip on hover and focus, the route section 3.7 allows. Use a focus ring that meets section 3.1 and hide the arrow at the ends of the set rather than wrapping. Never disable it (section 5.1).
 - Dots: at least 16px across, with a clear outline in the current colour, so the current screenshot is shown by fill and not by colour alone. Each dot is a button of at least 44px target size with a label such as "Screenshot 2 of 4", and the current one carries `aria-current`.
 - Reduced motion: no sliding animation. Change screenshots without motion.
 - Check with axe-core (AAA tags) before merging, as in section 7.6.
@@ -875,7 +875,7 @@ Self-review before any UI PR (B3x, 30 Dec 2026: "you should have picked this up 
 - Nested containers: does a box sit inside another box that says the same thing? Use one container per item unless a second one adds a control or a state.
 - Look-alike, different meaning: do two labels look the same but mean different things (for example a module and a level)? Give each its own shape and size.
 - Where the user is: is the current place (module, page, step) still visible while they move through it, for example a sticky heading?
-- Then check the items above on phone and desktop, at 320px and 200% zoom.
+- Then check the items above on phone and desktop, at 320px (the same as 400% zoom) and 200% zoom.
 
 ## 10. Quiz rules for learning apps [KIT]
 - Mix the session. Spread cards across topics (muscles, regions, nerves, landmarks) and question types. Never let one topic fill a set.
