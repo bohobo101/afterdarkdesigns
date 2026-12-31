@@ -173,7 +173,7 @@ Rule (B3x, 8 Dec): in app text, "I", "me" and "my" always mean the person using 
 - Right: "I can't afford it right now" (button, the user speaking). "Treat Becks to a cup of tea". "Tell us all about it" (feedback form). "Delete my account" (the user's own account).
 - Wrong: "Treat me to a cup of tea", "Buy me a cuppa", "tell me all about it and I'll squish it". A reader cannot tell whether "me" is them or the developer, and on the same screen as "I can't afford it" it reads as the user asking to be treated.
 - Buttons, links and form labels are written in the user's voice ("Yep, fine with me", "My progress"). Everything else about the developer uses the name.
-- "Us" and "we" are allowed when they clearly mean the app and its developer together, as on the feedback form ("tell us all about it and we will try to squish it", decided by B3x 8 Dec) and the cookie bar ("Can we also count which lessons get used?"). Not for the Ko-fi card wording, which names Becks. The one exception is the signed Support note (section 5.10).
+- "Us" and "we" are allowed when they clearly mean the app and its developer together, as on the feedback form ("tell us all about it and we will try to squish it", decided by B3x 8 Dec) and the cookie bar ("Can we also count which lessons get used?"). Not for the Ko-fi card wording, which names Becks. The exceptions are the signed Ko-fi notes: the Support section note and the timed card's intro, where "I'm Becks" is allowed (section 5.10).
 - Avoid "they", "it" and "he or she" when two people could be meant. Repeat the name instead.
 - Ko-fi wording lives in `lib/kofi.ts` and names Becks.
 - Before merging any app text change, search the text for "me", "my" and "I" and check each one.
@@ -396,7 +396,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 - Every Ko-fi link points at the app's own `/tip/<spot>` page (click counting, below), which forwards to https://ko-fi.com/afterdarkdesigns?ref=<spot> in a new tab.
 - Tip pill (B3x, 30 Dec): under the first intro text, never in the header. `components/TipPill.tsx`: filled with the app's button colour (`--kofi-fill`, the same as the tip card's button), 1rem text, with the new-tab icon. `HeaderTip.tsx` is gone.
 - Text size: the header tip, the menu tea link and the footer box use 1rem text, like all other text (section 3.2). No exception for the footer (B3x, 15 Dec): keep things compact through spacing, never smaller text.
-- Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note is signed, so "me" is Becks there and nowhere else (section 4.1).
+- Live wording. This table is made from `lib/kofi.ts` by `npm run playbook:wording`, and the kit's tests fail when the two differ. To change a line, change it there. The Support section note and the timed card intro are signed, so "I" and "me" mean Becks there and nowhere else (section 4.1).
 
 <!-- kofi-wording:start -->
 | Where | Wording |
