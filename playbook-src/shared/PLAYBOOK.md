@@ -406,14 +406,14 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 | Tip box button | Leave a tip |
 | Pill under the intro | Leave a tip |
 | Timed card heading | I hope you’re finding this app useful |
-| Timed card note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £5 tip helps Becks cover the running costs. |
+| Timed card note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps Becks cover the running costs. |
 | Card and Support section button | Treat Becks to a cup of tea |
 | Timed card, first text button | I can’t afford it right now |
 | Timed card, second text button | I’ve already donated |
 | Read out after the first | Message hidden. |
 | Read out after the second | Thank you. You won’t see this message again. |
 | Support section heading | Psst, do you like this app? |
-| Support section note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £5 tip helps me cover the running costs. |
+| Support section note | Hey there, I’m Becks. This app is free with no ads, so if you like it, a £3 tip helps me cover the running costs. |
 | Read out after every link | (opens Ko-fi in a new tab) |
 | Redirect page heading (suggested wording) | Taking you to Ko-fi. |
 | Redirect page button (suggested wording) | Open Ko-fi |
@@ -445,7 +445,8 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as B3x decided on 10 Dec. On desktop it sits in the main column, never a sidebar.
 - Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (B3x, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.
 - Card wording is B3x's. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until B3x approves it.
-- Set £5 as the default amount in Ko-fi settings (B3x checks this).
+- Set £3 as the default amount in Ko-fi settings (B3x checks this).
+- Amount test (B3x, 31 Dec 2026): the copy said £3 until 00:39 UTC on 31 Dec, then £5 for a short spell, then back to £3 on 31 Dec. Compare Cloudflare `/tip` clicks and `/shown/card` views for the period from this change onwards against the period before 31 Dec. Keep the Ko-fi page amount at £3 while the test runs.
 
 ### 5.11 Screenshot tour: arrows and dots
 Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
