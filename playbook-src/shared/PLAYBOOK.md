@@ -39,7 +39,7 @@ Rule: borrow proven patterns instead of inventing them, then apply the kit's own
 |---|---|---|
 | Spacing | Backpack, Airbnb | Both use a fixed scale. Kit keeps the 8px grid (8, 16, 24, 32, 48). No odd values |
 | Type scale | GDS | Few sizes, generous line height, 70ch lines, sentence case. Kit uses Lexend (body) and Source Serif 4 (headings), as sports massage does. Montserrat stays an [APP] override |
-| Buttons | GDS | One primary button per screen; Cancel, Reset and Clear are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
+| Buttons | GDS | One primary button per screen; Cancel, Reset, Clear and Preview are links (section 5.1); no greyed-out buttons. Kit keeps `.kit-primary`, `.kit-quiet`, `.kit-danger`, 44px minimum height. 8px radius from Backpack (section 5.1) replaces the pill shape |
 | Forms | GDS | Visible labels above fields, hint text, one question per screen where possible, error summary that takes focus. Never placeholder-as-label |
 | Error states | GDS, plus section 5.4 | Message beside the field and a summary at the top. Say what to do. Never colour alone |
 | Cards | Airbnb | Image or icon, one clear title, one action, 12px radius, generous padding (24px). Whole card tappable only if it has one action |
@@ -49,7 +49,7 @@ Reconciling with existing rules:
 - Skyscanner and Airbnb use soft colour and small grey text. Do not copy that. Text stays 7:1 and no text is smaller than 1rem, footers included (section 3.2).
 - GDS uses a yellow focus ring with dark outline. The kit already does (section 3.1). Keep it on every interactive element.
 - Brand colour, ornament and tone stay [APP] (section 3.4). The styleguide fixes structure, not decoration.
-- UX best practice checks before any new screen: one main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide and 200% zoom, keyboard only, screen reader.
+- UX best practice checks before any new screen: one main goal, one primary action, plain words, visible status, easy undo or back, 44px targets, works at 320px wide (the same as 400% zoom) and 200% zoom, keyboard only, screen reader.
 - If an app needs a pattern the kit lacks, copy it from the source above, note it here, and add a component to the kit.
 
 Where the playbook borrows from (counted on 15 Dec 2026, before this table was added; each name or short form counts once per mention):
@@ -271,7 +271,7 @@ From GOV.UK, via shrunken:
 From Backpack (10 Dec 2026):
 - One primary button per screen, as section 2 already says. Backpack's wording is the same: the primary button is the single key action.
 - A destructive action (delete) needs a confirmation step. The kit already has one: type "delete" to confirm (section 6.3). Keep that.
-- Button labels (Backpack, read 10 Dec 2026): start with a verb that names the action, keep the label under 3 words, use sentence case, and say what the action does in context (for example "Turn on alerts"). Do not use "learn more" or "click here", and do not repeat the same label on one screen.
+- Button labels (Backpack, read 10 Dec 2026): start with a verb that names the action, keep the label to 3 words or fewer, use sentence case, and say what the action does in context (for example "Turn on alerts"). Do not use "learn more" or "click here", and do not repeat the same label on one screen.
 - Exception, decided by B3x: the Ko-fi buttons ("Treat Becks to a cup of tea", "I can't afford it right now", "I've already donated") keep their wording. They are four words or fewer and are not verb-led, but B3x chose them for the warm tone, and they fall under section 4.1.
 - No "please" or "thank you" on a button. Those words belong in body copy only (section 4.4).
 - Arrows on a button only for going back or next, or when the button leaves the app for a third-party site. Otherwise a button needs no arrow.
@@ -379,7 +379,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 ### 5.10 Ko-fi
 - Shared component [KIT]: the Ko-fi pieces are the `kofi` bundle, copied unchanged into each app (section 7.10). All four PWAs use it: sports massage, Cello, Shrunken and Mauritian Creole (30 Dec 2026). Colours come from the `--kofi-*` tokens at the top of `components/kofi.css`; each app sets its own. An app with lighter type, such as Mauritian Creole, also sets `--kofi-strong` to 500.
 - Page: ko-fi.com/afterdarkdesigns; links carry `?ref=<placement>` so Ko-fi shows where the click came from. Every link opens in a new tab (section 5.2).
-- Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Nowhere else: no floating tip button, no thank-you ask after install or sign-in.
+- Persistent passive links (updated 10 Dec, B3x): footer on every page, the tea pill under the first intro text, and one static Support section on the Account (or Settings) page, headed "Psst, do you like this app?" like the card, using `components/SupportSection.tsx`. Always visible. Apart from the one timed card (rules below), nowhere else: no floating tip button, no thank-you ask after install or sign-in.
 - Button centred (B3x, 30 Dec 2026): every Ko-fi button in a card or section is centred under its text on every screen size: the timed Psst card (`SupportCard.tsx`) and the Account Support section (`SupportSection.tsx`), as well as the footer tip box. The words stay left-aligned, the photo stays beside the heading, and the button is never full width. Suggested wording for the card is unchanged.
 - Subtle-border cards [KIT, from sports massage PR 130 and the topaz look; a suggestion until B3x approves]: the card has no hard border. Its edge is a soft shadow and an 8px decorative band on top. Exact values: `border: 0`; `border-radius: 12px`; top band `linear-gradient(90deg, #8E93EC, #3FB3C9)` at `top / 100% 8px no-repeat`; body `linear-gradient(160deg, #F7F4EC 0%, #EEE8F6 100%)` (pearl to lilac); `box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12)`; padding-top 24px. Text ink #0E2A33 is 13.7:1 on #F7F4EC and 12.5:1 on #EEE8F6; links #004E60 are 8.5:1 and 7.8:1; the terracotta and headings #8E0868 are 8.0:1 and 7.3:1. All AAA. The band is decorative and carries no text.
 - Grey footer card (B3x, 30 Dec 2026, sports massage PR 130; a suggestion until B3x approves the look): `background: #EFEFEF` with the same band, shadow and radius. Ink #0E2A33 is 13.1:1, links #004E60 8.1:1, headings #8E0868 7.7:1 (all AAA). Fallback tint #F3F1F6: 13.4:1, 8.3:1, 7.9:1.
@@ -432,7 +432,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 - Local storage only; nothing sent anywhere.
 
 Rule (B3x, 9 Dec): the support box (Ko-fi card, `components/SupportCard.tsx`) stacks in one column on every screen size, phone and desktop. It never sits in side-by-side columns.
-- Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No feedback line on the card (decided 10 Dec); feedback has its own page.
+- Order, top to bottom: photo and heading, then the calm message, then the buttons under the message (the tea button, "I can't afford it right now", "I've already donated"). No inline thank-you or status message inside the card (decided 10 Dec); feedback has its own page.
 - The tea button and the two links sit in a row that wraps. Each keeps 44px minimum height and the link underline offset from section 5.2.
 - The box re-flows at 320px wide and at 200% zoom without horizontal scrolling. Check both before merging.
 - Apps that have a side-by-side Ko-fi box must change to this layout (see the list in the PR that added this section).
@@ -875,7 +875,7 @@ Self-review before any UI PR (B3x, 30 Dec 2026: "you should have picked this up 
 - Nested containers: does a box sit inside another box that says the same thing? Use one container per item unless a second one adds a control or a state.
 - Look-alike, different meaning: do two labels look the same but mean different things (for example a module and a level)? Give each its own shape and size.
 - Where the user is: is the current place (module, page, step) still visible while they move through it, for example a sticky heading?
-- Then check the items above on phone and desktop, at 320px and 200% zoom.
+- Then check the items above on phone and desktop, at 320px (the same as 400% zoom) and 200% zoom.
 
 ## 10. Quiz rules for learning apps [KIT]
 - Mix the session. Spread cards across topics (muscles, regions, nerves, landmarks) and question types. Never let one topic fill a set.
