@@ -239,6 +239,19 @@ Rule (developer, 8 Dec): in app text, "I", "me" and "my" always mean the person 
 - Keep each app's translations in its own dictionaries, one file per language. Never translate by machine without a check: an Opus review is needed before a language ships, and any wording is a suggestion until B3x approves it.
 - Shared code is the kit's `lang` bundle: `lib/lang.ts` (rules) and `components/Language.tsx` (hooks and controls).
 
+### 4.8 Languages and localisation (suggested rules, the developer to approve)
+Why: the developer asked on 1 Jan 2027 how the playbook covers languages. Cello, sports massage and afterd already offer French, Spanish and German (kit 129), and Creole has English and French. Only 4.7 (language names) existed. These rules keep every language the same shape.
+
+- Detect and offer, never switch. On first load, read the device language. If the app has it, offer it in a banner with a button, and keep an "English" option. Never change the language without a tap.
+- Picker in the menu. Every language is listed in the menu with a globe icon. Each name is written in its own language, with its flag (4.7). The current language is marked in words, not only by colour.
+- English fallback. Each string has an English value. A missing translation shows English, never a blank or a key name.
+- One content file per language. Screens, lessons and facts live in one file per language, with the same keys in each. A key added in English fails the check until every file has it.
+- Glossary for technical terms. Keep a short list (for example "sign in", "offline") with the approved translation in each language, so the same word is always used.
+- Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.
+- Check wording with a stronger model. Translated wording gets a checking pass on a higher-capability model (Opus) before it ships, and the developer approves it. Where a native speaker can review, they do.
+- Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).
+- Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.
+
 ## 5. Components
 
 **Component index** (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.
