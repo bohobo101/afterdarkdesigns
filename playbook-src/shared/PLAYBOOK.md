@@ -555,6 +555,7 @@ Checked against GOV.UK, Backpack, IBM Carbon, Atlassian, Airbnb and WCAG 2.2 AAA
 - Use for a setting that is on or off and takes effect at once (show phonetic spelling, show English). Use a checkbox only inside a form that has a Save button.
 - One `<button type="button" role="switch" aria-checked>`. Label on the left, then the state in words ("On" or "Off") and a sliding track on the right, so state is never colour alone (section 3.7). The whole row is the target, 56px tall, 2px edge, 8px grid.
 - Fixed label text: never reword a switch when its state changes ("Phonetic spelling" stays "Phonetic spelling").
+- In an app that is not in English, pass `onText` and `offText` with the translated words for On and Off (for example Mauritian Creole). The defaults are "On" and "Off".
 - Optional hint line under the label, 1rem. Optional round icon on the left (section 5.18).
 - The track is the one round shape in the app besides icon discs, so it keeps its rounded ends (section 8). Everything else follows the 8px radius.
 - Settings made with switches stay on the device and are set up in one place (section 6.3). A page-wide switch group has a `role="group"` and a label, for example "Show on every card".
