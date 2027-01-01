@@ -12,8 +12,10 @@
 import { parseCsv, parseDate } from './csv';
 import type { Instrument, Market, Row } from './market';
 
-/** The sheet's "Publish to web" CSV link. Blank means the page uses the deployed prices file alone. */
-export const PRICES_CSV = '';
+/** The sheet's "Publish to web" CSV link, which shows the Prices tab only.
+ * Blank means the page uses the deployed prices file alone. */
+export const PRICES_CSV =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQo3BrBi_Xk8kVKUjM6bCsQJO627KByqggl9R4zW375Jkiy1oukUBFrEYH_GA06nErJnnMKC1PV58JB/pub?gid=0&single=true&output=csv';
 
 const num = (s = '') => { const v = Number(s.replace(/[£$,\s]/g, '')); return s && Number.isFinite(v) && v > 0 ? v : null; };
 type Column = { currency: string; rows: Row[] };
