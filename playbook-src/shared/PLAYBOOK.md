@@ -459,15 +459,14 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Prefer a success screen, right after a win, over the home page (gifts fell 30 per cent when the ask came a month later, PNAS 2018). The home page stays allowed, as the developer decided on 10 Dec. On desktop it sits in the main column, never a sidebar.
 - Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (developer, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.
 - Card wording is the developer’s. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until the developer approves it.
-- Set £3 as the default amount in Ko-fi settings (the developer checks this).
-- Amount (dated, 31 Dec 2026): the tip amount is £3 from 31 Dec 2026, after the developer set the Ko-fi minimum to £3. Before that date it was £5. Compare clicks and tips before and after 31 Dec 2026, and do not mix the two periods.
 
-#### Reading the Ko-fi numbers (suggestion, Claude 1 Jan 2027; the developer to approve)
+#### Optimising Ko-fi: what to measure (suggestion, Claude 1 Jan 2027; the developer to approve)
+- Optimise one thing at a time: where the ask appears, what it says, or when it shows. Change one, wait for a full month, then compare.
 - Three numbers, all without cookies: card views (`/shown/card` in Cloudflare Web Analytics), clicks per spot (`/tip/<spot>`, for example `/tip/card`), and tips received (Ko-fi's own dashboard, once a month).
 - Clicks per 100 views = clicks on `/tip/card` divided by views of `/shown/card`, times 100. This shows whether the card's wording and timing work. It does not show money.
 - Tips per click = tips in Ko-fi that month divided by clicks that month. Ko-fi may count a tip made later or in another currency, so compare months, not single days.
 - Worked example (made-up numbers): in one month the card is shown 1,200 times (`/shown/card`) and 18 people click its button (`/tip/card`). That is 1.5 clicks per 100 views. Ko-fi shows 2 tips that month, so 2 in 18 clicks became a tip. Next month, compare the same two numbers and keep the same wording, so the change is clear.
-- Do not compare a month before 31 Dec 2026 (£5 minimum) with a month after it (£3 minimum) without a note (section 5.10, amount).
+- Compare only months with the same wording and placement. Note every change with its date, so the numbers stay readable.
 - Kept to the apps' privacy rules: the counts are totals per path only. Nothing is linked to a person.
 
 ### 5.11 Screenshot tour: arrows and dots
@@ -974,7 +973,7 @@ Each lesson gives what happened, the rule, and the section to follow.
 
 - **Sign-in was silently off on live apps.** The deploy had no Firebase keys, so the build worked and sign-in was hidden with no warning. every app were both affected (29 Dec 2026). Rule: run the go-live checklist (7.9) before the first live deploy and after any change to a deploy workflow. After every deploy, the developer checks a signed-in screen on a phone, because the cloud cannot sign in (section 1).
 - **GitHub's free Actions allowance runs out.** Private repos get 2,000 Actions minutes a month. Every PR runs checks and previews, and usage reached 90% on 31 Dec 2026. Rule: keep PRs as drafts until ready, batch related changes into one PR per app, deploy each app once per bundle, and never add a nightly deploy schedule (removed 1 Jan 2027). Section 1 and 7.2.
-- **Ko-fi amount changed four times in about a week.** The tip amount went £5, £3, £5, £3 (afterd PRs 155, 156, 158; sports massage PRs 157 and 160). Rule: set the amount once in section 5.10 with a date. Any change needs a dated note, and results are compared only within one period.
+- **Ko-fi wording changed several times in a week.** Each change reset the comparison. Rule: settle the wording and placement first, then change one thing at a time, with a dated note (section 5.10).
 - **Firebase preview channels hit their quota.** Previews failed with a 429 error until old channels were deleted. Rule: previews last one day and only on PRs marked ready (7.2). When a preview fails with 429, clear old preview channels before retrying, and ask the developer first if a delete is needed.
 - **Public repos leaked history and broke image licences.** A personal email address sat in commit history, and rawpixel faces under a licence that forbids redistribution were in the code. Rule: keep repos private unless the history is clean and every image is licensed for public use (Shrunken's own CLAUDE.md records this). All four app repos stayed private (developer, 31 Dec 2026). afterd uses no rawpixel images.
 - **Public copies went stale.** The public playbook page was out of date for about three weeks, from about 10 to 30 Dec 2026. Rule: when the kit changes, update the kit `PLAYBOOK.md` and the public page at afterdarkdesigns.co.uk/playbook in the same change, then check both (11.3, step 11).
@@ -993,7 +992,7 @@ Each lesson gives what happened, the rule, and the section to follow.
 Claude works through these before writing code, and says which ones are done in the first reply.
 - [ ] Read sections 1, 2 and 11.1.
 - [ ] Confirm the repo is private, and attach it with `add_repo`. If a permission or repo is missing, ask the developer for it with a card straight away.
-- [ ] Ask the developer one card for the decisions that change the goal: app name, whether it needs sign-in, Ko-fi in or out, and the tip amount (5.10).
+- [ ] Ask the developer one card for the decisions that change the goal: app name, whether it needs sign-in, Ko-fi in or out, and where the Ko-fi asks appear (5.10).
 - [ ] Check the GitHub Actions allowance before any PR run, and plan one bundle per app.
 - [ ] Write the list of secrets and variables the app needs, from section 7.9, before the first deploy.
 - [ ] Agree the regular checks in 11.4 and note who runs each one.
