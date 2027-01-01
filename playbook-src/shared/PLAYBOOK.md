@@ -713,7 +713,7 @@ Source: Mauritian `SignInForm`, every app sign-in. One layout in every app.
 - Repo variable: `VITE_CF_BEACON_TOKEN`, the token from the site's Cloudflare Web Analytics page. It is public, like the Firebase values.
 - Privacy page: state the analytics as in `templates/docs/PRIVACY-TEMPLATE.md`. No "Change cookie settings" button in the footer.
 
-#### Adding Cloudflare Web Analytics to a new app (the developer does this once per app)
+- **Adding Cloudflare Web Analytics to a new app (the developer does this once per app)**
 1. Sign in at dash.cloudflare.com, then open "Analytics & Logs", then "Web Analytics". Click "Add a site".
 2. Add the app's domain (for example `cello.afterdarkdesigns.co.uk`) and save. Button names here are from memory, so check them against the screen.
 3. Copy the token: it is the long code shown in the JavaScript snippet, inside `data-cf-beacon='{"token": "..."}'`. Only the token is needed, not the whole snippet.
