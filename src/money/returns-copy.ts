@@ -17,5 +17,5 @@ export const rtcopy = {
   noPrice: (names: string[]) => `Some periods are not available because past prices are missing for ${list(names)}.`,
   leftOut: (names: string[]) => `This leaves out ${list(names)}, because no funds are listed there yet.`,
   source: 'Source: Yahoo Finance prices, including dividends where a fund pays them, and your saved figures. US shares are converted to pounds at each date’s exchange rate.',
-  noData: 'Past prices are not available right now. They are fetched each night, so check back tomorrow.',
+  noData: 'Past prices are not available right now. Please try again later.',
 };

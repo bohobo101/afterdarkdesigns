@@ -1,12 +1,15 @@
 /**
- * Market maths for the investments page. Prices are public (from /money/market.json, built each night);
+ * Market maths for the investments page. Prices are public (from /money/market.json, built at each deploy, plus newer ones from sheet.ts);
  * the values that weight them come from the signed-in person's own figures and never leave the browser.
  */
 export type Row = [string, number]; // [yyyy-mm-dd, adjusted close]
 export type News = { title: string; source: string; d: string; url: string };
 export type Instrument = { ticker: string; name: string; symbol: string; currency: string; monthly: Row[]; daily: Row[]; news: News[] };
-/** fx: US dollars per pound, for shares priced in dollars. Missing on older files. */
-export type Market = { updated: string; items: Instrument[]; fx?: Row[] };
+/**
+ * fx: US dollars per pound, for shares priced in dollars. Missing on older files.
+ * fileDate: when the deployed file was built, set only when newer prices from the sheet were added to it.
+ */
+export type Market = { updated: string; items: Instrument[]; fx?: Row[]; fileDate?: string };
 export type Bar = { label: string; r: number }; // r: return as a fraction, 0.05 is 5%
 export type Grain = 'week' | 'month' | 'year';
 
@@ -33,6 +36,12 @@ export function trailing(rows: Row[], days: number): number | null {
   if (rows[0][0] > back(d, days)) return null;
   const then = closeOn(rows, back(d, days));
   return then ? last / then - 1 : null;
+}
+
+/** Funds whose prices stop more than five days before the newest ones, with the day they stop. */
+export function behind(m: Market): { ticker: string; d: string }[] {
+  const newest = m.updated.slice(0, 10);
+  return m.items.map((i) => ({ ticker: i.ticker, d: i.daily[i.daily.length - 1]?.[0] ?? '' })).filter((x) => x.d && x.d < back(newest, 5));
 }
 
 export const PERIODS: { id: Grain; label: string; days: number }[] = [

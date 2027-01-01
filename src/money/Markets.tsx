@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { mcopy } from './market-copy';
 import {
-  PERIODS, breakdown, isMarket, mixBreakdown, mixMonths, mixTrailing, monthReturns, pct, pctSigned, pctWords, rolling, simulate, stats, ticks,
+  PERIODS, behind, breakdown, isMarket, mixBreakdown, mixMonths, mixTrailing, monthReturns, pct, pctSigned, pctWords, rolling, simulate, stats, ticks,
   trailing, weights, type Bar, type Fan, type Grain, type Instrument, type Market,
 } from './market';
 import { allHoldings, fmtDate, type Account } from './money';
 import { fundLabel, fundName } from './funds';
 import { ExtLink } from './form';
 import { Forecasts } from './Forecasts';
+import { withSheet } from './sheet';
 import './chart-style.css';
 import './markets.css';
 
@@ -30,13 +31,13 @@ function useWidth(fallback = 600) {
   return [box, w] as const;
 }
 
-/** Loads the public prices file built each night. Tests and screenshots can pass one in instead. */
+/** Loads the public prices file built each time the site deploys, then adds newer prices from the Google Sheet. Tests and screenshots can pass one in instead. */
 export function useMarket(initial?: Market) {
   const [m, setM] = useState<Market | null | undefined>(initial);
   useEffect(() => {
     if (initial) return;
     fetch('/money/market.json', { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : null)).then((x) => setM(isMarket(x) ? x : null)).catch(() => setM(null));
+      .then((r) => (r.ok ? r.json() : null)).then((x) => (isMarket(x) ? withSheet(x) : null)).then(setM).catch(() => setM(null));
   }, [initial]);
   return m;
 }
@@ -82,7 +83,10 @@ export function Markets({ accounts, market }: { accounts: Account[]; market?: Ma
   const ws = weights(held.map((h) => ({ ticker: h.ticker, p: h.p })), m);
   const value = held.filter((h) => ws.some((w) => w.ticker === h.ticker)).reduce((s, h) => s + h.p, 0);
   const funds = [...m.items].sort((a, b) => (held.find((h) => h.ticker === b.ticker)?.p ?? 0) - (held.find((h) => h.ticker === a.ticker)?.p ?? 0));
-  const source = mcopy.source(fmtDate(m.updated.slice(0, 10)));
+  const late = behind(m);
+  const sourceTo = (d: string) => (m.fileDate ? mcopy.sourceSheet(fmtDate(d), fmtDate(m.fileDate)) : mcopy.source(fmtDate(d)));
+  const source = sourceTo(m.updated.slice(0, 10)) + late.map((x) => mcopy.behind(x.ticker, fmtDate(x.d))).join('');
+  const sourceOf = (i: Instrument) => { const x = late.find((l) => l.ticker === i.ticker); return x ? mcopy.source(fmtDate(x.d)) : sourceTo(m.updated.slice(0, 10)); };
   return (
     <>
       <p className="lead">{mcopy.lead}</p>
@@ -119,7 +123,7 @@ export function Markets({ accounts, market }: { accounts: Account[]; market?: Ma
         <CompareFigure funds={funds} source={source} />
         <RangeFigure funds={funds} source={source} />
         <p>{mcopy.holdingsBody}</p>
-        {funds.map((i) => <FundDetail key={i.ticker} i={i} source={source} />)}
+        {funds.map((i) => <FundDetail key={i.ticker} i={i} source={sourceOf(i)} />)}
       </section>
     </>
   );

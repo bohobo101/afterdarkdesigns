@@ -92,12 +92,20 @@
         {
           "file": "cello-desktop-1.png",
           "alt": "Desktop screen of the Cello Positions home page."
+        },
+        {
+          "file": "cello-phone-2.png",
+          "alt": "Phone screen of the Cello Positions lessons page."
+        },
+        {
+          "file": "cello-desktop-2.png",
+          "alt": "Desktop screen of the Cello Positions lessons page."
         }
       ]
     },
     {
       "title": "Sports Massage Anatomy",
-      "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. Module 1 (Foundations) is live, and more lessons are being written and checked. No adverts.",
+      "summary": "A free web app that teaches the anatomy and physiology behind sports massage, one short lesson at a time. Each lesson uses picture prompts, memory aids and a quick quiz, with spaced review of the bits you find tricky. No adverts.",
       "featuresTitle": "Key features",
       "features": [
         "Lessons with a short quiz at the end of each one. A failed quiz sends the learner back to revise and try again.",
@@ -120,6 +128,14 @@
         {
           "file": "sports-massage-desktop-1.png",
           "alt": "Desktop screen of the Sports Massage Anatomy home page."
+        },
+        {
+          "file": "sports-massage-phone-2.png",
+          "alt": "Phone screen of the Sports Massage Anatomy lessons page."
+        },
+        {
+          "file": "sports-massage-desktop-2.png",
+          "alt": "Desktop screen of the Sports Massage Anatomy lessons page."
         }
       ],
       "note": "For massage learners and yoga teachers."

@@ -1,0 +1,75 @@
+---
+// One page per app, made from the same list as the Apps page, with app structured data (PLAYBOOK section 7.8).
+import '../../styles/global.css';
+import home from '../../../content/site/home.json';
+import data from '../../../content/apps/apps.json';
+import { Picture } from 'astro:assets';
+
+export function getStaticPaths() {
+  return data.apps
+    .filter((a) => a.links.some((l) => /^https?:\/\//.test(l.url)))
+    .map((app) => ({ params: { slug: app.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') }, props: { app } }));
+}
+const { app } = Astro.props;
+const { slug } = Astro.params;
+const images = import.meta.glob('../../assets/apps/*.{jpg,jpeg,png}', { eager: true, import: 'default' });
+const shots = app.images.map((im) => ({ im, src: Object.entries(images).find(([k]) => k.endsWith('/' + im.file))?.[1] })).filter((s) => s.src).slice(0, 2);
+const url = `https://afterdarkdesigns.co.uk/apps/${slug}`;
+const live = app.links.find((l) => /^https?:\/\//.test(l.url)).url;
+const title = `${app.title}: free web app · After Dark Designs`;
+const first = app.summary.split('\n')[0];
+const description = first.length <= 155 ? first : `${first.slice(0, first.lastIndexOf(' ', 154))}…`;
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: app.title, url: live, mainEntityOfPage: url, description, operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, author: { '@type': 'Organization', name: 'After Dark Designs', url: 'https://afterdarkdesigns.co.uk/' } };
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="After Dark Designs" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content="https://afterdarkdesigns.co.uk/og-image.jpg" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script src="/nav.js" defer></script>
+  <script src="/analytics.js" data-token="8781240a42f74934b0736c5c8c60b366" defer></script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a href="/" class="mark">After Dark Designs</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <a href="/">Home</a><a href="/apps">Apps</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="block">
+      <h1>{app.title}</h1>
+      {app.summary.split('\n').map((t) => <p class="intro">{t}</p>)}
+      <p><a class="btn" href={live} target="_blank" rel="noopener noreferrer">Open {app.title}<span class="sr-only"> (opens in a new window)</span></a></p>
+      <h2>{app.featuresTitle}</h2>
+      <ul>{app.features.map((f) => <li>{f}</li>)}</ul>
+      {app.note && <p>{app.note}</p>}
+      <div class="shots-row">
+        {shots.map((s) => <Picture src={s.src} widths={[320, 640]} sizes="(min-width: 60rem) 30rem, 90vw" formats={['webp']} fallbackFormat="jpg" alt={s.im.alt} loading="lazy" />)}
+      </div>
+      <p><a href="/apps">All apps</a></p>
+    </section>
+  </main>
+  <footer>© {new Date().getFullYear()} {home.name} · afterdarkdesigns.co.uk</footer>
+  <style>
+    .shots-row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin: 2rem 0; }
+    .shots-row :global(img) { max-width: min(100%, 30rem); height: auto; max-height: 32rem; width: auto; }
+  </style>
+</body>
+</html>
