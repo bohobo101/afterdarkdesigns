@@ -333,7 +333,8 @@ Rule: never show content by colour alone. Every message has a friendly graphic, 
 - The main action gets the person back to the right place; the other way on is what they most likely came to do (the lessons in a learning app).
 - Offline: "Try again", and say what still works. Sign-in failure: try again or reset the password, and keep what was typed. Save failure: keep what was typed, offer "Try again", and say it is safe on this device only if it is.
 - Never blame the person, never a dead end with only an error code.
-- Voice (B3x, 1 Jan 2027): friendly and cheeky, as in the 404, which is B3x's own wording: "404. This is not the page you're looking for. Come on, let's get you back to the right place. Go to home". The other messages in `lib/standard.ts` follow it and are suggestions until B3x approves them.
+- Approved wording (B3x, 1 Jan 2027). Not found: "404. This is not the page you're looking for", "Come on, let's get you back to the right place.", button "Go to home", then the next lesson and other links. Crash: "Oops! Something went wrong", "Your saved progress is still on this device. Come on, let's try that again." (leave out the first sentence where nothing is saved), button "Reload the page". Other messages follow the same voice and are suggestions until B3x approves them.
+- Every app catches crashes (`CrashGuard.tsx`, or `error.tsx` in Next), so a broken page is never blank.
 
 ### 5.5 Banners and notifications
 - Four banner types, from Backpack: Info, Success, Warning and Error. Use each type only for its own kind of message. Add no decoration and no new colours.
@@ -896,7 +897,7 @@ Before writing anything new, go down this list and stop at the first yes.
 | Bundle | What it gives | Used by |
 |---|---|---|
 | `base` | `base.css`: focus never hidden under bars, 44px row title links, focus and bars that survive Windows high contrast | Cello, Shrunken, Mauritian, sports massage |
-| `problems` | `Problem.tsx`: error pages that lead with the next best action (section 5.4a) | Cello, Shrunken, Mauritian, sports massage |
+| `problems` | `Problem.tsx`, `CrashGuard.tsx`: error and crash pages that lead with the next step (section 5.4a) | Cello, Shrunken, Mauritian, sports massage |
 | `words` | `lib/standard.ts`: footer links, install, sign-in, save prompt, delete account, not found, offline, page titles | Cello, Shrunken, sports massage |
 | `pwa` | `lib/pwa.ts`: install, and updates that never reload under someone's hands | Shrunken, sports massage |
 | `seo` | `seo-pages.mjs`: real HTML pages, sitemap and llms.txt from the app's own content (section 7.8) | Cello, sports massage |
