@@ -232,6 +232,13 @@ Rule (developer, 8 Dec): in app text, "I", "me" and "my" always mean the person 
 - Ask on first visit only where the device language is the one offered, and always let the learner change it in the menu.
 - Labels for these switches are suggested wording, approved by the developer before they ship (section 1).
 
+### 4.8 Languages for the whole app (suggested wording, B3x to approve)
+- An app can offer English, Français, Español and Deutsch for all its screen text. English is the source. A line with no translation shows English, so nothing breaks.
+- Detect the device language on first load. Ask once only where the device language is one the app offers (`LanguageAsk`), and always let the learner change it in the menu (`LanguageChoice`, a radio group with the legend "Language" in the current language).
+- Write the language names in their own language (section 4.7) and set `lang` on each one.
+- Keep each app's translations in its own dictionaries, one file per language. Never translate by machine without a check: an Opus review is needed before a language ships, and any wording is a suggestion until B3x approves it.
+- Shared code is the kit's `lang` bundle: `lib/lang.ts` (rules) and `components/Language.tsx` (hooks and controls).
+
 ## 5. Components
 
 **Component index** (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.

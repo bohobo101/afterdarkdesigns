@@ -1494,6 +1494,14 @@ footer.page{padding:32px 0 96px}
 <li>Ask on first visit only where the device language is the one offered, and always let the learner change it in the menu.</li>
 <li>Labels for these switches are suggested wording, approved by the developer before they ship (section 1).</li>
 </ul>
+  <h3 id="r-4-8-languages-for-the-whole-app-suggested-wording-b3x-to-app">4.8 Languages for the whole app (suggested wording, B3x to approve)</h3>
+<ul>
+<li>An app can offer English, Français, Español and Deutsch for all its screen text. English is the source. A line with no translation shows English, so nothing breaks.</li>
+<li>Detect the device language on first load. Ask once only where the device language is one the app offers (<code>LanguageAsk</code>), and always let the learner change it in the menu (<code>LanguageChoice</code>, a radio group with the legend "Language" in the current language).</li>
+<li>Write the language names in their own language (section 4.7) and set <code>lang</code> on each one.</li>
+<li>Keep each app's translations in its own dictionaries, one file per language. Never translate by machine without a check: an Opus review is needed before a language ships, and any wording is a suggestion until B3x approves it.</li>
+<li>Shared code is the kit's <code>lang</code> bundle: <code>lib/lang.ts</code> (rules) and <code>components/Language.tsx</code> (hooks and controls).</li>
+</ul>
   <nav class="rules-nav" aria-label="Move from 4. Words to another section">
     <a href="#r-3-foundations" rel="prev">Previous: 3. Foundations</a>
     <a href="#contents">Back to contents</a>
