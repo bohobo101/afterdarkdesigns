@@ -9,6 +9,13 @@ const { chromium } = require('playwright');
     const p = await b.newPage({ viewport: vp });
     await p.goto(url, { waitUntil: 'load' });
     await p.waitForTimeout(400);
+    // images load as you scroll (loading="lazy"), so scroll the page through before checking them
+    // lazy images load as you scroll and never load inside closed folds, so load them all for the check
+    await p.evaluate(() => {
+      document.querySelectorAll('details').forEach(d => { d.open = true; });
+      document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+    });
+    await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 30000 }).catch(() => {});
     const r = await p.evaluate(() => {
       const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const wrapL = document.querySelector('#start').getBoundingClientRect().left;
