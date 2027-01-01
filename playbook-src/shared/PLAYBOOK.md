@@ -4,7 +4,7 @@ Single source of truth for every After Dark Designs PWA. Harvested on 8 December
 
 Tags: **[KIT]** reuse in every app (the default where no tag is shown). **[APP]** belongs to one app only. **[PICK]** the apps disagree, so a default is proposed. **[?]** open question.
 
-How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules, 11 Lessons learned, first-day checklist, testing, and using Claude and GitHub well.
+How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules, 11 Lessons learned, first-day checklist, testing, using Claude and GitHub well, and borrowed ideas.
 
 ## 1. Working with B3x
 - Usage-limited plan: concise replies, batch work, say when a fresh chat would save tokens.
@@ -1074,6 +1074,19 @@ GitHub usage:
 - Check the Actions minutes on the GitHub billing page before a large run. Warn B3x at 75%.
 - Deploy each app once per bundle, after B3x says "merge" (section 1).
 - Do not re-run failed checks in a loop. Read the failure first, fix it, then push once.
+
+### 11.7 Borrowed ideas (suggestions for B3x to approve)
+Why: other public playbooks and design systems have solved some of the same problems. These are the strongest ideas we do not yet have in this playbook, with the source for each. Claude wrote them from the published guidance named, not from a fresh read of each page this session, so check the source before a rule is added.
+
+1. **Error summary at the top of a form.** Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Check against 5.3 and 5.19.
+2. **Check your answers before a submit.** A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Check against 5.15 and 5.24.
+3. **A public accessibility statement.** A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch (7.9).
+4. **Every drag has a button.** Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this; write the rule down for every new control.
+5. **Sign-in that does not need memory.** Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Check against 5.3 and 5.19.
+6. **Lighthouse PWA category in the monthly run.** Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Add it to the monthly row of 11.4.
+7. **Digital Asset Links for Android.** The `assetlinks.json` file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build, and noted in 7.7.
+8. **A data safety answer that matches the code.** The Play Console data safety form must match what the app stores (Google Play Console policy). Tie the answer to 6.9 before any store submission.
+9. **Name the fixed wording once.** Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with `lib/standard.ts` (7.11); keep it as the rule.
 
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for B3x to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
