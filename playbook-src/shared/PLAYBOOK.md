@@ -832,6 +832,7 @@ SEO and GEO rules (B3x, 1 Jan 2027: "optimising for seo and geo"). SEO is being 
 - Titles are "Page: App name", under about 60 characters where possible, with the searched words first. Descriptions are at most 155 characters and different on every page.
 - Every page in the sitemap has its own canonical address and is linked from another page.
 - With `cleanUrls` or folder pages on Firebase, set `trailingSlash` to match the app's router, and test one address after the first deploy.
+- Give each page one real next step and links to its neighbours. Where an app can answer common questions truthfully (cost, account, offline, where to start), use `faq()` from `seo-pages.mjs`, which writes the questions on the page and as FAQ structured data. An app in more than one language gives each language its own address, linked with `hreflang`.
 - `llms.txt` is cheap and harmless, but no major search engine has said it uses it. The pages matter far more.
 - Links from other sites matter too: an app nobody links to is slow to be found. Link each app from afterd's Apps page.
 - Search Console (beginner steps, once per site):

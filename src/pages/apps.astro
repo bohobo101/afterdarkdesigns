@@ -106,6 +106,7 @@ const extAttrs = (url) => (isExt(url) ? { target: '_blank', rel: 'noopener noref
             </dialog>
             </>)}
             {a.summary && a.summary.split('\n').map((t) => <p>{t}</p>)}
+            {a.links.some((l) => isExt(l.url)) && <p><a href={`/apps/${a.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>About {a.title}</a></p>}
             <div class="features" data-features hidden={a.features.length === 0}>
               <h3>{a.featuresTitle}</h3>
               <div class="features-body" id={`feat-${a.i}`} data-features-body>
