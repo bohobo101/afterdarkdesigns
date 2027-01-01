@@ -151,7 +151,12 @@ page = src.replace('/*KITCSS*/', css).replace(marker, '<div class="wrap">\n' + r
 # tidy: the old hand-typed "Generated from PLAYBOOK.md" note is replaced by the generated list
 page = page.replace('src="img/', 'src="/playbook/img/').replace("'img/", "'/playbook/img/").replace('url(fonts/', 'url(/playbook/fonts/')
 # speed: images below the fold load only when near the screen, and each one reserves its space (no layout shift)
-from PIL import Image
+import struct
+def _png_size(path):
+    # width and height from the PNG header (IHDR), so no image library is needed
+    with open(path, 'rb') as f:
+        head = f.read(24)
+    return struct.unpack('>II', head[16:24])
 def _img(m):
     tag = m.group(0)
     src = re.search(r'src="(/[^"]+)"', tag)
@@ -160,7 +165,7 @@ def _img(m):
     if src and 'width=' not in tag and src.group(1).lower().endswith('.png'):
         path = ROOT / 'public' / src.group(1).lstrip('/')
         if path.exists():
-            w, h = Image.open(path).size
+            w, h = _png_size(path)
             tag = tag.replace('<img ', '<img width="%d" height="%d" ' % (w, h), 1)
     return tag
 page = re.sub(r'<img\b[^>]*>', _img, page)
