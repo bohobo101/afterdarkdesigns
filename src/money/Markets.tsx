@@ -30,7 +30,7 @@ function useWidth(fallback = 600) {
   return [box, w] as const;
 }
 
-/** Loads the public prices file built each night. Tests and screenshots can pass one in instead. */
+/** Loads the public prices file built each time the site deploys. Tests and screenshots can pass one in instead. */
 export function useMarket(initial?: Market) {
   const [m, setM] = useState<Market | null | undefined>(initial);
   useEffect(() => {
