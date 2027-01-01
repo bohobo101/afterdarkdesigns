@@ -1,6 +1,7 @@
 # Builds the site and deploys it to Firebase Hosting on every merge to main.
-# It never runs on a schedule (B3x, 1 Jan 2027: no nightly deploys). The market
-# prices and headlines on /money are refreshed each time the site deploys.
+# It never runs on a schedule (B3x, 1 Jan 2027: no nightly deploys). Each deploy
+# refreshes the price history and headlines on /money. Newer prices come from a
+# Google Sheet that the page reads itself (src/money/sheet.ts).
 name: Deploy to Firebase Hosting
 
 on:
