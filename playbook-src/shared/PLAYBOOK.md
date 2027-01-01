@@ -1095,6 +1095,14 @@ Why: other public playbooks and design systems have solved some of the same prob
 8. **A data safety answer that matches the code.** The Play Console data safety form must match what the app stores (Google Play Console policy). Tie the answer to 6.9 before any store submission.
 9. **Name the fixed wording once.** Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with `lib/standard.ts` (7.11); keep it as the rule.
 
+### 11.8 Bundling changes without conflicts (suggested rules, the developer to approve)
+Why: when several threads edit the same shared files at once, mainly `shared.json` in the kit, their pull requests clash and need hand repair. These rules keep each bundle to one clean pull request per repo.
+
+- One branch and one draft pull request per repo for a whole bundle. Stack every change for that app onto that branch, and open one draft.
+- Merge the kit first. Then re-sync each app from the kit's main branch before its pull request is opened or updated.
+- Only one thread edits `shared.json` at a time. Other threads queue their entries for that thread rather than editing the file themselves.
+- Keep pull requests as drafts until the developer says merge, and deploy each app once per bundle (11.6).
+
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for the developer to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
 
