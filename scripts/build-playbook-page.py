@@ -150,5 +150,19 @@ extra = '<style>.toc{margin:16px 0}.toc summary{display:flex;align-items:center;
 page = src.replace('/*KITCSS*/', css).replace(marker, '<div class="wrap">\n' + rules + '\n</div>\n' + marker, 1).replace('</head>', extra + '</head>', 1)
 # tidy: the old hand-typed "Generated from PLAYBOOK.md" note is replaced by the generated list
 page = page.replace('src="img/', 'src="/playbook/img/').replace("'img/", "'/playbook/img/").replace('url(fonts/', 'url(/playbook/fonts/')
+# speed: images below the fold load only when near the screen, and each one reserves its space (no layout shift)
+from PIL import Image
+def _img(m):
+    tag = m.group(0)
+    src = re.search(r'src="(/[^"]+)"', tag)
+    if 'loading=' not in tag:
+        tag = tag.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
+    if src and 'width=' not in tag and src.group(1).lower().endswith('.png'):
+        path = ROOT / 'public' / src.group(1).lstrip('/')
+        if path.exists():
+            w, h = Image.open(path).size
+            tag = tag.replace('<img ', '<img width="%d" height="%d" ' % (w, h), 1)
+    return tag
+page = re.sub(r'<img\b[^>]*>', _img, page)
 pathlib.Path(OUT).write_text(page, encoding='utf-8')
 print('chapters', len(chapters), 'bytes', len(page))
