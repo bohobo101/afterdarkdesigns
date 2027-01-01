@@ -4,7 +4,7 @@ Single source of truth for every After Dark Designs PWA. Harvested on 8 December
 
 Tags: **[KIT]** reuse in every app (the default where no tag is shown). **[APP]** belongs to one app only. **[PICK]** the apps disagree, so a default is proposed. **[?]** open question.
 
-How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules.
+How it is organised: 1 Working with B3x, 2 Principles and sources, 3 Foundations, 4 Words, 5 Components, 6 Patterns, 7 Setup and platform, 8 Per-app differences, 9 Checklists, 10 Quiz rules, 11 Lessons learned, first-day checklist, testing, and using Claude and GitHub well.
 
 ## 1. Working with B3x
 - Usage-limited plan: concise replies, batch work, say when a fresh chat would save tokens.
@@ -386,6 +386,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 
 ### 5.9 Folds and dialogs
 - MobileFold: secondary content open on wide screens, folded on phones behind a 44px toggle.
+- Shared: `components/Fold.tsx` (bundle `controls`): a `details` section whose heading sits inside the summary, 56px tall, opens itself when the page link points at its `id` (for example `/progress/#feedback-h`). Use it for long, rarely needed parts of a page; use `Expandable` (5.7) for text.
 - Summary shows the count in words, such as "2 of 5 sessions done", with a status word (Done, Next, In progress). Never a colour or badge alone (Cello, 15 Dec 2026).
 - Credits and small print kept unobtrusive. Plain black and white native `<dialog>` for dull utility pop-ups and confirmations.
 
@@ -460,6 +461,14 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Card wording is B3x's. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until B3x approves it.
 - Set £3 as the default amount in Ko-fi settings (B3x checks this).
 - Amount (dated, 31 Dec 2026): the tip amount is £3 from 31 Dec 2026, after B3x set the Ko-fi minimum to £3. Before that date it was £5. Compare clicks and tips before and after 31 Dec 2026, and do not mix the two periods.
+
+#### Reading the Ko-fi numbers (suggestion, Claude 1 Jan 2027; B3x to approve)
+- Three numbers, all without cookies: card views (`/shown/card` in Cloudflare Web Analytics), clicks per spot (`/tip/<spot>`, for example `/tip/card`), and tips received (Ko-fi's own dashboard, once a month).
+- Clicks per 100 views = clicks on `/tip/card` divided by views of `/shown/card`, times 100. This shows whether the card's wording and timing work. It does not show money.
+- Tips per click = tips in Ko-fi that month divided by clicks that month. Ko-fi may count a tip made later or in another currency, so compare months, not single days.
+- Worked example (made-up numbers): in one month the card is shown 1,200 times (`/shown/card`) and 18 people click its button (`/tip/card`). That is 1.5 clicks per 100 views. Ko-fi shows 2 tips that month, so 2 in 18 clicks became a tip. Next month, compare the same two numbers and keep the same wording, so the change is clear.
+- Do not compare a month before 31 Dec 2026 (£5 minimum) with a month after it (£3 minimum) without a note (section 5.10, amount).
+- Kept to the apps' privacy rules: the counts are totals per path only. Nothing is linked to a person.
 
 ### 5.11 Screenshot tour: arrows and dots
 Rule (B3x, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
@@ -542,7 +551,7 @@ Checked against GOV.UK, Backpack, IBM Carbon, Atlassian, Airbnb and WCAG 2.2 AAA
 - Optional hint line under the label, 1rem. Optional round icon on the left (section 5.18).
 - The track is the one round shape in the app besides icon discs, so it keeps its rounded ends (section 8). Everything else follows the 8px radius.
 - Settings made with switches stay on the device and are set up in one place (section 6.3). A page-wide switch group has a `role="group"` and a label, for example "Show on every card".
-- Snippet: `<button type="button" role="switch" aria-checked="true" class="kit-switch"><span>Phonetic spelling</span><span aria-hidden="true">On</span><span class="kit-switch-track"></span></button>`. The kit has no component yet; add one when a second app needs it.
+- Shared: `components/Switch.tsx` and `components/controls.css` (bundle `controls`, section 7.10). Example: `<Switch label="Phonetic spelling" checked={on} onChange={setOn} />`. Never reword the label. Do not copy the old Mauritian `Switch`; apps use the shared one.
 
 ### 5.18 Show and hide a single item, round-icon toggle [APP: Mauritian Creole]
 - A text link with a round icon on the left (ear for phonetics, UK flag for English, French flag for origin). `aria-expanded`, `aria-controls`, 44px minimum height.
@@ -588,7 +597,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Suggested issue list for facts: "The fact looks wrong", "It's hard to understand", "Something else". For words: "Meaning", "Pronunciation", "French or origin", "Audio", "Something else".
 
 ### 5.25 Permission notice (from Cello `PermissionNotice`)
-- Shown only when the browser has blocked a permission the app needs (microphone for the tuner). One `section` with a heading, a line on what does not work, what still works, and a button to try again.
+- Shared: `components/PermissionNotice.tsx` (bundle `controls`). Shown only when the browser has blocked a permission the app needs (microphone for the tuner). One `section` with a heading, a line on what does not work, what still works, and a button to try again.
 - If trying again does nothing, it explains how to turn it on in the browser's site settings. A "Hide this message" link remembers the choice on the device (section 5.5).
 - Never relies on colour. Never asks again on a timer.
 
@@ -898,6 +907,7 @@ Before writing anything new, go down this list and stop at the first yes.
 | Bundle | What it gives | Used by |
 |---|---|---|
 | `base` | `base.css`: focus never hidden under bars, 44px row title links, focus and bars that survive Windows high contrast | Cello, Shrunken, Mauritian, sports massage |
+| `controls` | `Switch.tsx` (on/off, section 5.17), `Fold.tsx` (tap-to-open section, 5.9), `PermissionNotice.tsx` (5.25), `controls.css` | Cello, Shrunken, Mauritian, sports massage (adopt one piece at a time) |
 | `problems` | `Problem.tsx`, `CrashGuard.tsx`: error and crash pages that lead with the next step (section 5.4a) | Cello, Shrunken, Mauritian, sports massage |
 | `words` | `lib/standard.ts`: footer links, install, sign-in, save prompt, delete account, not found, offline, page titles | Cello, Shrunken, sports massage |
 | `pwa` | `lib/pwa.ts`: install, and updates that never reload under someone's hands | Shrunken, sports massage |
@@ -955,6 +965,115 @@ Self-review before any UI PR (B3x, 30 Dec 2026: "you should have picked this up 
 - Wording. Short, plain sentences. Name the thing being asked about in the prompt only where the question needs it. Never give the answer away in the prompt. Copy is approved by B3x before it ships.
 - Feedback. Show the right answer, a tick or cross with words, and the reason in one or two sentences.
 - Tests. Each app has tests that fail when two cards in a row share a topic, or a wrong answer comes from an unrelated area.
+
+## 11. Lessons learned and first-day checklist
+Suggested wording, Claude 1 Jan 2027, B3x to rewrite or approve (section 1). Each lesson cost real time once. The rule after it is the one to follow now, and the section shows where the detail lives. Read this chapter before the first task on any app.
+
+### 11.1 Lessons learned
+Each lesson gives what happened, the rule, and the section to follow.
+
+1. **Sign-in was silently off on live apps.** The deploy had no Firebase keys, so the build worked and sign-in was hidden with no warning. Mauritian Creole and Cello were both affected (29 Dec 2026). Rule: run the go-live checklist (7.9) before the first live deploy and after any change to a deploy workflow. After every deploy, B3x checks a signed-in screen on a phone, because the cloud cannot sign in (section 1).
+2. **GitHub's free Actions allowance runs out.** Private repos get 2,000 Actions minutes a month. Every PR runs checks and previews, and usage reached 90% on 31 Dec 2026. Rule: keep PRs as drafts until ready, batch related changes into one PR per app, deploy each app once per bundle, and never add a nightly deploy schedule (removed 1 Jan 2027). Section 1 and 7.2.
+3. **Ko-fi amount changed four times in about a week.** The tip amount went £5, £3, £5, £3 (afterd PRs 155, 156, 158; sports massage PRs 157 and 160). Rule: set the amount once in section 5.10 with a date. Any change needs a dated note, and results are compared only within one period.
+4. **Firebase preview channels hit their quota.** Previews failed with a 429 error until old channels were deleted. Rule: previews last one day and only on PRs marked ready (7.2). When a preview fails with 429, clear old preview channels before retrying, and ask B3x first if a delete is needed.
+5. **Public repos leaked history and broke image licences.** A personal email address sat in commit history, and rawpixel faces under a licence that forbids redistribution were in the code. Rule: keep repos private unless the history is clean and every image is licensed for public use (Shrunken's own CLAUDE.md records this). All four app repos stayed private (B3x, 31 Dec 2026). afterd uses no rawpixel images.
+6. **Public copies went stale.** The public playbook page was out of date for about three weeks, from about 10 to 30 Dec 2026. Rule: when the kit changes, update the kit `PLAYBOOK.md` and the public page at afterdarkdesigns.co.uk/playbook in the same change, then check both (11.3, step 11).
+7. **Two threads made the same change.** Overlapping threads produced duplicate PRs. Rule: one thread per topic. If B3x types about another thread's topic, forward it and tell the old thread to stand down.
+8. **Stacked PRs conflicted in the same file.** Shrunken PRs 37 and 38 both changed `Footer.tsx`. Rule: merge one PR at a time and rebase the next, or stack them and say so in both PRs.
+9. **App rules disagreed with the playbook.** Some app files still said "B3x writes all copy" after the suggest-then-approve rule (10 and 14 Dec 2026). Rule: the playbook wins, and each app's CLAUDE.md points to it (section 1, and 11.1 lesson 12 for the overall rule).
+10. **One rule was set in two places.** The playbook says 16px minimum text, and Mauritian Creole allows 14px for small labels (31 Dec 2026). Rule: an app difference goes in section 8 with its date. Never change a shared rule for one app.
+11. **Built look was rejected late.** Greyed-out buttons, a full-width Ko-fi button and centred footer text were all rejected after building (14 Dec 2026, 30 Dec 2026). Rule: read sections 3.3, 5.1 and 5.10 before building. Buttons are never grey or stretched, and text is never centred.
+12. **B3x could not see the work.** Preview links do not open for B3x, and the cloud cannot reach signed-in screens. Rule: send phone (390px) and desktop (1280px) screenshots in the thread with every UI PR (section 1).
+13. **Copy was invented or shipped unapproved.** Rule: Claude suggests wording, marked "Suggested wording", and B3x approves it before it ships (section 1, and 4.4).
+14. **Analytics changed twice.** Google Analytics was removed on 9 Dec 2026 and replaced with Cloudflare Web Analytics, which is cookieless and counts page views only (6.6, 6.10). Rule: use Cloudflare from the start, and count Ko-fi clicks through `/tip/<spot>`.
+15. **Google sign-in showed a default name and a personal address.** Rule: set the public-facing name and support email before launch (7.1, step 2).
+16. **Installed apps kept old code.** Updates reached browsers, but installed Android apps needed a reinstall once (31 Dec 2026). Rule: follow section 7.4 and test the update path on an installed copy before launch.
+
+### 11.2 First-day checklist
+Claude works through these before writing code, and says which ones are done in the first reply.
+- [ ] Read sections 1, 2 and 11.1.
+- [ ] Confirm the repo is private, and attach it with `add_repo`. If a permission or repo is missing, ask B3x for it with a card straight away.
+- [ ] Ask B3x one card for the decisions that change the goal: app name, whether it needs sign-in, Ko-fi in or out, and the tip amount (5.10).
+- [ ] Check the GitHub Actions allowance before any PR run, and plan one bundle per app.
+- [ ] Write the list of secrets and variables the app needs, from section 7.9, before the first deploy.
+- [ ] Agree the regular checks in 11.4 and note who runs each one.
+- [ ] Put the decisions into the app's `CLAUDE.md` and its memory, with dates.
+
+### 11.3 New app from zero to live (ordered)
+Each step points to the section with the detail. Do them in order, and do not start step 6 until steps 1 to 5 are done.
+1. **Repo.** Create a private repo from the kit template. Attach it, then add `CLAUDE.md` pointing to this playbook (7.1, step 10).
+2. **Decisions.** Settle the first-day checklist (11.2).
+3. **Firebase, if the app has sign-in.** Enable Google and email sign-in, publish `firestore.rules`, and set the public-facing name and support email (7.1, step 2).
+4. **Domain and analytics.** Add the custom domain and its DNS records (7.3). Create the Cloudflare Web Analytics site and its token (6.6).
+5. **Deploy settings.** Add the secret, variables and `.env.example` (7.2). Run the go-live checklist in 7.9 against the app's `deploy.yml`.
+6. **Shell.** Manifest, icons, service worker with a build-stamped version, and page titles (7.4, 7.5). Take header, tab bar, footer, Ko-fi, sign-in and update banner from the shared bundles (5.13, 5.15, 7.10, 7.11), not by copying.
+7. **Screens and copy.** Build from sections 5 and 6 for the app type. Suggested wording is marked and approved by B3x before it ships (section 1).
+8. **Checks.** axe-core with AAA tags, keyboard only, 320px, 200% zoom, and forced colours. Run the self-review and checklist in section 9.
+9. **Screenshots and PR.** Phone and desktop screenshots in the thread, then one draft PR per change. Bundle the changes to save Actions minutes (section 1).
+10. **Go live.** On B3x's "merge", deploy once. Then B3x checks a signed-in screen on a phone, and Claude checks that a page view shows in Cloudflare within a few minutes (6.10). Add the domain to the sign-in authorised domains (7.3).
+11. **Afterwards.** Link the app from afterd's Apps page, submit the sitemap in Search Console (7.5), and update the public playbook page at afterdarkdesigns.co.uk/playbook with any new lesson (11.1).
+
+### 11.4 Regular checks: validation and verification (suggested routine, B3x to approve)
+Why: most of the lessons above were found late, by a person, after a live change. A routine catches them sooner. Prefer scripts run from a laptop or by Claude in a thread over scheduled Actions, because every scheduled run uses the free GitHub minutes (section 1). No scheduled workflows are kept (removed 1 Jan 2027).
+
+Existing tools:
+- `scripts/audit.mjs` (kit): serves a built app and runs axe-core with AAA tags, focus and zoom checks. Use: `NODE_PATH=$(npm root -g) node scripts/audit.mjs <built folder> <report folder> [start paths]`. Section 7.6.
+- `scripts/sync.mjs --check` (kit): says which shared files are behind in an app, and exits 1 if any are. Use: `node scripts/sync.mjs ../<app> --check`. Section 7.10.
+- `scripts/seo-pages.mjs` (kit) and each app's `scripts/seo.mjs`: writes the pages and sitemap. Section 7.8.
+- `scripts/check-playbook-layout.cjs` (afterd): checks the public playbook page for sideways scroll, page-column overflow and broken images, at 390px and 1280px.
+
+| When | Check | How | Who |
+|---|---|---|---|
+| After every deploy | Build, typecheck and tests pass | The app's quality gate (section 7.6) | Claude |
+| After every deploy | Firebase keys present and sign-in visible | Check the live build's sign-in, then a signed-in screen on a phone | B3x (the cloud cannot sign in) |
+| After every deploy | Page view counted | Cloudflare Web Analytics within a few minutes (6.10) | Claude |
+| After every deploy | New version shows, no stale service worker | Hard refresh (Cmd+Shift+R) and check the version string (7.4) | B3x |
+| Weekly | Accessibility | `audit.mjs` on each app's built folder: axe AAA, 320px, 200% zoom, keyboard | Claude, in a thread |
+| Weekly | Kit copies current | `sync.mjs --check` for each app | Claude |
+| Weekly | Sitemap and pages | Open `sitemap.xml` on each live app, and check Search Console shows Success | Claude, then B3x for Search Console |
+| Weekly | Actions minutes | GitHub billing page (Settings, Billing and plans): usage below 75% of the free allowance | Claude warns, B3x confirms |
+| Monthly | Ko-fi numbers | Cloudflare `/shown/card` and `/tip/card` counts, compared with Ko-fi tips, in the same period (5.10) | B3x, with Claude's summary |
+| Monthly | Lighthouse and layout | Lighthouse on one page per app, run locally; `check-playbook-layout.cjs` on afterd | Claude |
+| Monthly | Playbook and lessons | Kit `PLAYBOOK.md` and the public page match (11.1, lesson 6); add one line per new lesson | Claude drafts, B3x approves |
+
+Gaps: there is no broken-link checker yet. Until one is added to `audit.mjs`, Claude checks the links on each changed page by hand in the PR. Lighthouse is not scripted.
+
+The test scope for each release is in 11.5.
+
+Each result is reported in the thread as a short list of what passed and what failed, with the screenshots for any visual failure. A failed check is a PR, not a silent fix.
+
+### 11.5 What testing covers (suggested scope, B3x to approve)
+Run the relevant part of this list for each release. A line that does not apply to an app is marked "not applicable" with a reason, not left out.
+
+- [ ] **Accessibility.** axe-core with the AAA tags clean (section 7.6). Text contrast 7:1. Every control reachable by keyboard, with a visible focus ring. Works at 320px and at 200% zoom. Forced colours and reduced motion still read. No information by colour alone.
+- [ ] **Sign-in.** Firebase keys present in the live build (7.9). Google and email sign-in work on the live domain (7.3). Sign out works. Delete account removes the user's data and sign-in (5.15). Checked by B3x on a signed-in screen, because the cloud cannot sign in.
+- [ ] **Offline and install.** The app shell opens with the network off, and the offline screen says what still works (7.4). "Install app" works, a second tap does not error, and an installed copy gets the update (7.4, 11.1 lesson 16).
+- [ ] **Performance.** Lighthouse on the home page and the heaviest page, run locally (11.4). Images lazy-loaded and sized (section 3.4). No page waits on a third-party script.
+- [ ] **SEO and sharing.** Each page has its own title and description. `sitemap.xml` loads and lists the live pages. Search Console shows Success (7.5, 7.8). Share image and app link checked.
+- [ ] **Content.** Copy approved by B3x (section 1). Facts cite a source, and unchecked facts are marked `reviewed: false` (section 10). British spelling, no em dashes, no "me" for the developer (section 4.1). Links open the right page.
+- [ ] **Analytics and privacy.** A page view appears in Cloudflare (6.10). Ko-fi clicks go through `/tip/<spot>` and views through `/shown/card` (5.10). No cookies and no consent banner (6.6). Privacy page matches what is stored (6.8, 6.9).
+- [ ] **Security and rules.** `firestore.rules` published and tested against a signed-out user and a signed-in user (7.1). No secrets, `.env.local` or admin email in the repo (section 1). `.env.example` has placeholders only. The repo's history has no personal email address (11.1 lesson 5).
+- [ ] **Kit copies.** `sync.mjs --check` reports nothing behind (7.10). Shared pieces are not edited inside the app.
+- [ ] **App's own checks.** The app's quality gate passes (typecheck, tests, build). Learning apps: quiz rules (section 10), the audio where a human recording exists (app CLAUDE.md), and the app's own reading and study flows.
+
+### 11.6 Using Claude and GitHub well (suggested rules, B3x to approve)
+Why: the plan has a usage limit, and the free GitHub allowance is shared by every private repo. These rules keep both for the work that matters.
+
+Claude usage:
+- Batch related asks into one thread per topic. Each thread re-reads its repo, so many small threads cost more than one well-scoped one (section 1).
+- Use the lowest model that can do the job. Haiku for small edits, Sonnet for most building, Opus only for visual or accuracy-sensitive checks and when stuck (section 1).
+- Ask for one page or one change at a time, not a whole-app sweep.
+- Do copy tweaks by hand in GitHub where that is quicker, and hand them to B3x as a short list.
+- Resolve finished threads once their work is merged or answered, so they stop taking attention.
+- Start a fresh thread when the context is long, with a short summary in the first message.
+
+GitHub usage:
+- One push per app per bundle. Keep PRs as drafts until the bundle is ready (section 1).
+- Previews only for PRs marked ready for review (7.2).
+- Prefer local scripts (section 11.4) over scheduled Actions. No nightly deploys: they were removed on 1 Jan 2027.
+- Check the Actions minutes on the GitHub billing page before a large run. Warn B3x at 75%.
+- Deploy each app once per bundle, after B3x says "merge" (section 1).
+- Do not re-run failed checks in a loop. Read the failure first, fix it, then push once.
 
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for B3x to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
