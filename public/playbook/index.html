@@ -241,9 +241,12 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-tile-bar { position:absolute; left:16px; right:16px; bottom:10px; height:5px; border-radius:3px; background:rgba(255, 255, 255, .25); overflow:hidden; }
 .kit-tile-bar > span { display:block; height:100%; border-radius:3px; background:var(--kit-tile-flap, #cdb9f7); }
 @media (forced-colors:active) { .kit-tile-bar { border:1px solid CanvasText; } .kit-tile-bar > span { forced-color-adjust:none; background:CanvasText; } }
-/* The current one: a turned-down page corner. The outer half is the page colour. */
-.kit-tile[aria-current]::after { content:""; position:absolute; top:-1px; right:-1px; width:40px; height:40px; border-bottom-left-radius:10px; background:linear-gradient(to top right, var(--kit-tile-flap, #cdb9f7) calc(50% - .5px), var(--kit-bg) calc(50% + .5px)); box-shadow:-2px 2px 5px rgba(0, 0, 0, .35); }
-@media (forced-colors:active) { .kit-tile[aria-current]::after { forced-color-adjust:none; background:linear-gradient(to top right, CanvasText 50%, Canvas 50%); } }
+/* The current one: a page corner curling over. The page colour shows behind it, and the flap is shaded and casts a shadow. */
+.kit-tile[aria-current] { border-top-right-radius:0; }
+.kit-tile[aria-current]::before, .kit-tile[aria-current]::after { content:""; position:absolute; top:-1px; right:-1px; width:56px; height:56px; pointer-events:none; }
+.kit-tile[aria-current]::before { background:linear-gradient(to top right, transparent calc(50% - .5px), var(--kit-bg) 50%) top right/48px 48px no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-8 0 56 56%22%3E%3Cfilter id=%22s%22 x=%22-30%25%22 y=%22-30%25%22 width=%22160%25%22 height=%22160%25%22%3E%3CfeGaussianBlur stdDeviation=%222%22/%3E%3C/filter%3E%3Cpath d=%22M0 2C3 14 2 30 3 40Q4 45 9 45C20 45 34 46 46 48Z%22 fill-opacity=%22.55%22 filter=%22url%28%23s%29%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+.kit-tile[aria-current]::after { background:linear-gradient(to bottom left, color-mix(in srgb, var(--kit-tile-flap, #cdb9f7) 55%, var(--kit-tile, var(--kit-accent))) 43%, var(--kit-tile-flap, #cdb9f7) 50%, color-mix(in srgb, var(--kit-tile-flap, #cdb9f7) 20%, #fff) 59%, var(--kit-tile-flap, #cdb9f7) 75%); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-8 0 56 56%22%3E%3Cpath d=%22M0 0C5 11 7 24 7 35Q7 41 13 41C24 41 37 43 48 48Z%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-8 0 56 56%22%3E%3Cpath d=%22M0 0C5 11 7 24 7 35Q7 41 13 41C24 41 37 43 48 48Z%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+@media (forced-colors:active) { .kit-tile[aria-current]::before { display:none; } .kit-tile[aria-current]::after { forced-color-adjust:none; width:40px; height:40px; -webkit-mask:none; mask:none; background:linear-gradient(to top right, CanvasText 50%, Canvas 50%); } }
 
 /* Shared Ko-fi styles (PLAYBOOK section 5.10). Needs nothing else from the kit. Import it after the app's own styles.
    Each app sets its colours with the --kofi-* tokens in its own CSS, on :root:root so they win. Never edit this file inside an app.
@@ -1875,7 +1878,7 @@ footer.page{padding:32px 0 96px}
 <li>Nothing hangs under a single tile, because it pushes the row out of line. Extra links, such as a checkpoint test, go below the whole grid.</li>
 <li>Colour: one colour from the app's palette that gets a step darker with each tile, so the set reads as a path. White text stays at 7:1 or better on every tile; the lightest one is the one to check. Mauritian Creole runs from #6E3AA8 (7.4:1) at Level 1 to #250D3F (17.4:1) at Level 18. The app sets <code>--kit-tile</code> on each tile.</li>
 <li>Folded corner: the tile the person is on now has a turned-down page corner, top right, and no other tile has it. Set <code>aria-current="true"</code> on the link and the CSS draws it, so screen readers hear it as the current one too. The fold is a shape, so it doesn't rely on colour. It is drawn on top of the tile, not cut out with <code>clip-path</code>, which would also cut the focus ring.</li>
-<li>The fold's outer half is the page colour (<code>--kit-bg</code>) and the flap is a pale tint of the tile colour (<code>--kit-tile-flap</code>). It moves as the person moves on. Someone new sees it on the first tile.</li>
+<li>The fold looks like paper, not a flat triangle (B3x, 1 Jan 2027): the flap curls, with a light band across it and a soft shadow on the tile. The page colour (<code>--kit-bg</code>) shows behind it, and the flap is a pale tint of the tile colour (<code>--kit-tile-flap</code>). It moves as the person moves on. Someone new sees it on the first tile.</li>
 <li>Forced colours: the tile keeps a real border, and the flap uses the system text colour.</li>
 </ul>
   <nav class="rules-nav" aria-label="Move from 5. Components to another section">

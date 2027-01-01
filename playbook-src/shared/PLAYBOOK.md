@@ -629,7 +629,7 @@ Source: Mauritian `SignInForm`, Cello and Shrunken sign-in. One layout in every 
 - Nothing hangs under a single tile, because it pushes the row out of line. Extra links, such as a checkpoint test, go below the whole grid.
 - Colour: one colour from the app's palette that gets a step darker with each tile, so the set reads as a path. White text stays at 7:1 or better on every tile; the lightest one is the one to check. Mauritian Creole runs from #6E3AA8 (7.4:1) at Level 1 to #250D3F (17.4:1) at Level 18. The app sets `--kit-tile` on each tile.
 - Folded corner: the tile the person is on now has a turned-down page corner, top right, and no other tile has it. Set `aria-current="true"` on the link and the CSS draws it, so screen readers hear it as the current one too. The fold is a shape, so it doesn't rely on colour. It is drawn on top of the tile, not cut out with `clip-path`, which would also cut the focus ring.
-- The fold's outer half is the page colour (`--kit-bg`) and the flap is a pale tint of the tile colour (`--kit-tile-flap`). It moves as the person moves on. Someone new sees it on the first tile.
+- The fold looks like paper, not a flat triangle (B3x, 1 Jan 2027): the flap curls, with a light band across it and a soft shadow on the tile. The page colour (`--kit-bg`) shows behind it, and the flap is a pale tint of the tile colour (`--kit-tile-flap`). It moves as the person moves on. Someone new sees it on the first tile.
 - Forced colours: the tile keeps a real border, and the flap uses the system text colour.
 
 ## 6. Patterns
