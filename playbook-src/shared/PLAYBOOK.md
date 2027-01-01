@@ -972,22 +972,22 @@ Suggested wording, Claude 1 Jan 2027, B3x to rewrite or approve (section 1). Eac
 ### 11.1 Lessons learned
 Each lesson gives what happened, the rule, and the section to follow.
 
-1. **Sign-in was silently off on live apps.** The deploy had no Firebase keys, so the build worked and sign-in was hidden with no warning. Mauritian Creole and Cello were both affected (29 Dec 2026). Rule: run the go-live checklist (7.9) before the first live deploy and after any change to a deploy workflow. After every deploy, B3x checks a signed-in screen on a phone, because the cloud cannot sign in (section 1).
-2. **GitHub's free Actions allowance runs out.** Private repos get 2,000 Actions minutes a month. Every PR runs checks and previews, and usage reached 90% on 31 Dec 2026. Rule: keep PRs as drafts until ready, batch related changes into one PR per app, deploy each app once per bundle, and never add a nightly deploy schedule (removed 1 Jan 2027). Section 1 and 7.2.
-3. **Ko-fi amount changed four times in about a week.** The tip amount went £5, £3, £5, £3 (afterd PRs 155, 156, 158; sports massage PRs 157 and 160). Rule: set the amount once in section 5.10 with a date. Any change needs a dated note, and results are compared only within one period.
-4. **Firebase preview channels hit their quota.** Previews failed with a 429 error until old channels were deleted. Rule: previews last one day and only on PRs marked ready (7.2). When a preview fails with 429, clear old preview channels before retrying, and ask B3x first if a delete is needed.
-5. **Public repos leaked history and broke image licences.** A personal email address sat in commit history, and rawpixel faces under a licence that forbids redistribution were in the code. Rule: keep repos private unless the history is clean and every image is licensed for public use (Shrunken's own CLAUDE.md records this). All four app repos stayed private (B3x, 31 Dec 2026). afterd uses no rawpixel images.
-6. **Public copies went stale.** The public playbook page was out of date for about three weeks, from about 10 to 30 Dec 2026. Rule: when the kit changes, update the kit `PLAYBOOK.md` and the public page at afterdarkdesigns.co.uk/playbook in the same change, then check both (11.3, step 11).
-7. **Two threads made the same change.** Overlapping threads produced duplicate PRs. Rule: one thread per topic. If B3x types about another thread's topic, forward it and tell the old thread to stand down.
-8. **Stacked PRs conflicted in the same file.** Shrunken PRs 37 and 38 both changed `Footer.tsx`. Rule: merge one PR at a time and rebase the next, or stack them and say so in both PRs.
-9. **App rules disagreed with the playbook.** Some app files still said "B3x writes all copy" after the suggest-then-approve rule (10 and 14 Dec 2026). Rule: the playbook wins, and each app's CLAUDE.md points to it (section 1, and 11.1 lesson 12 for the overall rule).
-10. **One rule was set in two places.** The playbook says 16px minimum text, and Mauritian Creole allows 14px for small labels (31 Dec 2026). Rule: an app difference goes in section 8 with its date. Never change a shared rule for one app.
-11. **Built look was rejected late.** Greyed-out buttons, a full-width Ko-fi button and centred footer text were all rejected after building (14 Dec 2026, 30 Dec 2026). Rule: read sections 3.3, 5.1 and 5.10 before building. Buttons are never grey or stretched, and text is never centred.
-12. **B3x could not see the work.** Preview links do not open for B3x, and the cloud cannot reach signed-in screens. Rule: send phone (390px) and desktop (1280px) screenshots in the thread with every UI PR (section 1).
-13. **Copy was invented or shipped unapproved.** Rule: Claude suggests wording, marked "Suggested wording", and B3x approves it before it ships (section 1, and 4.4).
-14. **Analytics changed twice.** Google Analytics was removed on 9 Dec 2026 and replaced with Cloudflare Web Analytics, which is cookieless and counts page views only (6.6, 6.10). Rule: use Cloudflare from the start, and count Ko-fi clicks through `/tip/<spot>`.
-15. **Google sign-in showed a default name and a personal address.** Rule: set the public-facing name and support email before launch (7.1, step 2).
-16. **Installed apps kept old code.** Updates reached browsers, but installed Android apps needed a reinstall once (31 Dec 2026). Rule: follow section 7.4 and test the update path on an installed copy before launch.
+- **Sign-in was silently off on live apps.** The deploy had no Firebase keys, so the build worked and sign-in was hidden with no warning. Mauritian Creole and Cello were both affected (29 Dec 2026). Rule: run the go-live checklist (7.9) before the first live deploy and after any change to a deploy workflow. After every deploy, B3x checks a signed-in screen on a phone, because the cloud cannot sign in (section 1).
+- **GitHub's free Actions allowance runs out.** Private repos get 2,000 Actions minutes a month. Every PR runs checks and previews, and usage reached 90% on 31 Dec 2026. Rule: keep PRs as drafts until ready, batch related changes into one PR per app, deploy each app once per bundle, and never add a nightly deploy schedule (removed 1 Jan 2027). Section 1 and 7.2.
+- **Ko-fi amount changed four times in about a week.** The tip amount went £5, £3, £5, £3 (afterd PRs 155, 156, 158; sports massage PRs 157 and 160). Rule: set the amount once in section 5.10 with a date. Any change needs a dated note, and results are compared only within one period.
+- **Firebase preview channels hit their quota.** Previews failed with a 429 error until old channels were deleted. Rule: previews last one day and only on PRs marked ready (7.2). When a preview fails with 429, clear old preview channels before retrying, and ask B3x first if a delete is needed.
+- **Public repos leaked history and broke image licences.** A personal email address sat in commit history, and rawpixel faces under a licence that forbids redistribution were in the code. Rule: keep repos private unless the history is clean and every image is licensed for public use (Shrunken's own CLAUDE.md records this). All four app repos stayed private (B3x, 31 Dec 2026). afterd uses no rawpixel images.
+- **Public copies went stale.** The public playbook page was out of date for about three weeks, from about 10 to 30 Dec 2026. Rule: when the kit changes, update the kit `PLAYBOOK.md` and the public page at afterdarkdesigns.co.uk/playbook in the same change, then check both (11.3, step 11).
+- **Two threads made the same change.** Overlapping threads produced duplicate PRs. Rule: one thread per topic. If B3x types about another thread's topic, forward it and tell the old thread to stand down.
+- **Stacked PRs conflicted in the same file.** Shrunken PRs 37 and 38 both changed `Footer.tsx`. Rule: merge one PR at a time and rebase the next, or stack them and say so in both PRs.
+- **App rules disagreed with the playbook.** Some app files still said "B3x writes all copy" after the suggest-then-approve rule (10 and 14 Dec 2026). Rule: the playbook wins, and each app's CLAUDE.md points to it (section 1, and 11.1 lesson 12 for the overall rule).
+- **One rule was set in two places.** The playbook says 16px minimum text, and Mauritian Creole allows 14px for small labels (31 Dec 2026). Rule: an app difference goes in section 8 with its date. Never change a shared rule for one app.
+- **Built look was rejected late.** Greyed-out buttons, a full-width Ko-fi button and centred footer text were all rejected after building (14 Dec 2026, 30 Dec 2026). Rule: read sections 3.3, 5.1 and 5.10 before building. Buttons are never grey or stretched, and text is never centred.
+- **B3x could not see the work.** Preview links do not open for B3x, and the cloud cannot reach signed-in screens. Rule: send phone (390px) and desktop (1280px) screenshots in the thread with every UI PR (section 1).
+- **Copy was invented or shipped unapproved.** Rule: Claude suggests wording, marked "Suggested wording", and B3x approves it before it ships (section 1, and 4.4).
+- **Analytics changed twice.** Google Analytics was removed on 9 Dec 2026 and replaced with Cloudflare Web Analytics, which is cookieless and counts page views only (6.6, 6.10). Rule: use Cloudflare from the start, and count Ko-fi clicks through `/tip/<spot>`.
+- **Google sign-in showed a default name and a personal address.** Rule: set the public-facing name and support email before launch (7.1, step 2).
+- **Installed apps kept old code.** Updates reached browsers, but installed Android apps needed a reinstall once (31 Dec 2026). Rule: follow section 7.4 and test the update path on an installed copy before launch.
 
 ### 11.2 First-day checklist
 Claude works through these before writing code, and says which ones are done in the first reply.
@@ -1001,17 +1001,17 @@ Claude works through these before writing code, and says which ones are done in 
 
 ### 11.3 New app from zero to live (ordered)
 Each step points to the section with the detail. Do them in order, and do not start step 6 until steps 1 to 5 are done.
-1. **Repo.** Create a private repo from the kit template. Attach it, then add `CLAUDE.md` pointing to this playbook (7.1, step 10).
-2. **Decisions.** Settle the first-day checklist (11.2).
-3. **Firebase, if the app has sign-in.** Enable Google and email sign-in, publish `firestore.rules`, and set the public-facing name and support email (7.1, step 2).
-4. **Domain and analytics.** Add the custom domain and its DNS records (7.3). Create the Cloudflare Web Analytics site and its token (6.6).
-5. **Deploy settings.** Add the secret, variables and `.env.example` (7.2). Run the go-live checklist in 7.9 against the app's `deploy.yml`.
-6. **Shell.** Manifest, icons, service worker with a build-stamped version, and page titles (7.4, 7.5). Take header, tab bar, footer, Ko-fi, sign-in and update banner from the shared bundles (5.13, 5.15, 7.10, 7.11), not by copying.
-7. **Screens and copy.** Build from sections 5 and 6 for the app type. Suggested wording is marked and approved by B3x before it ships (section 1).
-8. **Checks.** axe-core with AAA tags, keyboard only, 320px, 200% zoom, and forced colours. Run the self-review and checklist in section 9.
-9. **Screenshots and PR.** Phone and desktop screenshots in the thread, then one draft PR per change. Bundle the changes to save Actions minutes (section 1).
-10. **Go live.** On B3x's "merge", deploy once. Then B3x checks a signed-in screen on a phone, and Claude checks that a page view shows in Cloudflare within a few minutes (6.10). Add the domain to the sign-in authorised domains (7.3).
-11. **Afterwards.** Link the app from afterd's Apps page, submit the sitemap in Search Console (7.5), and update the public playbook page at afterdarkdesigns.co.uk/playbook with any new lesson (11.1).
+- Step 1: **Repo.** Create a private repo from the kit template. Attach it, then add `CLAUDE.md` pointing to this playbook (7.1, step 10).
+- Step 2: **Decisions.** Settle the first-day checklist (11.2).
+- Step 3: **Firebase, if the app has sign-in.** Enable Google and email sign-in, publish `firestore.rules`, and set the public-facing name and support email (7.1, step 2).
+- Step 4: **Domain and analytics.** Add the custom domain and its DNS records (7.3). Create the Cloudflare Web Analytics site and its token (6.6).
+- Step 5: **Deploy settings.** Add the secret, variables and `.env.example` (7.2). Run the go-live checklist in 7.9 against the app's `deploy.yml`.
+- Step 6: **Shell.** Manifest, icons, service worker with a build-stamped version, and page titles (7.4, 7.5). Take header, tab bar, footer, Ko-fi, sign-in and update banner from the shared bundles (5.13, 5.15, 7.10, 7.11), not by copying.
+- Step 7: **Screens and copy.** Build from sections 5 and 6 for the app type. Suggested wording is marked and approved by B3x before it ships (section 1).
+- Step 8: **Checks.** axe-core with AAA tags, keyboard only, 320px, 200% zoom, and forced colours. Run the self-review and checklist in section 9.
+- Step 9: **Screenshots and PR.** Phone and desktop screenshots in the thread, then one draft PR per change. Bundle the changes to save Actions minutes (section 1).
+- Step 10: **Go live.** On B3x's "merge", deploy once. Then B3x checks a signed-in screen on a phone, and Claude checks that a page view shows in Cloudflare within a few minutes (6.10). Add the domain to the sign-in authorised domains (7.3).
+- Step 11: **Afterwards.** Link the app from afterd's Apps page, submit the sitemap in Search Console (7.5), and update the public playbook page at afterdarkdesigns.co.uk/playbook with any new lesson (11.1).
 
 ### 11.4 Regular checks: validation and verification (suggested routine, B3x to approve)
 Why: most of the lessons above were found late, by a person, after a live change. A routine catches them sooner. Prefer scripts run from a laptop or by Claude in a thread over scheduled Actions, because every scheduled run uses the free GitHub minutes (section 1). No scheduled workflows are kept (removed 1 Jan 2027).
