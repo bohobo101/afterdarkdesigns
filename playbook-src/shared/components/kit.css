@@ -180,7 +180,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 
 /* Striped rows and tables (PLAYBOOK 5.16). Stripes are a fill, never the only cue: every row keeps its line. */
 .kit-stripes { list-style:none; margin:0; padding:0; border:1px solid var(--kit-line); border-radius:var(--kit-radius); overflow:hidden; background:var(--kit-bg); }
-.kit-stripes > li { margin:0; border-top:1px solid var(--kit-line); }
+.kit-stripes > li { max-width:none; margin:0; border-top:1px solid var(--kit-line); }
 .kit-stripes > li:first-child { border-top:0; }
 .kit-stripes > li:nth-child(even) { background:var(--kit-stripe, #fbeee6); }
 .kit-stripe-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; column-gap:16px; row-gap:4px; min-height:44px; padding:12px 16px; line-height:1.5; }
@@ -209,7 +209,7 @@ a:hover, .kit-link-btn:hover { text-decoration-thickness:3px; }
 .kit-footer-heading { margin:0 0 .25rem; font-size:1.0625rem; font-weight:400; color:var(--kit-accent); }
 .kit-footer .kit-readmore-clamped::after { background:linear-gradient(to bottom, transparent, var(--kit-bg)); }
 
-.kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid #3FB3C9; background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
+.kit-footer-card { max-width: var(--kit-page-max); margin: 24px auto 0; padding: 24px 16px 16px; border-radius: 12px; border-top: 8px solid var(--kit-footer-band, #3FB3C9); background: #EFEFEF; color: #0E2A33; box-shadow: 0 2px 8px rgba(74, 40, 120, 0.12); }
 .kit-footer-card .kit-readmore-clamped::after { background: linear-gradient(to bottom, transparent, #EFEFEF); }
 
 /* Icon tiles (PLAYBOOK 5.32): icon at the top, name at the bottom. Set --kit-tile on each tile, a step darker each time. */

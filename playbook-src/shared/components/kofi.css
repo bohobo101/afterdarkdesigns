@@ -42,7 +42,7 @@ a.kofi-link:focus-visible, .kofi-text-btn:focus-visible { outline: 3px solid var
 .kofi-wave { position: absolute; left: 0; width: 100%; height: 14px; fill: var(--kofi-decor); pointer-events: none; }
 .kofi-wave-top { top: 0; }
 .kofi-wave-bottom { bottom: 0; transform: scaleY(-1); }
-.kofi-box .kofi-hearts { margin: 0; padding-left: .35em; color: var(--kofi-decor); font-size: .875rem; letter-spacing: .35em; white-space: nowrap; }
+.kofi-box .kofi-hearts { margin: 0; padding-left: .35em; color: var(--kofi-decor); font-size: 1rem; letter-spacing: .35em; white-space: nowrap; }
 .kofi-box-body { display: flex; align-items: center; gap: 16px; }
 .kofi-box-photo { flex: none; width: 64px; height: 64px; box-sizing: border-box; border: 2px solid var(--kofi-decor); border-radius: 50%; object-fit: cover; }
 .kofi-box .kofi-box-heading { margin: 0 0 6px; color: var(--kofi-heading); font-size: 1.0625rem; font-weight: 400; line-height: 1.4; }

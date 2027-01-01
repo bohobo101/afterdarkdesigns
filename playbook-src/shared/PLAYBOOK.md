@@ -87,6 +87,8 @@ Which system to follow when the kit has no rule (sweep of all decisions, 10 Dec)
 - Moving content (WCAG 2.2.2): any animation that runs for more than 5 seconds stops by itself or has a Pause button. Reduced motion stops it at once.
 - Forced colours: check every screen with forced colours on; borders that show a control's shape use a real border (transparent if needed), not only a background. Fixed bars (header, tab bar) lose their gradient there, so give them `background: Canvas`, or page text shows through behind the labels.
 
+- Shared floor: `base.css` (section 7.11) gives every app the scroll padding and forced-colours rules above. Set `--base-pad-top` and `--base-pad-bottom` if the bars are taller.
+
 ### 3.2 Typography
 - Typography [KIT]: Lexend (body), Source Serif 4 (headings, bold), bundled with @fontsource so every device sees the same. Body 1.125rem, line height 1.6, letter spacing 0.01em; h1 2rem, h2 1.5rem, h3 1.25rem. Matches the sports massage app. Montserrat or another face is an [APP] override where the brand calls for it.
 
@@ -325,6 +327,13 @@ Rule: never show content by colour alone. Every message has a friendly graphic, 
 - Sits with other rules: `explainError()` in `lib/errors.ts` keeps plain words plus the error code in brackets (section 4.2), so a failure reads "Oops! Enter an email address in the correct format, like name@example.com (auth/invalid-email)". Field-level errors (section 5.3) keep `aria-invalid="true"` and focus return; the message component is for the summary at the top and for results of actions (sign in, save, delete).
 - Success wording stays calm: no streaks, praise ladders or nudges (CLAUDE.md non-negotiables).
 - Mount the message in the page before it is filled, or render it after the action; do not move focus to a success message, but do move focus to the first problem on a failure.
+
+### 5.4a Dead ends: point to the next best action (B3x, 1 Jan 2027)
+- Every dead end (page not found, offline, sign-in failure, save failure) says what happened in one line, then offers one main action and, after it, another way on. Use the shared `Problem` piece (section 7.11).
+- The main action gets the person back to the right place; the other way on is what they most likely came to do (the lessons in a learning app).
+- Offline: "Try again", and say what still works. Sign-in failure: try again or reset the password, and keep what was typed. Save failure: keep what was typed, offer "Try again", and say it is safe on this device only if it is.
+- Never blame the person, never a dead end with only an error code.
+- Voice (B3x, 1 Jan 2027): friendly and cheeky, as in the 404, which is B3x's own wording: "404. This is not the page you're looking for. Come on, let's get you back to the right place. Go to home". The other messages in `lib/standard.ts` follow it and are suggestions until B3x approves them.
 
 ### 5.5 Banners and notifications
 - Four banner types, from Backpack: Info, Success, Warning and Error. Use each type only for its own kind of message. Add no decoration and no new colours.
@@ -773,6 +782,7 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - Heavy work runs in a Web Worker so the page never freezes.
 - Permissions (microphone, files): when blocked, explain and offer a route to turn it on; notices never rely on colour.
 - Service worker: pages are fetched from the network first (no HTTP cache), so a new deploy shows at once; built assets are cache first; `/__/` auth pages are never cached (template updated).
+- The first install of the service worker never reloads the page: only an update the app asked for does (`lib/pwa.ts`, from sports massage).
 - Updates reach the person without a manual cache clear. A new version waits in the background. When the app starts, a waiting version is applied straight away and the page reloads once, because nothing is in progress at that point. When the app is already open and a version arrives, the 'Update now' banner shows, and the app never reloads under the person's hands. Each time the app comes back to the front, it checks for a new version.
 - Installed apps on Android: clearing the browser's cache does not clear an installed app's stored files. The one-off fix is to uninstall the app and install it again (or clear the site's storage in Chrome: Settings, Site settings, Storage, Clear data).
 - A second tap on Install must not throw an error.
@@ -793,6 +803,8 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - Audit, UAT (user acceptance test): B3x walks through the changes since the last audit on phone and desktop, and says "merge" or lists what to fix.
 - Audit, Verification and validation: verification asks "did we build it right?" (tests, axe, link check). Validation asks "did we build the right thing?" (the user test and UAT). Both must pass before the next 50 changes start.
 
+- One command checks a built app against this playbook (added 1 Jan 2027): `NODE_PATH=$(npm root -g) node scripts/audit.mjs <app>/dist <report folder>` from the kit. It runs axe with the 7:1 check switched on by name (axe leaves it off), and lists small text, small targets, covered or invisible focus, disabled buttons, centred text, images without sizes, titles and sideways scroll, with phone and desktop screenshots. Read the list with judgement: it does not know about the agreed exceptions.
+
 ### 7.7 Android and stores
 - Capacitor wrapper is optional per app. Google Play needs public `/privacy/` and `/delete-account/` pages and a closed test (12 to 20 testers for 14 days).
 - Ko-fi is web only, never inside the Android app (store payment rules).
@@ -811,6 +823,16 @@ Suggested wording (a suggestion for B3x to rewrite or approve): "Revise these qu
 - `public/llms.txt` is a short plain-text summary for AI search tools: what the app does, its public pages, and what it does not do yet. Claim only what has been tested (for example, "works offline" only once tested offline).
 - Client-rendered apps: add a `<noscript>` summary for crawlers that do not run JavaScript. Prerendering public pages is a bigger change; ask B3x before doing it.
 - Copy in these tags is a suggestion for B3x to rewrite or approve.
+
+SEO and GEO rules (B3x, 1 Jan 2027: "optimising for seo and geo"). SEO is being found in Google. GEO is being quoted by AI search such as Gemini. Google says a page must be indexed and able to show a snippet to appear as a link in AI Overviews, so the same work serves both.
+- Every topic a person might search for has its own address with a real path, never only a `#` address: Google does not treat `#/...` as separate pages.
+- That page's words are in the HTML itself, before any JavaScript runs. Many AI crawlers do not run JavaScript. Use the `seo` bundle (section 7.11): the app's `scripts/seo.mjs` lists the pages and builds them from the app's own content, so nothing is written twice and nothing is invented.
+- One question per page, answered in the first sentence, then the detail: a heading in the words people type ("2nd position on the cello"), a short answer, a table or list, sources.
+- Titles are "Page: App name", under about 60 characters where possible, with the searched words first. Descriptions are at most 155 characters and different on every page.
+- Every page in the sitemap has its own canonical address and is linked from another page.
+- With `cleanUrls` or folder pages on Firebase, set `trailingSlash` to match the app's router, and test one address after the first deploy.
+- `llms.txt` is cheap and harmless, but no major search engine has said it uses it. The pages matter far more.
+- Links from other sites matter too: an app nobody links to is slow to be found. Link each app from afterd's Apps page.
 - Search Console (beginner steps, once per site):
   1. Open search.google.com/search-console and choose "Add property", then "URL prefix".
   2. Enter the live address and choose "Continue".
@@ -853,7 +875,7 @@ Post-deploy test (mandatory before it counts as live):
 Suggestion only, not built (ask B3x before adding it to any app): a step in `deploy.yml` before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.
 
 ### 7.10 Shared components: change once, copy everywhere (approved by B3x 30 Dec 2026, Ko-fi pilot)
-- What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. `shared.json` in the kit lists the files, in bundles. Today: `kofi` (section 5.10) and `playbook` (the public playbook page in afterd).
+- What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. `shared.json` in the kit lists the files, in bundles. Section 7.11 lists the bundles.
 - Each app has a `kit-shared.json` that names its shared folder and the bundles it wants. The files land in that folder, with a lock file that records what they should be.
 - Never edit a file in the shared folder inside an app. The app's checks run `check-shared.mjs`, which fails when a shared file was changed there.
 - To change a shared piece: 1. change it in the kit and open a draft PR. 2. In each app, on a new branch, run `node scripts/sync.mjs <path to the app>` from the kit. 3. Run the app's own tests, look at phone and desktop, and open a draft PR with screenshots. Each app still goes live only on B3x's Merge.
@@ -862,8 +884,36 @@ Suggestion only, not built (ask B3x before adding it to any app): a step in `dep
 - A shared file imports only from its own bundle, never from the app or from a package other than React. A component with hooks or click handlers starts with `'use client';`, or the Mauritian Creole build (Next) fails. The kit's tests check both.
 - Not shared: colours, fonts, lessons, quizzes, sign-in setup, database rules, and afterd's design.
 
+- Layout faults found on 1 Jan 2027, now rules: a striped row or list item fills its box (a global `li { max-width: 70ch }` stops it short); the footer card is no wider than the page column and everything in it shares one left edge; Privacy, Contact and Terms sit after Show more, never inside the faded part; nothing opens or closes itself on a timer, a hint is a line of text by the button.
+
+### 7.11 One look, one voice: what every app shares (B3x, 1 Jan 2027: reuse components, styles, colours and wording)
+Before writing anything new, go down this list and stop at the first yes.
+1. Is it in a shared bundle? Use it, unchanged.
+2. Is it in the kit but not shared yet? Share it: add it to `shared.json`, then sync.
+3. Does one app have it and another need it? Move the best version into the kit, then share it.
+4. Only one app needs it? Keep it in that app and tag it [APP] here.
+
+| Bundle | What it gives | Used by |
+|---|---|---|
+| `base` | `base.css`: focus never hidden under bars, 44px row title links, focus and bars that survive Windows high contrast | Cello, Shrunken, Mauritian, sports massage |
+| `problems` | `Problem.tsx`: error pages that lead with the next best action (section 5.4a) | Cello, Shrunken, Mauritian, sports massage |
+| `words` | `lib/standard.ts`: footer links, install, sign-in, save prompt, delete account, not found, offline, page titles | Cello, Shrunken, sports massage |
+| `pwa` | `lib/pwa.ts`: install, and updates that never reload under someone's hands | Shrunken, sports massage |
+| `seo` | `seo-pages.mjs`: real HTML pages, sitemap and llms.txt from the app's own content (section 7.8) | Cello, sports massage |
+| `kofi` | Ko-fi wording, components and styles (section 5.10) | all four |
+| `playbook` | the public playbook page | afterd |
+
+- An app keeps its old file name as a one-line re-export (for example `export * from './kit-shared/lib/standard'`), so nothing else has to change.
+- Mauritian Creole keeps its own words (English and French) and its own update code; Cello keeps its own update code (JavaScript). Move them over when next touched.
+- Not shared yet, best first: messages and Done (5.4, 5.6), update banner, not found and offline screens, password field, delete account, feedback form, header and tab bar. Each app has changed its copy, so each move needs screenshots.
+
+**Colours.** Each app keeps its own palette. Shared pieces never name a colour: they read tokens, and the app sets the values. Use these names: `--kit-ink` (words), `--kit-bg`, `--kit-accent` (actions), `--kit-line`, `--kit-stripe`, `--kit-error`, `--kit-ok`, `--kit-focus`, `--kit-radius`, `--kit-display`, `--kit-g1` and `--kit-g2` (bar gradient), and `--kofi-*` for Ko-fi. A new shared component that needs a colour adds a token with an AAA default.
+
+**Wording.** A line that two apps show lives in `lib/standard.ts` (or `lib/kofi.ts`), never typed twice. New wording is a suggestion until B3x approves it (section 1).
+
 ## 8. Per-app differences
 App-only rules are tagged [APP] where they sit. Brand look stays with each app (section 3.4). Montserrat in Mauritian Creole and afterd's own fonts are app overrides (section 3.2).
+- Mauritian Creole's smallest text is 14px for labels, counts, levels, status, credits and the footer; reading text, buttons and tabs stay 16px or bigger (B3x, 31 Dec 2026). Every other app keeps 16px (section 3.2).
 - afterd keeps its own fonts (B3x, 10 Dec). It is a static site, not a PWA.
 - Sports massage adds plum (#6B2D5C) and saffron (#F2C14E) tokens, used only for term highlights, progress fill and lesson icons.
 - Shrunken sends feedback to GitHub issues and has a Terms page (AGPL).
