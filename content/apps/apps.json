@@ -92,6 +92,14 @@
         {
           "file": "cello-desktop-1.png",
           "alt": "Desktop screen of the Cello Positions home page."
+        },
+        {
+          "file": "cello-phone-2.png",
+          "alt": "Phone screen of the Cello Positions lessons page."
+        },
+        {
+          "file": "cello-desktop-2.png",
+          "alt": "Desktop screen of the Cello Positions lessons page."
         }
       ]
     },
@@ -120,6 +128,14 @@
         {
           "file": "sports-massage-desktop-1.png",
           "alt": "Desktop screen of the Sports Massage Anatomy home page."
+        },
+        {
+          "file": "sports-massage-phone-2.png",
+          "alt": "Phone screen of the Sports Massage Anatomy lessons page."
+        },
+        {
+          "file": "sports-massage-desktop-2.png",
+          "alt": "Desktop screen of the Sports Massage Anatomy lessons page."
         }
       ],
       "note": "For massage learners and yoga teachers."
