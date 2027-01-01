@@ -1,12 +1,11 @@
-# Builds the site and deploys it to Firebase Hosting on every merge to main,
-# and each night so the market prices and headlines on /money stay fresh.
+# Builds the site and deploys it to Firebase Hosting on every merge to main.
+# It never runs on a schedule (B3x, 1 Jan 2027: no nightly deploys). The market
+# prices and headlines on /money are refreshed each time the site deploys.
 name: Deploy to Firebase Hosting
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '30 5 * * *'
   workflow_dispatch:
 
 concurrency:
