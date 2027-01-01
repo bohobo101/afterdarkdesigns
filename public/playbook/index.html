@@ -1572,6 +1572,9 @@ footer.page{padding:32px 0 96px}
 <li>Never store or log the password; secrets live in repo secrets (<code>PORTFOLIO_PASSWORD</code>), never in the repo.</li>
 <li>Saving the password: on submit, switch the field to <code>type="password"</code> so browsers and password managers offer to save it, and restore the shown state if the password is wrong (afterd PR 40). Where the page never reloads after sign-in, also store it with the browser's Credential Management API (afterd PR 51).</li>
 </ul>
+<ul>
+<li>Error summary: when a form fails, the rule in 5.19 applies here too. List every problem above the form, each linked to its field, and move focus to that list. (Borrowed idea 1, 11.7.)</li>
+</ul>
   <h3 id="r-5-4-failure-and-success-messages">5.4 Failure and success messages</h3>
 <p>Rule: never show content by colour alone. Every message has a friendly graphic, a bold lead word and words that say what happened and what to do.</p>
 <ul>
@@ -1721,6 +1724,9 @@ footer.page{padding:32px 0 96px}
 <li>Check with axe-core (AAA tags) before merging, as in section 7.6.</li>
 <li>The viewer keeps one fixed width (up to 44rem) on every slide, so the arrows and dots never move (afterd PR 56).</li>
 </ul>
+<ul>
+<li>Every drag has a button (WCAG 2.2, 2.5.7 Dragging Movements): any swipe or drag, such as this tour, has a visible button that does the same thing. Apply this to every new control. (Borrowed idea 4, 11.7.)</li>
+</ul>
   <h3 id="r-5-12-empty-states-ibm-carbon-read-10-dec-2026">5.12 Empty states (IBM Carbon, read 10 Dec 2026)</h3>
 <ul>
 <li>An empty state has a short title phrased positively, a line of body copy and one clear action. An image is optional and non-interactive, and is left out in small spaces.</li>
@@ -1820,6 +1826,9 @@ footer.page{padding:32px 0 96px}
 <li>While working: one status line, "Checking, please wait." in <code>aria-live</code>, and ignore extra taps (section 5.1). Never <code>disabled</code>.</li>
 <li>Where Firebase keys are missing, the form says so in words instead of failing silently (section 7.9).</li>
 </ul>
+<ul>
+<li>Error summary at the top of a form (GOV.UK Design System, error summary): when submit fails, list every problem above the form, each linked to its field, and move focus to that summary. (Borrowed idea 1, 11.7.)</li>
+</ul>
   <h3 id="r-5-20-account-page">5.20 Account page</h3>
 <ul>
 <li>Order: who you are signed in as, name and password (only for email accounts), sync status (section 5.21), install and offline (section 5.22), share the app (section 5.23), the Ko-fi Support section (section 5.10), About, Sign out, then Delete your account last (section 5.15). Each is its own <code>h2</code> section, with the fold pattern (section 5.7) when long.</li>
@@ -1852,6 +1861,9 @@ footer.page{padding:32px 0 96px}
 <li>Sent through the feedback form path as "Something to fix", with the lesson and section or the word in the message, so the note reaches the developer or the teacher check. Sign-in required (section 6.4); guests see the standard sign-in line (section 5.15).</li>
 <li>Busy taps are ignored, never <code>disabled</code>. Success is "Thanks, it has been sent." in a status line [copy from the developer]; a failure says what to do next (section 5.4).</li>
 <li>Suggested issue list for facts: "The fact looks wrong", "It's hard to understand", "Something else". For words: "Meaning", "Pronunciation", "French or origin", "Audio", "Something else".</li>
+</ul>
+<ul>
+<li>Check your answers before sending (GOV.UK Design System, check answers): before a report or feedback is sent, show a short summary of what will go, with a change link for each line. Suggested for the feedback form, the developer to approve. (Borrowed idea 2, 11.7.)</li>
 </ul>
   <h3 id="r-5-25-permission-notice-from-cello-permissionnotice">5.25 Permission notice (from Cello <code>PermissionNotice</code>)</h3>
 <ul>
@@ -2123,6 +2135,10 @@ footer.page{padding:32px 0 96px}
 <li>Before a store title is used, search the store for it. Rename first if an existing app uses the same name (Mauritian Creole, 14 Dec).</li>
 <li>The Data safety answers must match the app's privacy page, and be rechecked when analytics changes.</li>
 </ul>
+<ul>
+<li>Digital Asset Links: the <code>assetlinks.json</code> file lets a trusted web activity open without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. (Borrowed idea 7, 11.7.)</li>
+<li>Data safety answer: the Play Console data safety form must match what the app stores (6.9), checked before any store submission. (Borrowed idea 8, 11.7.)</li>
+</ul>
   <h3 id="r-7-8-seo-and-ai-search-suggested-wording-the-developer-to-app">7.8 SEO and AI search (suggested wording, the developer to approve)</h3>
 <ul>
 <li>Every public page has its own canonical URL, title, description, Open Graph tags (<code>og:title</code>, <code>og:description</code>, <code>og:url</code>, <code>og:image</code> at 1200×630) and Twitter card (<code>summary_large_image</code>).</li>
@@ -2183,6 +2199,9 @@ footer.page{padding:32px 0 96px}
 <li>Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.</li>
 </ol>
 <p>Suggestion only, not built (ask the developer before adding it to any app): a step in <code>deploy.yml</code> before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.</p>
+<ul>
+<li>Accessibility statement: a public page that names known gaps, the date last tested and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. (Borrowed idea 3, 11.7.)</li>
+</ul>
   <h3 id="r-7-10-shared-components-change-once-copy-everywhere-approved-">7.10 Shared components: change once, copy everywhere (approved by the developer 30 Dec 2026, Ko-fi pilot)</h3>
 <ul>
 <li>What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. <code>shared.json</code> in the kit lists the files, in bundles. Section 7.11 lists the bundles.</li>
@@ -2213,6 +2232,9 @@ footer.page{padding:32px 0 96px}
 </ul>
 <p><strong>Colours.</strong> Each app keeps its own palette. Shared pieces never name a colour: they read tokens, and the app sets the values. Use these names: <code>--kit-ink</code> (words), <code>--kit-bg</code>, <code>--kit-accent</code> (actions), <code>--kit-line</code>, <code>--kit-stripe</code>, <code>--kit-error</code>, <code>--kit-ok</code>, <code>--kit-focus</code>, <code>--kit-radius</code>, <code>--kit-display</code>, <code>--kit-g1</code> and <code>--kit-g2</code> (bar gradient), and <code>--kofi-*</code> for Ko-fi. A new shared component that needs a colour adds a token with an AAA default.</p>
 <p><strong>Wording.</strong> A line that two apps show lives in <code>lib/standard.ts</code> (or <code>lib/kofi.ts</code>), never typed twice. New wording is a suggestion until the developer approves it (section 1).</p>
+<ul>
+<li>Fixed wording lives in one place: shared error and empty-state lines are kept once, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). Each app's <code>lib/standard.ts</code> is the source. (Borrowed idea 9, 11.7.)</li>
+</ul>
   <nav class="rules-nav" aria-label="Move from 7. Setup and platform to another section">
     <a href="#r-6-patterns" rel="prev">Previous: 6. Patterns</a>
     <a href="#contents">Back to contents</a>
@@ -2347,6 +2369,9 @@ footer.page{padding:32px 0 96px}
 <p>Gaps: there is no broken-link checker yet. Until one is added to <code>audit.mjs</code>, Claude checks the links on each changed page by hand in the PR. Lighthouse is not scripted.</p>
 <p>The test scope for each release is in 11.5.</p>
 <p>Each result is reported in the thread as a short list of what passed and what failed, with the screenshots for any visual failure. A failed check is a PR, not a silent fix.</p>
+<ul>
+<li>Lighthouse PWA check, monthly: installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). (Borrowed idea 6, 11.7.)</li>
+</ul>
   <h3 id="r-11-5-what-testing-covers-suggested-scope-the-developer-to-ap">11.5 What testing covers (suggested scope, the developer to approve)</h3>
 <p>Run the relevant part of this list for each release. A line that does not apply to an app is marked "not applicable" with a reason, not left out.</p>
 <ul>
@@ -2381,18 +2406,18 @@ footer.page{padding:32px 0 96px}
 <li>Deploy each app once per bundle, after the developer says "merge" (section 1).</li>
 <li>Do not re-run failed checks in a loop. Read the failure first, fix it, then push once.</li>
 </ul>
-  <h3 id="r-11-7-borrowed-ideas-suggestions-for-the-developer-to-approve">11.7 Borrowed ideas (suggestions for the developer to approve)</h3>
+  <h3 id="r-11-7-borrowed-ideas-the-developer-asked-for-these-on-1-jan-2">11.7 Borrowed ideas (the developer asked for these on 1 Jan 2027; each is now in the section named)</h3>
 <p>Why: other public playbooks and design systems have solved some of the same problems. These are the strongest ideas we do not yet have in this playbook, with the source for each. Claude wrote them from the published guidance named, not from a fresh read of each page this session, so check the source before a rule is added.</p>
 <ol>
-<li><strong>Error summary at the top of a form.</strong> Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Check against 5.3 and 5.19.</li>
-<li><strong>Check your answers before a submit.</strong> A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Check against 5.15 and 5.24.</li>
-<li><strong>A public accessibility statement.</strong> A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch (7.9).</li>
-<li><strong>Every drag has a button.</strong> Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this; write the rule down for every new control.</li>
-<li><strong>Sign-in that does not need memory.</strong> Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Check against 5.3 and 5.19.</li>
-<li><strong>Lighthouse PWA category in the monthly run.</strong> Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Add it to the monthly row of 11.4.</li>
-<li><strong>Digital Asset Links for Android.</strong> The <code>assetlinks.json</code> file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build, and noted in 7.7.</li>
-<li><strong>A data safety answer that matches the code.</strong> The Play Console data safety form must match what the app stores (Google Play Console policy). Tie the answer to 6.9 before any store submission.</li>
-<li><strong>Name the fixed wording once.</strong> Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with <code>lib/standard.ts</code> (7.11); keep it as the rule.</li>
+<li><strong>Error summary at the top of a form.</strong> Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Now in 5.3 and 5.19.</li>
+<li><strong>Check your answers before a submit.</strong> A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Now in 5.24.</li>
+<li><strong>A public accessibility statement.</strong> A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. Now in 7.9.</li>
+<li><strong>Every drag has a button.</strong> Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this. Now in 5.11.</li>
+<li><strong>Sign-in that does not need memory.</strong> Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Now in 5.3 and 5.19.</li>
+<li><strong>Lighthouse PWA category in the monthly run.</strong> Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Now in 11.4.</li>
+<li><strong>Digital Asset Links for Android.</strong> The <code>assetlinks.json</code> file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. Now in 7.7.</li>
+<li><strong>A data safety answer that matches the code.</strong> The Play Console data safety form must match what the app stores (Google Play Console policy). Now in 7.7.</li>
+<li><strong>Name the fixed wording once.</strong> Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with <code>lib/standard.ts</code> (7.11); now in 7.11.</li>
 </ol>
   <h3 id="r-11-8-bundling-changes-without-conflicts-suggested-rules-the-">11.8 Bundling changes without conflicts (suggested rules, the developer to approve)</h3>
 <p>Why: when several threads edit the same shared files at once, mainly <code>shared.json</code> in the kit, their pull requests clash and need hand repair. These rules keep each bundle to one clean pull request per repo.</p>
