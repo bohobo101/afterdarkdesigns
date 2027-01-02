@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy
+  group: deploy-queue-2027-01-02
   cancel-in-progress: false
 
 jobs:
