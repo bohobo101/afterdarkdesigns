@@ -15,7 +15,7 @@ How it is organised: 1 Working with the developer, 2 Principles and sources, 3 F
 - Explain every manual step in beginner terms: what we are doing, why, then numbered steps with one action each, using the exact button and menu names. Mac steps must be very simple. Say what success looks like.
 - Check before making a document unless a file was asked for. Documents: Garamond 12pt, double-spaced, numbered pages.
 - One branch and one draft PR per change. Merge only when told "merge". Never publish or deploy without asking.
-- Free GitHub Actions allowance: 2000 minutes a month on private repos. Each PR costs minutes for checks and previews. Batch related changes into fewer PRs per app. The coordinator warns the developer before large PR runs and when the allowance runs low (GitHub emails at 90%). Workflows cancel superseded runs, skip docs-only deploys, and build previews only for ready-for-review PRs. Usage hit 90% on 31 Dec 2026.
+- GitHub minutes can run out (suggested wording, the developer to approve). Each private repo's checks and deploys use free GitHub Actions minutes: 2,000 a month. A busy week can use most of them, and when they run out, checks and deploys stop until the next month. Claude tells the developer this at the start of every project, and again before a large run. To check usage, open GitHub, then Settings, then Billing and licensing, then Actions. GitHub also emails at 90%. Habits that save minutes: keep PRs as drafts, push once per app per bundle, build previews only for ready PRs, no nightly deploys, and merge related changes together. Bundling saves roughly 60 to 70% (an estimate, not measured). Usage hit 90% on 31 Dec 2026.
 - Copy: UK English, no em dashes, no padding. Write "device", not "phone": the apps also run on laptops, and Shrunken will be a Google extension (developer, 14 Dec).
 - In replies, say "the developer" and "Claude" instead of "I" and "you", so it is always clear who does what.
 - Cloud sessions cannot sign in: ask the developer to check signed-in screens on their phone. Send screenshots of UI changes.
@@ -248,10 +248,11 @@ Why: the developer asked on 1 Jan 2027 how the playbook covers languages. Sectio
 - Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.
 - Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).
 - Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.
-- Bulk find and replace. After any bulk change to translated text (an emergency number, a product name), re-read every changed sentence. The replacement must keep the verb form, the capital letter and the person ("their doctor" is not "your doctor"). Search the result for leftovers such as `$1`.
-- Memory aids. Write each one again in the new language, never word for word. An acrostic needs one word for each item in its list, and any joke in the explanation must still fit the new words.
-- Made-up words. Check any unusual verb or medical term in a published dictionary or glossary before it ships.
-- Checks after the last edit. A second model reviews the final text, not an earlier draft, and the automatic wording checks (`translation-check.mjs`) run again after every fix.
+  - English keeps its addresses. Other languages add a prefix to the same path: `/pieces/` becomes `/fr/pieces/`.
+  - Each version is real HTML built before any JavaScript runs, with its own `lang`, title, description and canonical address.
+  - Every version lists all the versions, itself included, as `hreflang` links, with English as `x-default`, on the page and in the sitemap. The `seo` bundle does this when a page has `lang` and `alternates`.
+  - Only publish a language version of a page whose words are translated. A page left in English under `/fr/` is a duplicate, not a translation.
+  - The address decides the language: call `enableLangPaths()` so that `/fr/` shows French and the language picker moves to the matching address.
 
 ## 5. Components
 
@@ -438,6 +439,7 @@ Rule: for one long paragraph or block where the start is useful on its own, show
 <!-- kofi-wording:start -->
 | Where | Wording |
 |---|---|
+| Alt text for the photo of Becks | Becks, who makes this app |
 | Tip box heading | Boost your good karma by leaving a tip |
 | Tip box line | Leave a £3 tip to help Becks cover the running costs and keep this app free for everyone. |
 | Tip box button | Leave a £3 tip |
@@ -1134,6 +1136,7 @@ Why: when several threads edit the same shared files at once, mainly `shared.jso
 - Merge the kit first. Then re-sync each app from the kit's main branch before its pull request is opened or updated.
 - Only one thread edits `shared.json` at a time. Other threads queue their entries for that thread rather than editing the file themselves.
 - Keep pull requests as drafts until the developer says merge, and deploy each app once per bundle (11.6).
+- Minutes: one bundle instead of many small pushes saves GitHub Actions minutes, roughly 60 to 70% (an estimate, not measured; see chapter 1). Claude warns the developer before a bundle starts a large run.
 
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for the developer to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
