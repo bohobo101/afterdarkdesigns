@@ -248,6 +248,10 @@ Why: the developer asked on 1 Jan 2027 how the playbook covers languages. Sectio
 - Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.
 - Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).
 - Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.
+- Bulk find and replace. After any bulk change to translated text (an emergency number, a product name), re-read every changed sentence. The replacement must keep the verb form, the capital letter and the person ("their doctor" is not "your doctor"). Search the result for leftovers such as `$1`.
+- Memory aids. Write each one again in the new language, never word for word. An acrostic needs one word for each item in its list, and any joke in the explanation must still fit the new words.
+- Made-up words. Check any unusual verb or medical term in a published dictionary or glossary before it ships.
+- Checks after the last edit. A second model reviews the final text, not an earlier draft, and the automatic wording checks (`translation-check.mjs`) run again after every fix.
   - English keeps its addresses. Other languages add a prefix to the same path: `/pieces/` becomes `/fr/pieces/`.
   - Each version is real HTML built before any JavaScript runs, with its own `lang`, title, description and canonical address.
   - Every version lists all the versions, itself included, as `hreflang` links, with English as `x-default`, on the page and in the sitemap. The `seo` bundle does this when a page has `lang` and `alternates`.
