@@ -248,6 +248,11 @@ Why: the developer asked on 1 Jan 2027 how the playbook covers languages. Sectio
 - Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.
 - Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).
 - Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.
+  - English keeps its addresses. Other languages add a prefix to the same path: `/pieces/` becomes `/fr/pieces/`.
+  - Each version is real HTML built before any JavaScript runs, with its own `lang`, title, description and canonical address.
+  - Every version lists all the versions, itself included, as `hreflang` links, with English as `x-default`, on the page and in the sitemap. The `seo` bundle does this when a page has `lang` and `alternates`.
+  - Only publish a language version of a page whose words are translated. A page left in English under `/fr/` is a duplicate, not a translation.
+  - The address decides the language: call `enableLangPaths()` so that `/fr/` shows French and the language picker moves to the matching address.
 
 ## 5. Components
 

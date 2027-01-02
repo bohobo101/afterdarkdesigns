@@ -1512,6 +1512,7 @@ footer.page{padding:32px 0 96px}
 <li>Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).</li>
 <li>Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.</li>
 </ul>
+<p>- English keeps its addresses. Other languages add a prefix to the same path: <code>/pieces/</code> becomes <code>/fr/pieces/</code>. - Each version is real HTML built before any JavaScript runs, with its own <code>lang</code>, title, description and canonical address. - Every version lists all the versions, itself included, as <code>hreflang</code> links, with English as <code>x-default</code>, on the page and in the sitemap. The <code>seo</code> bundle does this when a page has <code>lang</code> and <code>alternates</code>. - Only publish a language version of a page whose words are translated. A page left in English under <code>/fr/</code> is a duplicate, not a translation. - The address decides the language: call <code>enableLangPaths()</code> so that <code>/fr/</code> shows French and the language picker moves to the matching address.</p>
   <nav class="rules-nav" aria-label="Move from 4. Words to another section">
     <a href="#r-3-foundations" rel="prev">Previous: 3. Foundations</a>
     <a href="#contents">Back to contents</a>
