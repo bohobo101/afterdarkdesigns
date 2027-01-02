@@ -479,7 +479,7 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (developer, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.
 - Card wording is the developer’s. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until the developer approves it.
 
-#### Optimising Ko-fi: what to measure (suggestion, Claude 1 Jan 2027; the developer to approve)
+- **Optimising Ko-fi: what to measure** (suggestion, Claude 1 Jan 2027; the developer to approve)
 - Optimise one thing at a time: where the ask appears, what it says, or when it shows. Change one, wait for a full month, then compare.
 - Three numbers, all without cookies: card views (`/shown/card` in Cloudflare Web Analytics), clicks per spot (`/tip/<spot>`, for example `/tip/card`), and tips received (Ko-fi's own dashboard, once a month).
 - Clicks per 100 views = clicks on `/tip/card` divided by views of `/shown/card`, times 100. This shows whether the card's wording and timing work. It does not show money.
@@ -487,6 +487,7 @@ Conversion update (15 Dec 2026, from the Opus research thread; evidence is mediu
 - Worked example (made-up numbers): in one month the card is shown 1,200 times (`/shown/card`) and 18 people click its button (`/tip/card`). That is 1.5 clicks per 100 views. Ko-fi shows 2 tips that month, so 2 in 18 clicks became a tip. Next month, compare the same two numbers and keep the same wording, so the change is clear.
 - Compare only months with the same wording and placement. Note every change with its date, so the numbers stay readable.
 - Kept to the apps' privacy rules: the counts are totals per path only. Nothing is linked to a person.
+
 
 ### 5.11 Screenshot tour: arrows and dots
 Rule (developer, 9 Dec): in a screenshot tour, the Previous and Next arrows sit over the bottom third of the screenshot, not in a bar below it, so they take no extra space.
@@ -568,6 +569,7 @@ Checked against GOV.UK, Backpack, IBM Carbon, Atlassian, Airbnb and WCAG 2.2 AAA
 - Use for a setting that is on or off and takes effect at once (show phonetic spelling, show English). Use a checkbox only inside a form that has a Save button.
 - One `<button type="button" role="switch" aria-checked>`. Label on the left, then the state in words ("On" or "Off") and a sliding track on the right, so state is never colour alone (section 3.7). The whole row is the target, 56px tall, 2px edge, 8px grid.
 - Fixed label text: never reword a switch when its state changes ("Phonetic spelling" stays "Phonetic spelling").
+- In an app that is not in English, pass `onText` and `offText` with the translated words for On and Off (for example Mauritian Creole). The defaults are "On" and "Off".
 - Optional hint line under the label, 1rem. Optional round icon on the left (section 5.18).
 - The track is the one round shape in the app besides icon discs, so it keeps its rounded ends (section 8). Everything else follows the 8px radius.
 - Settings made with switches stay on the device and are set up in one place (section 6.3). A page-wide switch group has a `role="group"` and a label, for example "Show on every card".

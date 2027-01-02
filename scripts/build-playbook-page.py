@@ -60,26 +60,20 @@ def ident(title):
     return 'r-' + s[:60]
 
 def render(lines):
-    out, i, para, ul, ol = [], 0, [], False, False
+    out, i, para, ul = [], 0, [], False
     def flush_para():
         nonlocal para
         if para:
             out.append('<p>%s</p>' % inline(' '.join(para))); para = []
     def close_ul():
-        nonlocal ul, ol
+        nonlocal ul
         if ul: out.append('</ul>'); ul = False
-        if ol: out.append('</ol>'); ol = False
     while i < len(lines):
         l = lines[i]
         if l.startswith('<!--'):  # markers for scripts, not for readers
             i += 1; continue
-        if re.match(r'^\d+\. ', l):  # numbered item (kit PLAYBOOK lists)
+        if l.startswith('- '):
             flush_para()
-            if not ol: close_ul(); out.append('<ol>'); ol = True
-            out.append('<li>%s</li>' % inline(re.sub(r'^\d+\. ', '', l)))
-        elif l.startswith('- '):
-            flush_para()
-            if ol: out.append('</ol>'); ol = False
             if not ul: out.append('<ul>'); ul = True
             imgs = re.findall(r'assets/examples/([\w.-]+\.png)', l)
             pics = ''.join('<img src="/playbook/examples/%s" alt="Example screenshot: %s" style="max-width:100%%;height:auto;border:1px solid var(--kit-line);margin:8px 0">' % (f, f.replace('-', ' ').replace('.png', '')) for f in imgs)

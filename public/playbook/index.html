@@ -1715,8 +1715,8 @@ footer.page{padding:32px 0 96px}
 <li>Footer box is slimmer: tighter padding. Every Ko-fi button has the ☕, the footer one included (developer, 30 Dec). The footer, the pill and the Support section stay, but no new always-on spots.</li>
 <li>Card wording is the developer’s. Wording for the redirect page ("Taking you to Ko-fi.", "Open Ko-fi") is a suggestion until the developer approves it.</li>
 </ul>
-<p>#### Optimising Ko-fi: what to measure (suggestion, Claude 1 Jan 2027; the developer to approve)</p>
 <ul>
+<li><strong>Optimising Ko-fi: what to measure</strong> (suggestion, Claude 1 Jan 2027; the developer to approve)</li>
 <li>Optimise one thing at a time: where the ask appears, what it says, or when it shows. Change one, wait for a full month, then compare.</li>
 <li>Three numbers, all without cookies: card views (<code>/shown/card</code> in Cloudflare Web Analytics), clicks per spot (<code>/tip/&lt;spot&gt;</code>, for example <code>/tip/card</code>), and tips received (Ko-fi's own dashboard, once a month).</li>
 <li>Clicks per 100 views = clicks on <code>/tip/card</code> divided by views of <code>/shown/card</code>, times 100. This shows whether the card's wording and timing work. It does not show money.</li>
@@ -1814,6 +1814,7 @@ footer.page{padding:32px 0 96px}
 <li>Use for a setting that is on or off and takes effect at once (show phonetic spelling, show English). Use a checkbox only inside a form that has a Save button.</li>
 <li>One <code>&lt;button type="button" role="switch" aria-checked&gt;</code>. Label on the left, then the state in words ("On" or "Off") and a sliding track on the right, so state is never colour alone (section 3.7). The whole row is the target, 56px tall, 2px edge, 8px grid.</li>
 <li>Fixed label text: never reword a switch when its state changes ("Phonetic spelling" stays "Phonetic spelling").</li>
+<li>In an app that is not in English, pass <code>onText</code> and <code>offText</code> with the translated words for On and Off (for example Mauritian Creole). The defaults are "On" and "Off".</li>
 <li>Optional hint line under the label, 1rem. Optional round icon on the left (section 5.18).</li>
 <li>The track is the one round shape in the app besides icon discs, so it keeps its rounded ends (section 8). Everything else follows the 8px radius.</li>
 <li>Settings made with switches stay on the device and are set up in one place (section 6.3). A page-wide switch group has a <code>role="group"</code> and a label, for example "Show on every card".</li>
@@ -2004,14 +2005,7 @@ footer.page{padding:32px 0 96px}
 <li>Repo variable: <code>VITE_CF_BEACON_TOKEN</code>, the token from the site's Cloudflare Web Analytics page. It is public, like the Firebase values.</li>
 <li>Privacy page: state the analytics as in <code>templates/docs/PRIVACY-TEMPLATE.md</code>. No "Change cookie settings" button in the footer.</li>
 </ul>
-<p>#### Adding Cloudflare Web Analytics to a new app (the developer does this once per app)</p>
-<ol>
-<li>Sign in at dash.cloudflare.com, then open "Analytics &amp; Logs", then "Web Analytics". Click "Add a site".</li>
-<li>Add the app's domain (for example <code>cello.afterdarkdesigns.co.uk</code>) and save. Button names here are from memory, so check them against the screen.</li>
-<li>Copy the token: it is the long code shown in the JavaScript snippet, inside <code>data-cf-beacon='{"token": "..."}'</code>. Only the token is needed, not the whole snippet.</li>
-<li>Give the token to Claude, or add it yourself on GitHub: open the app's repo, then Settings, "Secrets and variables", "Actions", "Variables" tab, "New repository variable". Name: VITE_CF_BEACON_TOKEN. Value: the token. Click "Add variable".</li>
-<li>After the next deploy is live, visit the app, then in Cloudflare open "Web Analytics" for the site. Success: the page view shows within a few minutes.</li>
-</ol>
+<p>#### Adding Cloudflare Web Analytics to a new app (the developer does this once per app) 1. Sign in at dash.cloudflare.com, then open "Analytics &amp; Logs", then "Web Analytics". Click "Add a site". 2. Add the app's domain (for example <code>cello.afterdarkdesigns.co.uk</code>) and save. Button names here are from memory, so check them against the screen. 3. Copy the token: it is the long code shown in the JavaScript snippet, inside <code>data-cf-beacon='{"token": "..."}'</code>. Only the token is needed, not the whole snippet. 4. Give the token to Claude, or add it yourself on GitHub: open the app's repo, then Settings, "Secrets and variables", "Actions", "Variables" tab, "New repository variable". Name: VITE_CF_BEACON_TOKEN. Value: the token. Click "Add variable". 5. After the next deploy is live, visit the app, then in Cloudflare open "Web Analytics" for the site. Success: the page view shows within a few minutes.</p>
 <ul>
 <li>Replaced 9 Dec by Cloudflare Web Analytics (afterd PRs 55 and 57); kept for history: one shared <code>analytics.js</code> (consent bar, GA4 only after Accept, choice saved in <code>localStorage</code> key <code>analytics-choice</code>); each page loads it with <code>data-id</code>.</li>
 <li>Privacy page structure: who we are, what we collect, cookies and analytics, hosting, how long we keep things, we do not sell your information, your rights (with ICO link), changes, "Last updated" date. Use as the template for every app's <code>/privacy</code>.</li>
@@ -2078,9 +2072,7 @@ footer.page{padding:32px 0 96px}
   <h2 id="r-7-setup-and-platform-h">7. Setup and platform</h2>
 
   <h3 id="r-7-1-new-app-setup-order">7.1 New app setup order</h3>
-<ol>
-<li>Repo from the kit template. 2. Firebase project: enable Hosting, Authentication (Google + email/password; Apple deliberately not used), Firestore in europe-west2, publish <code>firestore.rules</code>. Set the Google sign-in public-facing name to the app's proper name (for example "Sports Massage Anatomy", never the default <code>project-&lt;number&gt;</code>), and the support email to <code>hello@afterdarkdesigns.co.uk</code> (never a personal address, because it shows on the Google sign-in screen; decided 8 Dec 2026). Firebase only offers the Google account's own addresses, so a plain alias won't appear. Use a Google Workspace Group for <code>hello@</code>, or keep the current address until then. 3. Domain and DNS (section 7.3). 4. Cloudflare Web Analytics site for the app (section 6.6), token saved as the <code>VITE_CF_BEACON_TOKEN</code> repo variable. 5. Repo secret and variables (section 7.2). 6. Manifest, icons (192, 512, maskable, apple-touch), screenshots. 7. Service worker. 8. Components: feedback, Ko-fi, footer, privacy page. 9. axe-core AAA check, Lighthouse, install test on Android and iOS. 10. Add <code>CLAUDE.md</code> pointing at this playbook.</li>
-</ol>
+<p>1. Repo from the kit template. 2. Firebase project: enable Hosting, Authentication (Google + email/password; Apple deliberately not used), Firestore in europe-west2, publish <code>firestore.rules</code>. Set the Google sign-in public-facing name to the app's proper name (for example "Sports Massage Anatomy", never the default <code>project-&lt;number&gt;</code>), and the support email to <code>hello@afterdarkdesigns.co.uk</code> (never a personal address, because it shows on the Google sign-in screen; decided 8 Dec 2026). Firebase only offers the Google account's own addresses, so a plain alias won't appear. Use a Google Workspace Group for <code>hello@</code>, or keep the current address until then. 3. Domain and DNS (section 7.3). 4. Cloudflare Web Analytics site for the app (section 6.6), token saved as the <code>VITE_CF_BEACON_TOKEN</code> repo variable. 5. Repo secret and variables (section 7.2). 6. Manifest, icons (192, 512, maskable, apple-touch), screenshots. 7. Service worker. 8. Components: feedback, Ko-fi, footer, privacy page. 9. axe-core AAA check, Lighthouse, install test on Android and iOS. 10. Add <code>CLAUDE.md</code> pointing at this playbook.</p>
   <h3 id="r-7-2-hosting-and-deployment">7.2 Hosting and deployment</h3>
 <ul>
 <li>Host on Firebase Hosting (free Spark plan). Nothing is hosted locally; a local run is for testing only.</li>
@@ -2091,13 +2083,7 @@ footer.page{padding:32px 0 96px}
 <li>Pull requests are created as drafts. Once a PR is marked ready for review, the workflow posts the preview link.</li>
 </ul>
   <h3 id="r-7-3-domain-and-dns">7.3 Domain and DNS</h3>
-<ol>
-<li>Firebase console &gt; Hosting &gt; Add custom domain: <code>&lt;app&gt;.afterdarkdesigns.co.uk</code>.</li>
-<li>Copy the DNS records Firebase shows into the registrar's DNS page (registrar is IONOS: Domains &gt; DNS). Wait for the SSL certificate (can take hours).</li>
-<li>Add the domain under Authentication &gt; Settings &gt; Authorised domains, or sign-in fails.</li>
-<li>If Google sign-in is used, also add it to the OAuth client's authorised JavaScript origins and any API key website restrictions (shrunken <code>HOSTING.md</code>).</li>
-<li>Changes can take a few minutes to start working.</li>
-</ol>
+<p>1. Firebase console &gt; Hosting &gt; Add custom domain: <code>&lt;app&gt;.afterdarkdesigns.co.uk</code>. 2. Copy the DNS records Firebase shows into the registrar's DNS page (registrar is IONOS: Domains &gt; DNS). Wait for the SSL certificate (can take hours). 3. Add the domain under Authentication &gt; Settings &gt; Authorised domains, or sign-in fails. 4. If Google sign-in is used, also add it to the OAuth client's authorised JavaScript origins and any API key website restrictions (shrunken <code>HOSTING.md</code>). 5. Changes can take a few minutes to start working.</p>
   <h3 id="r-7-4-pwa-and-service-worker">7.4 PWA and service worker</h3>
 <ul>
 <li>Manifest with maskable icon, shortcuts, screenshots. Service worker caches shell and built assets; stamp the version string at build time in every app, never typed by hand (developer, 15 Dec). every app already do this; every app move to it the next time they are touched. "Install app" button, "Update now" banner when a new version waits.</li>
@@ -2184,30 +2170,10 @@ footer.page{padding:32px 0 96px}
 <li>Sports massage: flagged as fine in the 29 Dec 2026 review, but not re-checked against its <code>deploy.yml</code>. Confirm the names there.</li>
 <li>afterd: Firebase Hosting settings live in <code>init.json</code>. It has no sign-in, so this list does not apply.</li>
 </ul>
-<p>Where to find each value (beginner steps):</p>
-<ol>
-<li>Open console.firebase.google.com and choose the app's Firebase project.</li>
-<li>Click the gear icon next to "Project Overview", then click "Project settings".</li>
-<li>Scroll to "Your apps" and click the web app.</li>
-<li>Under "SDK setup and configuration", choose "Config".</li>
-<li>Copy <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code> and <code>appId</code>. Success: all four are filled in. Button names here are from memory, so check them against the screen.</li>
-</ol>
-<p>Where to put each value:</p>
-<ol>
-<li>Open the app's repo on GitHub, then click "Settings", "Secrets and variables", "Actions".</li>
-<li>Use the "Secrets" tab for a secret, or the "Variables" tab for a variable.</li>
-<li>Click "New repository secret" or "New repository variable". Type the name exactly as listed above, paste the value, then click "Add secret" or "Add variable".</li>
-</ol>
+<p>Where to find each value (beginner steps): 1. Open console.firebase.google.com and choose the app's Firebase project. 2. Click the gear icon next to "Project Overview", then click "Project settings". 3. Scroll to "Your apps" and click the web app. 4. Under "SDK setup and configuration", choose "Config". 5. Copy <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code> and <code>appId</code>. Success: all four are filled in. Button names here are from memory, so check them against the screen.</p>
+<p>Where to put each value: 1. Open the app's repo on GitHub, then click "Settings", "Secrets and variables", "Actions". 2. Use the "Secrets" tab for a secret, or the "Variables" tab for a variable. 3. Click "New repository secret" or "New repository variable". Type the name exactly as listed above, paste the value, then click "Add secret" or "Add variable".</p>
 <p>Sign-in domain: add the live domain under Authentication, then "Settings", then "Authorised domains" (section 7.3).</p>
-<p>Post-deploy test (mandatory before it counts as live):</p>
-<ol>
-<li>Open the app's repo, then "Actions", and wait for the deploy to show a green tick.</li>
-<li>Open the live address in a private window (in Chrome, press Cmd+Shift+N). Press Cmd+Shift+R if an old version shows (section 1).</li>
-<li>Check that a sign-in button appears. If it does not, the keys are missing from the build: go back to the list above.</li>
-<li>Sign in with Google. Check that the page shows you as signed in.</li>
-<li>Sign out, then sign in with email and password.</li>
-<li>Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.</li>
-</ol>
+<p>Post-deploy test (mandatory before it counts as live): 1. Open the app's repo, then "Actions", and wait for the deploy to show a green tick. 2. Open the live address in a private window (in Chrome, press Cmd+Shift+N). Press Cmd+Shift+R if an old version shows (section 1). 3. Check that a sign-in button appears. If it does not, the keys are missing from the build: go back to the list above. 4. Sign in with Google. Check that the page shows you as signed in. 5. Sign out, then sign in with email and password. 6. Repeat steps 2 to 5 on a phone. Success: both methods work on both devices, and saved progress is still there.</p>
 <p>Suggestion only, not built (ask the developer before adding it to any app): a step in <code>deploy.yml</code> before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.</p>
 <ul>
 <li>Accessibility statement: a public page that names known gaps, the date last tested and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. (Borrowed idea 3, 11.7.)</li>
@@ -2227,13 +2193,7 @@ footer.page{padding:32px 0 96px}
 <li>Layout faults found on 1 Jan 2027, now rules: a striped row or list item fills its box (a global <code>li { max-width: 70ch }</code> stops it short); the footer card is no wider than the page column and everything in it shares one left edge; Privacy, Contact and Terms sit after Show more, never inside the faded part; nothing opens or closes itself on a timer, a hint is a line of text by the button.</li>
 </ul>
   <h3 id="r-7-11-one-look-one-voice-what-every-app-shares-developer-1-ja">7.11 One look, one voice: what every app shares (developer, 1 Jan 2027: reuse components, styles, colours and wording)</h3>
-<p>Before writing anything new, go down this list and stop at the first yes.</p>
-<ol>
-<li>Is it in a shared bundle? Use it, unchanged.</li>
-<li>Is it in the kit but not shared yet? Share it: add it to <code>shared.json</code>, then sync.</li>
-<li>Does one app have it and another need it? Move the best version into the kit, then share it.</li>
-<li>Only one app needs it? Keep it in that app and tag it [APP] here.</li>
-</ol>
+<p>Before writing anything new, go down this list and stop at the first yes. 1. Is it in a shared bundle? Use it, unchanged. 2. Is it in the kit but not shared yet? Share it: add it to <code>shared.json</code>, then sync. 3. Does one app have it and another need it? Move the best version into the kit, then share it. 4. Only one app needs it? Keep it in that app and tag it [APP] here.</p>
 <div class="tablewrap" role="region" tabindex="0" aria-label="Table: Bundle, What it gives, Used by, scrolls sideways"><table><thead><tr><th scope="col">Bundle</th><th scope="col">What it gives</th><th scope="col">Used by</th></tr></thead><tbody><tr><td><code>base</code></td><td><code>base.css</code>: focus never hidden under bars, 44px row title links, focus and bars that survive Windows high contrast</td><td>Cello, Shrunken, Mauritian, sports massage</td></tr><tr><td><code>controls</code></td><td><code>Switch.tsx</code> (on/off, section 5.17), <code>Fold.tsx</code> (tap-to-open section, 5.9), <code>PermissionNotice.tsx</code> (5.25), <code>controls.css</code></td><td>Cello, Shrunken, Mauritian, sports massage (adopt one piece at a time)</td></tr><tr><td><code>problems</code></td><td><code>Problem.tsx</code>, <code>CrashGuard.tsx</code>: error and crash pages that lead with the next step (section 5.4a)</td><td>Cello, Shrunken, Mauritian, sports massage</td></tr><tr><td><code>words</code></td><td><code>lib/standard.ts</code>: footer links, install, sign-in, save prompt, delete account, not found, offline, page titles</td><td>Cello, Shrunken, sports massage</td></tr><tr><td><code>pwa</code></td><td><code>lib/pwa.ts</code>: install, and updates that never reload under someone's hands</td><td>Shrunken, sports massage</td></tr><tr><td><code>seo</code></td><td><code>seo-pages.mjs</code>: real HTML pages, sitemap and llms.txt from the app's own content (section 7.8)</td><td>Cello, sports massage</td></tr><tr><td><code>kofi</code></td><td>Ko-fi wording, components and styles (section 5.10)</td><td>all four</td></tr><tr><td><code>playbook</code></td><td>the public playbook page</td><td>afterd</td></tr></tbody></table></div>
 <ul>
 <li>An app keeps its old file name as a one-line re-export (for example <code>export * from './kit-shared/lib/standard'</code>), so nothing else has to change.</li>
@@ -2418,17 +2378,7 @@ footer.page{padding:32px 0 96px}
 </ul>
   <h3 id="r-11-7-borrowed-ideas-the-developer-asked-for-these-on-1-jan-2">11.7 Borrowed ideas (the developer asked for these on 1 Jan 2027; each is now in the section named)</h3>
 <p>Why: other public playbooks and design systems have solved some of the same problems. These are the strongest ideas we do not yet have in this playbook, with the source for each. Claude wrote them from the published guidance named, not from a fresh read of each page this session, so check the source before a rule is added.</p>
-<ol>
-<li><strong>Error summary at the top of a form.</strong> Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Now in 5.3 and 5.19.</li>
-<li><strong>Check your answers before a submit.</strong> A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Now in 5.24.</li>
-<li><strong>A public accessibility statement.</strong> A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. Now in 7.9.</li>
-<li><strong>Every drag has a button.</strong> Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this. Now in 5.11.</li>
-<li><strong>Sign-in that does not need memory.</strong> Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Now in 5.3 and 5.19.</li>
-<li><strong>Lighthouse PWA category in the monthly run.</strong> Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Now in 11.4.</li>
-<li><strong>Digital Asset Links for Android.</strong> The <code>assetlinks.json</code> file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. Now in 7.7.</li>
-<li><strong>A data safety answer that matches the code.</strong> The Play Console data safety form must match what the app stores (Google Play Console policy). Now in 7.7.</li>
-<li><strong>Name the fixed wording once.</strong> Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with <code>lib/standard.ts</code> (7.11); now in 7.11.</li>
-</ol>
+<p>1. <strong>Error summary at the top of a form.</strong> Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Now in 5.3 and 5.19. 2. <strong>Check your answers before a submit.</strong> A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Now in 5.24. 3. <strong>A public accessibility statement.</strong> A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. Now in 7.9. 4. <strong>Every drag has a button.</strong> Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this. Now in 5.11. 5. <strong>Sign-in that does not need memory.</strong> Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Now in 5.3 and 5.19. 6. <strong>Lighthouse PWA category in the monthly run.</strong> Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Now in 11.4. 7. <strong>Digital Asset Links for Android.</strong> The <code>assetlinks.json</code> file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. Now in 7.7. 8. <strong>A data safety answer that matches the code.</strong> The Play Console data safety form must match what the app stores (Google Play Console policy). Now in 7.7. 9. <strong>Name the fixed wording once.</strong> Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with <code>lib/standard.ts</code> (7.11); now in 7.11.</p>
   <h3 id="r-11-8-bundling-changes-without-conflicts-suggested-rules-the-">11.8 Bundling changes without conflicts (suggested rules, the developer to approve)</h3>
 <p>Why: when several threads edit the same shared files at once, mainly <code>shared.json</code> in the kit, their pull requests clash and need hand repair. These rules keep each bundle to one clean pull request per repo.</p>
 <ul>
