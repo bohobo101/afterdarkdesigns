@@ -239,6 +239,16 @@ Rule (developer, 8 Dec): in app text, "I", "me" and "my" always mean the person 
 - Keep each app's translations in its own dictionaries, one file per language. Never translate by machine without a check: an Opus review is needed before a language ships, and any wording is a suggestion until B3x approves it.
 - Shared code is the kit's `lang` bundle: `lib/lang.ts` (rules) and `components/Language.tsx` (hooks and controls).
 
+### 4.9 Languages and localisation: what 4.8 does not cover (suggested rules, the developer to approve)
+Why: the developer asked on 1 Jan 2027 how the playbook covers languages. Section 4.8 sets up the languages, and this section adds the rules it leaves out.
+
+- Banner with an English option. The language offer (`LanguageAsk`) names the language in its own words and has a button to switch, plus an "English" choice. Never change the language without a tap.
+- Globe icon and flags in the picker. The menu entry (`LanguageChoice`) has a globe icon. Each name shows its flag beside it, and the current language is marked in words, not only by colour.
+- Glossary for technical terms. Keep a short list (for example "sign in", "offline") with the approved translation in each language, so the same word is always used.
+- Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.
+- Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).
+- Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.
+
 ## 5. Components
 
 **Component index** (what each piece is called in the kit and where its rules are). Pieces marked "no kit component yet" exist in one app and are documented here so the next app copies them.
@@ -322,6 +332,8 @@ Source: the portfolio password gate in `scripts/encrypt-portfolio.mjs` and its s
 - Help the browser help people (WCAG 1.3.5, 3.3.7 and 3.3.8): `autocomplete` on every personal field (`email`, `name`, `current-password`, `new-password`), `type="email"` or `inputmode` where it fits, never block paste, never ask for the same thing twice in one flow, and no puzzle or memory test to sign in.
 - Never store or log the password; secrets live in repo secrets (`PORTFOLIO_PASSWORD`), never in the repo.
 - Saving the password: on submit, switch the field to `type="password"` so browsers and password managers offer to save it, and restore the shown state if the password is wrong (afterd PR 40). Where the page never reloads after sign-in, also store it with the browser's Credential Management API (afterd PR 51).
+
+- Error summary: when a form fails, the rule in 5.19 applies here too. List every problem above the form, each linked to its field, and move focus to that list. (Borrowed idea 1, 11.7.)
 
 ### 5.4 Failure and success messages
 Rule: never show content by colour alone. Every message has a friendly graphic, a bold lead word and words that say what happened and what to do.
@@ -485,6 +497,8 @@ Rule (developer, 9 Dec): in a screenshot tour, the Previous and Next arrows sit 
 - Check with axe-core (AAA tags) before merging, as in section 7.6.
 - The viewer keeps one fixed width (up to 44rem) on every slide, so the arrows and dots never move (afterd PR 56).
 
+- Every drag has a button (WCAG 2.2, 2.5.7 Dragging Movements): any swipe or drag, such as this tour, has a visible button that does the same thing. Apply this to every new control. (Borrowed idea 4, 11.7.)
+
 ### 5.12 Empty states (IBM Carbon, read 10 Dec 2026)
 - An empty state has a short title phrased positively, a line of body copy and one clear action. An image is optional and non-interactive, and is left out in small spaces.
 - The body copy says why the space is empty, what to do next and the benefit of doing it.
@@ -576,6 +590,8 @@ Source: Mauritian `SignInForm`, every app sign-in. One layout in every app.
 - While working: one status line, "Checking, please wait." in `aria-live`, and ignore extra taps (section 5.1). Never `disabled`.
 - Where Firebase keys are missing, the form says so in words instead of failing silently (section 7.9).
 
+- Error summary at the top of a form (GOV.UK Design System, error summary): when submit fails, list every problem above the form, each linked to its field, and move focus to that summary. (Borrowed idea 1, 11.7.)
+
 ### 5.20 Account page
 - Order: who you are signed in as, name and password (only for email accounts), sync status (section 5.21), install and offline (section 5.22), share the app (section 5.23), the Ko-fi Support section (section 5.10), About, Sign out, then Delete your account last (section 5.15). Each is its own `h2` section, with the fold pattern (section 5.7) when long.
 - Guests see "You do not need an account to learn" and the save prompt line (section 5.15).
@@ -603,6 +619,8 @@ Source: Mauritian `SignInForm`, every app sign-in. One layout in every app.
 - Sent through the feedback form path as "Something to fix", with the lesson and section or the word in the message, so the note reaches the developer or the teacher check. Sign-in required (section 6.4); guests see the standard sign-in line (section 5.15).
 - Busy taps are ignored, never `disabled`. Success is "Thanks, it has been sent." in a status line [copy from the developer]; a failure says what to do next (section 5.4).
 - Suggested issue list for facts: "The fact looks wrong", "It's hard to understand", "Something else". For words: "Meaning", "Pronunciation", "French or origin", "Audio", "Something else".
+
+- Check your answers before sending (GOV.UK Design System, check answers): before a report or feedback is sent, show a short summary of what will go, with a change link for each line. Suggested for the feedback form, the developer to approve. (Borrowed idea 2, 11.7.)
 
 ### 5.25 Permission notice (from Cello `PermissionNotice`)
 - Shared: `components/PermissionNotice.tsx` (bundle `controls`). Shown only when the browser has blocked a permission the app needs (microphone for the tuner). One `section` with a heading, a line on what does not work, what still works, and a button to try again.
@@ -713,7 +731,7 @@ Source: Mauritian `SignInForm`, every app sign-in. One layout in every app.
 - Repo variable: `VITE_CF_BEACON_TOKEN`, the token from the site's Cloudflare Web Analytics page. It is public, like the Firebase values.
 - Privacy page: state the analytics as in `templates/docs/PRIVACY-TEMPLATE.md`. No "Change cookie settings" button in the footer.
 
-- **Adding Cloudflare Web Analytics to a new app (the developer does this once per app)**
+#### Adding Cloudflare Web Analytics to a new app (the developer does this once per app)
 1. Sign in at dash.cloudflare.com, then open "Analytics & Logs", then "Web Analytics". Click "Add a site".
 2. Add the app's domain (for example `cello.afterdarkdesigns.co.uk`) and save. Button names here are from memory, so check them against the screen.
 3. Copy the token: it is the long code shown in the JavaScript snippet, inside `data-cf-beacon='{"token": "..."}'`. Only the token is needed, not the whole snippet.
@@ -833,6 +851,9 @@ Suggested wording (a suggestion for the developer to rewrite or approve): "Revis
 - Before a store title is used, search the store for it. Rename first if an existing app uses the same name (Mauritian Creole, 14 Dec).
 - The Data safety answers must match the app's privacy page, and be rechecked when analytics changes.
 
+- Digital Asset Links: the `assetlinks.json` file lets a trusted web activity open without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. (Borrowed idea 7, 11.7.)
+- Data safety answer: the Play Console data safety form must match what the app stores (6.9), checked before any store submission. (Borrowed idea 8, 11.7.)
+
 ### 7.8 SEO and AI search (suggested wording, the developer to approve)
 - Every public page has its own canonical URL, title, description, Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image` at 1200×630) and Twitter card (`summary_large_image`).
 - Add WebApplication structured data (`applicationCategory`, `inLanguage: en-GB`, `offers` at price 0 GBP, author After Dark Designs). Do not add ratings or reviews unless they are real.
@@ -894,6 +915,8 @@ Post-deploy test (mandatory before it counts as live):
 
 Suggestion only, not built (ask the developer before adding it to any app): a step in `deploy.yml` before the build that stops with an error if any required key is empty, and names the missing one. The build would then fail loudly instead of going live without sign-in.
 
+- Accessibility statement: a public page that names known gaps, the date last tested and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. (Borrowed idea 3, 11.7.)
+
 ### 7.10 Shared components: change once, copy everywhere (approved by the developer 30 Dec 2026, Ko-fi pilot)
 - What it is: some kit files are copied, unchanged, into each app by a script. The kit holds the only copy anyone edits. `shared.json` in the kit lists the files, in bundles. Section 7.11 lists the bundles.
 - Each app has a `kit-shared.json` that names its shared folder and the bundles it wants. The files land in that folder, with a lock file that records what they should be.
@@ -932,6 +955,7 @@ Before writing anything new, go down this list and stop at the first yes.
 
 **Wording.** A line that two apps show lives in `lib/standard.ts` (or `lib/kofi.ts`), never typed twice. New wording is a suggestion until the developer approves it (section 1).
 
+- Fixed wording lives in one place: shared error and empty-state lines are kept once, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). Each app's `lib/standard.ts` is the source. (Borrowed idea 9, 11.7.)
 ## 8. Per-app differences
 App-only rules are tagged [APP] where they sit. Brand look stays with each app (section 3.4). Montserrat in every app's own fonts are app overrides (section 3.2).
 - Mauritian Creole's smallest text is 14px for labels, counts, levels, status, credits and the footer; reading text, buttons and tabs stay 16px or bigger (developer, 31 Dec 2026). Every other app keeps 16px (section 3.2).
@@ -1051,6 +1075,8 @@ The test scope for each release is in 11.5.
 
 Each result is reported in the thread as a short list of what passed and what failed, with the screenshots for any visual failure. A failed check is a PR, not a silent fix.
 
+- Lighthouse PWA check, monthly: installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). (Borrowed idea 6, 11.7.)
+
 ### 11.5 What testing covers (suggested scope, the developer to approve)
 Run the relevant part of this list for each release. A line that does not apply to an app is marked "not applicable" with a reason, not left out.
 
@@ -1084,18 +1110,26 @@ GitHub usage:
 - Deploy each app once per bundle, after the developer says "merge" (section 1).
 - Do not re-run failed checks in a loop. Read the failure first, fix it, then push once.
 
-### 11.7 Borrowed ideas (suggestions for the developer to approve)
+### 11.7 Borrowed ideas (the developer asked for these on 1 Jan 2027; each is now in the section named)
 Why: other public playbooks and design systems have solved some of the same problems. These are the strongest ideas we do not yet have in this playbook, with the source for each. Claude wrote them from the published guidance named, not from a fresh read of each page this session, so check the source before a rule is added.
 
-1. **Error summary at the top of a form.** Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Check against 5.3 and 5.19.
-2. **Check your answers before a submit.** A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Check against 5.15 and 5.24.
-3. **A public accessibility statement.** A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch (7.9).
-4. **Every drag has a button.** Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this; write the rule down for every new control.
-5. **Sign-in that does not need memory.** Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Check against 5.3 and 5.19.
-6. **Lighthouse PWA category in the monthly run.** Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Add it to the monthly row of 11.4.
-7. **Digital Asset Links for Android.** The `assetlinks.json` file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build, and noted in 7.7.
-8. **A data safety answer that matches the code.** The Play Console data safety form must match what the app stores (Google Play Console policy). Tie the answer to 6.9 before any store submission.
-9. **Name the fixed wording once.** Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with `lib/standard.ts` (7.11); keep it as the rule.
+1. **Error summary at the top of a form.** Long forms list every error above the form, each linked to its field, and move focus there on submit (GOV.UK Design System, error summary). Now in 5.3 and 5.19.
+2. **Check your answers before a submit.** A short summary of what is about to be sent, with a change link for each line, before feedback or account deletion is confirmed (GOV.UK Design System, check answers pattern). Now in 5.24.
+3. **A public accessibility statement.** A page that names known gaps, the date last tested, and how to report a barrier (GOV.UK Service Manual, accessibility statements). Each app needs one before launch. Now in 7.9.
+4. **Every drag has a button.** Any swipe or drag, such as the screenshot tour, has a visible button that does the same thing (WCAG 2.2, 2.5.7 Dragging Movements). The arrows in 5.11 already do this. Now in 5.11.
+5. **Sign-in that does not need memory.** Allow paste into password fields and do not ask for a puzzle or a memorised code (WCAG 2.2, 3.3.8 Accessible Authentication). Now in 5.3 and 5.19.
+6. **Lighthouse PWA category in the monthly run.** Installability, offline response, a maskable icon and a themed address bar, run locally (web.dev, Lighthouse PWA guidance). Now in 11.4.
+7. **Digital Asset Links for Android.** The `assetlinks.json` file lets a trusted web activity open the app without a browser bar (Google Play, trusted web activity guidance). Needed before any Play Store build. Now in 7.7.
+8. **A data safety answer that matches the code.** The Play Console data safety form must match what the app stores (Google Play Console policy). Now in 7.7.
+9. **Name the fixed wording once.** Shared error and empty-state lines live in one place, as in the design-system token and content libraries (Atlassian and IBM Carbon content guidance). We already do this with `lib/standard.ts` (7.11); now in 7.11.
+
+### 11.8 Bundling changes without conflicts (suggested rules, the developer to approve)
+Why: when several threads edit the same shared files at once, mainly `shared.json` in the kit, their pull requests clash and need hand repair. These rules keep each bundle to one clean pull request per repo.
+
+- One branch and one draft pull request per repo for a whole bundle. Stack every change for that app onto that branch, and open one draft.
+- Merge the kit first. Then re-sync each app from the kit's main branch before its pull request is opened or updated.
+- Only one thread edits `shared.json` at a time. Other threads queue their entries for that thread rather than editing the file themselves.
+- Keep pull requests as drafts until the developer says merge, and deploy each app once per bundle (11.6).
 
 ## Appendix E. Good examples from the live apps (30 Dec 2026)
 Every image is a screenshot of a live app, taken on 30 Dec 2026 with signed-out access: phone at 390px and desktop at 1280px, files in `assets/examples/`. Nothing here is built from the kit's CSS. The earlier mock-ups (a page of kit CSS, `assets/examples/components/` and its build script) were removed on 30 Dec because they showed layouts no app had shipped. Captions are suggestions for the developer to rewrite or approve (section 1); they are not shipped copy. Where a screenshot differs from the playbook, the "Differs" note says so, and the playbook wins.
