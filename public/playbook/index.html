@@ -1511,6 +1511,10 @@ footer.page{padding:32px 0 96px}
 <li>Leave names and notation alone. Musical notes (C, D#), Creole words and product names are not translated. Record them once in the glossary.</li>
 <li>Untranslated-text check. A script lists any visible English string left in a non-English file, and fails the build (7.9).</li>
 <li>Search and links. Each language gets its own web address, such as /fr/, with hreflang links between the versions (Google Search Central, multi-regional pages). Switching language on one page alone gives search nothing to index. No special AI file is needed for this.</li>
+<li>Bulk find and replace. After any bulk change to translated text (an emergency number, a product name), re-read every changed sentence. The replacement must keep the verb form, the capital letter and the person ("their doctor" is not "your doctor"). Search the result for leftovers such as <code>$1</code>.</li>
+<li>Memory aids. Write each one again in the new language, never word for word. An acrostic needs one word for each item in its list, and any joke in the explanation must still fit the new words.</li>
+<li>Made-up words. Check any unusual verb or medical term in a published dictionary or glossary before it ships.</li>
+<li>Checks after the last edit. A second model reviews the final text, not an earlier draft, and the automatic wording checks (<code>translation-check.mjs</code>) run again after every fix.</li>
 </ul>
   <nav class="rules-nav" aria-label="Move from 4. Words to another section">
     <a href="#r-3-foundations" rel="prev">Previous: 3. Foundations</a>
